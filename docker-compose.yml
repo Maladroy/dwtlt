@@ -89,7 +89,7 @@ services:
   mega-backup:
     # Pinned instead of :latest. Replace with the current stable version, ideally by digest:
     #   docker buildx imagetools inspect rclone/rclone:<version>
-    image: "${RCLONE_IMAGE:-rclone/rclone:1.70}"
+    image: "${RCLONE_IMAGE:-rclone/rclone:1.76}"
     profiles: ["backup"]
     entrypoint: ["/bin/sh", "/workspace/scripts/backup-mega.sh"]
     environment:
