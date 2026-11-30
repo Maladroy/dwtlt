@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package langson;
+
+message QuestionPackOption {
+  string id = 1;
+  string label = 2;
+  string description = 3;
+}
+
+message QuestionAnswer {
+  string id = 1;
+  string canonical = 2;
+  repeated string aliases = 3;
+  double rarity = 4;
+}
+
+message QuestionEntry {
+  string id = 1;
+  string prompt = 2;
+  string category = 3;
+  string pack = 4;
+  string hint = 5;
+  repeated QuestionAnswer answers = 6;
+}
+
+message QuestionBank {
+  repeated QuestionPackOption packs = 1;
+  repeated QuestionEntry questions = 2;
+}

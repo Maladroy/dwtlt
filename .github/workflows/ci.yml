@@ -1,0 +1,153 @@
+name: CI/CD
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+# Deny everything by default; each job opts in to exactly what it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      # npm ci installs exactly what package-lock.json says, and --ignore-scripts stops
+      # dependencies from running code at install time.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Verify registry signatures
+        run: npm audit signatures
+
+      - name: Known vulnerabilities (production dependencies)
+        run: npm run audit:prod
+        continue-on-error: true # informational; remove this line to make it a hard gate
+
+      - name: TypeScript lint check
+        run: npm run lint
+
+      - name: Tests (question bank validation, sanitisers)
+        run: npm test
+
+      - name: Validate and compile the question bank, build the web app
+        run: npm run build
+
+      - name: Question bank must never be web-served
+        run: |
+          if find dist \( -iname 'questions*' -o -name '*.pb' \) | grep -q .; then
+            echo "::error::question bank files found in dist/"; exit 1
+          fi
+
+  image:
+    name: Build and smoke-test the Docker image
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      # The image is built ONCE here. The publish job pushes this exact image.
+      - name: Build image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          load: true
+          push: false
+          tags: tower-of-lang-son:ci
+
+      - name: Smoke test (run it the way production does)
+        run: |
+          docker run -d --name smoke -p 3000:3000 \
+            -e NODE_ENV=production \
+            --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
+            tower-of-lang-son:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1 && break
+            sleep 1
+          done
+          if ! curl -fsS http://127.0.0.1:3000/api/health; then
+            docker logs smoke; exit 1
+          fi
+          echo
+          curl -sI http://127.0.0.1:3000/ | grep -i '^x-content-type-options: nosniff'
+          if curl -s http://127.0.0.1:3000/server/data/questions.json | grep -q '"questions"'; then
+            echo "::error::question bank is being served over HTTP"; exit 1
+          fi
+          docker rm -f smoke
+
+      - name: Save image
+        run: docker save tower-of-lang-son:ci -o "${RUNNER_TEMP}/image.tar"
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image
+          path: ${{ runner.temp }}/image.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publish the tested image to GHCR
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write # only this job can push packages
+    steps:
+      - name: Download image artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf6c8093 # v4.3.0
+        with:
+          name: image
+          path: ${{ runner.temp }}
+
+      - name: Load image
+        run: docker load -i "${RUNNER_TEMP}/image.tar"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and push
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          image="ghcr.io/${REPO,,}" # GHCR requires a lowercase repository name
+          docker tag tower-of-lang-son:ci "${image}:${SHA}"
+          docker tag tower-of-lang-son:ci "${image}:latest"
+          docker push "${image}:${SHA}"
+          docker push "${image}:latest"

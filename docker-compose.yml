@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tower-of-lang-son-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-langson}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-langson_dev_change_me}"
+      POSTGRES_DB: "${POSTGRES_DB:-tower_of_lang_son}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-langson} -d ${POSTGRES_DB:-tower_of_lang_son}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: tower-of-lang-son-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    volumes:
+      - redis_data:/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 320m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tower-of-lang-son
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      SESSION_SECRET: "${SESSION_SECRET:-}"
+      # Set TRUST_PROXY=true only behind a reverse proxy you control (see .env.example).
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      APP_URL: "${APP_URL:-}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+      DISCORD_CLIENT_ID: "${DISCORD_CLIENT_ID:-}"
+      DISCORD_CLIENT_SECRET: "${DISCORD_CLIENT_SECRET:-}"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: "${POSTGRES_USER:-langson}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-langson_dev_change_me}"
+      POSTGRES_DB: "${POSTGRES_DB:-tower_of_lang_son}"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379}"
+      CLUSTER_WORKERS: "${CLUSTER_WORKERS:-auto}"
+      MAX_ROOMS_PER_WORKER: "${MAX_ROOMS_PER_WORKER:-500}"
+    # --- container hardening ---------------------------------------------
+    init: true # reaps zombies and forwards signals (clean shutdown on `docker stop`)
+    read_only: true # the app writes nothing, so the filesystem is immutable at runtime
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 1g # tune to your real usage
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # On-demand backup runner: docker compose --profile backup run --rm mega-backup
+  mega-backup:
+    # Pinned instead of :latest. Replace with the current stable version, ideally by digest:
+    #   docker buildx imagetools inspect rclone/rclone:<version>
+    image: "${RCLONE_IMAGE:-rclone/rclone:1.70}"
+    profiles: ["backup"]
+    entrypoint: ["/bin/sh", "/workspace/scripts/backup-mega.sh"]
+    environment:
+      SOURCE_DIR: /workspace
+      RCLONE_REMOTE: "${RCLONE_REMOTE:-mega:tower-of-lang-son-backups}"
+    # (no cap_drop here: as root inside the container it needs DAC_OVERRIDE to read a chmod 600 .rclone.conf)
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - .:/workspace:ro
+      - "${RCLONE_CONFIG_FILE:-./.rclone.conf}:/root/.config/rclone/rclone.conf:ro"
+
+volumes:
+  postgres_data:
+  redis_data:

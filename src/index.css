@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+:root {
+  --sk-paper-1: #ffffff;
+  --sk-paper-2: #f2f0fa;
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #756fa6;
+  --sk-soft: #b8b3ff;
+  --sk-pri: #8f8df7;
+  --sk-pri-deep: #5a4fd8;
+  --sk-pri-ink: #1d1a4a;
+  --sk-acc: #ff5fa8;
+  --sk-track: #c9cbe0;
+  --sk-r: 15px;
+  --sk-bw: 3.2px;
+  --sk-sh: 6px 7px 0 var(--sk-soft);
+  --sk-btn-sh: var(--sk-sh);
+  --sk-btn-line: var(--sk-ink);
+  --sk-alt-sh: var(--sk-sh);
+  --sk-alt-line: var(--sk-ink);
+  --sk-tick: var(--sk-ink);
+  --sk-fill: var(--sk-acc);
+  --sk-on-pri: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, var(--sk-paper-1) 0%, var(--sk-paper-2) 100%);
+  color: var(--sk-ink);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-panel {
+  background: var(--sk-card);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  box-shadow: var(--sk-sh);
+  color: var(--sk-ink);
+}
+
+@keyframes sk-turn-border-pulse {
+  0%, 100% {
+    border-color: var(--sk-ink);
+    box-shadow: var(--sk-sh), 0 0 0 0 rgba(255, 95, 168, 0.32);
+  }
+  50% {
+    border-color: var(--turn-color, var(--sk-acc));
+    box-shadow: var(--sk-sh), 0 0 0 5px rgba(255, 95, 168, 0.24);
+  }
+}
+
+.sk-turn-panel-active {
+  animation: sk-turn-border-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes sk-victory-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sk-victory-enter {
+  animation: sk-victory-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sk-hud-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.965);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sk-hud-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+}
+
+.sk-hud-enter {
+  animation: sk-hud-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.sk-hud-exit {
+  animation: sk-hud-exit 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+  pointer-events: none !important;
+}
+
+@keyframes sk-card-swap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.955);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.014);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sk-card-swap {
+  animation: sk-card-swap 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes sk-callout-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sk-callout-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.92);
+  }
+}
+
+.sk-callout-enter {
+  animation: sk-callout-enter 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sk-callout-exit {
+  animation: sk-callout-exit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes sk-banner-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sk-banner-enter {
+  animation: sk-banner-enter 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes sk-backdrop-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sk-backdrop-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.sk-backdrop-enter {
+  animation: sk-backdrop-enter 0.18s ease-out both;
+}
+
+.sk-backdrop-exit {
+  animation: sk-backdrop-exit 0.18s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-hud-enter,
+  .sk-hud-exit,
+  .sk-card-swap,
+  .sk-callout-enter,
+  .sk-callout-exit,
+  .sk-banner-enter,
+  .sk-backdrop-enter,
+  .sk-backdrop-exit,
+  .sk-victory-enter {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.sk-panel-sm {
+  background: var(--sk-card);
+  border: 2.6px solid var(--sk-ink);
+  border-radius: 12px;
+  box-shadow: 4px 5px 0 var(--sk-soft);
+  color: var(--sk-ink);
+}
+
+.sk-panel-soft {
+  background: #f6f4fe;
+  border: 2.4px solid var(--sk-ink);
+  border-radius: 12px;
+  color: var(--sk-ink);
+}
+
+.sk-dialog-backdrop {
+  background: rgba(29, 26, 74, 0.42);
+}
+
+/* Custom scrollbar inside lobby/settings panels */
+.sk-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sk-scroll::-webkit-scrollbar-track {
+  background: #f2f0fa;
+  border-radius: 99px;
+}
+.sk-scroll::-webkit-scrollbar-thumb {
+  background: #b8b3ff;
+  border-radius: 99px;
+  border: 2px solid #f2f0fa;
+}
+
+sakuga-toast {
+  pointer-events: none;
+}
+
+sakuga-toast::part(toast) {
+  width: max-content;
+  min-width: 236px;
+  max-width: min(380px, calc(100vw - 40px));
+  white-space: normal;
+  pointer-events: auto;
+}
+
+sakuga-button::part(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 20px;
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}

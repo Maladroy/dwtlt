@@ -1,0 +1,49 @@
+name: Backup to Mega
+
+# Separate from CI on purpose: the Mega credentials exist only in this workflow,
+# so nothing that builds or publishes the app can ever read them.
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Tiered backup (7 daily / 8 weekly / 12 monthly)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Create an Environment named "backup" (Settings > Environments), restrict it to the
+    # main branch, and store RCLONE_CONF_BASE64 there instead of as a repository secret.
+    environment: backup
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # rclone runs from the pinned image defined in docker-compose.yml, so no third-party
+      # action ever runs next to the Mega credentials.
+      - name: Run backup
+        env:
+          RCLONE_CONF_BASE64: ${{ secrets.RCLONE_CONF_BASE64 }}
+          RCLONE_REMOTE: ${{ vars.MEGA_BACKUP_REMOTE || 'mega:tower-of-lang-son-backups' }}
+        run: |
+          if [ -z "${RCLONE_CONF_BASE64}" ]; then
+            echo "::warning::RCLONE_CONF_BASE64 is not set; skipping the backup."
+            exit 0
+          fi
+          umask 077
+          conf="${RUNNER_TEMP}/rclone.conf"
+          printf '%s' "${RCLONE_CONF_BASE64}" | base64 -d > "${conf}"
+          RCLONE_CONFIG_FILE="${conf}" docker compose --profile backup run --rm mega-backup
+          rm -f "${conf}"

@@ -1,0 +1,7109 @@
+{
+  "packs": [
+    {
+      "id": "world-geo",
+      "label": "Thế giới & Địa danh",
+      "description": "Quốc gia, thủ đô, kỳ quan nổi tiếng và các tiểu bang."
+    },
+    {
+      "id": "science-nature",
+      "label": "Khoa học & Tự nhiên",
+      "description": "Nguyên tố hóa học, động vật, vũ trụ, trái cây và đá quý."
+    },
+    {
+      "id": "culture",
+      "label": "Văn hóa & Nghệ thuật",
+      "description": "Nhạc cụ, thần thoại, trường phái hội họa và ẩm thực thế giới."
+    },
+    {
+      "id": "sports",
+      "label": "Thể thao & Trò chơi",
+      "description": "Môn thi đấu Olympic, võ thuật và các board game kinh điển."
+    },
+    {
+      "id": "tech",
+      "label": "Công nghệ & Lập trình",
+      "description": "Ngôn ngữ lập trình, hệ điều hành và các hãng công nghệ lớn."
+    }
+  ],
+  "questions": [
+    {
+      "id": "eu_countries",
+      "prompt": "Kể tên một Quốc gia Có chủ quyền tại Châu Âu",
+      "category": "Địa lý Thế giới",
+      "pack": "world-geo",
+      "hint": "Bao gồm cả các tiểu quốc như Andorra, San Marino và các nước liên lục địa như Thổ Nhĩ Kỳ.",
+      "answers": [
+        {
+          "id": "eu_0",
+          "canonical": "Pháp",
+          "aliases": [
+            "france",
+            "french republic",
+            "fra",
+            "cong hoa phap"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_1",
+          "canonical": "Đức",
+          "aliases": [
+            "germany",
+            "deutschland",
+            "ger",
+            "cong hoa lien bang duc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_2",
+          "canonical": "Ý",
+          "aliases": [
+            "italy",
+            "italia",
+            "ita",
+            "italia"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_3",
+          "canonical": "Tây Ban Nha",
+          "aliases": [
+            "spain",
+            "espana",
+            "esp",
+            "vuong quoc tay ban nha"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_4",
+          "canonical": "Anh",
+          "aliases": [
+            "united kingdom",
+            "uk",
+            "britain",
+            "great britain",
+            "england",
+            "scotland",
+            "wales",
+            "vuong quoc anh",
+            "nuoc anh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_5",
+          "canonical": "Bồ Đào Nha",
+          "aliases": [
+            "portugal",
+            "prt"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_6",
+          "canonical": "Hà Lan",
+          "aliases": [
+            "netherlands",
+            "holland",
+            "nld",
+            "the netherlands",
+            "dutch"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_7",
+          "canonical": "Bỉ",
+          "aliases": [
+            "belgium",
+            "bel",
+            "vuong quoc bi"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_8",
+          "canonical": "Thụy Sĩ",
+          "aliases": [
+            "switzerland",
+            "che",
+            "swiss",
+            "thuy sy"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_9",
+          "canonical": "Áo",
+          "aliases": [
+            "austria",
+            "aut",
+            "osterreich"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_10",
+          "canonical": "Ba Lan",
+          "aliases": [
+            "poland",
+            "pol",
+            "polska"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_11",
+          "canonical": "Thụy Điển",
+          "aliases": [
+            "sweden",
+            "swe",
+            "sverige"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_12",
+          "canonical": "Na Uy",
+          "aliases": [
+            "norway",
+            "nor",
+            "norge"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_13",
+          "canonical": "Đan Mạch",
+          "aliases": [
+            "denmark",
+            "dnk",
+            "danmark"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_14",
+          "canonical": "Phần Lan",
+          "aliases": [
+            "finland",
+            "fin",
+            "suomi"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "eu_15",
+          "canonical": "Ireland",
+          "aliases": [
+            "ai len",
+            "irl",
+            "eire",
+            "cong hoa ireland"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_16",
+          "canonical": "Hy Lạp",
+          "aliases": [
+            "greece",
+            "grc",
+            "hellas"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_17",
+          "canonical": "Nga",
+          "aliases": [
+            "russia",
+            "rus",
+            "lien bang nga"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "eu_18",
+          "canonical": "Ukraine",
+          "aliases": [
+            "u crai na",
+            "ukr",
+            "ucraina"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_19",
+          "canonical": "Thổ Nhĩ Kỳ",
+          "aliases": [
+            "turkey",
+            "turkiye",
+            "tur"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "eu_20",
+          "canonical": "Séc",
+          "aliases": [
+            "czechia",
+            "czech republic",
+            "cze",
+            "cong hoa sec"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_21",
+          "canonical": "Hungary",
+          "aliases": [
+            "hung ga ri",
+            "hun",
+            "magyarorszag"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "eu_22",
+          "canonical": "Romania",
+          "aliases": [
+            "ru ma ni",
+            "rou",
+            "rom",
+            "rumani"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_23",
+          "canonical": "Bulgaria",
+          "aliases": [
+            "bun ga ri",
+            "bgr"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "eu_24",
+          "canonical": "Croatia",
+          "aliases": [
+            "cro at ti a",
+            "hrv",
+            "hrvatska"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_25",
+          "canonical": "Serbia",
+          "aliases": [
+            "sec bi a",
+            "srb"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "eu_26",
+          "canonical": "Slovakia",
+          "aliases": [
+            "svk",
+            "slovak republic"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "eu_27",
+          "canonical": "Slovenia",
+          "aliases": [
+            "svn"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "eu_28",
+          "canonical": "Litva",
+          "aliases": [
+            "lithuania",
+            "ltu"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_29",
+          "canonical": "Latvia",
+          "aliases": [
+            "lva"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_30",
+          "canonical": "Estonia",
+          "aliases": [
+            "est"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_31",
+          "canonical": "Iceland",
+          "aliases": [
+            "ai xo len",
+            "isl",
+            "bang dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "eu_32",
+          "canonical": "Luxembourg",
+          "aliases": [
+            "luc xam bua",
+            "lux"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_33",
+          "canonical": "Malta",
+          "aliases": [
+            "man ta",
+            "mlt"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "eu_34",
+          "canonical": "Síp",
+          "aliases": [
+            "cyprus",
+            "cyp",
+            "cong hoa sip"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "eu_35",
+          "canonical": "Albania",
+          "aliases": [
+            "an ba ni",
+            "alb",
+            "shqiperia"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "eu_36",
+          "canonical": "Bosnia và Herzegovina",
+          "aliases": [
+            "bosnia and herzegovina",
+            "bosnia",
+            "bih",
+            "herzegovina"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "eu_37",
+          "canonical": "Bắc Macedonia",
+          "aliases": [
+            "north macedonia",
+            "macedonia",
+            "mkd"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_38",
+          "canonical": "Montenegro",
+          "aliases": [
+            "mon te ne gro",
+            "mne"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "eu_39",
+          "canonical": "Moldova",
+          "aliases": [
+            "mon do va",
+            "mda"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "eu_40",
+          "canonical": "Belarus",
+          "aliases": [
+            "be la rut",
+            "blr"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "eu_41",
+          "canonical": "Kosovo",
+          "aliases": [
+            "kosova",
+            "xkx"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "eu_42",
+          "canonical": "Andorra",
+          "aliases": [
+            "an do ra",
+            "and"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "eu_43",
+          "canonical": "Monaco",
+          "aliases": [
+            "mo na co",
+            "mco"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_44",
+          "canonical": "Liechtenstein",
+          "aliases": [
+            "lie"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "eu_45",
+          "canonical": "San Marino",
+          "aliases": [
+            "smr"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "eu_46",
+          "canonical": "Vatican",
+          "aliases": [
+            "vatican city",
+            "holy see",
+            "vat",
+            "toa thanh vatican"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "eu_47",
+          "canonical": "Georgia",
+          "aliases": [
+            "gruzia",
+            "geo"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_48",
+          "canonical": "Armenia",
+          "aliases": [
+            "ac me ni a",
+            "arm"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "eu_49",
+          "canonical": "Azerbaijan",
+          "aliases": [
+            "a dec bai gian",
+            "aze"
+          ],
+          "rarity": 2.25
+        }
+      ]
+    },
+    {
+      "id": "world_capitals",
+      "prompt": "Kể tên một Thủ đô trên Thế giới",
+      "category": "Địa lý Thế giới",
+      "pack": "world-geo",
+      "hint": "Đừng chỉ nghĩ đến Paris hay Tokyo—Canberra, Ottawa, Bern hay Reykjavik đều tính!",
+      "answers": [
+        {
+          "id": "cap_0",
+          "canonical": "Paris",
+          "aliases": [
+            "ba le",
+            "paris france"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_1",
+          "canonical": "London",
+          "aliases": [
+            "luan don",
+            "london uk"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_2",
+          "canonical": "Tokyo",
+          "aliases": [
+            "to ky o",
+            "tokio"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_3",
+          "canonical": "Washington, D.C.",
+          "aliases": [
+            "washington",
+            "washington dc",
+            "dc",
+            "hoa thinh don"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_4",
+          "canonical": "Rome",
+          "aliases": [
+            "ro ma",
+            "roma"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "cap_5",
+          "canonical": "Berlin",
+          "aliases": [
+            "bec lin"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "cap_6",
+          "canonical": "Madrid",
+          "aliases": [
+            "ma drit"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "cap_7",
+          "canonical": "Moscow",
+          "aliases": [
+            "mat xco va",
+            "moskva",
+            "matxcova"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "cap_8",
+          "canonical": "Bắc Kinh",
+          "aliases": [
+            "beijing",
+            "peking"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "cap_9",
+          "canonical": "Ottawa",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_10",
+          "canonical": "Canberra",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_11",
+          "canonical": "Seoul",
+          "aliases": [
+            "xo un"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "cap_12",
+          "canonical": "Bangkok",
+          "aliases": [
+            "bang coc",
+            "krung thep"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "cap_13",
+          "canonical": "Cairo",
+          "aliases": [
+            "cai ro",
+            "al qahirah"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "cap_14",
+          "canonical": "Athens",
+          "aliases": [
+            "a ten",
+            "athina"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "cap_15",
+          "canonical": "Lisbon",
+          "aliases": [
+            "li xbon",
+            "lisboa"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_16",
+          "canonical": "Amsterdam",
+          "aliases": [
+            "am xtec dam"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "cap_17",
+          "canonical": "Brussels",
+          "aliases": [
+            "brux xen",
+            "bruxelles",
+            "brussel"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_18",
+          "canonical": "Vienna",
+          "aliases": [
+            "vi en",
+            "wien"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_19",
+          "canonical": "Bern",
+          "aliases": [
+            "beoc no",
+            "berne"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "cap_20",
+          "canonical": "Stockholm",
+          "aliases": [
+            "xtoc khom"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_21",
+          "canonical": "Oslo",
+          "aliases": [
+            "ox lo"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_22",
+          "canonical": "Copenhagen",
+          "aliases": [
+            "kobenhavn"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_23",
+          "canonical": "Helsinki",
+          "aliases": [
+            "hen xin ki"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "cap_24",
+          "canonical": "Dublin",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_25",
+          "canonical": "Warsaw",
+          "aliases": [
+            "vac xa va",
+            "warszawa"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "cap_26",
+          "canonical": "Prague",
+          "aliases": [
+            "pra ha",
+            "praha"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_27",
+          "canonical": "Budapest",
+          "aliases": [
+            "bu da pet"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "cap_28",
+          "canonical": "Mexico City",
+          "aliases": [
+            "cdmx",
+            "ciudad de mexico",
+            "thanh pho mexico"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "cap_29",
+          "canonical": "Brasilia",
+          "aliases": [
+            "bra xi li a"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "cap_30",
+          "canonical": "Buenos Aires",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_31",
+          "canonical": "Santiago",
+          "aliases": [
+            "xan ti a go"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "cap_32",
+          "canonical": "Lima",
+          "aliases": [
+            "li ma"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "cap_33",
+          "canonical": "Bogota",
+          "aliases": [
+            "bo go ta"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "cap_34",
+          "canonical": "New Delhi",
+          "aliases": [
+            "delhi",
+            "niu de li"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_35",
+          "canonical": "Hà Nội",
+          "aliases": [
+            "hanoi",
+            "ha noi"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "cap_36",
+          "canonical": "Jakarta",
+          "aliases": [
+            "gia cac ta"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "cap_37",
+          "canonical": "Manila",
+          "aliases": [
+            "ma ni la"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "cap_38",
+          "canonical": "Kuala Lumpur",
+          "aliases": [
+            "kl"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "cap_39",
+          "canonical": "Singapore",
+          "aliases": [
+            "dao quoc su tu"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_40",
+          "canonical": "Wellington",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "cap_41",
+          "canonical": "Nairobi",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "cap_42",
+          "canonical": "Rabat",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "cap_43",
+          "canonical": "Ankara",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "cap_44",
+          "canonical": "Reykjavik",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "cap_45",
+          "canonical": "Tallinn",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_46",
+          "canonical": "Riga",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "cap_47",
+          "canonical": "Vilnius",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_48",
+          "canonical": "Ljubljana",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "cap_49",
+          "canonical": "Thimphu",
+          "aliases": [],
+          "rarity": 2.85
+        },
+        {
+          "id": "cap_50",
+          "canonical": "Ulaanbaatar",
+          "aliases": [
+            "ulan bator"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "cap_51",
+          "canonical": "Ouagadougou",
+          "aliases": [],
+          "rarity": 2.9
+        }
+      ]
+    },
+    {
+      "id": "periodic_elements",
+      "prompt": "Kể tên một Nguyên tố Hóa học trong Bảng tuần hoàn",
+      "category": "Khoa học & Tự nhiên",
+      "pack": "science-nature",
+      "hint": "Chấp nhận tên tiếng Việt, tiếng Anh hoặc ký hiệu hóa học (như Au, Fe, Na, O)!",
+      "answers": [
+        {
+          "id": "el_0",
+          "canonical": "Hydro",
+          "aliases": [
+            "hydrogen",
+            "h",
+            "hi dro"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "el_1",
+          "canonical": "Heli",
+          "aliases": [
+            "helium",
+            "he"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "el_2",
+          "canonical": "Oxy",
+          "aliases": [
+            "oxygen",
+            "o",
+            "o xi",
+            "oxi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "el_3",
+          "canonical": "Cacbon",
+          "aliases": [
+            "carbon",
+            "c",
+            "cac bon"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "el_4",
+          "canonical": "Nitơ",
+          "aliases": [
+            "nitrogen",
+            "n",
+            "ni to"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "el_5",
+          "canonical": "Vàng",
+          "aliases": [
+            "gold",
+            "au"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "el_6",
+          "canonical": "Bạc",
+          "aliases": [
+            "silver",
+            "ag"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "el_7",
+          "canonical": "Sắt",
+          "aliases": [
+            "iron",
+            "fe"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "el_8",
+          "canonical": "Đồng",
+          "aliases": [
+            "copper",
+            "cu"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "el_9",
+          "canonical": "Natri",
+          "aliases": [
+            "sodium",
+            "na"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "el_10",
+          "canonical": "Clo",
+          "aliases": [
+            "chlorine",
+            "cl",
+            "clo rua"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "el_11",
+          "canonical": "Canxi",
+          "aliases": [
+            "calcium",
+            "ca"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "el_12",
+          "canonical": "Kali",
+          "aliases": [
+            "potassium",
+            "k"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "el_13",
+          "canonical": "Neon",
+          "aliases": [
+            "ne"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "el_14",
+          "canonical": "Liti",
+          "aliases": [
+            "lithium",
+            "li"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "el_15",
+          "canonical": "Nhôm",
+          "aliases": [
+            "aluminum",
+            "aluminium",
+            "al"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "el_16",
+          "canonical": "Silic",
+          "aliases": [
+            "silicon",
+            "si"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "el_17",
+          "canonical": "Lưu huỳnh",
+          "aliases": [
+            "sulfur",
+            "sulphur",
+            "s"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "el_18",
+          "canonical": "Thủy ngân",
+          "aliases": [
+            "mercury",
+            "hg",
+            "quicksilver"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "el_19",
+          "canonical": "Chì",
+          "aliases": [
+            "lead",
+            "pb"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "el_20",
+          "canonical": "Kẽm",
+          "aliases": [
+            "zinc",
+            "zn"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "el_21",
+          "canonical": "Niken",
+          "aliases": [
+            "nickel",
+            "ni"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "el_22",
+          "canonical": "Titan",
+          "aliases": [
+            "titanium",
+            "ti"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "el_23",
+          "canonical": "Bạch kim",
+          "aliases": [
+            "platinum",
+            "pt",
+            "platin"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "el_24",
+          "canonical": "Urani",
+          "aliases": [
+            "uranium",
+            "u"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "el_25",
+          "canonical": "Magie",
+          "aliases": [
+            "magnesium",
+            "mg"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "el_26",
+          "canonical": "Photpho",
+          "aliases": [
+            "phosphorus",
+            "p"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "el_27",
+          "canonical": "Argon",
+          "aliases": [
+            "ar"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "el_28",
+          "canonical": "Flo",
+          "aliases": [
+            "fluorine",
+            "f"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "el_29",
+          "canonical": "Bo",
+          "aliases": [
+            "boron",
+            "b"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "el_30",
+          "canonical": "Beri",
+          "aliases": [
+            "beryllium",
+            "be"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "el_31",
+          "canonical": "Coban",
+          "aliases": [
+            "cobalt",
+            "co"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "el_32",
+          "canonical": "Crom",
+          "aliases": [
+            "chromium",
+            "cr"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "el_33",
+          "canonical": "Mangan",
+          "aliases": [
+            "manganese",
+            "mn"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "el_34",
+          "canonical": "Thiếc",
+          "aliases": [
+            "tin",
+            "sn"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "el_35",
+          "canonical": "Iot",
+          "aliases": [
+            "iodine",
+            "i"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "el_36",
+          "canonical": "Xenon",
+          "aliases": [
+            "xe"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "el_37",
+          "canonical": "Krypton",
+          "aliases": [
+            "kr"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "el_38",
+          "canonical": "Radon",
+          "aliases": [
+            "rn"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "el_39",
+          "canonical": "Vonfram",
+          "aliases": [
+            "tungsten",
+            "w",
+            "wolfram"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "el_40",
+          "canonical": "Bitmut",
+          "aliases": [
+            "bismuth",
+            "bi"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "el_41",
+          "canonical": "Gali",
+          "aliases": [
+            "gallium",
+            "ga"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "el_42",
+          "canonical": "Stronti",
+          "aliases": [
+            "strontium",
+            "sr"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "el_43",
+          "canonical": "Molipden",
+          "aliases": [
+            "molybdenum",
+            "mo"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "el_44",
+          "canonical": "Neodymi",
+          "aliases": [
+            "neodymium",
+            "nd"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "el_45",
+          "canonical": "Ytecbi",
+          "aliases": [
+            "ytterbium",
+            "yb"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "el_46",
+          "canonical": "Praseodymi",
+          "aliases": [
+            "praseodymium",
+            "pr"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "el_47",
+          "canonical": "Oganesson",
+          "aliases": [
+            "og"
+          ],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "dog_breeds",
+      "prompt": "Kể tên một Giống Chó",
+      "category": "Khoa học & Tự nhiên",
+      "pack": "science-nature",
+      "hint": "Từ Golden Retriever, Pug, Corgi cho đến Xoloitzcuintli hay Basenji đều hợp lệ.",
+      "answers": [
+        {
+          "id": "dog_0",
+          "canonical": "Golden Retriever",
+          "aliases": [
+            "golden",
+            "retriever",
+            "cho golden"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "dog_1",
+          "canonical": "Labrador",
+          "aliases": [
+            "labrador retriever",
+            "lab"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "dog_2",
+          "canonical": "Béc-giê Đức",
+          "aliases": [
+            "german shepherd",
+            "gsd",
+            "alsatian",
+            "bec gie"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "dog_3",
+          "canonical": "Poodle",
+          "aliases": [
+            "toy poodle",
+            "standard poodle",
+            "cho xoan"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "dog_4",
+          "canonical": "Bulldog",
+          "aliases": [
+            "english bulldog",
+            "french bulldog",
+            "frenchie",
+            "cho mat xe"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "dog_5",
+          "canonical": "Beagle",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "dog_6",
+          "canonical": "Pug",
+          "aliases": [
+            "cho mat xe pug"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "dog_7",
+          "canonical": "Chihuahua",
+          "aliases": [
+            "chi hoa hoa"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "dog_8",
+          "canonical": "Lạp xưởng",
+          "aliases": [
+            "dachshund",
+            "wiener dog",
+            "sausage dog",
+            "cho xuc xich"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "dog_9",
+          "canonical": "Corgi",
+          "aliases": [
+            "pembroke welsh corgi",
+            "welsh corgi"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "dog_10",
+          "canonical": "Husky",
+          "aliases": [
+            "siberian husky"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "dog_11",
+          "canonical": "Boxer",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "dog_12",
+          "canonical": "Rottweiler",
+          "aliases": [
+            "rottie"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "dog_13",
+          "canonical": "Doberman",
+          "aliases": [
+            "doberman pinscher"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "dog_14",
+          "canonical": "Shih Tzu",
+          "aliases": [
+            "shihtzu",
+            "cho su tu"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "dog_15",
+          "canonical": "Phốc sóc",
+          "aliases": [
+            "pomeranian",
+            "pom",
+            "phoc"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "dog_16",
+          "canonical": "Border Collie",
+          "aliases": [
+            "collie"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "dog_17",
+          "canonical": "Australian Shepherd",
+          "aliases": [
+            "aussie"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "dog_18",
+          "canonical": "Great Dane",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "dog_19",
+          "canonical": "Chó đốm",
+          "aliases": [
+            "dalmatian"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "dog_20",
+          "canonical": "Yorkshire Terrier",
+          "aliases": [
+            "yorkie"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "dog_21",
+          "canonical": "Bichon Frise",
+          "aliases": [
+            "bichon"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "dog_22",
+          "canonical": "Cocker Spaniel",
+          "aliases": [
+            "spaniel"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "dog_23",
+          "canonical": "Maltese",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "dog_24",
+          "canonical": "Shiba Inu",
+          "aliases": [
+            "shiba",
+            "doge"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "dog_25",
+          "canonical": "Akita",
+          "aliases": [
+            "akita inu"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "dog_26",
+          "canonical": "Samoyed",
+          "aliases": [
+            "sammy",
+            "cho tuyet"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "dog_27",
+          "canonical": "Bernese Mountain Dog",
+          "aliases": [
+            "berner"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "dog_28",
+          "canonical": "Saint Bernard",
+          "aliases": [
+            "st bernard"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "dog_29",
+          "canonical": "Greyhound",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "dog_30",
+          "canonical": "Whippet",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "dog_31",
+          "canonical": "Basset Hound",
+          "aliases": [
+            "basset"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "dog_32",
+          "canonical": "Bloodhound",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "dog_33",
+          "canonical": "Chow Chow",
+          "aliases": [
+            "chow"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "dog_34",
+          "canonical": "Jack Russell Terrier",
+          "aliases": [
+            "jack russell"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "dog_35",
+          "canonical": "Boston Terrier",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "dog_36",
+          "canonical": "Cane Corso",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "dog_37",
+          "canonical": "Weimaraner",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "dog_38",
+          "canonical": "Vizsla",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "dog_39",
+          "canonical": "Papillon",
+          "aliases": [
+            "cho buom"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "dog_40",
+          "canonical": "Basenji",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "dog_41",
+          "canonical": "Rhodesian Ridgeback",
+          "aliases": [
+            "ridgeback"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "dog_42",
+          "canonical": "Komondor",
+          "aliases": [
+            "mop dog",
+            "cho gie lau"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "dog_43",
+          "canonical": "Xoloitzcuintli",
+          "aliases": [
+            "xolo",
+            "mexican hairless"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "dog_44",
+          "canonical": "Azawakh",
+          "aliases": [],
+          "rarity": 2.95
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "prompt": "Kể tên một Loại Trái cây",
+      "category": "Ẩm thực",
+      "pack": "science-nature",
+      "hint": "Cả các loại quả nhiệt đới lẫn quả thực vật học như cà chua, bơ đều tính!",
+      "answers": [
+        {
+          "id": "fr_0",
+          "canonical": "Táo",
+          "aliases": [
+            "apple",
+            "apples",
+            "qua tao"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_1",
+          "canonical": "Chuối",
+          "aliases": [
+            "banana",
+            "bananas",
+            "qua chuoi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_2",
+          "canonical": "Cam",
+          "aliases": [
+            "orange",
+            "oranges",
+            "qua cam"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_3",
+          "canonical": "Dâu tây",
+          "aliases": [
+            "strawberry",
+            "strawberries",
+            "dau"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_4",
+          "canonical": "Nho",
+          "aliases": [
+            "grape",
+            "grapes",
+            "qua nho"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_5",
+          "canonical": "Dưa hấu",
+          "aliases": [
+            "watermelon"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "fr_6",
+          "canonical": "Dứa",
+          "aliases": [
+            "pineapple",
+            "thom",
+            "khom",
+            "qua dua"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_7",
+          "canonical": "Xoài",
+          "aliases": [
+            "mango",
+            "mangoes",
+            "qua xoai"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_8",
+          "canonical": "Đào",
+          "aliases": [
+            "peach",
+            "peaches",
+            "qua dao"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_9",
+          "canonical": "Lê",
+          "aliases": [
+            "pear",
+            "pears",
+            "qua le"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_10",
+          "canonical": "Anh đào",
+          "aliases": [
+            "cherry",
+            "cherries"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_11",
+          "canonical": "Việt quất",
+          "aliases": [
+            "blueberry",
+            "blueberries"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "fr_12",
+          "canonical": "Mâm xôi",
+          "aliases": [
+            "raspberry",
+            "raspberries"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "fr_13",
+          "canonical": "Chanh vàng",
+          "aliases": [
+            "lemon",
+            "lemons",
+            "chanh"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fr_14",
+          "canonical": "Chanh xanh",
+          "aliases": [
+            "lime",
+            "limes",
+            "chanh ta"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "fr_15",
+          "canonical": "Kiwi",
+          "aliases": [
+            "kiwifruit"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "fr_16",
+          "canonical": "Bơ",
+          "aliases": [
+            "avocado",
+            "avocados",
+            "qua bo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "fr_17",
+          "canonical": "Cà chua",
+          "aliases": [
+            "tomato",
+            "tomatoes"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "fr_18",
+          "canonical": "Mận",
+          "aliases": [
+            "plum",
+            "plums",
+            "qua man"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "fr_19",
+          "canonical": "Mơ",
+          "aliases": [
+            "apricot",
+            "apricots",
+            "qua mo"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "fr_20",
+          "canonical": "Dâu đen",
+          "aliases": [
+            "blackberry",
+            "blackberries"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "fr_21",
+          "canonical": "Nam việt quất",
+          "aliases": [
+            "cranberry",
+            "cranberries"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "fr_22",
+          "canonical": "Bưởi chùm",
+          "aliases": [
+            "grapefruit"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "fr_23",
+          "canonical": "Đu đủ",
+          "aliases": [
+            "papaya"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "fr_24",
+          "canonical": "Lựu",
+          "aliases": [
+            "pomegranate",
+            "qua luu"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "fr_25",
+          "canonical": "Dừa",
+          "aliases": [
+            "coconut",
+            "qua dua"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "fr_26",
+          "canonical": "Dưa lưới",
+          "aliases": [
+            "cantaloupe",
+            "muskmelon"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "fr_27",
+          "canonical": "Dưa vàng",
+          "aliases": [
+            "honeydew"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "fr_28",
+          "canonical": "Sung",
+          "aliases": [
+            "fig",
+            "figs",
+            "qua sung"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "fr_29",
+          "canonical": "Chà là",
+          "aliases": [
+            "date",
+            "dates"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "fr_30",
+          "canonical": "Xuân đào",
+          "aliases": [
+            "nectarine"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "fr_31",
+          "canonical": "Quýt",
+          "aliases": [
+            "tangerine",
+            "mandarin",
+            "clementine",
+            "qua quyt"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "fr_32",
+          "canonical": "Thanh long",
+          "aliases": [
+            "dragon fruit",
+            "pitaya"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "fr_33",
+          "canonical": "Chanh dây",
+          "aliases": [
+            "passion fruit",
+            "maracuja",
+            "chanh leo"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "fr_34",
+          "canonical": "Ổi",
+          "aliases": [
+            "guava",
+            "qua oi"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "fr_35",
+          "canonical": "Vải",
+          "aliases": [
+            "lychee",
+            "litchi",
+            "qua vai",
+            "vai thieu"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "fr_36",
+          "canonical": "Khế",
+          "aliases": [
+            "starfruit",
+            "carambola",
+            "qua khe"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "fr_37",
+          "canonical": "Hồng",
+          "aliases": [
+            "persimmon",
+            "kaki",
+            "qua hong"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "fr_38",
+          "canonical": "Mít",
+          "aliases": [
+            "jackfruit",
+            "qua mit"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "fr_39",
+          "canonical": "Sầu riêng",
+          "aliases": [
+            "durian"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "fr_40",
+          "canonical": "Quất",
+          "aliases": [
+            "kumquat",
+            "tac"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "fr_41",
+          "canonical": "Mộc qua",
+          "aliases": [
+            "quince"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "fr_42",
+          "canonical": "Chôm chôm",
+          "aliases": [
+            "rambutan"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "fr_43",
+          "canonical": "Măng cụt",
+          "aliases": [
+            "mangosteen"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "fr_44",
+          "canonical": "Bưởi",
+          "aliases": [
+            "pomelo",
+            "qua buoi"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "fr_45",
+          "canonical": "Ổi dứa",
+          "aliases": [
+            "feijoa",
+            "pineapple guava"
+          ],
+          "rarity": 2.8
+        }
+      ]
+    },
+    {
+      "id": "musical_instruments",
+      "prompt": "Kể tên một Nhạc cụ",
+      "category": "Nghệ thuật & Văn hóa",
+      "pack": "culture",
+      "hint": "Nhạc cụ giao hưởng, ban nhạc, dân tộc, điện tử hay bộ gõ đều được chấp nhận.",
+      "answers": [
+        {
+          "id": "inst_0",
+          "canonical": "Piano",
+          "aliases": [
+            "grand piano",
+            "keyboard",
+            "dan piano",
+            "duong cam"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_1",
+          "canonical": "Guitar",
+          "aliases": [
+            "acoustic guitar",
+            "electric guitar",
+            "dan ghi ta",
+            "ghi ta"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_2",
+          "canonical": "Violin",
+          "aliases": [
+            "fiddle",
+            "vi o long",
+            "vi cam"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_3",
+          "canonical": "Trống",
+          "aliases": [
+            "drums",
+            "drum",
+            "drum kit",
+            "drum set"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_4",
+          "canonical": "Sáo",
+          "aliases": [
+            "flute",
+            "sao truc"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "inst_5",
+          "canonical": "Kèn Trumpet",
+          "aliases": [
+            "trumpet"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "inst_6",
+          "canonical": "Saxophone",
+          "aliases": [
+            "sax",
+            "ken sax"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "inst_7",
+          "canonical": "Clarinet",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_8",
+          "canonical": "Cello",
+          "aliases": [
+            "violoncello"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_9",
+          "canonical": "Trombone",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_10",
+          "canonical": "Đàn Hạc",
+          "aliases": [
+            "harp",
+            "dan harp"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_11",
+          "canonical": "Guitar Bass",
+          "aliases": [
+            "bass guitar",
+            "bass",
+            "electric bass"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_12",
+          "canonical": "Contrabass",
+          "aliases": [
+            "double bass",
+            "upright bass"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_13",
+          "canonical": "Ukulele",
+          "aliases": [
+            "uke"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_14",
+          "canonical": "Banjo",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "inst_15",
+          "canonical": "Đàn Phong cầm",
+          "aliases": [
+            "accordion",
+            "ac cooc de ong"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_16",
+          "canonical": "Harmonica",
+          "aliases": [
+            "mouth organ",
+            "ken mieng"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "inst_17",
+          "canonical": "Tuba",
+          "aliases": [
+            "ken tuba"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_18",
+          "canonical": "Kèn Cor",
+          "aliases": [
+            "french horn",
+            "horn"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_19",
+          "canonical": "Oboe",
+          "aliases": [
+            "ken oboe"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_20",
+          "canonical": "Bassoon",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "inst_21",
+          "canonical": "Viola",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_22",
+          "canonical": "Mộc cầm",
+          "aliases": [
+            "xylophone"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_23",
+          "canonical": "Marimba",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "inst_24",
+          "canonical": "Trống lắc tay",
+          "aliases": [
+            "tambourine"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_25",
+          "canonical": "Kẻng tam giác",
+          "aliases": [
+            "triangle"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_26",
+          "canonical": "Kèn túi",
+          "aliases": [
+            "bagpipes",
+            "bagpipe"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_27",
+          "canonical": "Mandolin",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "inst_28",
+          "canonical": "Harpsichord",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "inst_29",
+          "canonical": "Đại phong cầm",
+          "aliases": [
+            "organ",
+            "pipe organ"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_30",
+          "canonical": "Synthesizer",
+          "aliases": [
+            "synth"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_31",
+          "canonical": "Trống Bongo",
+          "aliases": [
+            "bongos",
+            "bongo"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "inst_32",
+          "canonical": "Trống định âm",
+          "aliases": [
+            "timpani",
+            "kettle drum"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_33",
+          "canonical": "Đàn Sitar",
+          "aliases": [
+            "sitar"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_34",
+          "canonical": "Didgeridoo",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_35",
+          "canonical": "Theremin",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "inst_36",
+          "canonical": "Ocarina",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_37",
+          "canonical": "Kalimba",
+          "aliases": [
+            "thumb piano",
+            "dan kalimba"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "inst_38",
+          "canonical": "Hurdy-Gurdy",
+          "aliases": [
+            "hurdy gurdy"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "inst_39",
+          "canonical": "Balalaika",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "inst_40",
+          "canonical": "Đàn Koto",
+          "aliases": [
+            "koto"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "inst_41",
+          "canonical": "Đàn Nhị",
+          "aliases": [
+            "erhu",
+            "dan co"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "inst_42",
+          "canonical": "Glockenspiel",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "inst_43",
+          "canonical": "Sousaphone",
+          "aliases": [],
+          "rarity": 2.1
+        }
+      ]
+    },
+    {
+      "id": "olympic_sports",
+      "prompt": "Kể tên một Môn thể thao Olympic (Mùa hè hoặc Mùa đông)",
+      "category": "Thể thao & Trò chơi",
+      "pack": "sports",
+      "hint": "Bao gồm cả các môn mới như Trượt ván, Lướt sóng, Leo núi thể thao và Breaking.",
+      "answers": [
+        {
+          "id": "oly_0",
+          "canonical": "Bơi lội",
+          "aliases": [
+            "swimming",
+            "swim",
+            "boi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_1",
+          "canonical": "Điền kinh",
+          "aliases": [
+            "athletics",
+            "track and field",
+            "running",
+            "sprinting",
+            "marathon",
+            "chay bo"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_2",
+          "canonical": "Thể dục dụng cụ",
+          "aliases": [
+            "gymnastics",
+            "artistic gymnastics",
+            "rhythmic gymnastics"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_3",
+          "canonical": "Bóng rổ",
+          "aliases": [
+            "basketball"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_4",
+          "canonical": "Bóng đá",
+          "aliases": [
+            "soccer",
+            "football"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_5",
+          "canonical": "Quần vợt",
+          "aliases": [
+            "tennis"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "oly_6",
+          "canonical": "Bóng chuyền",
+          "aliases": [
+            "volleyball",
+            "beach volleyball"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "oly_7",
+          "canonical": "Đua xe đạp",
+          "aliases": [
+            "cycling",
+            "bmx",
+            "track cycling",
+            "road cycling",
+            "xe dap"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_8",
+          "canonical": "Quyền Anh",
+          "aliases": [
+            "boxing"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_9",
+          "canonical": "Đấu vật",
+          "aliases": [
+            "wrestling",
+            "vat"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_10",
+          "canonical": "Nhảy cầu",
+          "aliases": [
+            "diving"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_11",
+          "canonical": "Bắn cung",
+          "aliases": [
+            "archery"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_12",
+          "canonical": "Đấu kiếm",
+          "aliases": [
+            "fencing"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_13",
+          "canonical": "Chèo thuyền",
+          "aliases": [
+            "rowing"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_14",
+          "canonical": "Cử tạ",
+          "aliases": [
+            "weightlifting"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_15",
+          "canonical": "Golf",
+          "aliases": [
+            "gon",
+            "danh golf"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_16",
+          "canonical": "Cầu lông",
+          "aliases": [
+            "badminton"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_17",
+          "canonical": "Bóng bàn",
+          "aliases": [
+            "table tennis",
+            "ping pong"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_18",
+          "canonical": "Trượt băng nghệ thuật",
+          "aliases": [
+            "figure skating",
+            "ice skating",
+            "truot bang"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_19",
+          "canonical": "Trượt băng tốc độ",
+          "aliases": [
+            "speed skating",
+            "short track"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_20",
+          "canonical": "Khúc côn cầu trên băng",
+          "aliases": [
+            "ice hockey",
+            "hockey"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_21",
+          "canonical": "Trượt tuyết",
+          "aliases": [
+            "skiing",
+            "alpine skiing",
+            "cross country skiing",
+            "freestyle skiing"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_22",
+          "canonical": "Trượt ván tuyết",
+          "aliases": [
+            "snowboarding"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_23",
+          "canonical": "Bi đá trên băng",
+          "aliases": [
+            "curling"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_24",
+          "canonical": "Xe trượt băng lòng máng",
+          "aliases": [
+            "bobsleigh",
+            "bobsled"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_25",
+          "canonical": "Luge",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_26",
+          "canonical": "Skeleton",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "oly_27",
+          "canonical": "Hai môn phối hợp mùa đông",
+          "aliases": [
+            "biathlon"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "oly_28",
+          "canonical": "Trượt tuyết nhảy xa",
+          "aliases": [
+            "ski jumping"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_29",
+          "canonical": "Judo",
+          "aliases": [
+            "nhu dao"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_30",
+          "canonical": "Taekwondo",
+          "aliases": [
+            "thai cuc dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_31",
+          "canonical": "Karate",
+          "aliases": [
+            "ka ra te"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_32",
+          "canonical": "Đua ngựa",
+          "aliases": [
+            "equestrian",
+            "horseback riding",
+            "dressage",
+            "cuoi ngua"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_33",
+          "canonical": "Đua thuyền buồm",
+          "aliases": [
+            "sailing"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_34",
+          "canonical": "Canoeing",
+          "aliases": [
+            "kayaking",
+            "canoe",
+            "cheo thuyen kayak"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_35",
+          "canonical": "Bóng nước",
+          "aliases": [
+            "water polo"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_36",
+          "canonical": "Bóng ném",
+          "aliases": [
+            "handball"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "oly_37",
+          "canonical": "Khúc côn cầu trên cỏ",
+          "aliases": [
+            "field hockey"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "oly_38",
+          "canonical": "Bóng bầu dục",
+          "aliases": [
+            "rugby sevens",
+            "rugby"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_39",
+          "canonical": "Ba môn phối hợp",
+          "aliases": [
+            "triathlon"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_40",
+          "canonical": "Bắn súng",
+          "aliases": [
+            "shooting"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_41",
+          "canonical": "Trượt ván",
+          "aliases": [
+            "skateboarding"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_42",
+          "canonical": "Lướt sóng",
+          "aliases": [
+            "surfing"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_43",
+          "canonical": "Leo núi thể thao",
+          "aliases": [
+            "sport climbing",
+            "rock climbing",
+            "climbing",
+            "leo nui"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_44",
+          "canonical": "Breaking",
+          "aliases": [
+            "breakdancing",
+            "nhay breakdance"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_45",
+          "canonical": "Năm môn phối hợp hiện đại",
+          "aliases": [
+            "modern pentathlon",
+            "pentathlon"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "oly_46",
+          "canonical": "Bơi nghệ thuật",
+          "aliases": [
+            "synchronized swimming",
+            "artistic swimming"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_47",
+          "canonical": "Nhảy bạt lò xo",
+          "aliases": [
+            "trampoline"
+          ],
+          "rarity": 2.5
+        }
+      ]
+    },
+    {
+      "id": "planets_moons",
+      "prompt": "Kể tên một Hành tinh, Hành tinh lùn hoặc Mặt trăng trong Hệ Mặt Trời",
+      "category": "Vũ trụ & Thiên văn",
+      "pack": "science-nature",
+      "hint": "Các mặt trăng lớn như Titan, Europa, Io, Phobos và hành tinh lùn Ceres đều tính!",
+      "answers": [
+        {
+          "id": "sp_0",
+          "canonical": "Sao Thủy",
+          "aliases": [
+            "mercury",
+            "thuy tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_1",
+          "canonical": "Sao Kim",
+          "aliases": [
+            "venus",
+            "kim tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_2",
+          "canonical": "Trái Đất",
+          "aliases": [
+            "earth",
+            "terra",
+            "dia cau"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_3",
+          "canonical": "Sao Hỏa",
+          "aliases": [
+            "mars",
+            "hoa tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_4",
+          "canonical": "Sao Mộc",
+          "aliases": [
+            "jupiter",
+            "moc tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_5",
+          "canonical": "Sao Thổ",
+          "aliases": [
+            "saturn",
+            "tho tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_6",
+          "canonical": "Sao Thiên Vương",
+          "aliases": [
+            "uranus",
+            "thien vuong tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_7",
+          "canonical": "Sao Hải Vương",
+          "aliases": [
+            "neptune",
+            "hai vuong tinh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sp_8",
+          "canonical": "Sao Diêm Vương",
+          "aliases": [
+            "pluto",
+            "diem vuong tinh"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "sp_9",
+          "canonical": "Mặt Trăng",
+          "aliases": [
+            "moon",
+            "luna",
+            "the moon"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "sp_10",
+          "canonical": "Titan",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "sp_11",
+          "canonical": "Europa",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "sp_12",
+          "canonical": "Io",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "sp_13",
+          "canonical": "Ganymede",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "sp_14",
+          "canonical": "Callisto",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "sp_15",
+          "canonical": "Phobos",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "sp_16",
+          "canonical": "Deimos",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "sp_17",
+          "canonical": "Enceladus",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "sp_18",
+          "canonical": "Triton",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "sp_19",
+          "canonical": "Charon",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "sp_20",
+          "canonical": "Ceres",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "sp_21",
+          "canonical": "Eris",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "sp_22",
+          "canonical": "Makemake",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "sp_23",
+          "canonical": "Haumea",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "sp_24",
+          "canonical": "Mimas",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "sp_25",
+          "canonical": "Iapetus",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "sp_26",
+          "canonical": "Rhea",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "sp_27",
+          "canonical": "Oberon",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "sp_28",
+          "canonical": "Titania",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "sp_29",
+          "canonical": "Miranda",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "sp_30",
+          "canonical": "Ariel",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "sp_31",
+          "canonical": "Dione",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "sp_32",
+          "canonical": "Tethys",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "sp_33",
+          "canonical": "Hyperion",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "sp_34",
+          "canonical": "Sedna",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "sp_35",
+          "canonical": "Orcus",
+          "aliases": [],
+          "rarity": 2.75
+        }
+      ]
+    },
+    {
+      "id": "ice_cream",
+      "prompt": "Kể tên một Hương vị Kem",
+      "category": "Ẩm thực",
+      "pack": "culture",
+      "hint": "Từ các vị cổ điển như Vani, Sô-cô-la cho đến Matcha, Khoai môn (Ube) hay Mè đen.",
+      "answers": [
+        {
+          "id": "ice_0",
+          "canonical": "Vani",
+          "aliases": [
+            "vanilla",
+            "french vanilla",
+            "vanilla bean"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_1",
+          "canonical": "Sô-cô-la",
+          "aliases": [
+            "chocolate",
+            "dark chocolate",
+            "milk chocolate",
+            "socola"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_2",
+          "canonical": "Dâu tây",
+          "aliases": [
+            "strawberry",
+            "kem dau",
+            "dau"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_3",
+          "canonical": "Bạc hà sô-cô-la",
+          "aliases": [
+            "mint chocolate chip",
+            "mint chip",
+            "mint choc chip",
+            "bac ha"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ice_4",
+          "canonical": "Bánh quy kem",
+          "aliases": [
+            "cookies and cream",
+            "oreo",
+            "kem oreo"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ice_5",
+          "canonical": "Cookie Dough",
+          "aliases": [
+            "chocolate chip cookie dough"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ice_6",
+          "canonical": "Rocky Road",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "ice_7",
+          "canonical": "Bơ hồ đào",
+          "aliases": [
+            "butter pecan"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_8",
+          "canonical": "Hạt dẻ cười",
+          "aliases": [
+            "pistachio"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_9",
+          "canonical": "Cà phê",
+          "aliases": [
+            "coffee",
+            "espresso"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_10",
+          "canonical": "Neapolitan",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "ice_11",
+          "canonical": "Caramel muối",
+          "aliases": [
+            "salted caramel",
+            "caramel"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_12",
+          "canonical": "Xoài",
+          "aliases": [
+            "mango",
+            "kem xoai"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ice_13",
+          "canonical": "Matcha",
+          "aliases": [
+            "green tea",
+            "tra xanh"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_14",
+          "canonical": "Kẹo cao su",
+          "aliases": [
+            "bubblegum",
+            "bubble gum"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_15",
+          "canonical": "Kẹo bông gòn",
+          "aliases": [
+            "cotton candy"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_16",
+          "canonical": "Bánh sinh nhật",
+          "aliases": [
+            "birthday cake",
+            "cake batter"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_17",
+          "canonical": "Bơ đậu phộng",
+          "aliases": [
+            "peanut butter cup",
+            "peanut butter"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_18",
+          "canonical": "Moose Tracks",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "ice_19",
+          "canonical": "Rhum nho khô",
+          "aliases": [
+            "rum raisin"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "ice_20",
+          "canonical": "Anh đào đen",
+          "aliases": [
+            "cherry garcia",
+            "black cherry",
+            "cherry"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ice_21",
+          "canonical": "Chuối",
+          "aliases": [
+            "banana",
+            "banana split"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_22",
+          "canonical": "Chanh",
+          "aliases": [
+            "lemon",
+            "lemon sorbet"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_23",
+          "canonical": "Dừa",
+          "aliases": [
+            "coconut",
+            "kem dua"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_24",
+          "canonical": "Hạt phỉ",
+          "aliases": [
+            "hazelnut",
+            "nocciola"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ice_25",
+          "canonical": "Stracciatella",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "ice_26",
+          "canonical": "Khoai môn",
+          "aliases": [
+            "ube",
+            "purple yam",
+            "khoai mo tim"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "ice_27",
+          "canonical": "Mè đen",
+          "aliases": [
+            "black sesame",
+            "sesame",
+            "vung den"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "ice_28",
+          "canonical": "Oải hương",
+          "aliases": [
+            "lavender",
+            "honey lavender"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "ice_29",
+          "canonical": "Kẹo hạt dẻ",
+          "aliases": [
+            "pralines and cream",
+            "praline"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "ice_30",
+          "canonical": "Brownie",
+          "aliases": [
+            "fudge brownie",
+            "chocolate fudge brownie"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_31",
+          "canonical": "Superman",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "ice_32",
+          "canonical": "Spumoni",
+          "aliases": [],
+          "rarity": 2.7
+        },
+        {
+          "id": "ice_33",
+          "canonical": "Tiramisu",
+          "aliases": [
+            "ti ra mi su"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "ice_34",
+          "canonical": "Quế",
+          "aliases": [
+            "cinnamon"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "ice_35",
+          "canonical": "Phong óc chó",
+          "aliases": [
+            "maple walnut"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "ice_36",
+          "canonical": "Trà bá tước",
+          "aliases": [
+            "earl grey"
+          ],
+          "rarity": 2.5
+        }
+      ]
+    },
+    {
+      "id": "ocean_creatures",
+      "prompt": "Kể tên một Sinh vật Biển",
+      "category": "Khoa học & Tự nhiên",
+      "pack": "science-nature",
+      "hint": "Cá, cá voi, bạch tuộc, giáp xác, san hô và sinh vật biển sâu đều hợp lệ.",
+      "answers": [
+        {
+          "id": "ocn_0",
+          "canonical": "Cá mập",
+          "aliases": [
+            "shark",
+            "great white shark",
+            "hammerhead shark",
+            "whale shark"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ocn_1",
+          "canonical": "Cá heo",
+          "aliases": [
+            "dolphin",
+            "bottlenose dolphin"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ocn_2",
+          "canonical": "Cá voi",
+          "aliases": [
+            "whale",
+            "blue whale",
+            "humpback whale"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ocn_3",
+          "canonical": "Cá voi sát thủ",
+          "aliases": [
+            "orca",
+            "killer whale"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ocn_4",
+          "canonical": "Bạch tuộc",
+          "aliases": [
+            "octopus"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ocn_5",
+          "canonical": "Mực",
+          "aliases": [
+            "squid",
+            "giant squid"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ocn_6",
+          "canonical": "Sứa",
+          "aliases": [
+            "jellyfish",
+            "jelly",
+            "con sua"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ocn_7",
+          "canonical": "Rùa biển",
+          "aliases": [
+            "sea turtle",
+            "turtle"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ocn_8",
+          "canonical": "Cua",
+          "aliases": [
+            "crab",
+            "hermit crab",
+            "king crab"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ocn_9",
+          "canonical": "Tôm hùm",
+          "aliases": [
+            "lobster"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ocn_10",
+          "canonical": "Sao biển",
+          "aliases": [
+            "starfish",
+            "sea star"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ocn_11",
+          "canonical": "Cá ngựa",
+          "aliases": [
+            "seahorse"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_12",
+          "canonical": "Cá đuối",
+          "aliases": [
+            "stingray",
+            "manta ray",
+            "ray"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_13",
+          "canonical": "Hải cẩu",
+          "aliases": [
+            "seal"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ocn_14",
+          "canonical": "Sư tử biển",
+          "aliases": [
+            "sea lion"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ocn_15",
+          "canonical": "Hải mã",
+          "aliases": [
+            "walrus"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ocn_16",
+          "canonical": "Kỳ lân biển",
+          "aliases": [
+            "narwhal"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ocn_17",
+          "canonical": "Cá voi trắng",
+          "aliases": [
+            "beluga",
+            "beluga whale"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ocn_18",
+          "canonical": "Lợn biển",
+          "aliases": [
+            "manatee",
+            "sea cow"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ocn_19",
+          "canonical": "Cá hề",
+          "aliases": [
+            "clownfish",
+            "nemo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_20",
+          "canonical": "Cá hồi",
+          "aliases": [
+            "salmon"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_21",
+          "canonical": "Cá ngừ",
+          "aliases": [
+            "tuna"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_22",
+          "canonical": "Cá kiếm",
+          "aliases": [
+            "swordfish"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ocn_23",
+          "canonical": "Lươn biển",
+          "aliases": [
+            "eel",
+            "moray eel",
+            "electric eel"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ocn_24",
+          "canonical": "Cá nóc",
+          "aliases": [
+            "pufferfish",
+            "blowfish"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ocn_25",
+          "canonical": "Cá lồng đèn",
+          "aliases": [
+            "anglerfish"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "ocn_26",
+          "canonical": "Tôm",
+          "aliases": [
+            "shrimp",
+            "prawn"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ocn_27",
+          "canonical": "Nghêu",
+          "aliases": [
+            "clam",
+            "ngao"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ocn_28",
+          "canonical": "Hàu",
+          "aliases": [
+            "oyster"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ocn_29",
+          "canonical": "Vẹm",
+          "aliases": [
+            "mussel"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ocn_30",
+          "canonical": "Sò điệp",
+          "aliases": [
+            "scallop"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "ocn_31",
+          "canonical": "Nhím biển",
+          "aliases": [
+            "sea urchin",
+            "urchin",
+            "cau gai"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ocn_32",
+          "canonical": "Rái cá biển",
+          "aliases": [
+            "sea otter",
+            "otter"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ocn_33",
+          "canonical": "San hô",
+          "aliases": [
+            "coral"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ocn_34",
+          "canonical": "Mực nang",
+          "aliases": [
+            "cuttlefish"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "ocn_35",
+          "canonical": "Ốc anh vũ",
+          "aliases": [
+            "nautilus"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "ocn_36",
+          "canonical": "Nhuyễn thể",
+          "aliases": [
+            "krill"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "ocn_37",
+          "canonical": "Cá nhồng",
+          "aliases": [
+            "barracuda"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "ocn_38",
+          "canonical": "Cá mặt trăng",
+          "aliases": [
+            "sunfish",
+            "mola mola"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "ocn_39",
+          "canonical": "Bò biển",
+          "aliases": [
+            "dugong"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "ocn_40",
+          "canonical": "Cá vây tay",
+          "aliases": [
+            "coelacanth"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "ocn_41",
+          "canonical": "Mực ma cà rồng",
+          "aliases": [
+            "vampire squid"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "ocn_42",
+          "canonical": "Cá mập yêu tinh",
+          "aliases": [
+            "goblin shark"
+          ],
+          "rarity": 2.3
+        }
+      ]
+    },
+    {
+      "id": "board_games",
+      "prompt": "Kể tên một Trò chơi Bàn cờ (Board Game)",
+      "category": "Thể thao & Trò chơi",
+      "pack": "sports",
+      "hint": "Từ Cờ vua, Cờ tỷ phú, Ma sói cho đến Catan, Mạt chược và Cờ vây.",
+      "answers": [
+        {
+          "id": "bg_0",
+          "canonical": "Cờ vua",
+          "aliases": [
+            "chess"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "bg_1",
+          "canonical": "Cờ đam",
+          "aliases": [
+            "checkers",
+            "draughts"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "bg_2",
+          "canonical": "Cờ tỷ phú",
+          "aliases": [
+            "monopoly",
+            "co ti phu"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "bg_3",
+          "canonical": "Scrabble",
+          "aliases": [
+            "xep chu"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bg_4",
+          "canonical": "Clue",
+          "aliases": [
+            "cluedo"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bg_5",
+          "canonical": "Risk",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "bg_6",
+          "canonical": "Bắn tàu",
+          "aliases": [
+            "battleship"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bg_7",
+          "canonical": "Connect Four",
+          "aliases": [
+            "connect 4"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bg_8",
+          "canonical": "Candy Land",
+          "aliases": [
+            "candyland"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bg_9",
+          "canonical": "Cờ rắn leo thang",
+          "aliases": [
+            "chutes and ladders",
+            "snakes and ladders"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bg_10",
+          "canonical": "Sorry!",
+          "aliases": [
+            "sorry"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bg_11",
+          "canonical": "The Game of Life",
+          "aliases": [
+            "life"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bg_12",
+          "canonical": "Catan",
+          "aliases": [
+            "settlers of catan"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bg_13",
+          "canonical": "Ticket to Ride",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "bg_14",
+          "canonical": "Pandemic",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "bg_15",
+          "canonical": "Codenames",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "bg_16",
+          "canonical": "Carcassonne",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "bg_17",
+          "canonical": "Azul",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "bg_18",
+          "canonical": "Wingspan",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "bg_19",
+          "canonical": "Cờ vua ngẫu nhiên 960",
+          "aliases": [
+            "chess960"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "bg_20",
+          "canonical": "Cờ thỏ cáo",
+          "aliases": [
+            "backgammon"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bg_21",
+          "canonical": "Cờ vây",
+          "aliases": [
+            "go",
+            "baduk",
+            "weiqi"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bg_22",
+          "canonical": "Mạt chược",
+          "aliases": [
+            "mahjong",
+            "mah jongg"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bg_23",
+          "canonical": "Rút gỗ",
+          "aliases": [
+            "jenga"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bg_24",
+          "canonical": "Twister",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "bg_25",
+          "canonical": "Pictionary",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "bg_26",
+          "canonical": "Trivial Pursuit",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "bg_27",
+          "canonical": "Yahtzee",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "bg_28",
+          "canonical": "Đoán xem ai",
+          "aliases": [
+            "guess who?",
+            "guess who"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bg_29",
+          "canonical": "Operation",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "bg_30",
+          "canonical": "Cờ ô ăn quan",
+          "aliases": [
+            "mancala",
+            "o an quan"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bg_31",
+          "canonical": "Cờ lật",
+          "aliases": [
+            "othello",
+            "reversi"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bg_32",
+          "canonical": "Domino",
+          "aliases": [
+            "dominoes",
+            "dominos"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bg_33",
+          "canonical": "Splendor",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "bg_34",
+          "canonical": "7 Wonders",
+          "aliases": [
+            "seven wonders"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bg_35",
+          "canonical": "Dominion",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "bg_36",
+          "canonical": "Terraforming Mars",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "bg_37",
+          "canonical": "Gloomhaven",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "bg_38",
+          "canonical": "Scythe",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "bg_39",
+          "canonical": "Root",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "bg_40",
+          "canonical": "Agricola",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "bg_41",
+          "canonical": "Patchwork",
+          "aliases": [],
+          "rarity": 2.2
+        }
+      ]
+    },
+    {
+      "id": "programming_langs",
+      "prompt": "Kể tên một Ngôn ngữ Lập trình",
+      "category": "Công nghệ & Thiết kế",
+      "pack": "tech",
+      "hint": "Ngôn ngữ phổ biến, hệ thống, script, hàm hoặc ngôn ngữ kinh điển đều được tính.",
+      "answers": [
+        {
+          "id": "pl_0",
+          "canonical": "Python",
+          "aliases": [
+            "py"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "pl_1",
+          "canonical": "JavaScript",
+          "aliases": [
+            "js"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "pl_2",
+          "canonical": "Java",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "pl_3",
+          "canonical": "C",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "pl_4",
+          "canonical": "C++",
+          "aliases": [
+            "cpp",
+            "c plus plus"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "pl_5",
+          "canonical": "C#",
+          "aliases": [
+            "csharp",
+            "c sharp"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "pl_6",
+          "canonical": "TypeScript",
+          "aliases": [
+            "ts"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "pl_7",
+          "canonical": "Ruby",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_8",
+          "canonical": "Go",
+          "aliases": [
+            "golang"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_9",
+          "canonical": "Rust",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_10",
+          "canonical": "Swift",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_11",
+          "canonical": "Kotlin",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "pl_12",
+          "canonical": "PHP",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_13",
+          "canonical": "SQL",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_14",
+          "canonical": "R",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "pl_15",
+          "canonical": "Dart",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "pl_16",
+          "canonical": "Scala",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "pl_17",
+          "canonical": "Perl",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "pl_18",
+          "canonical": "Lua",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "pl_19",
+          "canonical": "Haskell",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_20",
+          "canonical": "Elixir",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pl_21",
+          "canonical": "Clojure",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "pl_22",
+          "canonical": "F#",
+          "aliases": [
+            "fsharp",
+            "f sharp"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "pl_23",
+          "canonical": "Assembly",
+          "aliases": [
+            "asm",
+            "hop ngu"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "pl_24",
+          "canonical": "COBOL",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "pl_25",
+          "canonical": "Fortran",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_26",
+          "canonical": "Pascal",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "pl_27",
+          "canonical": "MATLAB",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "pl_28",
+          "canonical": "Julia",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pl_29",
+          "canonical": "Erlang",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "pl_30",
+          "canonical": "OCaml",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "pl_31",
+          "canonical": "Zig",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pl_32",
+          "canonical": "Solidity",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pl_33",
+          "canonical": "Lisp",
+          "aliases": [
+            "common lisp",
+            "scheme"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "pl_34",
+          "canonical": "Prolog",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pl_35",
+          "canonical": "Ada",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "pl_36",
+          "canonical": "Groovy",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pl_37",
+          "canonical": "Visual Basic",
+          "aliases": [
+            "vb",
+            "vba"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_38",
+          "canonical": "Brainfuck",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "pl_39",
+          "canonical": "Nim",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "pl_40",
+          "canonical": "Crystal",
+          "aliases": [],
+          "rarity": 2.4
+        }
+      ]
+    },
+    {
+      "id": "greek_myth",
+      "prompt": "Kể tên một Nhân vật trong Thần thoại Hy Lạp",
+      "category": "Nghệ thuật & Văn hóa",
+      "pack": "culture",
+      "hint": "Các vị thần, Titan, anh hùng hoặc quái vật nổi tiếng như Medusa và Cerberus.",
+      "answers": [
+        {
+          "id": "myth_0",
+          "canonical": "Zeus",
+          "aliases": [
+            "thien than zeus",
+            "than zeus",
+            "dot"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "myth_1",
+          "canonical": "Poseidon",
+          "aliases": [
+            "po xei don"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_2",
+          "canonical": "Hades",
+          "aliases": [
+            "ha det"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_3",
+          "canonical": "Athena",
+          "aliases": [
+            "a te na"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_4",
+          "canonical": "Apollo",
+          "aliases": [
+            "a po lo"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_5",
+          "canonical": "Artemis",
+          "aliases": [
+            "ac te mit"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_6",
+          "canonical": "Ares",
+          "aliases": [
+            "a ret"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_7",
+          "canonical": "Aphrodite",
+          "aliases": [
+            "a pho ro di te"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_8",
+          "canonical": "Hermes",
+          "aliases": [
+            "hec met"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_9",
+          "canonical": "Hera",
+          "aliases": [
+            "he ra"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_10",
+          "canonical": "Hephaestus",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_11",
+          "canonical": "Dionysus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_12",
+          "canonical": "Demeter",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_13",
+          "canonical": "Hestia",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_14",
+          "canonical": "Persephone",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_15",
+          "canonical": "Hercules",
+          "aliases": [
+            "heracles",
+            "hec quyn"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_16",
+          "canonical": "Achilles",
+          "aliases": [
+            "a sin"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_17",
+          "canonical": "Odysseus",
+          "aliases": [
+            "ulysses",
+            "o di xe"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_18",
+          "canonical": "Perseus",
+          "aliases": [
+            "pec xe"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_19",
+          "canonical": "Theseus",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_20",
+          "canonical": "Jason",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_21",
+          "canonical": "Icarus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_22",
+          "canonical": "Daedalus",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_23",
+          "canonical": "Medusa",
+          "aliases": [
+            "me du sa"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_24",
+          "canonical": "Minotaur",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_25",
+          "canonical": "Cerberus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_26",
+          "canonical": "Pegasus",
+          "aliases": [
+            "ngua than pegasus"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_27",
+          "canonical": "Cyclops",
+          "aliases": [
+            "polyphemus",
+            "nguoi khong lo mot mat"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_28",
+          "canonical": "Prometheus",
+          "aliases": [
+            "pro me te"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "myth_29",
+          "canonical": "Atlas",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_30",
+          "canonical": "Cronus",
+          "aliases": [
+            "kronos"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_31",
+          "canonical": "Gaia",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_32",
+          "canonical": "Uranus",
+          "aliases": [
+            "ouranos"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_33",
+          "canonical": "Helios",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_34",
+          "canonical": "Selene",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "myth_35",
+          "canonical": "Nike",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_36",
+          "canonical": "Nemesis",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "myth_37",
+          "canonical": "Eros",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_38",
+          "canonical": "Pan",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_39",
+          "canonical": "Orpheus",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_40",
+          "canonical": "Eurydice",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "myth_41",
+          "canonical": "Hector",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_42",
+          "canonical": "Helen thành Troy",
+          "aliases": [
+            "helen of troy",
+            "helen"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_43",
+          "canonical": "Cassandra",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "myth_44",
+          "canonical": "Sisyphus",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "myth_45",
+          "canonical": "Tantalus",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "myth_46",
+          "canonical": "Chiron",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "myth_47",
+          "canonical": "Hecate",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "myth_48",
+          "canonical": "Nyx",
+          "aliases": [],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "gemstones",
+      "prompt": "Kể tên một Loại Đá quý hoặc Khoáng vật quý",
+      "category": "Khoa học & Tự nhiên",
+      "pack": "science-nature",
+      "hint": "Kim cương, đá phong thủy, biến thể thạch anh và các khoáng vật quý hiếm.",
+      "answers": [
+        {
+          "id": "gem_0",
+          "canonical": "Kim cương",
+          "aliases": [
+            "diamond"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "gem_1",
+          "canonical": "Hồng ngọc",
+          "aliases": [
+            "ruby",
+            "ru bi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "gem_2",
+          "canonical": "Ngọc lục bảo",
+          "aliases": [
+            "emerald"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "gem_3",
+          "canonical": "Lam ngọc",
+          "aliases": [
+            "sapphire",
+            "sa phia"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "gem_4",
+          "canonical": "Thạch anh tím",
+          "aliases": [
+            "amethyst"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "gem_5",
+          "canonical": "Ngọc trai",
+          "aliases": [
+            "pearl"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "gem_6",
+          "canonical": "Opal",
+          "aliases": [
+            "da mat meo opal"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "gem_7",
+          "canonical": "Hoàng ngọc",
+          "aliases": [
+            "topaz"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "gem_8",
+          "canonical": "Ngọc hồng lựu",
+          "aliases": [
+            "garnet"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "gem_9",
+          "canonical": "Ngọc lam",
+          "aliases": [
+            "turquoise"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "gem_10",
+          "canonical": "Ngọc bích",
+          "aliases": [
+            "jade",
+            "jadeite",
+            "nephrite",
+            "cam thach"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "gem_11",
+          "canonical": "Thạch anh",
+          "aliases": [
+            "quartz",
+            "rose quartz",
+            "smoky quartz",
+            "thach anh hong"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "gem_12",
+          "canonical": "Mã não đen",
+          "aliases": [
+            "onyx"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "gem_13",
+          "canonical": "Hổ phách",
+          "aliases": [
+            "amber"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "gem_14",
+          "canonical": "Ngọc hải lam",
+          "aliases": [
+            "aquamarine"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "gem_15",
+          "canonical": "Peridot",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "gem_16",
+          "canonical": "Thạch anh vàng",
+          "aliases": [
+            "citrine"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "gem_17",
+          "canonical": "Đá vỏ chai",
+          "aliases": [
+            "obsidian",
+            "hac dien thach"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "gem_18",
+          "canonical": "Thanh kim thạch",
+          "aliases": [
+            "lapis lazuli",
+            "lapis"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "gem_19",
+          "canonical": "Đá khổng tước",
+          "aliases": [
+            "malachite"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "gem_20",
+          "canonical": "Đá mặt trăng",
+          "aliases": [
+            "moonstone"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "gem_21",
+          "canonical": "Mã não",
+          "aliases": [
+            "agate"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "gem_22",
+          "canonical": "Ngọc bích đỏ",
+          "aliases": [
+            "jasper"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "gem_23",
+          "canonical": "Tourmaline",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "gem_24",
+          "canonical": "Zircon",
+          "aliases": [
+            "cubic zirconia"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "gem_25",
+          "canonical": "Tanzanite",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "gem_26",
+          "canonical": "Alexandrite",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "gem_27",
+          "canonical": "Morganite",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "gem_28",
+          "canonical": "Spinel",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "gem_29",
+          "canonical": "Beryl",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "gem_30",
+          "canonical": "Đá xà cừ",
+          "aliases": [
+            "labradorite"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "gem_31",
+          "canonical": "Đá mắt hổ",
+          "aliases": [
+            "tigers eye",
+            "tiger eye",
+            "tiger's eye"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "gem_32",
+          "canonical": "Ngọc mã não đỏ",
+          "aliases": [
+            "carnelian"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "gem_33",
+          "canonical": "Fluorite",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "gem_34",
+          "canonical": "Kunzite",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "gem_35",
+          "canonical": "Benitoite",
+          "aliases": [],
+          "rarity": 2.95
+        },
+        {
+          "id": "gem_36",
+          "canonical": "Painite",
+          "aliases": [],
+          "rarity": 2.9
+        }
+      ]
+    },
+    {
+      "id": "famous_landmarks",
+      "prompt": "Kể tên một Địa danh hoặc Kỳ quan Nổi tiếng Thế giới",
+      "category": "Địa lý Thế giới",
+      "pack": "world-geo",
+      "hint": "Tòa tháp, tượng đài, di tích cổ, cây cầu và kỳ quan thiên nhiên.",
+      "answers": [
+        {
+          "id": "lm_0",
+          "canonical": "Tháp Eiffel",
+          "aliases": [
+            "eiffel tower",
+            "eiffel"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "lm_1",
+          "canonical": "Tượng Nữ thần Tự do",
+          "aliases": [
+            "statue of liberty",
+            "nu than tu do"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "lm_2",
+          "canonical": "Vạn Lý Trường Thành",
+          "aliases": [
+            "great wall of china",
+            "great wall"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "lm_3",
+          "canonical": "Taj Mahal",
+          "aliases": [
+            "den taj mahal"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "lm_4",
+          "canonical": "Đấu trường La Mã",
+          "aliases": [
+            "colosseum",
+            "roman colosseum"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "lm_5",
+          "canonical": "Kim tự tháp Giza",
+          "aliases": [
+            "pyramids of giza",
+            "great pyramid",
+            "pyramids",
+            "kim tu thap"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "lm_6",
+          "canonical": "Tháp Big Ben",
+          "aliases": [
+            "big ben",
+            "elizabeth tower"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "lm_7",
+          "canonical": "Cầu Cổng Vàng",
+          "aliases": [
+            "golden gate bridge"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "lm_8",
+          "canonical": "Machu Picchu",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "lm_9",
+          "canonical": "Nhà hát Opera Sydney",
+          "aliases": [
+            "sydney opera house",
+            "nha hat con so"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "lm_10",
+          "canonical": "Stonehenge",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_11",
+          "canonical": "Tháp nghiêng Pisa",
+          "aliases": [
+            "leaning tower of pisa",
+            "tower of pisa"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "lm_12",
+          "canonical": "Núi Rushmore",
+          "aliases": [
+            "mount rushmore"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_13",
+          "canonical": "Tượng Chúa Cứu Thế",
+          "aliases": [
+            "christ the redeemer"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_14",
+          "canonical": "Burj Khalifa",
+          "aliases": [
+            "thap burj khalifa"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_15",
+          "canonical": "Thành cổ Acropolis",
+          "aliases": [
+            "acropolis",
+            "parthenon",
+            "den parthenon"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_16",
+          "canonical": "Petra",
+          "aliases": [
+            "thanh co petra"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "lm_17",
+          "canonical": "Angkor Wat",
+          "aliases": [
+            "ang co vat"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "lm_18",
+          "canonical": "Nhà thờ Sagrada Familia",
+          "aliases": [
+            "sagrada familia"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "lm_19",
+          "canonical": "Cổng Brandenburg",
+          "aliases": [
+            "brandenburg gate"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "lm_20",
+          "canonical": "Tòa nhà Empire State",
+          "aliases": [
+            "empire state building"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_21",
+          "canonical": "Space Needle",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "lm_22",
+          "canonical": "Tháp CN",
+          "aliases": [
+            "cn tower"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "lm_23",
+          "canonical": "Bảo tàng Louvre",
+          "aliases": [
+            "louvre",
+            "louvre museum"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_24",
+          "canonical": "Nhà thờ Đức Bà Paris",
+          "aliases": [
+            "notre dame",
+            "notre-dame"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "lm_25",
+          "canonical": "Cung điện Buckingham",
+          "aliases": [
+            "buckingham palace"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "lm_26",
+          "canonical": "Cầu Tháp London",
+          "aliases": [
+            "tower bridge"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "lm_27",
+          "canonical": "Núi Phú Sĩ",
+          "aliases": [
+            "mount fuji",
+            "fuji"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_28",
+          "canonical": "Hẻm núi Grand Canyon",
+          "aliases": [
+            "grand canyon"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_29",
+          "canonical": "Thác Niagara",
+          "aliases": [
+            "niagara falls"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_30",
+          "canonical": "Chichen Itza",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "lm_31",
+          "canonical": "Cung điện Alhambra",
+          "aliases": [
+            "alhambra"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "lm_32",
+          "canonical": "Hagia Sophia",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "lm_33",
+          "canonical": "Lâu đài Neuschwanstein",
+          "aliases": [
+            "neuschwanstein castle",
+            "neuschwanstein"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "lm_34",
+          "canonical": "Tượng Moai Đảo Phục Sinh",
+          "aliases": [
+            "moai",
+            "easter island statues"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "lm_35",
+          "canonical": "Tượng Nhân sư",
+          "aliases": [
+            "sphinx",
+            "great sphinx"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "lm_36",
+          "canonical": "Nhà thờ Thánh Basil",
+          "aliases": [
+            "st basils cathedral",
+            "saint basils cathedral",
+            "st. basil's cathedral"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "lm_37",
+          "canonical": "Tượng thần Mặt Trời Rhodes",
+          "aliases": [
+            "colossus of rhodes"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "lm_38",
+          "canonical": "Tháp đôi Petronas",
+          "aliases": [
+            "petronas towers"
+          ],
+          "rarity": 1.8
+        }
+      ]
+    },
+    {
+      "id": "us_states",
+      "prompt": "Kể tên một Tiểu bang của Hoa Kỳ (Mỹ)",
+      "category": "Địa lý Thế giới",
+      "pack": "world-geo",
+      "hint": "Toàn bộ 50 tiểu bang đều hợp lệ—gõ tên đầy đủ bằng tiếng Anh hoặc tiếng Việt!",
+      "answers": [
+        {
+          "id": "us_0",
+          "canonical": "California",
+          "aliases": [
+            "ca li"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_1",
+          "canonical": "Texas",
+          "aliases": [
+            "tec xat"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_2",
+          "canonical": "New York",
+          "aliases": [
+            "niu ooc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_3",
+          "canonical": "Florida",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "us_4",
+          "canonical": "Illinois",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_5",
+          "canonical": "Pennsylvania",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_6",
+          "canonical": "Ohio",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_7",
+          "canonical": "Georgia",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_8",
+          "canonical": "North Carolina",
+          "aliases": [
+            "bac carolina"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_9",
+          "canonical": "Michigan",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_10",
+          "canonical": "New Jersey",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_11",
+          "canonical": "Virginia",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_12",
+          "canonical": "Washington",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_13",
+          "canonical": "Arizona",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_14",
+          "canonical": "Massachusetts",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_15",
+          "canonical": "Tennessee",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_16",
+          "canonical": "Indiana",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_17",
+          "canonical": "Maryland",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_18",
+          "canonical": "Missouri",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_19",
+          "canonical": "Wisconsin",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_20",
+          "canonical": "Colorado",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_21",
+          "canonical": "Minnesota",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_22",
+          "canonical": "South Carolina",
+          "aliases": [
+            "nam carolina"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_23",
+          "canonical": "Alabama",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_24",
+          "canonical": "Louisiana",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_25",
+          "canonical": "Kentucky",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_26",
+          "canonical": "Oregon",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_27",
+          "canonical": "Oklahoma",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_28",
+          "canonical": "Connecticut",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_29",
+          "canonical": "Utah",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_30",
+          "canonical": "Iowa",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_31",
+          "canonical": "Nevada",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_32",
+          "canonical": "Arkansas",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_33",
+          "canonical": "Mississippi",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_34",
+          "canonical": "Kansas",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_35",
+          "canonical": "New Mexico",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_36",
+          "canonical": "Nebraska",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_37",
+          "canonical": "Idaho",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_38",
+          "canonical": "West Virginia",
+          "aliases": [
+            "tay virginia"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_39",
+          "canonical": "Hawaii",
+          "aliases": [
+            "ha oai"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "us_40",
+          "canonical": "New Hampshire",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "us_41",
+          "canonical": "Maine",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_42",
+          "canonical": "Rhode Island",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_43",
+          "canonical": "Montana",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_44",
+          "canonical": "Delaware",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "us_45",
+          "canonical": "South Dakota",
+          "aliases": [
+            "nam dakota"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "us_46",
+          "canonical": "North Dakota",
+          "aliases": [
+            "bac dakota"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "us_47",
+          "canonical": "Alaska",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_48",
+          "canonical": "Vermont",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "us_49",
+          "canonical": "Wyoming",
+          "aliases": [],
+          "rarity": 2.55
+        }
+      ]
+    },
+    {
+      "id": "coffee_tea",
+      "prompt": "Kể tên một Món Cà phê hoặc Trà",
+      "category": "Ẩm thực",
+      "pack": "culture",
+      "hint": "Từ Espresso, Bạc xỉu, Cà phê sữa đá cho tới Trà sữa, Matcha hay Ô long.",
+      "answers": [
+        {
+          "id": "bev_0",
+          "canonical": "Espresso",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "bev_1",
+          "canonical": "Latte",
+          "aliases": [
+            "caffe latte"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "bev_2",
+          "canonical": "Cappuccino",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "bev_3",
+          "canonical": "Americano",
+          "aliases": [
+            "caffe americano"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_4",
+          "canonical": "Mocha",
+          "aliases": [
+            "caffe mocha"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_5",
+          "canonical": "Macchiato",
+          "aliases": [
+            "caramel macchiato"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_6",
+          "canonical": "Cold Brew",
+          "aliases": [
+            "ca phe u lanh"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_7",
+          "canonical": "Cà phê đá",
+          "aliases": [
+            "iced coffee",
+            "ca phe sua da",
+            "bac xiu"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_8",
+          "canonical": "Flat White",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_9",
+          "canonical": "Cortado",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_10",
+          "canonical": "Affogato",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "bev_11",
+          "canonical": "Frappuccino",
+          "aliases": [
+            "frappe"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_12",
+          "canonical": "Trà xanh",
+          "aliases": [
+            "green tea",
+            "sencha",
+            "tra thai nguyen"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bev_13",
+          "canonical": "Trà đen",
+          "aliases": [
+            "black tea",
+            "hong tra"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_14",
+          "canonical": "Matcha",
+          "aliases": [
+            "matcha latte",
+            "tra xanh nhat"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_15",
+          "canonical": "Trà Chai",
+          "aliases": [
+            "chai",
+            "masala chai",
+            "chai latte"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_16",
+          "canonical": "Trà Bá tước",
+          "aliases": [
+            "earl grey"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_17",
+          "canonical": "Trà hoa cúc",
+          "aliases": [
+            "chamomile",
+            "chamomile tea"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_18",
+          "canonical": "Trà bạc hà",
+          "aliases": [
+            "peppermint tea",
+            "mint tea",
+            "peppermint"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bev_19",
+          "canonical": "Trà Ô long",
+          "aliases": [
+            "oolong",
+            "oolong tea",
+            "o long"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_20",
+          "canonical": "Bạch trà",
+          "aliases": [
+            "white tea",
+            "tra trang"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_21",
+          "canonical": "Trà hoa nhài",
+          "aliases": [
+            "jasmine tea",
+            "jasmine",
+            "tra lai"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bev_22",
+          "canonical": "English Breakfast",
+          "aliases": [
+            "tra buoi sang anh"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_23",
+          "canonical": "Hồng trà Nam Phi",
+          "aliases": [
+            "rooibos",
+            "red bush tea"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_24",
+          "canonical": "Yerba Mate",
+          "aliases": [
+            "mate"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_25",
+          "canonical": "Trà sữa",
+          "aliases": [
+            "bubble tea",
+            "boba",
+            "milk tea",
+            "tra sua tran chau"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_26",
+          "canonical": "Cà phê Thổ Nhĩ Kỳ",
+          "aliases": [
+            "turkish coffee"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_27",
+          "canonical": "Cà phê Ai-len",
+          "aliases": [
+            "irish coffee"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_28",
+          "canonical": "Pour Over",
+          "aliases": [
+            "drip coffee",
+            "ca phe phin"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_29",
+          "canonical": "Ristretto",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "bev_30",
+          "canonical": "Lungo",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "bev_31",
+          "canonical": "Trà Darjeeling",
+          "aliases": [
+            "darjeeling"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_32",
+          "canonical": "Trà Assam",
+          "aliases": [
+            "assam"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "bev_33",
+          "canonical": "Trà Phổ Nhĩ",
+          "aliases": [
+            "pu erh",
+            "puerh",
+            "pu-erh"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_34",
+          "canonical": "Trà gạo lứt",
+          "aliases": [
+            "genmaicha"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "bev_35",
+          "canonical": "Trà hoa dâm bụt",
+          "aliases": [
+            "hibiscus tea",
+            "hibiscus",
+            "agua de jamaica",
+            "atiso do"
+          ],
+          "rarity": 1.75
+        }
+      ]
+    },
+    {
+      "id": "famous_painters",
+      "prompt": "Kể tên một Họa sĩ Nổi tiếng Thế giới",
+      "category": "Nghệ thuật & Văn hóa",
+      "pack": "culture",
+      "hint": "Gõ họ hoặc tên đầy đủ (ví dụ: Monet, Picasso, Van Gogh, Tô Ngọc Vân) đều hợp lệ!",
+      "answers": [
+        {
+          "id": "art_0",
+          "canonical": "Leonardo da Vinci",
+          "aliases": [
+            "da vinci",
+            "leonardo"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_1",
+          "canonical": "Vincent van Gogh",
+          "aliases": [
+            "van gogh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_2",
+          "canonical": "Pablo Picasso",
+          "aliases": [
+            "picasso"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_3",
+          "canonical": "Claude Monet",
+          "aliases": [
+            "monet"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "art_4",
+          "canonical": "Michelangelo",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "art_5",
+          "canonical": "Salvador Dali",
+          "aliases": [
+            "dali"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "art_6",
+          "canonical": "Frida Kahlo",
+          "aliases": [
+            "kahlo"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "art_7",
+          "canonical": "Andy Warhol",
+          "aliases": [
+            "warhol"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "art_8",
+          "canonical": "Rembrandt",
+          "aliases": [
+            "rembrandt van rijn"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "art_9",
+          "canonical": "Johannes Vermeer",
+          "aliases": [
+            "vermeer"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "art_10",
+          "canonical": "Bob Ross",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "art_11",
+          "canonical": "Banksy",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "art_12",
+          "canonical": "Edvard Munch",
+          "aliases": [
+            "munch"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "art_13",
+          "canonical": "Gustav Klimt",
+          "aliases": [
+            "klimt"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "art_14",
+          "canonical": "Henri Matisse",
+          "aliases": [
+            "matisse"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "art_15",
+          "canonical": "Georgia O'Keeffe",
+          "aliases": [
+            "okeeffe",
+            "georgia okeeffe"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "art_16",
+          "canonical": "Jackson Pollock",
+          "aliases": [
+            "pollock"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "art_17",
+          "canonical": "Raphael",
+          "aliases": [
+            "raffaello"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "art_18",
+          "canonical": "Sandro Botticelli",
+          "aliases": [
+            "botticelli"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "art_19",
+          "canonical": "Pierre-Auguste Renoir",
+          "aliases": [
+            "renoir"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "art_20",
+          "canonical": "Edgar Degas",
+          "aliases": [
+            "degas"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "art_21",
+          "canonical": "Paul Cezanne",
+          "aliases": [
+            "cezanne"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "art_22",
+          "canonical": "Jean-Michel Basquiat",
+          "aliases": [
+            "basquiat"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_23",
+          "canonical": "Keith Haring",
+          "aliases": [
+            "haring"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "art_24",
+          "canonical": "Katsushika Hokusai",
+          "aliases": [
+            "hokusai"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "art_25",
+          "canonical": "Yayoi Kusama",
+          "aliases": [
+            "kusama"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "art_26",
+          "canonical": "Diego Rivera",
+          "aliases": [
+            "rivera"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "art_27",
+          "canonical": "Caravaggio",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "art_28",
+          "canonical": "Francisco Goya",
+          "aliases": [
+            "goya"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "art_29",
+          "canonical": "Diego Velazquez",
+          "aliases": [
+            "velazquez"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "art_30",
+          "canonical": "Wassily Kandinsky",
+          "aliases": [
+            "kandinsky"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_31",
+          "canonical": "Piet Mondrian",
+          "aliases": [
+            "mondrian"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "art_32",
+          "canonical": "Edward Hopper",
+          "aliases": [
+            "hopper"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "art_33",
+          "canonical": "Norman Rockwell",
+          "aliases": [
+            "rockwell"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "art_34",
+          "canonical": "Rene Magritte",
+          "aliases": [
+            "magritte"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_35",
+          "canonical": "Hieronymus Bosch",
+          "aliases": [
+            "bosch"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "art_36",
+          "canonical": "Artemisia Gentileschi",
+          "aliases": [
+            "gentileschi"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_37",
+          "canonical": "Joan Miro",
+          "aliases": [
+            "miro"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "art_38",
+          "canonical": "Egon Schiele",
+          "aliases": [
+            "schiele"
+          ],
+          "rarity": 2.55
+        }
+      ]
+    },
+    {
+      "id": "martial_arts",
+      "prompt": "Kể tên một Môn Võ thuật trên Thế giới",
+      "category": "Thể thao & Trò chơi",
+      "pack": "sports",
+      "hint": "Từ Vovinam, Karate, Taekwondo, Judo cho tới Muay Thái, BJJ hay Capoeira!",
+      "answers": [
+        {
+          "id": "ma_0",
+          "canonical": "Karate",
+          "aliases": [
+            "karatedo",
+            "ka ra te"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_1",
+          "canonical": "Taekwondo",
+          "aliases": [
+            "thai cuc dao",
+            "tae kwon do"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_2",
+          "canonical": "Judo",
+          "aliases": [
+            "nhu dao"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ma_3",
+          "canonical": "Vovinam",
+          "aliases": [
+            "viet vo dao"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_4",
+          "canonical": "Boxing",
+          "aliases": [
+            "quyen anh",
+            "dam boc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_5",
+          "canonical": "Muay Thái",
+          "aliases": [
+            "muay thai",
+            "thai boxing"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_6",
+          "canonical": "Kung Fu",
+          "aliases": [
+            "wushu",
+            "vo thuat trung quoc",
+            "cong phu"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ma_7",
+          "canonical": "MMA",
+          "aliases": [
+            "mixed martial arts",
+            "vo tong hop"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_8",
+          "canonical": "Aikido",
+          "aliases": [
+            "hiep khi dao"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_9",
+          "canonical": "Brazilian Jiu-Jitsu",
+          "aliases": [
+            "bjj",
+            "jiu jitsu",
+            "nhu thuat"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ma_10",
+          "canonical": "Vật",
+          "aliases": [
+            "wrestling",
+            "dau vat"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ma_11",
+          "canonical": "Võ cổ truyền",
+          "aliases": [
+            "vo co truyen viet nam"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_12",
+          "canonical": "Kickboxing",
+          "aliases": [
+            "kick boxing"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ma_13",
+          "canonical": "Thái cực quyền",
+          "aliases": [
+            "tai chi",
+            "taiji"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_14",
+          "canonical": "Vịnh Xuân quyền",
+          "aliases": [
+            "wing chun",
+            "vinh xuan"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ma_15",
+          "canonical": "Sumo",
+          "aliases": [
+            "su mo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ma_16",
+          "canonical": "Kendo",
+          "aliases": [
+            "kiem dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ma_17",
+          "canonical": "Pencak Silat",
+          "aliases": [
+            "silat"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ma_18",
+          "canonical": "Capoeira",
+          "aliases": [
+            "ca po ei ra"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "ma_19",
+          "canonical": "Krav Maga",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "ma_20",
+          "canonical": "Sambo",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "ma_21",
+          "canonical": "Thiếu Lâm",
+          "aliases": [
+            "shaolin",
+            "thieu lam tu"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ma_22",
+          "canonical": "Hapkido",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "ma_23",
+          "canonical": "Savate",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "ma_24",
+          "canonical": "Escrima",
+          "aliases": [
+            "kali",
+            "arnis"
+          ],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "operating_systems",
+      "prompt": "Kể tên một Hệ điều hành hoặc Bản phân phối",
+      "category": "Công nghệ",
+      "pack": "tech",
+      "hint": "Bao gồm Windows, macOS, Android, iOS lẫn Ubuntu, Arch Linux, FreeBSD!",
+      "answers": [
+        {
+          "id": "os_0",
+          "canonical": "Windows",
+          "aliases": [
+            "microsoft windows",
+            "win",
+            "win10",
+            "win11"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_1",
+          "canonical": "macOS",
+          "aliases": [
+            "mac os",
+            "osx",
+            "os x"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_2",
+          "canonical": "Linux",
+          "aliases": [
+            "gnu/linux"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_3",
+          "canonical": "Android",
+          "aliases": [
+            "an roi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_4",
+          "canonical": "iOS",
+          "aliases": [
+            "iphone os"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_5",
+          "canonical": "Ubuntu",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "os_6",
+          "canonical": "iPadOS",
+          "aliases": [
+            "ipad os"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "os_7",
+          "canonical": "Debian",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "os_8",
+          "canonical": "Fedora",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "os_9",
+          "canonical": "Arch Linux",
+          "aliases": [
+            "arch"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "os_10",
+          "canonical": "ChromeOS",
+          "aliases": [
+            "chrome os"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "os_11",
+          "canonical": "watchOS",
+          "aliases": [
+            "watch os"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "os_12",
+          "canonical": "HarmonyOS",
+          "aliases": [
+            "harmony os",
+            "hongmeng"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "os_13",
+          "canonical": "Kali Linux",
+          "aliases": [
+            "kali"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "os_14",
+          "canonical": "Red Hat",
+          "aliases": [
+            "rhel",
+            "red hat enterprise linux"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "os_15",
+          "canonical": "CentOS",
+          "aliases": [
+            "cent os"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "os_16",
+          "canonical": "Linux Mint",
+          "aliases": [
+            "mint"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "os_17",
+          "canonical": "FreeBSD",
+          "aliases": [
+            "bsd"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "os_18",
+          "canonical": "Alpine Linux",
+          "aliases": [
+            "alpine"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "os_19",
+          "canonical": "MS-DOS",
+          "aliases": [
+            "dos"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "os_20",
+          "canonical": "Symbian",
+          "aliases": [
+            "symbian os"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "os_21",
+          "canonical": "SteamOS",
+          "aliases": [
+            "steam os"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "os_22",
+          "canonical": "NixOS",
+          "aliases": [
+            "nix os"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "os_23",
+          "canonical": "openSUSE",
+          "aliases": [
+            "suse"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "os_24",
+          "canonical": "Solaris",
+          "aliases": [
+            "sunos"
+          ],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "tech_brands",
+      "prompt": "Kể tên một Hãng hoặc Nền tảng Công nghệ Lớn",
+      "category": "Công nghệ",
+      "pack": "tech",
+      "hint": "Apple, Google, Microsoft, NVIDIA, OpenAI hay FPT, Viettel đều tính!",
+      "answers": [
+        {
+          "id": "tb_0",
+          "canonical": "Apple",
+          "aliases": [
+            "nha tao"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_1",
+          "canonical": "Google",
+          "aliases": [
+            "alphabet"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_2",
+          "canonical": "Microsoft",
+          "aliases": [
+            "msft"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_3",
+          "canonical": "Samsung",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "tb_4",
+          "canonical": "Meta",
+          "aliases": [
+            "facebook"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "tb_5",
+          "canonical": "Amazon",
+          "aliases": [
+            "aws"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "tb_6",
+          "canonical": "NVIDIA",
+          "aliases": [
+            "nvi dia"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tb_7",
+          "canonical": "Intel",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "tb_8",
+          "canonical": "AMD",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_9",
+          "canonical": "Sony",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "tb_10",
+          "canonical": "OpenAI",
+          "aliases": [
+            "open ai"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_11",
+          "canonical": "Tesla",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_12",
+          "canonical": "SpaceX",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_13",
+          "canonical": "Xiaomi",
+          "aliases": [
+            "mi"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_14",
+          "canonical": "Huawei",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_15",
+          "canonical": "IBM",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_16",
+          "canonical": "Adobe",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_17",
+          "canonical": "Oracle",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tb_18",
+          "canonical": "ASUS",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_19",
+          "canonical": "Dell",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_20",
+          "canonical": "HP",
+          "aliases": [
+            "hewlett packard"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_21",
+          "canonical": "Lenovo",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_22",
+          "canonical": "GitHub",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_23",
+          "canonical": "Cloudflare",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "tb_24",
+          "canonical": "TSMC",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tb_25",
+          "canonical": "Qualcomm",
+          "aliases": [
+            "snapdragon"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tb_26",
+          "canonical": "FPT",
+          "aliases": [
+            "fpt software"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tb_27",
+          "canonical": "Viettel",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tb_28",
+          "canonical": "VNG",
+          "aliases": [
+            "vinagame"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_29",
+          "canonical": "ASML",
+          "aliases": [],
+          "rarity": 2.65
+        }
+      ]
+    }
+  ]
+}

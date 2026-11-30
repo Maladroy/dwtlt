@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Lang Son",
+  "description": "Local-multiplayer 3D tower-climb survival party trivia game with cel-shaded mannequins, hot-water pot passing, and sakuga VFX HUD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
