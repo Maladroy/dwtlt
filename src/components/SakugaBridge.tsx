@@ -49,13 +49,13 @@ type SakugaIntrinsicElements = {
 
 declare global {
   namespace JSX {
-    interface IntrinsicElements extends SakugaIntrinsicElements {}
+    interface IntrinsicElements extends SakugaIntrinsicElements { }
   }
 }
 
 declare module 'react' {
   namespace JSX {
-    interface IntrinsicElements extends SakugaIntrinsicElements {}
+    interface IntrinsicElements extends SakugaIntrinsicElements { }
   }
 }
 
@@ -148,9 +148,8 @@ export const SakugaButton = React.forwardRef<SakugaButtonHandle, SakugaButtonPro
           }
           onClick?.();
         }}
-        className={`relative inline-flex items-center justify-center gap-1.5 px-[18px] py-[10px] border-[3.2px] border-[#1d1a4a] rounded-[15px] shadow-[5px_6px_0_#b8b3ff] font-display text-[15px] font-extrabold leading-none whitespace-nowrap shrink-0 select-none transition-all duration-100 cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[3px_4px_0_#b8b3ff] focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-[3px_4px_0_#d8d4f5] disabled:active:translate-x-0 disabled:active:translate-y-0 ${variantClasses} ${
-          popActive ? 'scale-[1.06] ring-2 ring-[#ff5fa8]' : ''
-        } ${className ?? ''}`}
+        className={`relative inline-flex items-center justify-center gap-1.5 px-[18px] py-[10px] border-[3.2px] border-[#1d1a4a] rounded-[15px] shadow-[5px_6px_0_#b8b3ff] font-display text-[15px] font-extrabold leading-none whitespace-nowrap shrink-0 select-none transition-all duration-100 cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[3px_4px_0_#b8b3ff] focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-[3px_4px_0_#d8d4f5] disabled:active:translate-x-0 disabled:active:translate-y-0 ${variantClasses} ${popActive ? 'scale-[1.06] ring-2 ring-[#ff5fa8]' : ''
+          } ${className ?? ''}`}
         style={style}
       >
         {children}
@@ -219,6 +218,7 @@ interface SakugaInputProps {
   disabled?: boolean;
   inkedRemaining?: number;
   inkStyleId?: string | null;
+  showTimer?: boolean;
   onChange: (value: string) => void;
   onSubmit?: () => void;
   onPrematureKey?: (key: string) => void;
@@ -254,11 +254,16 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
     const inkEffect = getInk2dEffect(inkStyleId);
     const useSakugaCensorCover = showInkOverlay && inkEffect.mode === 'censor' && Boolean(inkEffect.cover);
 
-    const prevInkedRef = useRef(false);
+    // the censor cover plays its own slam when it mounts; the classic splat uses the style's impact effect
+    const isFirstRender = useRef(true);
     useEffect(() => {
-      if (showInkOverlay && !prevInkedRef.current) {
-        const targetEl = useSakugaCensorCover ? censorRef.current?.getElement() ?? null : wrapRef.current;
-        inkEffect.triggerImpact2d(targetEl);
+      isFirstRender.current = false;
+    }, []);
+
+    const prevInkedRef = useRef(showInkOverlay);
+    useEffect(() => {
+      if (showInkOverlay && !prevInkedRef.current && !useSakugaCensorCover) {
+        inkEffect.triggerImpact2d(wrapRef.current);
       }
       prevInkedRef.current = showInkOverlay;
     }, [showInkOverlay, useSakugaCensorCover, inkEffect]);
@@ -282,13 +287,11 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
           ref={censorRef}
           value={value}
           cover={inkEffect.cover}
-          peek="none"
-          revealed={false}
+          // slamOnMount={!isFirstRender.current}
           placeholder={placeholder}
           label={label || 'Đáp án'}
           maxLength={maxLength}
           disabled={disabled}
-          inkedRemaining={inkedRemaining}
           badgeBg={inkEffect.badgeBg}
           badgeText={inkEffect.badgeText}
           prematureLock={prematureLock}
@@ -334,11 +337,10 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
               onSubmit?.();
             }
           }}
-          className={`w-full px-4 py-[11px] border-[3.2px] border-[#1d1a4a] rounded-[15px] bg-white shadow-[6px_7px_0_#b8b3ff] font-semibold text-base outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 ${
-            showInkOverlay
-              ? 'text-transparent caret-transparent placeholder:text-transparent select-none [-webkit-text-security:disc]'
-              : 'text-[#1d1a4a] placeholder:text-[#8580b0] caret-[#1d1a4a]'
-          } ${className ?? ''}`}
+          className={`w-full px-4 py-[11px] border-[3.2px] border-[#1d1a4a] rounded-[15px] bg-white shadow-[6px_7px_0_#b8b3ff] font-semibold text-base outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 ${showInkOverlay
+            ? 'text-transparent caret-transparent placeholder:text-transparent select-none [-webkit-text-security:disc]'
+            : 'text-[#1d1a4a] placeholder:text-[#8580b0] caret-[#1d1a4a]'
+            } ${className ?? ''}`}
         />
 
         {showInkOverlay && <ClassicInkSplatOverlay inkedRemaining={inkedRemaining} />}
@@ -496,9 +498,8 @@ export const SakugaCheckbox: React.FC<{
 
   return (
     <label
-      className={`flex items-start gap-3 select-none ${
-        disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
-      } ${className ?? ''}`}
+      className={`flex items-start gap-3 select-none ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+        } ${className ?? ''}`}
       style={style}
     >
       <input
@@ -521,9 +522,8 @@ export const SakugaCheckbox: React.FC<{
       <span
         ref={boxRef}
         aria-hidden="true"
-        className={`mt-0.5 w-6 h-6 rounded-[8px] border-[2.8px] border-[#1d1a4a] flex items-center justify-center shrink-0 transition-all shadow-[2px_3px_0_#b8b3ff] ${
-          checked ? 'bg-[#8f8df7] text-white' : 'bg-white text-transparent'
-        }`}
+        className={`mt-0.5 w-6 h-6 rounded-[8px] border-[2.8px] border-[#1d1a4a] flex items-center justify-center shrink-0 transition-all shadow-[2px_3px_0_#b8b3ff] ${checked ? 'bg-[#8f8df7] text-white' : 'bg-white text-transparent'
+          }`}
       >
         <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 stroke-current" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="3.2 8.5 6.8 12 13 4.5" />

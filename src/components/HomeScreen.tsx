@@ -140,11 +140,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     {rankTier.label} · {profile.elo} ELO
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-[#756fa6] mt-0.5">
-                  {profile.rankedGames > 0
-                    ? `${profile.rankedWins} thắng / ${profile.rankedGames} trận xếp hạng`
-                    : 'Đã đồng bộ Discord'}
-                </div>
               </div>
               <button
                 type="button"
@@ -363,10 +358,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       const buttonLabel = isFull
                         ? 'Xem (Đầy)'
                         : isInProgress
-                        ? canJoinAsPlayer
-                          ? 'Vào (Tầng 1)'
-                          : `Xem (T${room.floor})`
-                        : 'Vào phòng';
+                          ? canJoinAsPlayer
+                            ? 'Vào (Tầng 1)'
+                            : `Xem (T${room.floor})`
+                          : 'Vào phòng';
                       const spectatorMeta =
                         typeof room.spectatorCount === 'number' && room.spectatorCount > 0
                           ? ` · ${room.spectatorCount} đang xem`

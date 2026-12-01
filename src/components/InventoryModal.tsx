@@ -11,7 +11,6 @@ import {
 } from '../config/cosmetics';
 import { UserProfile } from '../data/multiplayerService';
 import { getGrab2dStyle, triggerGrab2dEffect } from '../vfx/grabEffects2d';
-import { getInk2dEffect, SakugaCensorField } from '../vfx/inkEffects2d';
 import { SakugaButton, SakugaInput } from './SakugaBridge';
 
 interface InventoryModalProps {
@@ -35,13 +34,15 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
   const [previewInkId, setPreviewInkId] = useState<InkItemId>(profile.equippedInkId);
   const [previewGrabId, setPreviewGrabId] = useState<GrabItemId>(profile.equippedGrabId);
   const [previewText, setPreviewText] = useState('Tháp Lạng Sơn');
-  const inkPreviewWrapRef = useRef<HTMLDivElement>(null);
+  const [inkHit, setInkHit] = useState(true);
+  const inkTimerRef = useRef<number | null>(null);
   const grabBannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setPreviewInkId(profile.equippedInkId);
     setPreviewGrabId(profile.equippedGrabId);
+    setInkHit(true);
   }, [open, profile.equippedInkId, profile.equippedGrabId]);
 
   useEffect(() => {
@@ -58,6 +59,13 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
   }, [open, onClose]);
 
+  useEffect(
+    () => () => {
+      if (inkTimerRef.current !== null) window.clearTimeout(inkTimerRef.current);
+    },
+    [],
+  );
+
   if (!open) return null;
 
   const ownedSet = new Set<string>(
@@ -71,15 +79,14 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
   const selectedItem: CosmeticCatalogItem =
     slotItems.find((i) => i.id === selectedId) ?? slotItems[0];
 
-  const inkEffect = getInk2dEffect(previewInkId);
   const grabStyle = getGrab2dStyle(previewGrabId);
 
   const handlePreviewTrigger = () => {
     if (activeTab === 'ink') {
-      const targetEl =
-        inkPreviewWrapRef.current?.querySelector('sakuga-censor') ??
-        inkPreviewWrapRef.current;
-      inkEffect.triggerImpact2d(targetEl);
+      // replay the hit: the cover comes off, then goes back on with the style's impact effect
+      if (inkTimerRef.current !== null) window.clearTimeout(inkTimerRef.current);
+      setInkHit(false);
+      inkTimerRef.current = window.setTimeout(() => setInkHit(true), 350);
     } else {
       triggerGrab2dEffect(previewGrabId, grabBannerRef.current);
     }
@@ -111,14 +118,9 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
             <div className="w-9 h-9 rounded-xl border-2 border-[#1d1a4a] bg-[#8f8df7] text-white flex items-center justify-center shrink-0">
               <Backpack className="w-5 h-5" />
             </div>
-            <div className="min-w-0">
-              <h2 className="font-display text-lg font-black italic text-[#1d1a4a] leading-tight truncate">
-                Kho Đồ Sakuga
-              </h2>
-              <div className="text-[11px] font-bold text-[#756fa6] truncate">
-                Tài khoản Discord: {profile.username} · Mực chỉ che mục tiêu bị trúng đòn
-              </div>
-            </div>
+            <h2 className="font-display text-lg font-black italic text-[#1d1a4a] leading-tight truncate">
+              Kho Đồ Sakuga
+            </h2>
           </div>
 
           <button
@@ -137,11 +139,10 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('ink')}
-              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${
-                activeTab === 'ink'
+              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${activeTab === 'ink'
                   ? 'bg-[#8f8df7] text-white shadow-[3px_4px_0_#1d1a4a]'
                   : 'bg-[#f4f2fc] text-[#1d1a4a] hover:bg-[#eae6fb]'
-              }`}
+                }`}
             >
               <Droplets className="w-3.5 h-3.5" />
               Hiệu Ứng Mực ({getCosmeticsBySlot('ink').length})
@@ -150,22 +151,19 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('grab')}
-              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${
-                activeTab === 'grab'
+              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${activeTab === 'grab'
                   ? 'bg-[#ff5fa8] text-white shadow-[3px_4px_0_#1d1a4a]'
                   : 'bg-[#f4f2fc] text-[#1d1a4a] hover:bg-[#eae6fb]'
-              }`}
+                }`}
             >
               <Swords className="w-3.5 h-3.5" />
               Hiệu Ứng Túm ({getCosmeticsBySlot('grab').length})
             </button>
           </div>
 
-          <div className="text-[11px] font-bold text-[#756fa6]">
-            {profile.isAuthenticated
-              ? 'Đã đồng bộ lưu trữ PostgreSQL'
-              : 'Yêu cầu đăng nhập Discord'}
-          </div>
+          {!profile.isAuthenticated && (
+            <div className="text-[11px] font-bold text-[#756fa6]">Yêu cầu đăng nhập Discord</div>
+          )}
         </div>
 
         {/* Body */}
@@ -176,85 +174,49 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
             </div>
           )}
 
-          {/* Live Interactive Preview */}
-          <div className="sk-panel-soft p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="text-[11px] font-extrabold uppercase tracking-wide text-[#5a4fd8]">
-                  Xem trước trực tiếp · {selectedItem.name}
+          {/* Live Preview */}
+          <div className="sk-panel-soft p-4 flex flex-wrap items-center gap-3">
+            <div className="flex-1 min-w-[220px]">
+              {activeTab === 'ink' ? (
+                <SakugaInput
+                  value={previewText}
+                  inkStyleId={previewInkId}
+                  inkedRemaining={inkHit ? 6 : 0}
+                  showTimer={false}
+                  label="Đáp án"
+                  placeholder="Gõ thử..."
+                  onChange={setPreviewText}
+                  style={{ '--sk-input-width': '100%' } as React.CSSProperties}
+                />
+              ) : (
+                <div
+                  ref={grabBannerRef}
+                  className={`px-4 py-3 rounded-xl border-[2.6px] ${grabStyle.borderClass} ${grabStyle.bgClass} shadow-[4px_5px_0_#b8b3ff] flex flex-wrap items-center justify-between gap-2`}
+                >
+                  <div className="min-w-0">
+                    <div className={`text-xs font-black ${grabStyle.accentTextClass}`}>
+                      {grabStyle.activeBannerPrefix}: {profile.username} → Mục Tiêu
+                    </div>
+                    <div className="text-xs font-bold text-[#1d1a4a]">
+                      {grabStyle.activeActionText}
+                    </div>
+                  </div>
+                  <span
+                    className="px-2.5 py-1 rounded-lg border-2 border-[#1d1a4a] text-[11px] font-black text-white shrink-0"
+                    style={{ backgroundColor: grabStyle.accentHex }}
+                  >
+                    {selectedItem.shortLabel}
+                  </span>
                 </div>
-                <div className="text-xs font-semibold text-[#5a5588]">
-                  {selectedItem.description}
-                </div>
-              </div>
-              <SakugaButton variant="secondary" onClick={handlePreviewTrigger}>
-                <span className="inline-flex items-center gap-1.5 text-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ff5fa8]" />
-                  {activeTab === 'ink' ? 'Thử hiệu ứng Mực' : 'Thử hiệu ứng Túm'}
-                </span>
-              </SakugaButton>
+              )}
             </div>
 
-            {activeTab === 'ink' ? (
-              <div ref={inkPreviewWrapRef} className="space-y-2">
-                {inkEffect.mode === 'censor' && inkEffect.cover ? (
-                  <SakugaCensorField
-                    value={previewText}
-                    cover={inkEffect.cover}
-                    peek="toggle"
-                    revealed={false}
-                    inkedRemaining={6}
-                    badgeBg={inkEffect.badgeBg}
-                    badgeText={inkEffect.badgeText}
-                    label="Ô đáp án của mục tiêu"
-                    placeholder="Gõ thử để xem lớp che sakuga..."
-                    onChange={setPreviewText}
-                    style={{ '--sk-input-width': '100%' } as React.CSSProperties}
-                  />
-                ) : (
-                  <SakugaInput
-                    value={previewText}
-                    inkStyleId="ink_classic"
-                    inkedRemaining={6}
-                    label="Ô đáp án của mục tiêu"
-                    placeholder="Gõ thử..."
-                    onChange={setPreviewText}
-                    style={{ '--sk-input-width': '100%' } as React.CSSProperties}
-                  />
-                )}
-                <div className="text-[11px] font-semibold text-[#756fa6]">
-                  {inkEffect.mode === 'censor'
-                    ? 'Trong trận, mục tiêu bị khóa chế độ không hé mắt (peek="none"); bạn có thể nhấn nút mắt ở đây để kiểm tra chữ.'
-                    : 'Mực cổ điển phủ bọt màu trực tiếp lên ô nhập của mục tiêu bị trúng đòn.'}
-                </div>
-              </div>
-            ) : (
-              <div
-                ref={grabBannerRef}
-                className={`px-4 py-3 rounded-xl border-[2.6px] ${grabStyle.borderClass} ${grabStyle.bgClass} shadow-[4px_5px_0_#b8b3ff] flex flex-wrap items-center justify-between gap-2`}
-              >
-                <div className="min-w-0">
-                  <div className={`text-xs font-black ${grabStyle.accentTextClass}`}>
-                    {grabStyle.activeBannerPrefix}: {profile.username} → Mục Tiêu
-                  </div>
-                  <div className="text-xs font-bold text-[#1d1a4a]">
-                    {grabStyle.activeActionText}
-                  </div>
-                </div>
-                <span
-                  className="px-2.5 py-1 rounded-lg border-2 border-[#1d1a4a] text-[11px] font-black text-white shrink-0"
-                  style={{ backgroundColor: grabStyle.accentHex }}
-                >
-                  {selectedItem.shortLabel}
-                </span>
-              </div>
-            )}
-
-            {selectedItem.todo3dNote && (
-              <div className="text-[11px] font-bold text-[#6c66a3] border-t border-[#e0dcf8] pt-2">
-                Hồ sơ 3D ({selectedItem.anim3dPreset}): {selectedItem.todo3dNote}
-              </div>
-            )}
+            <SakugaButton variant="secondary" onClick={handlePreviewTrigger}>
+              <span className="inline-flex items-center gap-1.5 text-xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#ff5fa8]" />
+                Phát lại
+              </span>
+            </SakugaButton>
           </div>
 
           {/* Item Grid */}
@@ -272,11 +234,10 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
                 <div
                   key={item.id}
                   onClick={() => handleSelectItem(item)}
-                  className={`p-3.5 rounded-xl border-[2.6px] cursor-pointer transition-all flex flex-col justify-between gap-3 ${
-                    isSelected
+                  className={`p-3.5 rounded-xl border-[2.6px] cursor-pointer transition-all flex flex-col justify-between gap-3 ${isSelected
                       ? 'border-[#1d1a4a] bg-[#f6f4fe] shadow-[4px_5px_0_#8f8df7]'
                       : 'border-[#c9c5eb] bg-white hover:border-[#1d1a4a]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -301,11 +262,7 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#ece9fa]">
-                    <span className="font-num text-[10px] font-bold text-[#756fa6]">
-                      {item.vfx2dPreset}
-                    </span>
-
+                  <div className="flex items-center justify-end pt-1 border-t border-[#ece9fa]">
                     <div onClick={(e) => e.stopPropagation()}>
                       <SakugaButton
                         variant={isEquipped ? 'secondary' : 'primary'}
@@ -316,10 +273,10 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({
                           {isBusy
                             ? 'Đang lưu...'
                             : isEquipped
-                            ? 'Đang trang bị'
-                            : owned
-                            ? 'Trang bị'
-                            : 'Chưa sở hữu'}
+                              ? 'Đang trang bị'
+                              : owned
+                                ? 'Trang bị'
+                                : 'Chưa sở hữu'}
                         </span>
                       </SakugaButton>
                     </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef } from 'react';
+import React, { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   DEFAULT_INK_ITEM_ID,
   InkItemId,
@@ -127,44 +127,167 @@ export function getInk2dEffect(styleId?: string | null): Ink2dEffectDef {
   return INK_2D_EFFECTS[safeId] ?? INK_2D_EFFECTS.ink_classic;
 }
 
-export const ClassicInkSplatOverlay: React.FC<{ inkedRemaining: number }> = ({ inkedRemaining }) => {
-  const inkOpacity = inkedRemaining < 1.2 ? Math.max(0.25, inkedRemaining / 1.2) : 1;
+
+const INK = '#1d1a4a';     // the splat
+const RIM = '#5a4fd8';     // violet outline around the whole shape
+const SHEEN = '#8f8df7';   // gloss strokes
+const SHADOW = '#b8b3ff';  // hard offset shadow
+const PINK = '#ff5fa8';    // the one hot colour, on two drops
+const RIM_W = 3;           // px of rim
+const RECEDE = 1.2;        // seconds the ink takes to shrink away at the end
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+const seeded = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+interface Blob { x: number; y: number; r: number; pos: number }
+interface Drip { x: number; y0: number; y1: number; w: number; pos: number }
+interface Drop extends Blob { pink: boolean }
+interface Gloss { d: string; ox: number; oy: number; pos: number }
+interface Splat { blobs: Blob[]; drips: Drip[]; drops: Drop[]; gloss: Gloss[] }
+
+/** The layout for a w x h field. Same size and seed always give the same splat. */
+function makeSplat(w: number, h: number, seed: number): Splat {
+  const rand = seeded(seed), jit = (a: number) => (rand() - 0.5) * 2 * a;
+
+  // The body: round blobs along the field, big enough to cover it edge to edge. They overshoot the frame a few pixels.
+  const blobs: Blob[] = [], edge = h * 0.52, span = Math.max(0, w - edge * 2), n = Math.max(1, Math.ceil(span / (h * 0.46)));
+  for (let i = 0; i <= n; i++) {
+    const x = edge + (span * i) / n + (i && i < n ? jit(h * 0.06) : 0);
+    blobs.push({ x, y: h / 2 + jit(h * 0.06), r: h * (0.57 + rand() * 0.16), pos: x / w });
+  }
+  const bodyCount = blobs.length;
+  // Caps in the four corners: the field's own rounded border must never peek out from under the ink.
+  for (const [cx, pos] of [[h * 0.26, h * 0.26 / w], [w - h * 0.26, 1 - h * 0.26 / w]] as const) {
+    blobs.push({ x: cx, y: h * 0.27, r: h * 0.3, pos }, { x: cx, y: h * 0.73, r: h * 0.3, pos });
+  }
+  // Lumps on the top and bottom edge, so the outline isn't a clean bar.
+  for (let x = h * (0.5 + rand() * 0.3); x < w - h * 0.3; x += h * (0.8 + rand() * 0.8)) {
+    blobs.push({ x, y: rand() < 0.5 ? h * 0.03 : h * 0.97, r: h * (0.14 + rand() * 0.12), pos: x / w });
+  }
+
+  // Drips run down from the bottom edge, each with a drop falling off the end of some.
+  const drips: Drip[] = [], drops: Drop[] = [], count = Math.min(5, Math.max(2, Math.round(w / 130)));
+  for (let i = 0; i < count; i++) {
+    const x = (w * (i + 0.5 + jit(0.22))) / count, y1 = h * (1.15 + rand() * 0.3);
+    drips.push({ x, y0: h * 0.7, y1, w: h * (0.07 + rand() * 0.04), pos: x / w });
+    if (rand() < 0.6) drops.push({ x: x + jit(2), y: y1 + h * (0.22 + rand() * 0.14), r: h * (0.04 + rand() * 0.03), pos: x / w, pink: false });
+  }
+  // Flecks thrown over the top edge and off both ends.
+  const flecks = Math.max(4, Math.round(w / 70));
+  for (let i = 0; i < flecks; i++) {
+    const side = rand();
+    const x = side < 0.7 ? rand() * w : side < 0.85 ? -h * (0.14 + rand() * 0.14) : w + h * (0.14 + rand() * 0.14);
+    const y = side < 0.7 ? -h * (0.12 + rand() * 0.12) : h * (0.2 + rand() * 0.6);
+    drops.push({ x, y, r: h * (0.04 + rand() * 0.04), pos: Math.min(1, Math.max(0, x / w)), pink: false });
+  }
+  // Two pink drops, spread apart: the only hot colour.
+  const pinkable = drops.map((_, i) => i);
+  for (const k of [Math.floor(pinkable.length * 0.25), Math.floor(pinkable.length * 0.75)]) if (drops[k]) drops[k].pink = true;
+
+  // Gloss: a short curved stroke and a dot on the upper left of some blobs, not all.
+  const gloss: Gloss[] = [];
+  for (let i = 0; i < bodyCount; i += 2 + (rand() < 0.5 ? 1 : 0)) {
+    const b = blobs[i], k = 0.75 + rand() * 0.5;
+    gloss.push({ d: `M ${b.x - b.r * 0.5 * k} ${b.y - b.r * 0.15} Q ${b.x - b.r * 0.42 * k} ${b.y - b.r * 0.5} ${b.x - b.r * 0.08 * k} ${b.y - b.r * 0.58} M ${b.x + b.r * 0.06} ${b.y - b.r * 0.6} L ${b.x + b.r * 0.08} ${b.y - b.r * 0.6}`, ox: b.x, oy: b.y, pos: b.pos });
+  }
+  return { blobs, drips, drops, gloss };
+}
+
+function useSize<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [size, setSize] = useState({ w: 400, h: 56 });
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setSize((s) => (s.w === el.offsetWidth && s.h === el.offsetHeight ? s : { w: el.offsetWidth, h: el.offsetHeight }));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, size] as const;
+}
+
+function usePrefersReducedMotion() {
+  const [calm, setCalm] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setCalm(q.matches);
+    const on = () => setCalm(q.matches);
+    q.addEventListener('change', on);
+    return () => q.removeEventListener('change', on);
+  }, []);
+  return calm;
+}
+
+export const ClassicInkSplatOverlay: React.FC<{ inkedRemaining: number; seed?: number }> = ({ inkedRemaining, seed = 7 }) => {
+  const [ref, { w, h }] = useSize<HTMLDivElement>();
+  const calm = usePrefersReducedMotion();
+  const [armed, setArmed] = useState(false);     // false for the first frame, so the ink pops on from nothing
+  const [settled, setSettled] = useState(false); // after the pop, the left-to-right stagger stops
+  useEffect(() => {
+    const a = requestAnimationFrame(() => requestAnimationFrame(() => setArmed(true)));
+    const b = window.setTimeout(() => setSettled(true), 700);
+    return () => { cancelAnimationFrame(a); clearTimeout(b); };
+  }, []);
+
+  const splat = useMemo(() => makeSplat(w, h, seed), [w, h, seed]);
+  if (inkedRemaining <= 0) return null;
+
+  const c = Math.min(1, inkedRemaining / RECEDE);   // 1 until the last RECEDE seconds, then down to 0
+  const live = armed || calm;
+  // How much of a piece is showing: pieces on the left leave first. Pops on with overshoot, leaves with an ease-in.
+  const piece = (pos: number, ox: number, oy: number): React.CSSProperties => {
+    const s = live ? Math.min(1, Math.max(0, c * 1.6 - (1 - pos) * 0.6)) : 0;
+    return {
+      transform: `scale(${s})`, transformBox: 'view-box', transformOrigin: `${ox}px ${oy}px`,
+      transition: calm ? 'none' : c < 1 ? 'transform 240ms ease-in' : 'transform 340ms cubic-bezier(.34,1.56,.64,1)',
+      transitionDelay: calm || settled || c < 1 ? '0ms' : `${Math.round(pos * 90)}ms`,
+    };
+  };
+
+  /** Every shape once per pass: shadow, then rim (a bigger copy in the rim colour), then ink. Rim-then-ink makes one outline around the union. */
+  const shapes = (pass: 'shadow' | 'rim' | 'ink') => {
+    const grow = pass === 'ink' ? 0 : RIM_W, fill = pass === 'shadow' ? SHADOW : pass === 'rim' ? RIM : INK;
+    return (
+      <>
+        {splat.blobs.map((b, i) => <circle key={`b${i}`} cx={b.x} cy={b.y} r={b.r + grow} fill={fill} style={piece(b.pos, b.x, b.y)} />)}
+        {splat.drips.map((d, i) => (
+          <g key={`d${i}`} style={piece(d.pos, d.x, d.y0)}>
+            <line x1={d.x} y1={d.y0} x2={d.x} y2={d.y1} stroke={fill} strokeWidth={d.w + grow * 2} strokeLinecap="round" />
+            <circle cx={d.x} cy={d.y1} r={d.w * 0.85 + grow} fill={fill} />
+          </g>
+        ))}
+        {splat.drops.map((d, i) => (
+          <circle key={`p${i}`} cx={d.x} cy={d.y} r={d.r + grow * 0.7} fill={pass === 'ink' && d.pink ? PINK : fill} style={piece(d.pos, d.x, d.y)} />
+        ))}
+      </>
+    );
+  };
+
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-[3px] rounded-[12px] overflow-hidden z-10 select-none"
-      style={{ opacity: inkOpacity }}
-    >
-      <svg viewBox="0 0 400 56" preserveAspectRatio="none" className="w-full h-full block">
-        <rect x="0" y="0" width="400" height="56" fill="#ff2b8a" opacity="0.24" />
-        <g stroke="#1d1a4a" strokeWidth="2.2">
-          <ellipse cx="38" cy="27" rx="46" ry="25" fill="#ff2b8a" />
-          <circle cx="8" cy="14" r="14" fill="#ffe600" />
-          <ellipse cx="96" cy="30" rx="52" ry="26" fill="#00d9ff" />
-          <circle cx="136" cy="14" r="17" fill="#ff6b00" />
-          <ellipse cx="164" cy="34" rx="48" ry="24" fill="#9dff00" />
-          <ellipse cx="222" cy="24" rx="54" ry="27" fill="#9b51e0" />
-          <circle cx="256" cy="40" r="16" fill="#ffe600" />
-          <ellipse cx="288" cy="28" rx="48" ry="26" fill="#ff6b00" />
-          <ellipse cx="346" cy="29" rx="52" ry="27" fill="#00d9ff" />
-          <circle cx="386" cy="18" r="18" fill="#ff2b8a" />
-          <circle cx="66" cy="42" r="14" fill="#9b51e0" />
-          <circle cx="195" cy="13" r="13" fill="#ff2b8a" />
-          <circle cx="318" cy="12" r="14" fill="#9dff00" />
-        </g>
-        <g fill="#ffffff" opacity="0.32">
-          <ellipse cx="28" cy="18" rx="12" ry="4" transform="rotate(-12 28 18)" />
-          <ellipse cx="104" cy="22" rx="16" ry="4" transform="rotate(8 104 22)" />
-          <ellipse cx="218" cy="17" rx="14" ry="4" transform="rotate(-8 218 17)" />
-          <ellipse cx="342" cy="20" rx="15" ry="4" transform="rotate(10 342 20)" />
-        </g>
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 select-none">
+      <svg width={w} height={h} className="absolute left-0 top-0 block" style={{ overflow: 'visible' }}>
+        <g transform="translate(3 4)">{shapes('shadow')}</g>
+        {shapes('rim')}
+        {shapes('ink')}
+        {splat.gloss.map((g, i) => (
+          <path key={`g${i}`} d={g.d} fill="none" stroke={SHEEN} strokeWidth={2.2} strokeLinecap="round" style={piece(g.pos, g.ox, g.oy)} />
+        ))}
       </svg>
-      <span className="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-md bg-[#1d1a4a] text-white font-num text-[11px] font-black leading-none border border-white/70">
+      {/* <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border-2 border-[#1d1a4a] bg-white px-2 py-[3px] font-num text-[11px] font-black leading-none text-[#1d1a4a] shadow-[2px_3px_0_#b8b3ff]">
         Mực {Math.ceil(inkedRemaining)}s
-      </span>
+      </span> */}
     </div>
   );
 };
+
 
 export interface SakugaCensorFieldHandle {
   focus: () => void;
@@ -187,8 +310,7 @@ interface SakugaCensorFieldProps {
   label?: string;
   maxLength?: number;
   disabled?: boolean;
-  peek?: 'none' | 'hold' | 'toggle';
-  revealed?: boolean;
+  slamOnMount?: boolean;
   inkedRemaining?: number;
   badgeBg?: string;
   badgeText?: string;
@@ -209,8 +331,7 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
       label,
       maxLength,
       disabled = false,
-      peek = 'none',
-      revealed = false,
+      slamOnMount = false,
       inkedRemaining = 0,
       badgeBg = '#1d1a4a',
       badgeText = '#ffffff',
@@ -224,6 +345,8 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
     ref,
   ) => {
     const elRef = useRef<SakugaCensorHostElement>(null);
+    // starts uncovered, then flips to covered so the cover slams on
+    const [armed, setArmed] = useState(slamOnMount);
     const propsRef = useRef({
       maxLength,
       prematureLock,
@@ -263,16 +386,16 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
       const el = elRef.current;
       if (!el) return;
       el.setAttribute('cover', cover);
-      if (peek === 'none') {
-        el.setAttribute('peek', 'none');
-      } else if (peek === 'hold') {
-        el.setAttribute('peek', 'hold');
-      } else {
-        el.removeAttribute('peek');
-      }
-      el.toggleAttribute('revealed', revealed);
+      el.setAttribute('peek', 'none');
+      el.toggleAttribute('revealed', armed);
       el.toggleAttribute('disabled', disabled);
-    }, [cover, peek, revealed, disabled]);
+    }, [cover, armed, disabled]);
+
+    useEffect(() => {
+      if (!slamOnMount) return;
+      const id = window.setTimeout(() => setArmed(false), 80);
+      return () => window.clearTimeout(id);
+    }, [slamOnMount]);
 
     useEffect(() => {
       const el = elRef.current;
@@ -331,8 +454,8 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
         <sakuga-censor
           ref={elRef as React.Ref<HTMLElement>}
           cover={cover}
-          peek={peek === 'toggle' ? undefined : peek}
-          revealed={revealed ? true : undefined}
+          peek="none"
+          revealed={armed ? true : undefined}
           disabled={disabled ? true : undefined}
           label={label || 'Đáp án'}
           placeholder={placeholder}
