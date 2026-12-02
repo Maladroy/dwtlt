@@ -1,4 +1,4 @@
-// Inventory IDs identify physical objects; renderer presets are not equip requests.
+// Inventory IDs identify owned cosmetics; renderer presets are not equip requests.
 export type SakugaCensorCover = 'steam' | 'bar' | 'tone' | 'mosaic';
 const INK_STYLES = ['ink_classic', 'ink_steam', 'ink_bar', 'ink_tone', 'ink_mosaic'] as const;
 const GRAB_STYLES = ['grab_classic', 'grab_cyclone', 'grab_slam', 'grab_phantom'] as const;
@@ -15,44 +15,88 @@ export function sanitizeCosmeticForSlot<S extends keyof SkillStyles>(raw: unknow
   return STYLES_BY_SKILL[skill].find((style) => style === raw) ?? DEFAULT_STYLES[skill];
 }
 
-interface VisualBenefit { readonly mannequinHex?: number }
+type Vec3 = readonly [number, number, number];
+export type MannequinAnchor = 'headTop' | 'face' | 'neck' | 'shoulderL' | 'shoulderR' | 'handL' | 'handR';
+export type MannequinModel = 'amberCap';
+export type SurfaceFinish =
+  | { readonly kind: 'toon'; readonly color: number }
+  | {
+      readonly kind: 'physical';
+      readonly color: number;
+      readonly roughness: number;
+      readonly metalness?: number;
+      readonly clearcoat?: number;
+      readonly clearcoatRoughness?: number;
+      readonly ior?: number;
+      readonly transmission?: number;
+      readonly thickness?: number;
+      readonly attenuationColor?: number;
+      readonly attenuationDistance?: number;
+      readonly iridescence?: number;
+      readonly emissive?: number;
+      readonly emissiveIntensity?: number;
+      readonly stone?: { readonly deep: number; readonly vein: number; readonly scale: number };
+    };
+
+export type MannequinVisual =
+  | { readonly kind: 'material'; readonly finish: SurfaceFinish }
+  | { readonly kind: 'model'; readonly model: MannequinModel; readonly anchor: MannequinAnchor;
+      readonly position?: Vec3; readonly rotation?: Vec3; readonly scale?: number }
+  | { readonly kind: 'custom'; readonly renderer: string; readonly replacesVictoryCrown?: boolean };
+
 type CatalogEntry = {
   readonly id: string;
   readonly name: string;
-  readonly description: string;
-  readonly accentColor: string;
+  readonly effect: string;
+  readonly unlockHint: string;
+  readonly preview: { readonly icon: 'steam' | 'bar' | 'tone' | 'mosaic' | 'wind' | 'shock' | 'mirror' | 'jade' | 'cap';
+    readonly accent: string; readonly swatch?: string };
+  readonly mannequin?: readonly MannequinVisual[];
 } & (
-  | { readonly slot: 'torso'; readonly benefit: VisualBenefit & { readonly ink?: InkStyleId } }
-  | { readonly slot: 'head'; readonly benefit: VisualBenefit & { readonly grab?: GrabStyleId } }
+  | { readonly slot: 'torso'; readonly skillStyle?: Exclude<InkStyleId, typeof DEFAULT_INK_STYLE_ID> }
+  | { readonly slot: 'head'; readonly skillStyle?: Exclude<GrabStyleId, typeof DEFAULT_GRAB_STYLE_ID> }
 );
 
-export const COSMETIC_CATALOG = [
-  { id: 'neon_ink_bottle', name: 'Lọ Mực Neon', accentColor: '#ff2b8a', slot: 'torso',
-    description: 'Bóng mực neon vỡ thành vệt màu che ô đáp án.', benefit: { ink: 'ink_classic' } },
-  { id: 'steam_kettle', name: 'Ấm Hơi Nước', accentColor: '#5a4fd8', slot: 'torso',
-    description: 'Hơi nước che ô đáp án; thân người mẫu có màu tím nhạt.', benefit: { ink: 'ink_steam', mannequinHex: 0xd8d4ff } },
-  { id: 'black_marker', name: 'Bút Dạ Đen', accentColor: '#1d1a4a', slot: 'torso',
-    description: 'Thanh đen dập xuống che ô đáp án.', benefit: { ink: 'ink_bar' } },
-  { id: 'manga_sheet', name: 'Tấm Lưới Manga', accentColor: '#7a67e8', slot: 'torso',
-    description: 'Họa tiết chấm manga phủ lên ô đáp án.', benefit: { ink: 'ink_tone' } },
-  { id: 'mosaic_tile', name: 'Viên Gạch Mosaic', accentColor: '#ff5fa8', slot: 'torso',
-    description: 'Các ô vuông bật nảy che ô đáp án.', benefit: { ink: 'ink_mosaic' } },
-  { id: 'boxing_gloves', name: 'Găng Đấm Bốc', accentColor: '#ff2b6b', slot: 'head',
-    description: 'Hoạt ảnh đấm đá cổ điển.', benefit: { grab: 'grab_classic' } },
-  { id: 'wind_fan', name: 'Quạt Cuồng Phong', accentColor: '#0ea5e9', slot: 'head',
-    description: 'Vệt gió xoáy khi túm; đầu người mẫu có màu xanh nhạt.', benefit: { grab: 'grab_cyclone', mannequinHex: 0xb8e7ff } },
-  { id: 'shock_hammer', name: 'Búa Tạ', accentColor: '#f59e0b', slot: 'head',
-    description: 'Đổi hoạt ảnh đòn đánh, kèm vòng sóng chấn động.', benefit: { grab: 'grab_slam' } },
-  { id: 'mirror_charm', name: 'Bùa Gương', accentColor: '#9333ea', slot: 'head',
-    description: 'Thêm vệt chém tím và tia sáng vào đòn đánh.', benefit: { grab: 'grab_phantom' } },
-  { id: 'jade_coat', name: 'Áo Ngọc', accentColor: '#66e3c4', slot: 'torso',
-    description: 'Nhuộm thân người mẫu 3D màu ngọc.', benefit: { mannequinHex: 0x66e3c4 } },
-  { id: 'amber_cap', name: 'Mũ Hổ Phách', accentColor: '#fbbf24', slot: 'head',
-    description: 'Nhuộm đầu người mẫu 3D màu hổ phách.', benefit: { mannequinHex: 0xfcd37a } },
+// Legacy default-only object IDs are no longer catalog items. Existing saves fall
+// back to an empty slot (the same classic skill) without rewriting ownership rows.
+const ITEMS = [
+  { id: 'steam_kettle', name: 'Ấm Hơi Nước', slot: 'torso', skillStyle: 'ink_steam',
+    effect: 'Màn hơi nước · thân tím nhạt', unlockHint: 'Đúng 4 câu liên tiếp trong một ván',
+    preview: { icon: 'steam', accent: '#5a4fd8', swatch: '#d8d4ff' },
+    mannequin: [{ kind: 'material', finish: { kind: 'toon', color: 0xd8d4ff } }] },
+  { id: 'black_marker', name: 'Bút Dạ Đen', slot: 'torso', skillStyle: 'ink_bar',
+    effect: 'Thanh mực đen che đáp án', unlockHint: 'Trả lời “Vonfram” ở câu hỏi nguyên tố',
+    preview: { icon: 'bar', accent: '#1d1a4a' } },
+  { id: 'manga_sheet', name: 'Tấm Lưới Manga', slot: 'torso', skillStyle: 'ink_tone',
+    effect: 'Màn chấm manga che đáp án', unlockHint: 'Trả lời đúng một đáp án về hệ điều hành',
+    preview: { icon: 'tone', accent: '#7a67e8' } },
+  { id: 'mosaic_tile', name: 'Viên Gạch Mosaic', slot: 'torso', skillStyle: 'ink_mosaic',
+    effect: 'Ô màu nảy che đáp án', unlockHint: 'Tìm 1 đáp án hiếm bậc 6',
+    preview: { icon: 'mosaic', accent: '#d52e80' } },
+  { id: 'wind_fan', name: 'Quạt Cuồng Phong', slot: 'head', skillStyle: 'grab_cyclone',
+    effect: 'Đòn gió xoáy · đầu xanh nhạt', unlockHint: 'Đúng 7 câu liên tiếp trong một ván',
+    preview: { icon: 'wind', accent: '#087fb3', swatch: '#b8e7ff' },
+    mannequin: [{ kind: 'material', finish: { kind: 'toon', color: 0xb8e7ff } }] },
+  { id: 'shock_hammer', name: 'Búa Tạ', slot: 'head', skillStyle: 'grab_slam',
+    effect: 'Đòn nện tỏa sóng chấn động', unlockHint: 'Tìm 5 đáp án hiếm bậc 6',
+    preview: { icon: 'shock', accent: '#b4610a' } },
+  { id: 'mirror_charm', name: 'Bùa Gương', slot: 'head', skillStyle: 'grab_phantom',
+    effect: 'Vệt chém tím lóe sáng', unlockHint: 'Tìm 15 đáp án hiếm bậc 6',
+    preview: { icon: 'mirror', accent: '#9333ea' } },
+  { id: 'jade_coat', name: 'Áo Ngọc', slot: 'torso',
+    effect: 'Thân ngọc bóng, vân đá 3D', unlockHint: 'Đăng nhập Discord 10 lần',
+    preview: { icon: 'jade', accent: '#087653', swatch: 'linear-gradient(138deg, #06483b, #15946d 39%, #c8ffe8 55%, #3fbb90 69%, #07644e)' },
+    mannequin: [{ kind: 'material', finish: { kind: 'physical', color: 0x38ab79, roughness: 0.24,
+      ior: 1.64, clearcoat: 0.95, clearcoatRoughness: 0.16, stone: { deep: 0x055642, vein: 0xb3edbf, scale: 6 } } }] },
+  { id: 'amber_cap', name: 'Mũ Hổ Phách', slot: 'head',
+    effect: 'Mũ lưỡi trai hổ phách 3D', unlockHint: 'Đăng nhập Discord 3 lần',
+    preview: { icon: 'cap', accent: '#954c15', swatch: 'linear-gradient(138deg, #8a4214, #eda323 42%, #ffefad 56%, #de8f16 70%, #a1500e)' },
+    mannequin: [{ kind: 'model', model: 'amberCap', anchor: 'headTop', rotation: [0, 0.24, -0.09] }] },
 ] as const satisfies readonly CatalogEntry[];
 
-export type CosmeticItemId = (typeof COSMETIC_CATALOG)[number]['id'];
-type CosmeticCatalogItem = CatalogEntry & { readonly id: CosmeticItemId };
+export type CosmeticItemId = (typeof ITEMS)[number]['id'];
+export type CosmeticCatalogItem = CatalogEntry & { readonly id: CosmeticItemId };
+export const COSMETIC_CATALOG: readonly CosmeticCatalogItem[] = ITEMS;
 export type CosmeticSlot = CosmeticCatalogItem['slot'];
 export interface CosmeticLoadout {
   equippedTorsoId: CosmeticItemId | null;
@@ -60,20 +104,15 @@ export interface CosmeticLoadout {
 }
 export const DEFAULT_LOADOUT: Readonly<CosmeticLoadout> = { equippedTorsoId: null, equippedHeadId: null };
 export const LOADOUT_KEY_BY_SLOT = { torso: 'equippedTorsoId', head: 'equippedHeadId' } as const;
+export const COSMETIC_SLOTS = Object.keys(LOADOUT_KEY_BY_SLOT) as CosmeticSlot[];
+
+export function isCosmeticSlot(raw: unknown): raw is CosmeticSlot {
+  return typeof raw === 'string' && Object.hasOwn(LOADOUT_KEY_BY_SLOT, raw);
+}
 
 export interface InventoryItem { id: CosmeticItemId }
-export interface AchievementProgress {
-  id: string;
-  name: string;
-  description: string;
-  goal: number;
-  rewardItemId: CosmeticItemId;
-  progress: number;
-  unlocked: boolean;
-}
 export interface InventorySnapshot extends CosmeticLoadout {
   items: InventoryItem[];
-  achievements?: AchievementProgress[];
 }
 
 const ITEMS_BY_ID = new Map<string, CosmeticCatalogItem>(COSMETIC_CATALOG.map((item) => [item.id, item]));
@@ -82,7 +121,7 @@ export function getCosmeticById(raw: unknown): CosmeticCatalogItem | undefined {
   return typeof raw === 'string' ? ITEMS_BY_ID.get(raw) : undefined;
 }
 
-function getSlotItem(raw: unknown, slot: CosmeticSlot): CosmeticCatalogItem | undefined {
+export function getSlotItem(raw: unknown, slot: CosmeticSlot): CosmeticCatalogItem | undefined {
   const item = getCosmeticById(raw);
   return item?.slot === slot ? item : undefined;
 }
@@ -107,14 +146,10 @@ export function resolveOwnedLoadout(raw: LoadoutInput, items: readonly Inventory
 
 export function getEquippedInkStyle(loadout: LoadoutInput): InkStyleId {
   const item = loadout.isGuest ? undefined : getSlotItem(loadout.equippedTorsoId, 'torso');
-  return (item?.slot === 'torso' && item.benefit.ink) || DEFAULT_INK_STYLE_ID;
+  return (item?.slot === 'torso' && item.skillStyle) || DEFAULT_INK_STYLE_ID;
 }
 
 export function getEquippedGrabStyle(loadout: LoadoutInput): GrabStyleId {
   const item = loadout.isGuest ? undefined : getSlotItem(loadout.equippedHeadId, 'head');
-  return (item?.slot === 'head' && item.benefit.grab) || DEFAULT_GRAB_STYLE_ID;
-}
-
-export function getMannequinPartHex(raw: unknown, slot: CosmeticSlot, skinCensored = false): number {
-  return (skinCensored ? undefined : getSlotItem(raw, slot)?.benefit.mannequinHex) ?? 0xffffff;
+  return (item?.slot === 'head' && item.skillStyle) || DEFAULT_GRAB_STYLE_ID;
 }

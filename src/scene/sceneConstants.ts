@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { createMannequinCosmetics } from './cosmetics/mannequinCosmetics';
 
 export type SceneDragMode = 'none' | 'grab' | 'ink';
 
@@ -75,6 +76,7 @@ export interface PlayerRig {
   bodyGroup: THREE.Group;
   head: THREE.Mesh;
   torso: THREE.Mesh;
+  cosmetics: ReturnType<typeof createMannequinCosmetics>;
   handL: THREE.Group;
   handR: THREE.Group;
   footL: THREE.Mesh;
@@ -85,6 +87,7 @@ export interface PlayerRig {
   handBalloon: THREE.Group;
   handBalloonMat: THREE.MeshToonMaterial;
   inkOverlayMat: THREE.MeshToonMaterial;
+  inkOverPhysicalMat: THREE.MeshToonMaterial;
   inkOverlayMeshes: THREE.Mesh[];
   hoverOutlines: THREE.Mesh[];
   hitbox: THREE.Mesh;

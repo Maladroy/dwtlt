@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
+import { eq } from 'drizzle-orm';
 import { loginAchievementUpdates } from '../../server/achievements.ts';
+import { getDb } from '../../server/db/client.ts';
+import { userAchievementProgress } from '../../server/db/schema.ts';
 import { PostgresUserRepository } from '../../server/db/userRepository.ts';
 
 const testDatabaseUrl = process.env.ACHIEVEMENT_TEST_DATABASE_URL;
@@ -17,14 +20,21 @@ test('PostgreSQL merges parallel progress and persists the one-time reward with 
   });
 
   const { id } = await repo.upsertDiscordUser({ discordId: randomUUID(), username: 'Climber' });
+  const progress = async () => {
+    const db = await getDb();
+    assert.ok(db);
+    const rows = await db.select().from(userAchievementProgress).where(eq(userAchievementProgress.userId, id));
+    return new Map(rows.map((row) => [row.achievementId, row]));
+  };
   assert.deepEqual((await repo.getInventory(id))?.items, []);
   const login = () => repo.recordAchievementProgress(loginAchievementUpdates(id));
   await login();
   await Promise.all([login(), login()]);
   const inventory = await repo.getInventory(id);
   assert.deepEqual(inventory?.items, [{ id: 'amber_cap' }]);
-  assert.equal(inventory?.achievements?.find((row) => row.id === 'login_3')?.unlocked, true);
-  assert.equal(inventory?.achievements?.find((row) => row.id === 'login_10')?.progress, 3);
+  const afterLogin = await progress();
+  assert.equal(afterLogin.get('login_3')?.unlocked, true);
+  assert.equal(afterLogin.get('login_10')?.progress, 3);
 
   await repo.recordAchievementProgress([
     { userId: id, achievementId: 'streak_7', value: 5 },
@@ -42,6 +52,9 @@ test('PostgreSQL merges parallel progress and persists the one-time reward with 
   const reopened = await repo.getInventory(id);
   assert.deepEqual(reopened?.items.map(({ id }) => id).sort(), ['amber_cap', 'shock_hammer']);
   assert.equal(reopened.equippedHeadId, 'amber_cap');
-  assert.equal(reopened.achievements?.find((row) => row.id === 'streak_7')?.progress, 5);
-  assert.equal(reopened.achievements?.find((row) => row.id === 'tier6_5')?.unlocked, true);
+  const persisted = await progress();
+  assert.equal(persisted.get('streak_7')?.progress, 5);
+  assert.equal(persisted.get('tier6_5')?.unlocked, true);
+  assert.ok((await repo.equipItem(id, null, 'head')).ok);
+  assert.deepEqual(await repo.getInventory(id), { ...reopened, equippedHeadId: null });
 });

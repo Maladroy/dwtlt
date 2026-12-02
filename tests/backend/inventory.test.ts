@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { InMemoryUserRepository } from '../../server/db/userRepository.ts';
 import { activateGrabAbility, completeGrabBeatdown, createInitialMatch, useInkAbility } from '../../server/gameEngine.ts';
 import {
-  DEFAULT_LOADOUT, getEquippedGrabStyle, getEquippedInkStyle, getMannequinPartHex, resolveOwnedLoadout,
+  DEFAULT_LOADOUT, getCosmeticById, getEquippedGrabStyle, getEquippedInkStyle, resolveOwnedLoadout, sanitizeLoadout,
 } from '../../src/config/cosmetics.ts';
 import { resolveGameConfig } from '../../src/config/gameConfig.ts';
 
@@ -12,8 +12,7 @@ test('equipping changes only the object’s own slot and never grants an item', 
   const user = await repo.upsertDiscordUser({ discordId: '1', username: 'Climber' });
   const other = await repo.upsertDiscordUser({ discordId: '2', username: 'Peer' });
   const initial = await repo.getInventory(user.id);
-  assert.deepEqual(initial?.items, []);
-  assert.ok(initial?.achievements?.every((entry) => entry.progress === 0 && !entry.unlocked));
+  assert.deepEqual(initial, { ...DEFAULT_LOADOUT, items: [] });
   assert.deepEqual(await repo.equipItem(user.id, 'steam_kettle'), { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' });
 
   await repo.recordAchievementProgress([
@@ -38,6 +37,9 @@ test('equipping changes only the object’s own slot and never grants an item', 
   await repo.upsertDiscordUser({ discordId: '1', username: 'Returning' });
   assert.deepEqual(await repo.getInventory(user.id), equipped);
   assert.deepEqual(await repo.getInventory(other.id), initial);
+  assert.deepEqual(await repo.equipItem(user.id, null, 'torso'), { ok: true, inventory: { ...equipped, equippedTorsoId: null } });
+  assert.equal((await repo.getProfile(user.id))?.equippedTorsoId, null);
+  assert.equal((await repo.getProfile(user.id))?.equippedHeadId, 'wind_fan');
 });
 
 test('empty or mismatched loadouts cannot resolve to unowned or cross-slot visuals', () => {
@@ -47,10 +49,12 @@ test('empty or mismatched loadouts cannot resolve to unowned or cross-slot visua
   ]), DEFAULT_LOADOUT);
   assert.equal(getEquippedInkStyle({ equippedTorsoId: 'jade_coat' }), 'ink_classic');
   assert.equal(getEquippedGrabStyle({ equippedHeadId: 'amber_cap' }), 'grab_classic');
-  assert.equal(getMannequinPartHex('jade_coat', 'torso'), 0x66e3c4);
-  assert.equal(getMannequinPartHex('amber_cap', 'head'), 0xfcd37a);
-  assert.equal(getMannequinPartHex('jade_coat', 'head'), 0xffffff);
-  assert.equal(getMannequinPartHex('amber_cap', 'head', true), 0xffffff);
+  const legacyDefaults = { equippedTorsoId: 'neon_ink_bottle', equippedHeadId: 'boxing_gloves' };
+  assert.deepEqual(sanitizeLoadout(legacyDefaults), DEFAULT_LOADOUT);
+  assert.equal(getCosmeticById('neon_ink_bottle'), undefined);
+  assert.equal(getCosmeticById('boxing_gloves'), undefined);
+  assert.equal(getEquippedInkStyle(legacyDefaults), 'ink_classic');
+  assert.equal(getEquippedGrabStyle(legacyDefaults), 'grab_classic');
 });
 
 test('Ink is target-only and changing equipment does not change skill costs, duration, or damage', () => {

@@ -8,6 +8,7 @@ import { getRarityStyle } from '../../src/engine/gameLogic.ts';
 
 test('achievement rules use unique IDs and real rewards, questions, and answers', () => {
   assert.equal(new Set(ACHIEVEMENTS.map(({ id }) => id)).size, ACHIEVEMENTS.length);
+  assert.deepEqual(new Set(ACHIEVEMENTS.map(({ rewardItemId }) => rewardItemId)), new Set(COSMETIC_CATALOG.map(({ id }) => id)));
   for (const { condition, rewardItemId, goal } of ACHIEVEMENTS) {
     assert.ok(Number.isSafeInteger(goal) && goal > 0);
     assert.ok(COSMETIC_CATALOG.some(({ id }) => id === rewardItemId));
@@ -38,21 +39,19 @@ test('answer events combine highest streak and cumulative rarity, and use exact 
   await buffer.flush();
   assert.equal(writeBatches.length, 1);
   const first = await repo.getInventory(id);
-  const entry = (id: string, snapshot = first) => snapshot?.achievements?.find((row) => row.id === id);
-  assert.deepEqual(first?.items.map(({ id }) => id).sort(), ['boxing_gloves', 'mosaic_tile', 'neon_ink_bottle']);
-  assert.equal(entry('tier6_5')?.progress, 2);
-  assert.equal(entry('streak_4')?.progress, 3);
-  assert.equal(entry('tech_apple')?.progress, 0);
+  assert.deepEqual(first?.items, [{ id: 'mosaic_tile' }]);
   assert.equal(await repo.getInventory('unknown-user'), null);
 
-  answer('tech_brands', 'tb_0', 1, 1);
-  answer('tech_brands', 'tb_0', 3, 2, 2);
+  answer('periodic_elements', 'el_38', 1, 2);
+  answer('periodic_elements', 'el_39', 3, 3, 2);
+  await buffer.flush();
+  assert.deepEqual((await repo.getInventory(id))?.items.map(({ id }) => id).sort(), ['black_marker', 'mosaic_tile']);
+
+  answer('operating_systems', 'os_0', 3, 4, 3);
+  answer('tech_brands', 'tb_2', 3, 1);
   await buffer.flush();
   const next = await repo.getInventory(id);
-  assert.equal(entry('tier6_5', next)?.progress, 3);
-  assert.equal(entry('streak_4', next)?.progress, 3);
-  assert.equal(entry('tech_apple', next)?.unlocked, true);
-  assert.equal(next?.items.filter(({ id }) => id === 'black_marker').length, 1);
+  assert.deepEqual(next?.items.map(({ id }) => id).sort(), ['black_marker', 'manga_sheet', 'mosaic_tile', 'shock_hammer', 'steam_kettle']);
   await repo.recordAchievementProgress([{ userId: id, achievementId: 'tech_apple', value: 1 }]);
   assert.deepEqual(await repo.getInventory(id), next);
 });

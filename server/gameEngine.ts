@@ -308,8 +308,8 @@ export function submitAnswerAction(
     const newTurnRemaining = Math.max(0, state.turnTimeRemaining - config.wrongSubmissionPenaltySeconds);
     const msg =
       result.alreadyClaimed && result.answer
-        ? `Đã có người trả lời "${result.answer.canonical}" (-${config.wrongSubmissionPenaltySeconds}s)`
-        : `Không khớp "${rawInput.trim()}" (-${config.wrongSubmissionPenaltySeconds}s)`;
+        ? `Đã có người trả lời "${result.answer.canonical}"`
+        : `Không khớp "${rawInput.trim()}"`;
 
     const nextState: MatchState = {
       ...state,

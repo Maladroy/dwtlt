@@ -834,11 +834,12 @@ async function startServer() {
     if (origin && origin !== resolveRequestOrigin(request) && origin !== originOf(process.env.APP_URL ?? '')) {
       return reply.code(403).send({ error: 'Nguồn yêu cầu không hợp lệ.' });
     }
-    const body = request.body;
-    if (!body || typeof body !== 'object' || !Object.hasOwn(body, 'itemId') || Object.keys(body).length !== 1) {
-      return reply.code(400).send({ error: 'Chỉ được gửi mã vật phẩm.' });
+    const body = request.body as { itemId?: unknown; slot?: unknown } | null | undefined;
+    if (!body || typeof body !== 'object' || !Object.hasOwn(body, 'itemId') ||
+      (body.itemId === null ? !Object.hasOwn(body, 'slot') || Object.keys(body).length !== 2 : Object.keys(body).length !== 1)) {
+      return reply.code(400).send({ error: 'Yêu cầu trang bị không hợp lệ.' });
     }
-    const result = await userRepository.equipItem(caller.playerId, (body as { itemId: unknown }).itemId);
+    const result = await userRepository.equipItem(caller.playerId, body.itemId, body.slot);
     if ('error' in result) {
       return reply.code(result.status).send({ error: result.error });
     }

@@ -278,13 +278,15 @@ export function updateTargetInkOverlay3d(
   }
   const showInkOverlay =
     !isLobby && player.alive && player.inkRemaining > 0 && rig.inkImpactDelay <= 0;
+  const opacity = showInkOverlay ? Math.min(1, player.inkRemaining / 1.2) : 0;
   if (showInkOverlay) {
     const preset = getInk3dPreset(player.inkStyleId);
     rig.inkOverlayMat.color.setHex(preset.overlayTintHex);
-    rig.inkOverlayMat.opacity = Math.min(1, player.inkRemaining / 1.2);
-  } else {
-    rig.inkOverlayMat.opacity = 0;
+    rig.inkOverPhysicalMat.color.copy(rig.inkOverlayMat.color);
   }
+  rig.inkOverlayMat.opacity = opacity;
+  // Keep highlights legible under ink only on the upgraded surface.
+  rig.inkOverPhysicalMat.opacity = opacity * 0.75;
   for (let ii = 0; ii < rig.inkOverlayMeshes.length; ii++) {
     rig.inkOverlayMeshes[ii].visible = showInkOverlay;
   }

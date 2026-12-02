@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { getMannequinPartHex } from '../config/cosmetics';
 import { MatchState, PlayerState } from '../engine/gameTypes';
 import {
   injectRagdollImpulse,
@@ -556,8 +555,7 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       const spriteComp = 1 / Math.pow(Math.max(0.5, nextScale), 0.52);
 
       updateRigAvatarTexture(rig, p.skinCensored ? null : p.avatarDataUrl ?? null);
-      rig.torsoMat.color.setHex(getMannequinPartHex(p.equippedTorsoId, 'torso', p.skinCensored));
-      rig.headMat.color.setHex(getMannequinPartHex(p.equippedHeadId, 'head', p.skinCensored));
+      rig.cosmetics.sync(p, p.skinCensored);
 
       // Update active Grab Beatdown state once per frame on first loop pass
       if (idx === 0) {
@@ -752,6 +750,7 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
         stepLimbSpring(rig.footL, rig.limbs.footL, -0.27, 0.11, 0.02, 0, 0, 0, true, 14, 2.0, dt);
         stepLimbSpring(rig.footR, rig.limbs.footR, 0.27, 0.11, 0.02, 0, 0, 0, true, 14, 2.0, dt);
         rig.root.visible = rig.root.position.y > cutStep * STEP_RISE - 10;
+        if (rig.root.visible) rig.cosmetics.update(dt, elapsed);
         continue;
       }
 
@@ -1311,6 +1310,7 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       stepLimbSpring(rig.handR, rig.limbs.handR, hRx, hRy, hRz, 0, 0, 0, isRagActive, limbStiff, limbDamp, dt);
       stepLimbSpring(rig.footL, rig.limbs.footL, -0.27, fLy, fLz, fLxRot, 0, 0, isRagActive, limbStiff, limbDamp, dt);
       stepLimbSpring(rig.footR, rig.limbs.footR, 0.27, fRy, fRz, fRxRot, 0, 0, isRagActive, limbStiff, limbDamp, dt);
+      rig.cosmetics.update(dt, elapsed);
     }
 
     // Process new SceneEffectEvents
@@ -1504,18 +1504,20 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       }
       victoryTimer += dt;
 
-      victoryCrown.visible = true;
-      victoryCrown.scale.setScalar(winnerRig.root.scale.x);
-      const dropFrac = Math.min(1, victoryTimer / 0.85);
-      const dropBounce = (1 - dropFrac) * (1 - dropFrac) * 2.4;
-      const jumpHop = Math.abs(Math.sin(elapsed * 4.2)) * 0.24;
-      const hoverOffset = dropFrac < 1 ? dropBounce : jumpHop * 0.55 + Math.sin(elapsed * 3.2) * 0.09;
-      victoryCrown.position.set(
-        winnerRig.root.position.x,
-        winnerRig.root.position.y + 2.28 * winnerRig.root.scale.y + hoverOffset,
-        winnerRig.root.position.z,
-      );
-      victoryCrown.rotation.y = elapsed * 1.6;
+      victoryCrown.visible = !winnerRig.cosmetics.replacesVictoryCrown;
+      if (victoryCrown.visible) {
+        victoryCrown.scale.setScalar(winnerRig.root.scale.x);
+        const dropFrac = Math.min(1, victoryTimer / 0.85);
+        const dropBounce = (1 - dropFrac) * (1 - dropFrac) * 2.4;
+        const jumpHop = Math.abs(Math.sin(elapsed * 4.2)) * 0.24;
+        const hoverOffset = dropFrac < 1 ? dropBounce : jumpHop * 0.55 + Math.sin(elapsed * 3.2) * 0.09;
+        victoryCrown.position.set(
+          winnerRig.root.position.x,
+          winnerRig.root.position.y + 2.28 * winnerRig.root.scale.y + hoverOffset,
+          winnerRig.root.position.z,
+        );
+        victoryCrown.rotation.y = elapsed * 1.6;
+      }
 
       victoryHalo.visible = true;
       victoryHalo.position.set(winnerRig.root.position.x, winnerRig.root.position.y + 0.04, winnerRig.root.position.z);

@@ -1,4 +1,4 @@
-import { getCosmeticById, resolveOwnedLoadout, type AchievementProgress, type CosmeticItemId, type CosmeticLoadout, type InventorySnapshot } from '../config/cosmetics';
+import { getCosmeticById, resolveOwnedLoadout, type CosmeticItemId, type CosmeticLoadout, type CosmeticSlot, type InventorySnapshot } from '../config/cosmetics';
 
 export function sanitizeUsername(raw: string): string {
   const trimmed = raw.trim().replace(/\s+/g, ' ');
@@ -206,18 +206,7 @@ async function readInventoryResponse(res: Response, fallback: string): Promise<I
     if (item) ids.add(item.id);
   }
   const items = [...ids].map((id) => ({ id }));
-  const inventory: InventorySnapshot = { items, ...resolveOwnedLoadout(data, items) };
-  if (Array.isArray(data.achievements)) {
-    inventory.achievements = data.achievements.flatMap((row: Partial<AchievementProgress> | null) => {
-      const reward = getCosmeticById(row?.rewardItemId);
-      if (!row || !reward || typeof row.id !== 'string' || typeof row.name !== 'string' ||
-        typeof row.description !== 'string' || typeof row.goal !== 'number' || !Number.isSafeInteger(row.goal) || row.goal < 1 ||
-        typeof row.progress !== 'number' || !Number.isSafeInteger(row.progress) || typeof row.unlocked !== 'boolean') return [];
-      return [{ id: row.id, name: row.name, description: row.description, rewardItemId: reward.id,
-        goal: row.goal, progress: Math.max(0, Math.min(row.goal, row.progress)), unlocked: row.unlocked }];
-    });
-  }
-  return inventory;
+  return { items, ...resolveOwnedLoadout(data, items) };
 }
 
 export async function fetchAuthenticatedInventory(token: string): Promise<InventorySnapshot> {
@@ -233,6 +222,14 @@ export async function equipAuthenticatedItem(
   token: string,
   itemId: CosmeticItemId,
 ): Promise<InventorySnapshot> {
+  return saveEquipment(token, { itemId });
+}
+
+export async function unequipAuthenticatedSlot(token: string, slot: CosmeticSlot): Promise<InventorySnapshot> {
+  return saveEquipment(token, { itemId: null, slot });
+}
+
+async function saveEquipment(token: string, request: { itemId: CosmeticItemId } | { itemId: null; slot: CosmeticSlot }): Promise<InventorySnapshot> {
   const res = await fetch('/api/inventory/equip', {
     method: 'POST',
     credentials: 'omit',
@@ -240,9 +237,9 @@ export async function equipAuthenticatedItem(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ itemId }),
+    body: JSON.stringify(request),
   });
-  return readInventoryResponse(res, 'Không thể trang bị vật phẩm.');
+  return readInventoryResponse(res, request.itemId === null ? 'Không thể tháo vật phẩm.' : 'Không thể trang bị vật phẩm.');
 }
 
 export async function logoutDiscordSession(token: string | null): Promise<void> {

@@ -79,8 +79,8 @@ describe('server/rarityEvaluator.ts', () => {
     assert.ok(r2 > r1);
   });
 
-  it('aligns effective rarities cleanly with frontend RARITY_TIERS including Không Chung mâm', () => {
-    assert.equal(getRarityStyle(2.45).label, 'Không Chung mâm');
+  it('aligns effective rarities cleanly with frontend RARITY_TIERS including 0 Chung mâm', () => {
+    assert.equal(getRarityStyle(2.45).label, '0 Chung mâm');
     assert.equal(getRarityStyle(2.44).label, 'Khác bọt');
     assert.equal(getRarityStyle(2.0).label, 'Khác bọt');
     assert.equal(getRarityStyle(1.65).label, 'Out Trình');

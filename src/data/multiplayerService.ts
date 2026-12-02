@@ -1,6 +1,5 @@
 import {
   DEFAULT_LOADOUT,
-  type AchievementProgress,
   type CosmeticLoadout,
   type InventoryItem,
 } from '../config/cosmetics';
@@ -38,7 +37,6 @@ export interface UserProfile extends CosmeticLoadout {
   rankedGames: number;
   rankedWins: number;
   inventoryItems: InventoryItem[];
-  achievementProgress?: AchievementProgress[];
 }
 
 export interface RoomSession {

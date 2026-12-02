@@ -1,4 +1,4 @@
-import type { AchievementProgress, CosmeticItemId } from '../src/config/cosmetics.ts';
+import type { CosmeticItemId } from '../src/config/cosmetics.ts';
 import type { RarityTier } from '../src/config/gameConfig.ts';
 
 type AchievementCondition =
@@ -9,8 +9,6 @@ type AchievementCondition =
 
 interface AchievementDefinition {
   id: string;
-  name: string;
-  description: string;
   goal: number;
   rewardItemId: CosmeticItemId;
   condition: AchievementCondition;
@@ -19,47 +17,39 @@ interface AchievementDefinition {
 // Keep IDs stable: each one identifies a player's saved progress and one-time unlock.
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   {
-    id: 'login_3', name: 'Khách Quen', description: 'Đăng nhập Discord 3 lần.',
+    id: 'login_3',
     goal: 3, rewardItemId: 'amber_cap', condition: { kind: 'login_count' }
   },
   {
-    id: 'login_10', name: 'Trở Lại Đỉnh Tháp', description: 'Đăng nhập Discord 10 lần.',
+    id: 'login_10',
     goal: 10, rewardItemId: 'jade_coat', condition: { kind: 'login_count' }
   },
   {
-    id: 'streak_2', name: 'Vào Nhịp', description: 'Đạt chuỗi 2 câu trả lời đúng trong một ván.',
-    goal: 2, rewardItemId: 'boxing_gloves', condition: { kind: 'answer_streak' }
-  },
-  {
-    id: 'streak_4', name: 'Giữ Nhịp', description: 'Đạt chuỗi 4 câu trả lời đúng trong một ván.',
+    id: 'streak_4',
     goal: 4, rewardItemId: 'steam_kettle', condition: { kind: 'answer_streak' }
   },
   {
-    id: 'streak_7', name: 'Không Thể Cản', description: 'Đạt chuỗi 7 câu trả lời đúng trong một ván.',
+    id: 'streak_7',
     goal: 7, rewardItemId: 'wind_fan', condition: { kind: 'answer_streak' }
   },
   {
-    id: 'tier6_1', name: 'Đáp Án Hiếm', description: 'Trả lời đúng 1 đáp án bậc 6.',
+    id: 'tier6_1',
     goal: 1, rewardItemId: 'mosaic_tile', condition: { kind: 'rarity_count', tier: 6 }
   },
   {
-    id: 'tier6_5', name: 'Thợ Săn Đáp Án', description: 'Trả lời đúng 5 đáp án bậc 6.',
+    id: 'tier6_5',
     goal: 5, rewardItemId: 'shock_hammer', condition: { kind: 'rarity_count', tier: 6 }
   },
   {
-    id: 'tier6_15', name: 'Bậc Thầy Hiếm Có', description: 'Trả lời đúng 15 đáp án bậc 6.',
+    id: 'tier6_15',
     goal: 15, rewardItemId: 'mirror_charm', condition: { kind: 'rarity_count', tier: 6 }
   },
   {
-    id: 'programming_answer', name: 'Dòng Mã Đầu Tiên', description: 'Trả lời đúng câu hỏi về ngôn ngữ lập trình.',
-    goal: 1, rewardItemId: 'neon_ink_bottle', condition: { kind: 'answer_match', questionId: 'programming_langs' }
-  },
-  {
-    id: 'operating_system_answer', name: 'Khởi Động Hệ Thống', description: 'Trả lời đúng câu hỏi về hệ điều hành.',
+    id: 'operating_system_answer',
     goal: 1, rewardItemId: 'manga_sheet', condition: { kind: 'answer_match', questionId: 'operating_systems' }
   },
   {
-    id: 'tech_apple', name: 'Tung Tung Tung Sten', description: 'Trả lời Tungsten hoặc Vonfram trong câu hỏi về nguyên tố hoá học.',
+    id: 'tech_apple',
     goal: 1, rewardItemId: 'black_marker', condition: { kind: 'answer_match', questionId: 'periodic_elements', answerId: 'el_39' }
   },
 ];
@@ -95,14 +85,6 @@ export interface SavedAchievement {
 
 export function getAchievementRule(id: string): AchievementDefinition | undefined {
   return byId.get(id);
-}
-
-export function describeAchievementProgress(rows: readonly SavedAchievement[]): AchievementProgress[] {
-  const saved = new Map(rows.map((row) => [row.achievementId, row]));
-  return ACHIEVEMENTS.map(({ id, name, description, goal, rewardItemId }) => {
-    const row = saved.get(id);
-    return { id, name, description, goal, rewardItemId, progress: Math.min(goal, row?.progress ?? 0), unlocked: row?.unlocked ?? false };
-  });
 }
 
 export function loginAchievementUpdates(userId: string): AchievementUpdate[] {

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createMannequinAnchors, createMannequinCosmetics } from './cosmetics/mannequinCosmetics';
 import { getRarityStyle } from '../engine/gameLogic';
 import {
   createRagLimbState,
@@ -690,6 +691,7 @@ export function buildMannequinRig(
     polygonOffsetFactor: -3,
     polygonOffsetUnits: -3,
   });
+  const inkOverPhysicalMat = inkOverlayMat.clone();
   const hoverOutlines: THREE.Mesh[] = [];
   const inkOverlayMeshes: THREE.Mesh[] = [];
 
@@ -700,6 +702,7 @@ export function buildMannequinRig(
     ov.renderOrder = 4;
     targetMesh.add(ov);
     inkOverlayMeshes.push(ov);
+    return { mesh: ov, overPhysical: inkOverPhysicalMat };
   };
 
   const addOutlined = (geo: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D) => {
@@ -719,11 +722,11 @@ export function buildMannequinRig(
   const head = addOutlined(sharedGeos.head, headMat, bodyGroup);
   head.position.set(0, 1.44, 0);
   head.scale.set(0.36, 0.38, 0.34);
-  addInkOverlay(sharedGeos.head, head, 1.018);
+  const headInk = addInkOverlay(sharedGeos.head, head, 1.018);
 
   const torso = addOutlined(sharedGeos.torso, torsoMat, bodyGroup);
   torso.position.set(0, 0.34, 0);
-  addInkOverlay(sharedGeos.torso, torso, 1.022);
+  const torsoInk = addInkOverlay(sharedGeos.torso, torso, 1.022);
 
   const buildHand = (side: -1 | 1, mat: THREE.MeshToonMaterial) => {
     const g = new THREE.Group();
@@ -862,6 +865,10 @@ export function buildMannequinRig(
     bodyGroup,
     head,
     torso,
+    cosmetics: createMannequinCosmetics({
+      anchors: createMannequinAnchors(head, torso, handL, handR),
+      surfaces: { head: { mesh: head, base: headMat, ink: headInk }, torso: { mesh: torso, base: torsoMat, ink: torsoInk } },
+    }),
     handL,
     handR,
     footL,
@@ -872,6 +879,7 @@ export function buildMannequinRig(
     handBalloon,
     handBalloonMat,
     inkOverlayMat,
+    inkOverPhysicalMat,
     inkOverlayMeshes,
     hoverOutlines,
     hitbox,
@@ -999,6 +1007,7 @@ export function updateRigAvatarTexture(rig: PlayerRig, nextDataUrl: string | nul
     rig.handRMat.needsUpdate = true;
     rig.footLMat.needsUpdate = true;
     rig.footRMat.needsUpdate = true;
+    rig.cosmetics.syncPaint();
     rig.headTex?.dispose();
     rig.torsoTex?.dispose();
     rig.handLTex?.dispose();
@@ -1142,6 +1151,7 @@ export function updateRigAvatarTexture(rig: PlayerRig, nextDataUrl: string | nul
     rig.handRMat.needsUpdate = true;
     rig.footLMat.needsUpdate = true;
     rig.footRMat.needsUpdate = true;
+    rig.cosmetics.syncPaint();
   };
   img.src = normalized;
 }
@@ -1149,6 +1159,7 @@ export function updateRigAvatarTexture(rig: PlayerRig, nextDataUrl: string | nul
 export function disposePlayerRig(rig: PlayerRig): void {
   rig.fishingLine.parent?.remove(rig.fishingLine);
   rig.avatarDataUrl = null;
+  rig.cosmetics.dispose();
   rig.headTex?.dispose();
   rig.torsoTex?.dispose();
   rig.handLTex?.dispose();
@@ -1164,6 +1175,7 @@ export function disposePlayerRig(rig: PlayerRig): void {
   rig.footRMat.dispose();
   rig.handBalloonMat.dispose();
   rig.inkOverlayMat.dispose();
+  rig.inkOverPhysicalMat.dispose();
   rig.badgeTex.dispose();
   rig.namePlateMat.dispose();
   rig.chatTex.dispose();

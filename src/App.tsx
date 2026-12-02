@@ -12,7 +12,7 @@ import { InventoryModal } from './components/InventoryModal';
 import { LobbyPanel } from './components/LobbyPanel';
 import { SakugaToastVariant } from './components/SakugaBridge';
 import { VictoryScreen } from './components/VictoryScreen';
-import { sanitizeLoadout, type CosmeticItemId, type InventorySnapshot } from './config/cosmetics';
+import { getCosmeticById, LOADOUT_KEY_BY_SLOT, sanitizeLoadout, type CosmeticItemId, type InventorySnapshot } from './config/cosmetics';
 import {
   DEFAULT_ROOM_OVERRIDES,
   RoomConfigOverrides,
@@ -52,6 +52,7 @@ import {
   saveAuthenticatedProfile,
   ServerSession,
   startDiscordOAuthPopup,
+  unequipAuthenticatedSlot,
 } from './lib/authClient';
 import { inferToastVariant, ToastNotice } from './lib/toastVariant';
 import { GrabBeatdownInfo } from './scene/sceneConstants';
@@ -378,9 +379,9 @@ export default function App() {
     }
   }, [refreshRooms, clearHomeNotice, pushHomeNotice]);
 
-  const applyInventory = useCallback((playerId: string, token: string, { items, achievements, ...loadout }: InventorySnapshot) => {
+  const applyInventory = useCallback((playerId: string, token: string, { items, ...loadout }: InventorySnapshot) => {
     setUserProfile((prev) => prev.id === playerId && getAuthenticatedToken() === token
-      ? { ...prev, ...loadout, inventoryItems: items, achievementProgress: achievements ?? prev.achievementProgress }
+      ? { ...prev, ...loadout, inventoryItems: items }
       : prev);
   }, []);
 
@@ -413,20 +414,23 @@ export default function App() {
   }, [applyInventory, pushHomeNotice]);
 
   const handleEquipCosmetic = useCallback(async (itemId: CosmeticItemId) => {
-    const { id, isAuthenticated, inventoryItems } = userProfileRef.current;
+    const profile = userProfileRef.current;
+    const { id, isAuthenticated, inventoryItems } = profile;
     const token = getAuthenticatedToken();
-    if (!token || !isAuthenticated || equipInFlightRef.current || !inventoryItems.some((item) => item.id === itemId)) return;
+    const item = getCosmeticById(itemId);
+    if (!token || !isAuthenticated || !item || equipInFlightRef.current || !inventoryItems.some((owned) => owned.id === itemId)) return;
+    const unequip = profile[LOADOUT_KEY_BY_SLOT[item.slot]] === itemId;
     inventoryRequestRef.current++;
     equipInFlightRef.current = token;
     setInventoryLoading(false);
     setEquippingItemId(itemId);
     setInventoryError(null);
     try {
-      const updated = await equipAuthenticatedItem(token, itemId);
+      const updated = await (unequip ? unequipAuthenticatedSlot(token, item.slot) : equipAuthenticatedItem(token, itemId));
       if (getAuthenticatedToken() === token) applyInventory(id, token, updated);
     } catch (err) {
       if (getAuthenticatedToken() === token) {
-        setInventoryError(err instanceof Error ? err.message : 'Không thể trang bị vật phẩm.');
+        setInventoryError(err instanceof Error ? err.message : 'Không thể lưu trang bị.');
       }
     } finally {
       if (equipInFlightRef.current === token) {

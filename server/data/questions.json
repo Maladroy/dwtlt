@@ -18,7 +18,7 @@
     {
       "id": "sports",
       "label": "Thể thao & Trò chơi",
-      "description": "Môn thi đấu Olympic, võ thuật và các board game kinh điển."
+      "description": "Môn thi đấu Olympic, võ thuật và các game kinh điển."
     },
     {
       "id": "tech",
@@ -3564,7 +3564,7 @@
       "prompt": "Kể tên một Hành tinh, Hành tinh lùn hoặc Mặt trăng trong Hệ Mặt Trời",
       "category": "Vũ trụ & Thiên văn",
       "pack": "science-nature",
-      "hint": "Các mặt trăng lớn như Titan, Europa, Io, Phobos và hành tinh lùn Ceres đều tính!",
+      "hint": "Các mặt trăng lớn như Titan và hành tinh lùn Ceres đều tính!",
       "answers": [
         {
           "id": "sp_0",
@@ -5603,321 +5603,6 @@
             "alvinella pompejana"
           ],
           "rarity": 3.0
-        }
-      ]
-    },
-    {
-      "id": "board_games",
-      "prompt": "Kể tên một Trò chơi Bàn cờ (Board Game)",
-      "category": "Thể thao & Trò chơi",
-      "pack": "sports",
-      "hint": "Từ Cờ vua, Cờ tỷ phú, Ma sói cho đến Catan, Mạt chược và Cờ vây.",
-      "answers": [
-        {
-          "id": "bg_0",
-          "canonical": "Cờ vua",
-          "aliases": [
-            "chess"
-          ],
-          "rarity": 1
-        },
-        {
-          "id": "bg_1",
-          "canonical": "Cờ đam",
-          "aliases": [
-            "checkers",
-            "draughts"
-          ],
-          "rarity": 1
-        },
-        {
-          "id": "bg_2",
-          "canonical": "Cờ tỷ phú",
-          "aliases": [
-            "monopoly",
-            "co ti phu"
-          ],
-          "rarity": 1
-        },
-        {
-          "id": "bg_3",
-          "canonical": "Scrabble",
-          "aliases": [
-            "xep chu"
-          ],
-          "rarity": 1.05
-        },
-        {
-          "id": "bg_4",
-          "canonical": "Clue",
-          "aliases": [
-            "cluedo"
-          ],
-          "rarity": 1.1
-        },
-        {
-          "id": "bg_5",
-          "canonical": "Risk",
-          "aliases": [],
-          "rarity": 1.1
-        },
-        {
-          "id": "bg_6",
-          "canonical": "Bắn tàu",
-          "aliases": [
-            "battleship"
-          ],
-          "rarity": 1.15
-        },
-        {
-          "id": "bg_7",
-          "canonical": "Connect Four",
-          "aliases": [
-            "connect 4"
-          ],
-          "rarity": 1.15
-        },
-        {
-          "id": "bg_8",
-          "canonical": "Candy Land",
-          "aliases": [
-            "candyland"
-          ],
-          "rarity": 1.2
-        },
-        {
-          "id": "bg_9",
-          "canonical": "Cờ rắn leo thang",
-          "aliases": [
-            "chutes and ladders",
-            "snakes and ladders"
-          ],
-          "rarity": 1.2
-        },
-        {
-          "id": "bg_10",
-          "canonical": "Sorry!",
-          "aliases": [
-            "sorry"
-          ],
-          "rarity": 1.25
-        },
-        {
-          "id": "bg_11",
-          "canonical": "The Game of Life",
-          "aliases": [
-            "life"
-          ],
-          "rarity": 1.25
-        },
-        {
-          "id": "bg_12",
-          "canonical": "Catan",
-          "aliases": [
-            "settlers of catan"
-          ],
-          "rarity": 1.2
-        },
-        {
-          "id": "bg_13",
-          "canonical": "Ticket to Ride",
-          "aliases": [],
-          "rarity": 1.35
-        },
-        {
-          "id": "bg_14",
-          "canonical": "Pandemic",
-          "aliases": [],
-          "rarity": 1.4
-        },
-        {
-          "id": "bg_15",
-          "canonical": "Codenames",
-          "aliases": [],
-          "rarity": 1.4
-        },
-        {
-          "id": "bg_16",
-          "canonical": "Carcassonne",
-          "aliases": [],
-          "rarity": 1.65
-        },
-        {
-          "id": "bg_17",
-          "canonical": "Azul",
-          "aliases": [],
-          "rarity": 1.7
-        },
-        {
-          "id": "bg_18",
-          "canonical": "Wingspan",
-          "aliases": [],
-          "rarity": 1.7
-        },
-        {
-          "id": "bg_19",
-          "canonical": "Cờ vua ngẫu nhiên 960",
-          "aliases": [
-            "chess960"
-          ],
-          "rarity": 2.6
-        },
-        {
-          "id": "bg_20",
-          "canonical": "Cờ thỏ cáo",
-          "aliases": [
-            "backgammon"
-          ],
-          "rarity": 1.3
-        },
-        {
-          "id": "bg_21",
-          "canonical": "Cờ vây",
-          "aliases": [
-            "go",
-            "baduk",
-            "weiqi"
-          ],
-          "rarity": 1.35
-        },
-        {
-          "id": "bg_22",
-          "canonical": "Mạt chược",
-          "aliases": [
-            "mahjong",
-            "mah jongg"
-          ],
-          "rarity": 1.35
-        },
-        {
-          "id": "bg_23",
-          "canonical": "Rút gỗ",
-          "aliases": [
-            "jenga"
-          ],
-          "rarity": 1.15
-        },
-        {
-          "id": "bg_24",
-          "canonical": "Twister",
-          "aliases": [],
-          "rarity": 1.2
-        },
-        {
-          "id": "bg_25",
-          "canonical": "Pictionary",
-          "aliases": [],
-          "rarity": 1.25
-        },
-        {
-          "id": "bg_26",
-          "canonical": "Trivial Pursuit",
-          "aliases": [],
-          "rarity": 1.35
-        },
-        {
-          "id": "bg_27",
-          "canonical": "Yahtzee",
-          "aliases": [],
-          "rarity": 1.25
-        },
-        {
-          "id": "bg_28",
-          "canonical": "Đoán xem ai",
-          "aliases": [
-            "guess who?",
-            "guess who"
-          ],
-          "rarity": 1.3
-        },
-        {
-          "id": "bg_29",
-          "canonical": "Operation",
-          "aliases": [],
-          "rarity": 1.3
-        },
-        {
-          "id": "bg_30",
-          "canonical": "Cờ ô ăn quan",
-          "aliases": [
-            "mancala",
-            "o an quan"
-          ],
-          "rarity": 1.5
-        },
-        {
-          "id": "bg_31",
-          "canonical": "Cờ lật",
-          "aliases": [
-            "othello",
-            "reversi"
-          ],
-          "rarity": 1.55
-        },
-        {
-          "id": "bg_32",
-          "canonical": "Domino",
-          "aliases": [
-            "dominoes",
-            "dominos"
-          ],
-          "rarity": 1.35
-        },
-        {
-          "id": "bg_33",
-          "canonical": "Splendor",
-          "aliases": [],
-          "rarity": 1.75
-        },
-        {
-          "id": "bg_34",
-          "canonical": "7 Wonders",
-          "aliases": [
-            "seven wonders"
-          ],
-          "rarity": 1.85
-        },
-        {
-          "id": "bg_35",
-          "canonical": "Dominion",
-          "aliases": [],
-          "rarity": 1.8
-        },
-        {
-          "id": "bg_36",
-          "canonical": "Terraforming Mars",
-          "aliases": [],
-          "rarity": 2
-        },
-        {
-          "id": "bg_37",
-          "canonical": "Gloomhaven",
-          "aliases": [],
-          "rarity": 2.15
-        },
-        {
-          "id": "bg_38",
-          "canonical": "Scythe",
-          "aliases": [],
-          "rarity": 2.1
-        },
-        {
-          "id": "bg_39",
-          "canonical": "Root",
-          "aliases": [],
-          "rarity": 2.05
-        },
-        {
-          "id": "bg_40",
-          "canonical": "Agricola",
-          "aliases": [],
-          "rarity": 2.25
-        },
-        {
-          "id": "bg_41",
-          "canonical": "Patchwork",
-          "aliases": [],
-          "rarity": 2.2
         }
       ]
     },
@@ -9177,17 +8862,20 @@
           "id": "tb_0",
           "canonical": "Apple",
           "aliases": [
-            "nha tao"
+            "nha tao",
+            "tao khuyet",
+            "apple inc"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "tb_1",
           "canonical": "Google",
           "aliases": [
-            "alphabet"
+            "alphabet",
+            "gg"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "tb_2",
@@ -9195,29 +8883,34 @@
           "aliases": [
             "msft"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "tb_3",
           "canonical": "Samsung",
-          "aliases": [],
-          "rarity": 1
+          "aliases": [
+            "sam sung"
+          ],
+          "rarity": 1.0
         },
         {
           "id": "tb_4",
           "canonical": "Meta",
           "aliases": [
-            "facebook"
+            "facebook",
+            "fb",
+            "meta platforms"
           ],
-          "rarity": 1.05
+          "rarity": 1.02
         },
         {
           "id": "tb_5",
           "canonical": "Amazon",
           "aliases": [
-            "aws"
+            "aws",
+            "amazon web services"
           ],
-          "rarity": 1.05
+          "rarity": 1.08
         },
         {
           "id": "tb_6",
@@ -9231,27 +8924,31 @@
           "id": "tb_7",
           "canonical": "Intel",
           "aliases": [],
-          "rarity": 1.1
+          "rarity": 1.12
         },
         {
           "id": "tb_8",
           "canonical": "AMD",
-          "aliases": [],
-          "rarity": 1.15
+          "aliases": [
+            "advanced micro devices"
+          ],
+          "rarity": 1.2
         },
         {
           "id": "tb_9",
           "canonical": "Sony",
           "aliases": [],
-          "rarity": 1.1
+          "rarity": 1.14
         },
         {
           "id": "tb_10",
           "canonical": "OpenAI",
           "aliases": [
-            "open ai"
+            "open ai",
+            "chatgpt",
+            "chat gpt"
           ],
-          "rarity": 1.15
+          "rarity": 1.1
         },
         {
           "id": "tb_11",
@@ -9262,84 +8959,98 @@
         {
           "id": "tb_12",
           "canonical": "SpaceX",
-          "aliases": [],
-          "rarity": 1.2
+          "aliases": [
+            "space x"
+          ],
+          "rarity": 1.3
         },
         {
           "id": "tb_13",
           "canonical": "Xiaomi",
           "aliases": [
-            "mi"
+            "mi",
+            "xiao mi"
           ],
-          "rarity": 1.15
+          "rarity": 1.18
         },
         {
           "id": "tb_14",
           "canonical": "Huawei",
-          "aliases": [],
-          "rarity": 1.2
+          "aliases": [
+            "hoa vi"
+          ],
+          "rarity": 1.24
         },
         {
           "id": "tb_15",
           "canonical": "IBM",
-          "aliases": [],
-          "rarity": 1.25
+          "aliases": [
+            "international business machines"
+          ],
+          "rarity": 1.5
         },
         {
           "id": "tb_16",
           "canonical": "Adobe",
           "aliases": [],
-          "rarity": 1.2
+          "rarity": 1.28
         },
         {
           "id": "tb_17",
           "canonical": "Oracle",
           "aliases": [],
-          "rarity": 1.35
+          "rarity": 1.62
         },
         {
           "id": "tb_18",
           "canonical": "ASUS",
           "aliases": [],
-          "rarity": 1.25
+          "rarity": 1.22
         },
         {
           "id": "tb_19",
           "canonical": "Dell",
           "aliases": [],
-          "rarity": 1.2
+          "rarity": 1.22
         },
         {
           "id": "tb_20",
           "canonical": "HP",
           "aliases": [
-            "hewlett packard"
+            "hewlett packard",
+            "hewlett-packard"
           ],
-          "rarity": 1.25
+          "rarity": 1.26
         },
         {
           "id": "tb_21",
           "canonical": "Lenovo",
           "aliases": [],
-          "rarity": 1.25
+          "rarity": 1.26
         },
         {
           "id": "tb_22",
           "canonical": "GitHub",
-          "aliases": [],
-          "rarity": 1.3
+          "aliases": [
+            "git hub"
+          ],
+          "rarity": 1.52
         },
         {
           "id": "tb_23",
           "canonical": "Cloudflare",
-          "aliases": [],
-          "rarity": 2.45
+          "aliases": [
+            "cloud flare"
+          ],
+          "rarity": 1.88
         },
         {
           "id": "tb_24",
           "canonical": "TSMC",
-          "aliases": [],
-          "rarity": 1.65
+          "aliases": [
+            "taiwan semiconductor"
+          ],
+          "rarity": 1.72
         },
         {
           "id": "tb_25",
@@ -9347,27 +9058,33 @@
           "aliases": [
             "snapdragon"
           ],
-          "rarity": 1.55
+          "rarity": 1.56
         },
         {
           "id": "tb_26",
           "canonical": "FPT",
           "aliases": [
-            "fpt software"
+            "fpt software",
+            "fpt telecom",
+            "tap doan fpt"
           ],
-          "rarity": 1.35
+          "rarity": 1.25
         },
         {
           "id": "tb_27",
           "canonical": "Viettel",
-          "aliases": [],
-          "rarity": 1.35
+          "aliases": [
+            "tap doan viettel",
+            "viettel telecom"
+          ],
+          "rarity": 1.25
         },
         {
           "id": "tb_28",
           "canonical": "VNG",
           "aliases": [
-            "vinagame"
+            "vinagame",
+            "vina game"
           ],
           "rarity": 1.5
         },
@@ -9375,7 +9092,3749 @@
           "id": "tb_29",
           "canonical": "ASML",
           "aliases": [],
-          "rarity": 2.65
+          "rarity": 2.55
+        },
+        {
+          "id": "tb_30",
+          "canonical": "YouTube",
+          "aliases": [
+            "yt",
+            "ytb"
+          ],
+          "rarity": 1.03
+        },
+        {
+          "id": "tb_31",
+          "canonical": "TikTok",
+          "aliases": [
+            "tik tok",
+            "douyin"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "tb_32",
+          "canonical": "Zalo",
+          "aliases": [
+            "za lo"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "tb_33",
+          "canonical": "Shopee",
+          "aliases": [],
+          "rarity": 1.08
+        },
+        {
+          "id": "tb_34",
+          "canonical": "Instagram",
+          "aliases": [
+            "ig",
+            "insta"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "tb_35",
+          "canonical": "Netflix",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_36",
+          "canonical": "Grab",
+          "aliases": [],
+          "rarity": 1.18
+        },
+        {
+          "id": "tb_37",
+          "canonical": "OPPO",
+          "aliases": [],
+          "rarity": 1.19
+        },
+        {
+          "id": "tb_38",
+          "canonical": "LG",
+          "aliases": [
+            "lg electronics"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_39",
+          "canonical": "X",
+          "aliases": [
+            "twitter"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "tb_40",
+          "canonical": "MoMo",
+          "aliases": [
+            "vi momo"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "tb_41",
+          "canonical": "Nokia",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_42",
+          "canonical": "Lazada",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_43",
+          "canonical": "Spotify",
+          "aliases": [],
+          "rarity": 1.28
+        },
+        {
+          "id": "tb_44",
+          "canonical": "Acer",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_45",
+          "canonical": "MSI",
+          "aliases": [
+            "micro-star international"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_46",
+          "canonical": "Telegram",
+          "aliases": [
+            "tele"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_47",
+          "canonical": "Discord",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "tb_48",
+          "canonical": "Vivo",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "tb_49",
+          "canonical": "Zoom",
+          "aliases": [
+            "zoom video"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "tb_50",
+          "canonical": "Canva",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tb_51",
+          "canonical": "VNPT",
+          "aliases": [
+            "vinaphone"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "tb_52",
+          "canonical": "Garena",
+          "aliases": [],
+          "rarity": 1.38
+        },
+        {
+          "id": "tb_53",
+          "canonical": "Steam",
+          "aliases": [
+            "valve"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "tb_54",
+          "canonical": "Tiki",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "tb_55",
+          "canonical": "Cốc Cốc",
+          "aliases": [
+            "coccoc"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "tb_56",
+          "canonical": "Nintendo",
+          "aliases": [],
+          "rarity": 1.44
+        },
+        {
+          "id": "tb_57",
+          "canonical": "Threads",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "tb_58",
+          "canonical": "VNPay",
+          "aliases": [
+            "vn pay"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "tb_59",
+          "canonical": "Roblox",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "tb_60",
+          "canonical": "Yahoo",
+          "aliases": [],
+          "rarity": 1.48
+        },
+        {
+          "id": "tb_61",
+          "canonical": "MobiFone",
+          "aliases": [
+            "mobi fone"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "tb_62",
+          "canonical": "Panasonic",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_63",
+          "canonical": "Canon",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_64",
+          "canonical": "PayPal",
+          "aliases": [
+            "pay pal"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_65",
+          "canonical": "Alibaba",
+          "aliases": [
+            "aliyun",
+            "alibaba cloud"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_66",
+          "canonical": "WhatsApp",
+          "aliases": [
+            "whats app"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_67",
+          "canonical": "Realme",
+          "aliases": [
+            "real me"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_68",
+          "canonical": "Tencent",
+          "aliases": [
+            "dang tan"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "tb_69",
+          "canonical": "Duolingo",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "tb_70",
+          "canonical": "Logitech",
+          "aliases": [
+            "logi"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tb_71",
+          "canonical": "DeepSeek",
+          "aliases": [
+            "deep seek"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tb_72",
+          "canonical": "LinkedIn",
+          "aliases": [
+            "linked in"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "tb_73",
+          "canonical": "Figma",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "tb_74",
+          "canonical": "Notion",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "tb_75",
+          "canonical": "Reddit",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_76",
+          "canonical": "Wikipedia",
+          "aliases": [
+            "wiki",
+            "wikimedia"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_77",
+          "canonical": "Zing",
+          "aliases": [
+            "zing mp3"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_78",
+          "canonical": "Uber",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "tb_79",
+          "canonical": "ZaloPay",
+          "aliases": [
+            "zalo pay"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "tb_80",
+          "canonical": "Toshiba",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "tb_81",
+          "canonical": "Bkav",
+          "aliases": [
+            "bkav corporation"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "tb_82",
+          "canonical": "Epic Games",
+          "aliases": [
+            "epic"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tb_83",
+          "canonical": "Riot Games",
+          "aliases": [
+            "riot"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tb_84",
+          "canonical": "Gigabyte",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "tb_85",
+          "canonical": "ByteDance",
+          "aliases": [
+            "byte dance"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_86",
+          "canonical": "Pinterest",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "tb_87",
+          "canonical": "Binance",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "tb_88",
+          "canonical": "Kaspersky",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "tb_89",
+          "canonical": "Snapchat",
+          "aliases": [
+            "snap chat"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "tb_90",
+          "canonical": "Twitch",
+          "aliases": [],
+          "rarity": 1.72
+        },
+        {
+          "id": "tb_91",
+          "canonical": "Cisco",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "tb_92",
+          "canonical": "Be",
+          "aliases": [
+            "be group"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "tb_93",
+          "canonical": "Foxconn",
+          "aliases": [
+            "hon hai"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "tb_94",
+          "canonical": "Razer",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_95",
+          "canonical": "Kingston",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_96",
+          "canonical": "TP-Link",
+          "aliases": [
+            "tp link"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "tb_97",
+          "canonical": "WeChat",
+          "aliases": [
+            "we chat",
+            "weixin"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "tb_98",
+          "canonical": "WordPress",
+          "aliases": [
+            "word press",
+            "automattic"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "tb_99",
+          "canonical": "SAP",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_100",
+          "canonical": "Anthropic",
+          "aliases": [
+            "claude"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "tb_101",
+          "canonical": "MediaTek",
+          "aliases": [
+            "media tek"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_102",
+          "canonical": "DJI",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_103",
+          "canonical": "SanDisk",
+          "aliases": [
+            "san disk"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_104",
+          "canonical": "Skype",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "tb_105",
+          "canonical": "Mozilla",
+          "aliases": [
+            "firefox"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "tb_106",
+          "canonical": "Salesforce",
+          "aliases": [
+            "sales force"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_107",
+          "canonical": "Shopify",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_108",
+          "canonical": "Airbnb",
+          "aliases": [
+            "air bnb"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "tb_109",
+          "canonical": "Slack",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_110",
+          "canonical": "Nikon",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_111",
+          "canonical": "Grammarly",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_112",
+          "canonical": "Baidu",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_113",
+          "canonical": "Dyson",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "tb_114",
+          "canonical": "Anker",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "tb_115",
+          "canonical": "SoundCloud",
+          "aliases": [
+            "sound cloud"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tb_116",
+          "canonical": "GoPro",
+          "aliases": [
+            "go pro"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "tb_117",
+          "canonical": "ARM",
+          "aliases": [
+            "arm holdings"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "tb_118",
+          "canonical": "OnePlus",
+          "aliases": [
+            "one plus"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "tb_119",
+          "canonical": "Garmin",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "tb_120",
+          "canonical": "Dropbox",
+          "aliases": [
+            "drop box"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tb_121",
+          "canonical": "eBay",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "tb_122",
+          "canonical": "Midjourney",
+          "aliases": [
+            "mid journey"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tb_123",
+          "canonical": "xAI",
+          "aliases": [
+            "x ai",
+            "grok"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "tb_124",
+          "canonical": "Perplexity",
+          "aliases": [
+            "perplexity ai"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "tb_125",
+          "canonical": "TeamViewer",
+          "aliases": [
+            "team viewer"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "tb_126",
+          "canonical": "MISA",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "tb_127",
+          "canonical": "Unity",
+          "aliases": [
+            "unity technologies"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tb_128",
+          "canonical": "Docker",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "tb_129",
+          "canonical": "Sendo",
+          "aliases": [
+            "sen do"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "tb_130",
+          "canonical": "Western Digital",
+          "aliases": [
+            "wd"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "tb_131",
+          "canonical": "Seagate",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "tb_132",
+          "canonical": "Corsair",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_133",
+          "canonical": "Honor",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_134",
+          "canonical": "BlackBerry",
+          "aliases": [
+            "black berry",
+            "rim"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_135",
+          "canonical": "Broadcom",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "tb_136",
+          "canonical": "Atlassian",
+          "aliases": [
+            "jira",
+            "trello"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_137",
+          "canonical": "GitLab",
+          "aliases": [
+            "git lab"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_138",
+          "canonical": "Coursera",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "tb_139",
+          "canonical": "VMware",
+          "aliases": [
+            "vm ware"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_140",
+          "canonical": "Raspberry Pi",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "tb_141",
+          "canonical": "Boston Dynamics",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "tb_142",
+          "canonical": "Stripe",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_143",
+          "canonical": "Alipay",
+          "aliases": [
+            "ali pay"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "tb_144",
+          "canonical": "LINE",
+          "aliases": [
+            "line corp"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "tb_145",
+          "canonical": "Waymo",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_146",
+          "canonical": "ELSA",
+          "aliases": [
+            "elsa speak"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_147",
+          "canonical": "Motorola",
+          "aliases": [
+            "moto"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_148",
+          "canonical": "HTC",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_149",
+          "canonical": "KiotViet",
+          "aliases": [
+            "kiot viet"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "tb_150",
+          "canonical": "Udemy",
+          "aliases": [],
+          "rarity": 2.24
+        },
+        {
+          "id": "tb_151",
+          "canonical": "Micron",
+          "aliases": [
+            "micron technology"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "tb_152",
+          "canonical": "CrowdStrike",
+          "aliases": [
+            "crowd strike"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_153",
+          "canonical": "NhacCuaTui",
+          "aliases": [
+            "nhac cua tui",
+            "nct"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_154",
+          "canonical": "Hugging Face",
+          "aliases": [
+            "huggingface"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tb_155",
+          "canonical": "Opera",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "tb_156",
+          "canonical": "MongoDB",
+          "aliases": [
+            "mongo db"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "tb_157",
+          "canonical": "AnyDesk",
+          "aliases": [
+            "any desk"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "tb_158",
+          "canonical": "Red Hat",
+          "aliases": [
+            "redhat"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "tb_159",
+          "canonical": "Arduino",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tb_160",
+          "canonical": "SK Hynix",
+          "aliases": [
+            "hynix"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "tb_161",
+          "canonical": "Vercel",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "tb_162",
+          "canonical": "CMC",
+          "aliases": [
+            "cmc corporation",
+            "cmc telecom"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "tb_163",
+          "canonical": "Sky Mavis",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tb_164",
+          "canonical": "McAfee",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tb_165",
+          "canonical": "Palantir",
+          "aliases": [
+            "palantir technologies"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "tb_166",
+          "canonical": "VTC",
+          "aliases": [
+            "vtc game",
+            "vtc intecom"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "tb_167",
+          "canonical": "Databricks",
+          "aliases": [
+            "data bricks"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "tb_168",
+          "canonical": "Ericsson",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "tb_169",
+          "canonical": "Snowflake",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "tb_170",
+          "canonical": "Supabase",
+          "aliases": [
+            "supa base"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "tb_171",
+          "canonical": "Nothing",
+          "aliases": [
+            "nothing technology"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "tb_172",
+          "canonical": "Bitdefender",
+          "aliases": [
+            "bit defender"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "tb_173",
+          "canonical": "JetBrains",
+          "aliases": [
+            "jet brains"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tb_174",
+          "canonical": "DigitalOcean",
+          "aliases": [
+            "digital ocean"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tb_175",
+          "canonical": "Texas Instruments",
+          "aliases": [
+            "ti"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "tb_176",
+          "canonical": "Naver",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "tb_177",
+          "canonical": "Kakao",
+          "aliases": [
+            "kakaotalk"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "tb_178",
+          "canonical": "ServiceNow",
+          "aliases": [
+            "service now"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "tb_179",
+          "canonical": "Palo Alto Networks",
+          "aliases": [
+            "palo alto"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "tb_180",
+          "canonical": "Base.vn",
+          "aliases": [
+            "base vn"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "tb_181",
+          "canonical": "Fortinet",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "tb_182",
+          "canonical": "Twilio",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "tb_183",
+          "canonical": "Canonical",
+          "aliases": [
+            "ubuntu"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tb_184",
+          "canonical": "Ubiquiti",
+          "aliases": [
+            "unifi"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tb_185",
+          "canonical": "Mistral AI",
+          "aliases": [
+            "mistral"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "tb_186",
+          "canonical": "Elastic",
+          "aliases": [
+            "elasticsearch"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "tb_187",
+          "canonical": "SMIC",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "tb_188",
+          "canonical": "VinAI",
+          "aliases": [
+            "vin ai"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "tb_189",
+          "canonical": "Akamai",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "tb_190",
+          "canonical": "Infineon",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "tb_191",
+          "canonical": "NXP",
+          "aliases": [
+            "nxp semiconductors"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "tb_192",
+          "canonical": "GlobalFoundries",
+          "aliases": [
+            "global foundries"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "tb_193",
+          "canonical": "Groq",
+          "aliases": [],
+          "rarity": 2.69
+        },
+        {
+          "id": "tb_194",
+          "canonical": "Carl Zeiss",
+          "aliases": [
+            "zeiss"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "tb_195",
+          "canonical": "Applied Materials",
+          "aliases": [
+            "amat"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "tb_196",
+          "canonical": "Synopsys",
+          "aliases": [],
+          "rarity": 2.76
+        },
+        {
+          "id": "tb_197",
+          "canonical": "HashiCorp",
+          "aliases": [
+            "hashi corp",
+            "terraform"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "tb_198",
+          "canonical": "STMicroelectronics",
+          "aliases": [
+            "st microelectronics"
+          ],
+          "rarity": 2.79
+        },
+        {
+          "id": "tb_199",
+          "canonical": "Cadence",
+          "aliases": [
+            "cadence design systems"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "tb_200",
+          "canonical": "Cerebras",
+          "aliases": [],
+          "rarity": 2.82
+        },
+        {
+          "id": "tb_201",
+          "canonical": "Lam Research",
+          "aliases": [],
+          "rarity": 2.84
+        },
+        {
+          "id": "tb_202",
+          "canonical": "Anduril",
+          "aliases": [
+            "anduril industries"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "tb_203",
+          "canonical": "Tokyo Electron",
+          "aliases": [
+            "tel"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "tb_204",
+          "canonical": "Arista Networks",
+          "aliases": [
+            "arista"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "tb_205",
+          "canonical": "Zscaler",
+          "aliases": [],
+          "rarity": 2.92
+        },
+        {
+          "id": "tb_206",
+          "canonical": "Marvell",
+          "aliases": [
+            "marvell technology"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "tb_207",
+          "canonical": "KLA",
+          "aliases": [
+            "kla corporation"
+          ],
+          "rarity": 2.96
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "prompt": "Kể tên một Loài Hoa",
+      "category": "Thiên nhiên",
+      "pack": "science-nature",
+      "hint": "Hoa hồng, hoa sen, hoa mai hay hướng dương, cẩm tú cầu đều tính!",
+      "answers": [
+        {
+          "id": "fl_0",
+          "canonical": "Hoa hồng",
+          "aliases": [
+            "hồng",
+            "rose"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "fl_1",
+          "canonical": "Hoa sen",
+          "aliases": [
+            "sen",
+            "lotus"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "fl_2",
+          "canonical": "Hoa mai",
+          "aliases": [
+            "mai",
+            "mai vang",
+            "apricot blossom"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "fl_3",
+          "canonical": "Hoa đào",
+          "aliases": [
+            "đào",
+            "peach blossom"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "fl_4",
+          "canonical": "Hoa hướng dương",
+          "aliases": [
+            "hướng dương",
+            "hoa mat troi",
+            "mat troi",
+            "sunflower"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "fl_5",
+          "canonical": "Hoa cúc",
+          "aliases": [
+            "cúc",
+            "daisy",
+            "chrysanthemum"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "fl_6",
+          "canonical": "Hoa lan",
+          "aliases": [
+            "lan",
+            "phong lan",
+            "hoa phong lan",
+            "orchid"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "fl_7",
+          "canonical": "Hoa ly",
+          "aliases": [
+            "ly",
+            "lily",
+            "bach hop",
+            "hoa bach hop",
+            "hoa lily"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "fl_8",
+          "canonical": "Hoa tulip",
+          "aliases": [
+            "tulip",
+            "uat kim huong",
+            "hoa uat kim huong"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "fl_9",
+          "canonical": "Hoa phượng",
+          "aliases": [
+            "phượng",
+            "phuong vi",
+            "hoa phuong vi",
+            "flamboyant"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "fl_10",
+          "canonical": "Hoa giấy",
+          "aliases": [
+            "giấy",
+            "bong giay",
+            "bougainvillea"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "fl_11",
+          "canonical": "Hoa sữa",
+          "aliases": [
+            "sữa",
+            "milk flower",
+            "alstonia"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "fl_12",
+          "canonical": "Hoa súng",
+          "aliases": [
+            "súng",
+            "water lily"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "fl_13",
+          "canonical": "Hoa huệ",
+          "aliases": [
+            "huệ",
+            "hue ta",
+            "hoa hue ta",
+            "tuberose"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "fl_14",
+          "canonical": "Hoa cẩm tú cầu",
+          "aliases": [
+            "cẩm tú cầu",
+            "tu cau",
+            "hoa tu cau",
+            "hydrangea"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "fl_15",
+          "canonical": "Hoa anh đào",
+          "aliases": [
+            "anh đào",
+            "sakura",
+            "cherry blossom"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "fl_16",
+          "canonical": "Hoa oải hương",
+          "aliases": [
+            "oải hương",
+            "lavender",
+            "hoa lavender"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "fl_17",
+          "canonical": "Hoa đồng tiền",
+          "aliases": [
+            "đồng tiền",
+            "gerbera",
+            "cuc dong tien"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "fl_18",
+          "canonical": "Hoa mười giờ",
+          "aliases": [
+            "mười giờ",
+            "10 gio",
+            "hoa 10 gio",
+            "portulaca"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "fl_19",
+          "canonical": "Hoa vạn thọ",
+          "aliases": [
+            "vạn thọ",
+            "cuc van tho",
+            "hoa cuc van tho",
+            "marigold"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "fl_20",
+          "canonical": "Hoa nhài",
+          "aliases": [
+            "nhài",
+            "lai",
+            "hoa lai",
+            "jasmine"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "fl_21",
+          "canonical": "Hoa dâm bụt",
+          "aliases": [
+            "dâm bụt",
+            "ram but",
+            "hoa ram but",
+            "bong but",
+            "hibiscus"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "fl_22",
+          "canonical": "Hoa cẩm chướng",
+          "aliases": [
+            "cẩm chướng",
+            "carnation"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "fl_23",
+          "canonical": "Hoa mẫu đơn",
+          "aliases": [
+            "mẫu đơn",
+            "peony"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "fl_24",
+          "canonical": "Hoa bồ công anh",
+          "aliases": [
+            "bồ công anh",
+            "dandelion"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "fl_25",
+          "canonical": "Hoa bằng lăng",
+          "aliases": [
+            "bằng lăng",
+            "bang lang tim",
+            "lagerstroemia"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "fl_26",
+          "canonical": "Hoa ban",
+          "aliases": [
+            "ban",
+            "ban trang",
+            "ban tim",
+            "bauhinia"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "fl_27",
+          "canonical": "Hoa thủy tiên",
+          "aliases": [
+            "thủy tiên",
+            "daffodil",
+            "narcissus"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "fl_28",
+          "canonical": "Hoa đỗ quyên",
+          "aliases": [
+            "đỗ quyên",
+            "azalea",
+            "rhododendron"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "fl_29",
+          "canonical": "Hoa trạng nguyên",
+          "aliases": [
+            "trạng nguyên",
+            "poinsettia"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "fl_30",
+          "canonical": "Hoa lay ơn",
+          "aliases": [
+            "lay ơn",
+            "don",
+            "hoa don",
+            "gladiolus"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "fl_31",
+          "canonical": "Hoa loa kèn",
+          "aliases": [
+            "loa kèn",
+            "hue tay",
+            "hoa hue tay",
+            "easter lily"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "fl_32",
+          "canonical": "Hoa bỉ ngạn",
+          "aliases": [
+            "bỉ ngạn",
+            "man chau sa hoa",
+            "spider lily"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "fl_33",
+          "canonical": "Hoa thiên lý",
+          "aliases": [
+            "thiên lý",
+            "telosma"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "fl_34",
+          "canonical": "Hoa baby",
+          "aliases": [
+            "baby",
+            "baby breath",
+            "gypsophila"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "fl_35",
+          "canonical": "Hoa đại",
+          "aliases": [
+            "đại",
+            "su",
+            "hoa su",
+            "su dai",
+            "champa",
+            "hoa champa",
+            "frangipani",
+            "plumeria"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "fl_36",
+          "canonical": "Hoa lưu ly",
+          "aliases": [
+            "lưu ly",
+            "forget me not",
+            "forget-me-not"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "fl_37",
+          "canonical": "Hoa tử đằng",
+          "aliases": [
+            "tử đằng",
+            "wisteria"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "fl_38",
+          "canonical": "Hoa dã quỳ",
+          "aliases": [
+            "dã quỳ",
+            "cuc quy",
+            "hoa cuc quy"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "fl_39",
+          "canonical": "Hoa tam giác mạch",
+          "aliases": [
+            "tam giác mạch",
+            "buckwheat flower"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "fl_40",
+          "canonical": "Hoa thiên điểu",
+          "aliases": [
+            "thiên điểu",
+            "chim thien duong",
+            "bird of paradise"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "fl_41",
+          "canonical": "Hoa diên vĩ",
+          "aliases": [
+            "diên vĩ",
+            "iris",
+            "hoa iris"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "fl_42",
+          "canonical": "Hoa cúc họa mi",
+          "aliases": [
+            "cúc họa mi",
+            "hoa mi",
+            "chamomile"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "fl_43",
+          "canonical": "Hoa trà",
+          "aliases": [
+            "trà",
+            "tra my",
+            "hoa tra my",
+            "camellia"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "fl_44",
+          "canonical": "Hoa quỳnh",
+          "aliases": [
+            "quỳnh",
+            "quynh hoa",
+            "epiphyllum"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "fl_45",
+          "canonical": "Hoa mộc lan",
+          "aliases": [
+            "mộc lan",
+            "magnolia"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "fl_46",
+          "canonical": "Hoa tường vi",
+          "aliases": [
+            "tường vi",
+            "tam xuan",
+            "hoa tam xuan"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "fl_47",
+          "canonical": "Hoa hồng môn",
+          "aliases": [
+            "hồng môn",
+            "mon do",
+            "anthurium"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "fl_48",
+          "canonical": "Hoa lục bình",
+          "aliases": [
+            "lục bình",
+            "beo tay",
+            "hoa beo tay",
+            "water hyacinth"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "fl_49",
+          "canonical": "Hoa trinh nữ",
+          "aliases": [
+            "trinh nữ",
+            "mac co",
+            "hoa mac co",
+            "xau ho",
+            "hoa xau ho",
+            "mimosa pudica"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "fl_50",
+          "canonical": "Hoa ngọc lan",
+          "aliases": [
+            "ngọc lan",
+            "michelia"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "fl_51",
+          "canonical": "Hoa hải đường",
+          "aliases": [
+            "hải đường",
+            "camellia amplexicaulis"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "fl_52",
+          "canonical": "Hoa mận",
+          "aliases": [
+            "plum blossom"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "fl_53",
+          "canonical": "Hoa mơ",
+          "aliases": [
+            "apricot flower"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "fl_54",
+          "canonical": "Hoa bưởi",
+          "aliases": [
+            "pomelo blossom"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "fl_55",
+          "canonical": "Hoa sim",
+          "aliases": [
+            "sim",
+            "sim tim",
+            "rose myrtle"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "fl_56",
+          "canonical": "Hoa mua",
+          "aliases": [
+            "mua",
+            "melastoma"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "fl_57",
+          "canonical": "Hoa gạo",
+          "aliases": [
+            "gạo",
+            "moc mien",
+            "hoa moc mien",
+            "po lang",
+            "hoa po lang",
+            "bombax"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "fl_58",
+          "canonical": "Hoa cát tường",
+          "aliases": [
+            "cát tường",
+            "eustoma",
+            "lisianthus"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "fl_59",
+          "canonical": "Hoa tuyết mai",
+          "aliases": [
+            "tuyết mai",
+            "spiraea"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "fl_60",
+          "canonical": "Hoa violet",
+          "aliases": [
+            "violet",
+            "vi o let",
+            "tu la lan",
+            "hoa vi o let"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "fl_61",
+          "canonical": "Hoa thược dược",
+          "aliases": [
+            "thược dược",
+            "dahlia"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "fl_62",
+          "canonical": "Hoa anh túc",
+          "aliases": [
+            "anh túc",
+            "a phien",
+            "hoa a phien",
+            "thuoc phien",
+            "poppy"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "fl_63",
+          "canonical": "Hoa bát tiên",
+          "aliases": [
+            "bát tiên",
+            "xuong rong bat tien",
+            "crown of thorns"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "fl_64",
+          "canonical": "Hoa điên điển",
+          "aliases": [
+            "điên điển",
+            "bong dien dien",
+            "sesbania"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "fl_65",
+          "canonical": "Hoa bìm bìm",
+          "aliases": [
+            "bìm bìm",
+            "morning glory"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "fl_66",
+          "canonical": "Hoa tigon",
+          "aliases": [
+            "tigon",
+            "ti gon",
+            "hoa ti gon",
+            "tim vo",
+            "coral vine"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "fl_67",
+          "canonical": "Hoa linh lan",
+          "aliases": [
+            "linh lan",
+            "lan chuong",
+            "lily of the valley"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "fl_68",
+          "canonical": "Hoa dạ yến thảo",
+          "aliases": [
+            "dạ yến thảo",
+            "yen thao",
+            "petunia"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "fl_69",
+          "canonical": "Hoa nguyệt quế",
+          "aliases": [
+            "nguyệt quế",
+            "murraya"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "fl_70",
+          "canonical": "Hoa cau",
+          "aliases": [
+            "areca flower"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "fl_71",
+          "canonical": "Hoa xoan",
+          "aliases": [
+            "xoan",
+            "sau dau",
+            "hoa sau dau",
+            "chinaberry flower"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "fl_72",
+          "canonical": "Hoa khế",
+          "aliases": [
+            "starfruit flower"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "fl_73",
+          "canonical": "Hoa chanh",
+          "aliases": [
+            "lemon blossom"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "fl_74",
+          "canonical": "Hoa cải",
+          "aliases": [
+            "cai vang",
+            "hoa cai vang"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "fl_75",
+          "canonical": "Hoa thanh liễu",
+          "aliases": [
+            "thanh liễu",
+            "waxflower"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "fl_76",
+          "canonical": "Hoa phi yến",
+          "aliases": [
+            "phi yến",
+            "delphinium",
+            "larkspur"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "fl_77",
+          "canonical": "Hoa păng xê",
+          "aliases": [
+            "păng xê",
+            "hoa buom",
+            "buom",
+            "pansy"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "fl_78",
+          "canonical": "Hoa lan hồ điệp",
+          "aliases": [
+            "lan hồ điệp",
+            "ho diep",
+            "phalaenopsis"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "fl_79",
+          "canonical": "Hoa thạch thảo",
+          "aliases": [
+            "thạch thảo",
+            "aster"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "fl_80",
+          "canonical": "Hoa dạ lý hương",
+          "aliases": [
+            "dạ lý hương",
+            "da huong",
+            "hoa da huong",
+            "night-blooming jasmine"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "fl_81",
+          "canonical": "Hoa chuông",
+          "aliases": [
+            "chuông",
+            "bellflower",
+            "campanula"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "fl_82",
+          "canonical": "Hoa thu hải đường",
+          "aliases": [
+            "thu hải đường",
+            "begonia"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "fl_83",
+          "canonical": "Hoa nghệ tây",
+          "aliases": [
+            "nghệ tây",
+            "saffron",
+            "nhuy hoa nghe tay",
+            "crocus"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "fl_84",
+          "canonical": "Hoa phong lữ",
+          "aliases": [
+            "phong lữ",
+            "geranium"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "fl_85",
+          "canonical": "Hoa mao lương",
+          "aliases": [
+            "mao lương",
+            "ranunculus"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "fl_86",
+          "canonical": "Hoa bất tử",
+          "aliases": [
+            "bất tử",
+            "cuc bat tu",
+            "hoa cuc bat tu",
+            "strawflower"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "fl_87",
+          "canonical": "Hoa ngũ sắc",
+          "aliases": [
+            "ngũ sắc",
+            "thien ly huong",
+            "hoa thien ly huong",
+            "tram oi",
+            "hoa tram oi",
+            "lantana"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "fl_88",
+          "canonical": "Hoa trang",
+          "aliases": [
+            "trang",
+            "bong trang",
+            "don do",
+            "ixora"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "fl_89",
+          "canonical": "Hoa hoàng lan",
+          "aliases": [
+            "hoàng lan",
+            "cong chua",
+            "ylang ylang",
+            "ylang-ylang"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "fl_90",
+          "canonical": "Hoa mimosa",
+          "aliases": [
+            "mimosa",
+            "keo la bac",
+            "mimosa da lat"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "fl_91",
+          "canonical": "Hoa dành dành",
+          "aliases": [
+            "dành dành",
+            "thuy chi",
+            "gardenia"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "fl_92",
+          "canonical": "Hoa vông nem",
+          "aliases": [
+            "vông nem",
+            "vong",
+            "erythrina"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "fl_93",
+          "canonical": "Hoa so đũa",
+          "aliases": [
+            "so đũa",
+            "bong so dua"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "fl_94",
+          "canonical": "Hoa bí",
+          "aliases": [
+            "bong bi",
+            "squash blossom"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "fl_95",
+          "canonical": "Hoa mướp",
+          "aliases": [
+            "loofah flower"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "fl_96",
+          "canonical": "Hoa cà phê",
+          "aliases": [
+            "coffee blossom"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "fl_97",
+          "canonical": "Hoa kèn hồng",
+          "aliases": [
+            "kèn hồng",
+            "tabebuia rosea"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "fl_98",
+          "canonical": "Hoa hoàng yến",
+          "aliases": [
+            "hoàng yến",
+            "bo cap vang",
+            "muong hoang yen",
+            "osaka vang"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "fl_99",
+          "canonical": "Hoa phong linh",
+          "aliases": [
+            "phong linh",
+            "chuong vang",
+            "hoa chuong vang",
+            "tabebuia aurea"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "fl_100",
+          "canonical": "Hoa móng rồng",
+          "aliases": [
+            "móng rồng",
+            "artabotrys"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "fl_101",
+          "canonical": "Hoa sử quân tử",
+          "aliases": [
+            "sử quân tử",
+            "quan tu",
+            "rangoon creeper"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "fl_102",
+          "canonical": "Hoa tiên ông",
+          "aliases": [
+            "tiên ông",
+            "hyacinth"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "fl_103",
+          "canonical": "Hoa mõm sói",
+          "aliases": [
+            "mõm sói",
+            "mom cho",
+            "snapdragon"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "fl_104",
+          "canonical": "Hoa tử đinh hương",
+          "aliases": [
+            "tử đinh hương",
+            "lilac",
+            "hoa lilac"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "fl_105",
+          "canonical": "Hoa sen cạn",
+          "aliases": [
+            "sen cạn",
+            "nasturtium"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "fl_106",
+          "canonical": "Hoa cẩm cù",
+          "aliases": [
+            "cẩm cù",
+            "hoya",
+            "lan cam cu"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "fl_107",
+          "canonical": "Hoa chuối ngọc",
+          "aliases": [
+            "chuối ngọc",
+            "heliconia",
+            "mo ket",
+            "hoa mo ket"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "fl_108",
+          "canonical": "Hoa lan vũ nữ",
+          "aliases": [
+            "lan vũ nữ",
+            "vu nu",
+            "oncidium"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "fl_109",
+          "canonical": "Hoa lan phi điệp",
+          "aliases": [
+            "lan phi điệp",
+            "phi diep",
+            "gia hac"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "fl_110",
+          "canonical": "Hoa ngọc trâm",
+          "aliases": [
+            "ngọc trâm",
+            "hosta"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "fl_111",
+          "canonical": "Hoa mộc hương",
+          "aliases": [
+            "mộc hương",
+            "que hoa",
+            "hoa que",
+            "osmanthus"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "fl_112",
+          "canonical": "Hoa thanh anh",
+          "aliases": [
+            "thanh anh",
+            "agapanthus"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "fl_113",
+          "canonical": "Hoa cúc lá nho",
+          "aliases": [
+            "cúc lá nho",
+            "cineraria"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "fl_114",
+          "canonical": "Hoa cúc bách nhật",
+          "aliases": [
+            "cúc bách nhật",
+            "bach nhat",
+            "gomphrena"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "fl_115",
+          "canonical": "Hoa mào gà",
+          "aliases": [
+            "mào gà",
+            "celosia",
+            "cockscomb"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "fl_116",
+          "canonical": "Hoa sao nhái",
+          "aliases": [
+            "sao nhái",
+            "cuc chuon",
+            "chuon chuon",
+            "cosmos"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "fl_117",
+          "canonical": "Hoa dừa cạn",
+          "aliases": [
+            "dừa cạn",
+            "hai dang",
+            "periwinkle",
+            "catharanthus"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "fl_118",
+          "canonical": "Hoa anh thảo",
+          "aliases": [
+            "anh thảo",
+            "primrose",
+            "evening primrose",
+            "primula"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "fl_119",
+          "canonical": "Hoa xác pháo",
+          "aliases": [
+            "xác pháo",
+            "salvia"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "fl_120",
+          "canonical": "Hoa lồng đèn",
+          "aliases": [
+            "lồng đèn",
+            "fuchsia"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "fl_121",
+          "canonical": "Hoa đăng tiêu",
+          "aliases": [
+            "đăng tiêu",
+            "campsis"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "fl_122",
+          "canonical": "Hoa thanh xà",
+          "aliases": [
+            "thanh xà",
+            "bach xa",
+            "plumbago"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "fl_123",
+          "canonical": "Hoa chuông xanh",
+          "aliases": [
+            "chuông xanh",
+            "bluebell"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "fl_124",
+          "canonical": "Hoa cẩm tú mai",
+          "aliases": [
+            "cẩm tú mai",
+            "cuphea"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "fl_125",
+          "canonical": "Hoa chi anh",
+          "aliases": [
+            "chi anh",
+            "phlox"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "fl_126",
+          "canonical": "Hoa phượng tím",
+          "aliases": [
+            "phượng tím",
+            "jacaranda"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "fl_127",
+          "canonical": "Hoa sứ thái",
+          "aliases": [
+            "sứ thái",
+            "su sa mac",
+            "adenium"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "fl_128",
+          "canonical": "Hoa thủy trúc",
+          "aliases": [
+            "thủy trúc",
+            "hoa giay nhat",
+            "chuc anh dai"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "fl_129",
+          "canonical": "Hoa ngọc nữ",
+          "aliases": [
+            "ngọc nữ",
+            "bleeding heart vine",
+            "clerodendrum"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "fl_130",
+          "canonical": "Hoa sen vua",
+          "aliases": [
+            "sen vua",
+            "nong tam",
+            "sung nong",
+            "victoria amazonica"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "fl_131",
+          "canonical": "Hoa đào chuông",
+          "aliases": [
+            "đào chuông",
+            "bell peach",
+            "enkianthus"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "fl_132",
+          "canonical": "Hoa ngô đồng",
+          "aliases": [
+            "ngô đồng",
+            "firmiana"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "fl_133",
+          "canonical": "Hoa lan hài",
+          "aliases": [
+            "lan hài",
+            "paphiopedilum",
+            "slipper orchid"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "fl_134",
+          "canonical": "Hoa tuyết liên",
+          "aliases": [
+            "tuyết liên",
+            "thien son tuyet lien",
+            "saussurea"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "fl_135",
+          "canonical": "Hoa mạn đà la",
+          "aliases": [
+            "mạn đà la",
+            "ca doc duoc",
+            "datura"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "fl_136",
+          "canonical": "Hoa mai chiếu thủy",
+          "aliases": [
+            "mai chiếu thủy",
+            "wrightia"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "fl_137",
+          "canonical": "Hoa mai tứ quý",
+          "aliases": [
+            "mai tứ quý",
+            "ochna serrulata"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "fl_138",
+          "canonical": "Hoa ngâu",
+          "aliases": [
+            "ngâu",
+            "aglaia"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "fl_139",
+          "canonical": "Hoa sói",
+          "aliases": [
+            "chloranthus"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "fl_140",
+          "canonical": "Hoa nhài nhật",
+          "aliases": [
+            "nhài nhật",
+            "lai nhat",
+            "brunfelsia"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "fl_141",
+          "canonical": "Hoa cúc tần",
+          "aliases": [
+            "cúc tần",
+            "pluchea"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "fl_142",
+          "canonical": "Hoa lựu",
+          "aliases": [
+            "thach luu",
+            "hoa thach luu",
+            "pomegranate blossom"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "fl_143",
+          "canonical": "Hoa đỗ mai",
+          "aliases": [
+            "đỗ mai",
+            "hong mai",
+            "gliricidia"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "fl_144",
+          "canonical": "Hoa vông vang",
+          "aliases": [
+            "vông vang",
+            "abelmoschus"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "fl_145",
+          "canonical": "Hoa ngọc thảo",
+          "aliases": [
+            "ngọc thảo",
+            "impatiens"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "fl_146",
+          "canonical": "Hoa cúc xuyến chi",
+          "aliases": [
+            "cúc xuyến chi",
+            "xuyen chi",
+            "don buot"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "fl_147",
+          "canonical": "Hoa Rafflesia",
+          "aliases": [
+            "rafflesia",
+            "rafflesia arnoldii",
+            "hoa xac thoi",
+            "hoa dai vuong"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "fl_148",
+          "canonical": "Hoa Titan Arum",
+          "aliases": [
+            "titan arum",
+            "hoa xac chet",
+            "amorphophallus titanum",
+            "chan be titan",
+            "corpse flower"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "fl_149",
+          "canonical": "Hoa ưu đàm",
+          "aliases": [
+            "ưu đàm",
+            "uu dam ba la",
+            "udumbara"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "fl_150",
+          "canonical": "Hoa thủy tinh",
+          "aliases": [
+            "thủy tinh",
+            "hoa xuong",
+            "hoa bo xuong",
+            "diep ha son",
+            "skeleton flower",
+            "diphylleia grayi"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "fl_151",
+          "canonical": "Hoa móng cọp xanh",
+          "aliases": [
+            "móng cọp xanh",
+            "day hoa cam thach",
+            "cat dang phi thuy",
+            "jade vine",
+            "strongylodon"
+          ],
+          "rarity": 2.82
+        },
+        {
+          "id": "fl_152",
+          "canonical": "Hoa lan mặt khỉ",
+          "aliases": [
+            "lan mặt khỉ",
+            "mat khi",
+            "dracula simia",
+            "monkey orchid"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "fl_153",
+          "canonical": "Hoa môi",
+          "aliases": [
+            "hot lips",
+            "psychotria elata"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "fl_154",
+          "canonical": "Hoa dơi đen",
+          "aliases": [
+            "dơi đen",
+            "hoa canh doi",
+            "rau hum",
+            "bat flower",
+            "tacca chantrieri"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "fl_155",
+          "canonical": "Hoa protea",
+          "aliases": [
+            "protea",
+            "king protea",
+            "protea cynaroides"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "fl_156",
+          "canonical": "Hoa tuyết nhung",
+          "aliases": [
+            "tuyết nhung",
+            "edelweiss",
+            "leontopodium"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "fl_157",
+          "canonical": "Hoa Kadupul",
+          "aliases": [
+            "kadupul",
+            "hoa quynh sri lanka"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "fl_158",
+          "canonical": "Hoa lan ma",
+          "aliases": [
+            "lan ma",
+            "ghost orchid",
+            "dendrophylax lindenii"
+          ],
+          "rarity": 2.96
+        },
+        {
+          "id": "fl_159",
+          "canonical": "Hoa chim bồ câu",
+          "aliases": [
+            "chim bồ câu",
+            "lan bo cau",
+            "peristeria elata",
+            "dove orchid"
+          ],
+          "rarity": 2.98
+        }
+      ]
+    },
+    {
+      "id": "seeds_and_nuts",
+      "prompt": "Kể tên một Loại Hạt",
+      "category": "Ẩm thực & Thiên nhiên",
+      "pack": "culture",
+      "hint": "Hạt điều, hạt hướng dương, đậu phộng hay hạt gạo, hạt chia đều tính!",
+      "answers": [
+        {
+          "id": "sn_0",
+          "canonical": "Hạt điều",
+          "aliases": [
+            "đào lộn hột",
+            "hat dao lon hot",
+            "cashew"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "sn_1",
+          "canonical": "Hạt đậu phộng",
+          "aliases": [
+            "đậu phộng",
+            "đậu phụng",
+            "hạt đậu phụng",
+            "lạc",
+            "hạt lạc",
+            "peanut"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "sn_2",
+          "canonical": "Hạt hướng dương",
+          "aliases": [
+            "hướng dương",
+            "sunflower seed"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "sn_3",
+          "canonical": "Hạt dưa",
+          "aliases": [
+            "hạt dưa hấu",
+            "watermelon seed"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "sn_4",
+          "canonical": "Hạt bí",
+          "aliases": [
+            "hạt bí ngô",
+            "hạt bí đỏ",
+            "pumpkin seed"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "sn_5",
+          "canonical": "Hạt sen",
+          "aliases": [
+            "lotus seed"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "sn_6",
+          "canonical": "Hạt gạo",
+          "aliases": [
+            "gạo",
+            "hạt thóc",
+            "thóc",
+            "hạt lúa",
+            "lúa",
+            "rice"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "sn_7",
+          "canonical": "Hạt óc chó",
+          "aliases": [
+            "óc chó",
+            "quả óc chó",
+            "walnut"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "sn_8",
+          "canonical": "Hạt hạnh nhân",
+          "aliases": [
+            "hạnh nhân",
+            "almond"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "sn_9",
+          "canonical": "Hạt dẻ",
+          "aliases": [
+            "chestnut"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "sn_10",
+          "canonical": "Hạt dẻ cười",
+          "aliases": [
+            "dẻ cười",
+            "pistachio"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "sn_11",
+          "canonical": "Hạt mắc ca",
+          "aliases": [
+            "mắc ca",
+            "macca",
+            "hạt macca",
+            "macadamia"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "sn_12",
+          "canonical": "Hạt chia",
+          "aliases": [
+            "chia seed"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "sn_13",
+          "canonical": "Hạt đậu xanh",
+          "aliases": [
+            "đậu xanh",
+            "đỗ xanh",
+            "hạt đỗ xanh",
+            "mung bean"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "sn_14",
+          "canonical": "Hạt đậu đen",
+          "aliases": [
+            "đậu đen",
+            "đỗ đen",
+            "hạt đỗ đen",
+            "black bean"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "sn_15",
+          "canonical": "Hạt đậu đỏ",
+          "aliases": [
+            "đậu đỏ",
+            "đỗ đỏ",
+            "hạt đỗ đỏ",
+            "red bean",
+            "adzuki bean"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "sn_16",
+          "canonical": "Hạt đậu nành",
+          "aliases": [
+            "đậu nành",
+            "đậu tương",
+            "hạt đậu tương",
+            "soybean"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "sn_17",
+          "canonical": "Hạt vừng",
+          "aliases": [
+            "vừng",
+            "hạt mè",
+            "mè",
+            "sesame",
+            "sesame seed"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "sn_18",
+          "canonical": "Hạt ngô",
+          "aliases": [
+            "ngô",
+            "hạt bắp",
+            "bắp",
+            "corn kernel"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "sn_19",
+          "canonical": "Hạt tiêu",
+          "aliases": [
+            "hồ tiêu",
+            "hạt hồ tiêu",
+            "peppercorn"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "sn_20",
+          "canonical": "Hạt cà phê",
+          "aliases": [
+            "cà phê",
+            "coffee bean"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "sn_21",
+          "canonical": "Hạt yến mạch",
+          "aliases": [
+            "yến mạch",
+            "oat"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "sn_22",
+          "canonical": "Hạt é",
+          "aliases": [
+            "basil seed"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "sn_23",
+          "canonical": "Hạt đác",
+          "aliases": [
+            "đác",
+            "sugar palm seed"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "sn_24",
+          "canonical": "Hạt mít",
+          "aliases": [
+            "jackfruit seed"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "sn_25",
+          "canonical": "Hạt ươi",
+          "aliases": [
+            "lười ươi",
+            "hạt lười ươi",
+            "đười ươi",
+            "hạt đười ươi",
+            "malva nut"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "sn_26",
+          "canonical": "Hạt đậu Hà Lan",
+          "aliases": [
+            "đậu hà lan",
+            "green pea"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "sn_27",
+          "canonical": "Hạt ca cao",
+          "aliases": [
+            "ca cao",
+            "cacao",
+            "cocoa bean",
+            "cacao bean"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "sn_28",
+          "canonical": "Hạt thông",
+          "aliases": [
+            "pine nut"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "sn_29",
+          "canonical": "Hạt lanh",
+          "aliases": [
+            "flaxseed",
+            "flax seed"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "sn_30",
+          "canonical": "Hạt đậu gà",
+          "aliases": [
+            "đậu gà",
+            "chickpea"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "sn_31",
+          "canonical": "Hạt bàng",
+          "aliases": [
+            "tropical almond"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "sn_32",
+          "canonical": "Hạt kê",
+          "aliases": [
+            "millet"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "sn_33",
+          "canonical": "Hạt lúa mì",
+          "aliases": [
+            "lúa mì",
+            "wheat"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "sn_34",
+          "canonical": "Hạt lúa mạch",
+          "aliases": [
+            "lúa mạch",
+            "barley"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "sn_35",
+          "canonical": "Hạt diêm mạch",
+          "aliases": [
+            "diêm mạch",
+            "quinoa",
+            "hạt quinoa"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "sn_36",
+          "canonical": "Hạt gấc",
+          "aliases": [
+            "gac seed"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "sn_37",
+          "canonical": "Hạt bưởi",
+          "aliases": [
+            "pomelo seed"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "sn_38",
+          "canonical": "Hạt phỉ",
+          "aliases": [
+            "hazelnut"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "sn_39",
+          "canonical": "Hạt hồ đào",
+          "aliases": [
+            "hồ đào",
+            "pecan"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "sn_40",
+          "canonical": "Hạt đậu lăng",
+          "aliases": [
+            "đậu lăng",
+            "lentil"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "sn_41",
+          "canonical": "Hạt kiều mạch",
+          "aliases": [
+            "kiều mạch",
+            "tam giác mạch",
+            "hạt tam giác mạch",
+            "buckwheat"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "sn_42",
+          "canonical": "Hạt bo bo",
+          "aliases": [
+            "bo bo",
+            "ý dĩ",
+            "hạt ý dĩ",
+            "cườm thảo",
+            "job's tears"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "sn_43",
+          "canonical": "Hạt dổi",
+          "aliases": [
+            "michelia tonkinensis seed"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "sn_44",
+          "canonical": "Hạt mắc khén",
+          "aliases": [
+            "mắc khén"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "sn_45",
+          "canonical": "Hạt Brazil",
+          "aliases": [
+            "hạt quả hạch brazil",
+            "quả hạch brazil",
+            "brazil nut"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "sn_46",
+          "canonical": "Hạt mùi",
+          "aliases": [
+            "hạt mùi già",
+            "coriander seed"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "sn_47",
+          "canonical": "Hạt đậu trắng",
+          "aliases": [
+            "đậu trắng",
+            "đỗ trắng",
+            "hạt đỗ trắng",
+            "white bean"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "sn_48",
+          "canonical": "Hạt đậu ngự",
+          "aliases": [
+            "đậu ngự",
+            "lima bean"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "sn_49",
+          "canonical": "Hạt đậu thận",
+          "aliases": [
+            "đậu thận",
+            "kidney bean"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "sn_50",
+          "canonical": "Hạt cải",
+          "aliases": [
+            "mustard seed",
+            "hạt mù tạt",
+            "mù tạt"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "sn_51",
+          "canonical": "Hạt lựu",
+          "aliases": [
+            "pomegranate seed"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "sn_52",
+          "canonical": "Hạt cau",
+          "aliases": [
+            "betel nut",
+            "areca nut"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "sn_53",
+          "canonical": "Hạt bạch quả",
+          "aliases": [
+            "bạch quả",
+            "ngân hạnh",
+            "hạt ngân hạnh",
+            "ginkgo nut"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "sn_54",
+          "canonical": "Hạt sồi",
+          "aliases": [
+            "quả sồi",
+            "acorn"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "sn_55",
+          "canonical": "Hạt điều màu",
+          "aliases": [
+            "hạt điều đỏ",
+            "annatto seed"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "sn_56",
+          "canonical": "Hạt anh túc",
+          "aliases": [
+            "poppy seed"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "sn_57",
+          "canonical": "Hạt thảo quả",
+          "aliases": [
+            "thảo quả",
+            "black cardamom"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "sn_58",
+          "canonical": "Hạt thì là",
+          "aliases": [
+            "dill seed",
+            "fennel seed"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "sn_59",
+          "canonical": "Hạt gai dầu",
+          "aliases": [
+            "hạt cây gai dầu",
+            "hemp seed"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "sn_60",
+          "canonical": "Hạt đậu cúc",
+          "aliases": [
+            "đậu cúc",
+            "pinto bean"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "sn_61",
+          "canonical": "Hạt nhục đậu khấu",
+          "aliases": [
+            "nhục đậu khấu",
+            "nutmeg"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "sn_62",
+          "canonical": "Hạt đậu ván",
+          "aliases": [
+            "đậu ván",
+            "hyacinth bean"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "sn_63",
+          "canonical": "Hạt cao lương",
+          "aliases": [
+            "cao lương",
+            "sorghum"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "sn_64",
+          "canonical": "Hạt chùm ngây",
+          "aliases": [
+            "moringa seed"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "sn_65",
+          "canonical": "Hạt sang",
+          "aliases": [
+            "hat sang trang",
+            "hat sang rung"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "sn_66",
+          "canonical": "Hạt đậu rồng",
+          "aliases": [
+            "đậu rồng",
+            "winged bean"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "sn_67",
+          "canonical": "Hạt tía tô",
+          "aliases": [
+            "perilla seed"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "sn_68",
+          "canonical": "Hạt đậu mắt đen",
+          "aliases": [
+            "đậu mắt đen",
+            "đậu trắng mắt đen",
+            "black-eyed pea"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "sn_69",
+          "canonical": "Hạt đậu răng ngựa",
+          "aliases": [
+            "đậu răng ngựa",
+            "fava bean",
+            "broad bean"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "sn_70",
+          "canonical": "Hạt thì là Ai Cập",
+          "aliases": [
+            "hạt cumin",
+            "cumin",
+            "tiểu hồi Ai Cập"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "sn_71",
+          "canonical": "Hạt tiểu hồi",
+          "aliases": [
+            "tiểu hồi",
+            "aniseed"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "sn_72",
+          "canonical": "Hạt cỏ cà ri",
+          "aliases": [
+            "cỏ cà ri",
+            "hạt methi",
+            "fenugreek"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "sn_73",
+          "canonical": "Hạt bạch đậu khấu",
+          "aliases": [
+            "bạch đậu khấu",
+            "cardamom"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "sn_74",
+          "canonical": "Hạt bồ kết",
+          "aliases": [
+            "bồ kết",
+            "gleditsia seed"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "sn_75",
+          "canonical": "Hạt dầu cọ",
+          "aliases": [
+            "palm kernel"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "sn_76",
+          "canonical": "Hạt cải dầu",
+          "aliases": [
+            "rapeseed",
+            "canola seed"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "sn_77",
+          "canonical": "Hạt bông",
+          "aliases": [
+            "hạt gòn",
+            "cottonseed"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "sn_78",
+          "canonical": "Hạt trẩu",
+          "aliases": [
+            "tung seed"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "sn_79",
+          "canonical": "Hạt sở",
+          "aliases": [
+            "camellia oleifera seed"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "sn_80",
+          "canonical": "Hạt Jojoba",
+          "aliases": [
+            "jojoba",
+            "jojoba seed"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "sn_81",
+          "canonical": "Hạt thì là đen",
+          "aliases": [
+            "nigella",
+            "black cumin"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "sn_82",
+          "canonical": "Hạt cỏ linh lăng",
+          "aliases": [
+            "alfalfa seed"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "sn_83",
+          "canonical": "Hạt thầu dầu",
+          "aliases": [
+            "thầu dầu",
+            "castor bean",
+            "castor seed"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "sn_84",
+          "canonical": "Hạt Sacha Inchi",
+          "aliases": [
+            "hạt sachi",
+            "sachi",
+            "sacha inchi"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "sn_85",
+          "canonical": "Hạt Kola",
+          "aliases": [
+            "kola",
+            "kola nut"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "sn_86",
+          "canonical": "Hạt Guarana",
+          "aliases": [
+            "guarana"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "sn_87",
+          "canonical": "Hạt mã tiền",
+          "aliases": [
+            "mã tiền",
+            "strychnine seed",
+            "nux vomica"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "sn_88",
+          "canonical": "Hạt tương tư",
+          "aliases": [
+            "hạt cam thảo dây",
+            "cam thảo dây",
+            "rosary pea",
+            "abrus precatorius"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "sn_89",
+          "canonical": "Hạt Coco de Mer",
+          "aliases": [
+            "coco de mer",
+            "dừa biển seychelles",
+            "lodoicea"
+          ],
+          "rarity": 2.98
         }
       ]
     }

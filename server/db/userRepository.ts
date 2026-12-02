@@ -2,6 +2,7 @@ import { and, eq, exists, sql } from 'drizzle-orm';
 import {
   DEFAULT_LOADOUT,
   getCosmeticById,
+  isCosmeticSlot,
   LOADOUT_KEY_BY_SLOT,
   resolveOwnedLoadout,
   type CosmeticLoadout,
@@ -9,7 +10,7 @@ import {
   type InventorySnapshot,
 } from '../../src/config/cosmetics.ts';
 import { BASELINE_ELO, clampElo } from '../../src/engine/elo.ts';
-import { describeAchievementProgress, getAchievementRule, mergeProgress, type AchievementUpdate, type SavedAchievement } from '../achievements.ts';
+import { getAchievementRule, mergeProgress, type AchievementUpdate, type SavedAchievement } from '../achievements.ts';
 import { sanitizeAvatarDataUrl } from '../lib/avatar.ts';
 import { cleanDisplayName } from '../lib/textSafety.ts';
 import { closeDb, getDb, isPostgresConfigured, pingPostgres, type AppDatabase } from './client.ts';
@@ -66,7 +67,7 @@ export interface UserRepository {
   ): Promise<UserProfileRecord | null>;
   getInventory(uid: string): Promise<InventorySnapshot | null>;
   recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void>;
-  equipItem(uid: string, itemId: unknown): Promise<EquipItemResult>;
+  equipItem(uid: string, itemId: unknown, clearSlot?: unknown): Promise<EquipItemResult>;
   getAuthoritativeStats(uid: string): Promise<{ elo: number; rankedGames: number } & CosmeticLoadout>;
   recordRankedMatchResults(
     params: RecordRankedMatchParams,
@@ -106,6 +107,11 @@ function toInventoryItems(rows: readonly { itemId: string | null }[]): Inventory
     const item = getCosmeticById(itemId);
     return item ? [{ id: item.id }] : [];
   });
+}
+
+function resolveEquipmentChange(itemId: unknown, clearSlot: unknown) {
+  if (itemId === null && isCosmeticSlot(clearSlot)) return { slot: clearSlot, id: null };
+  return clearSlot === undefined ? getCosmeticById(itemId) : undefined;
 }
 
 async function readOwnedItems(db: Pick<AppDatabase, 'select'>, uid: string): Promise<InventoryItem[]> {
@@ -206,19 +212,10 @@ export class PostgresUserRepository implements UserRepository {
   async getInventory(uid: string): Promise<InventorySnapshot | null> {
     const db = await getDb();
     if (!db) return null;
-    const [existing] = await db.select({
-      ...userWithInventorySelection(db),
-      achievements: sql<SavedAchievement[]>`(
-        SELECT COALESCE(jsonb_agg(jsonb_build_object(
-          'achievementId', ${userAchievementProgress.achievementId}, 'progress', ${userAchievementProgress.progress},
-          'unlocked', ${userAchievementProgress.unlocked}
-        )), '[]'::jsonb)
-        FROM ${userAchievementProgress} WHERE ${userAchievementProgress.userId} = ${users.id}
-      )`,
-    }).from(users).where(eq(users.id, uid));
+    const [existing] = await db.select(userWithInventorySelection(db)).from(users).where(eq(users.id, uid));
     if (!existing) return null;
     const items = inventoryFromIds(existing.ownedIds);
-    return { items, ...resolveOwnedLoadout(existing.row, items), achievements: describeAchievementProgress(existing.achievements) };
+    return { items, ...resolveOwnedLoadout(existing.row, items) };
   }
 
   async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
@@ -262,18 +259,17 @@ export class PostgresUserRepository implements UserRepository {
     `);
   }
 
-  async equipItem(uid: string, itemId: unknown): Promise<EquipItemResult> {
-    const item = getCosmeticById(itemId);
-    if (!item) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
+  async equipItem(uid: string, itemId: unknown, clearSlot?: unknown): Promise<EquipItemResult> {
+    const change = resolveEquipmentChange(itemId, clearSlot);
+    if (!change) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
     const db = await getDb();
     if (!db) return { ok: false, status: 503, error: 'Cơ sở dữ liệu chưa sẵn sàng.' };
     return db.transaction(async (tx) => {
-      const owned = tx.select({ id: userInventory.itemId }).from(userInventory)
-        .where(and(eq(userInventory.userId, uid), eq(userInventory.itemId, item.id)))
-        .for('key share');
+      const owned = change.id === null ? undefined : exists(tx.select({ id: userInventory.itemId }).from(userInventory)
+        .where(and(eq(userInventory.userId, uid), eq(userInventory.itemId, change.id))).for('key share'));
       const [row] = await tx.update(users)
-        .set({ [LOADOUT_KEY_BY_SLOT[item.slot]]: item.id, updatedAt: new Date() })
-        .where(and(eq(users.id, uid), exists(owned))).returning();
+        .set({ [LOADOUT_KEY_BY_SLOT[change.slot]]: change.id, updatedAt: new Date() })
+        .where(and(eq(users.id, uid), owned)).returning();
       if (!row) {
         const [user] = await tx.select({ id: users.id }).from(users).where(eq(users.id, uid));
         return user
@@ -462,8 +458,7 @@ export class InMemoryUserRepository implements UserRepository {
     const existing = this.profiles.get(uid);
     if (!existing) return null;
     const items = (this.inventories.get(uid) ?? []).map(({ id }) => ({ id }));
-    const progress = [...(this.achievements.get(uid)?.values() ?? [])];
-    return { items, ...resolveOwnedLoadout(existing, items), achievements: describeAchievementProgress(progress) };
+    return { items, ...resolveOwnedLoadout(existing, items) };
   }
 
   async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
@@ -486,20 +481,20 @@ export class InMemoryUserRepository implements UserRepository {
     }
   }
 
-  async equipItem(uid: string, itemId: unknown): Promise<EquipItemResult> {
-    const item = getCosmeticById(itemId);
-    if (!item) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
+  async equipItem(uid: string, itemId: unknown, clearSlot?: unknown): Promise<EquipItemResult> {
+    const change = resolveEquipmentChange(itemId, clearSlot);
+    if (!change) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
     const existing = this.profiles.get(uid);
     if (!existing) {
       return { ok: false, status: 404, error: 'Không tìm thấy hồ sơ người chơi.' };
     }
     const items = (this.inventories.get(uid) ?? []).map(({ id }) => ({ id }));
-    if (!items.some(({ id }) => id === item.id)) {
+    if (change.id !== null && !items.some(({ id }) => id === change.id)) {
       return { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' };
     }
     const updated: UserProfileRecord = {
       ...existing,
-      [LOADOUT_KEY_BY_SLOT[item.slot]]: item.id,
+      [LOADOUT_KEY_BY_SLOT[change.slot]]: change.id,
     };
     this.profiles.set(uid, updated);
     return {

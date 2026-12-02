@@ -1,14 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Backpack, Check, CookingPot, Fan, FlaskConical, Gem, Grip, Hammer, HandFist, HatGlasses, Paintbrush, Shirt, X } from 'lucide-react';
-import { COSMETIC_CATALOG, getCosmeticById, LOADOUT_KEY_BY_SLOT, type CosmeticItemId, type CosmeticSlot } from '../config/cosmetics';
+import { Backpack, Check, CookingPot, Fan, Gem, Grid2X2, Grip, Hammer, HatGlasses, LockKeyhole, Paintbrush, Shirt, X } from 'lucide-react';
+import { COSMETIC_CATALOG, LOADOUT_KEY_BY_SLOT, type CosmeticCatalogItem, type CosmeticItemId } from '../config/cosmetics';
 import type { UserProfile } from '../data/multiplayerService';
 import { SakugaButton } from './SakugaBridge';
 
-const ITEM_ICONS = {
-  neon_ink_bottle: FlaskConical, steam_kettle: CookingPot, black_marker: Paintbrush,
-  manga_sheet: Grip, mosaic_tile: Grip, boxing_gloves: HandFist, wind_fan: Fan,
-  shock_hammer: Hammer, mirror_charm: Gem, jade_coat: Shirt, amber_cap: HatGlasses,
-} satisfies Record<CosmeticItemId, typeof Shirt>;
+const PREVIEW_ICONS = {
+  steam: CookingPot, bar: Paintbrush, tone: Grip, mosaic: Grid2X2, wind: Fan,
+  shock: Hammer, mirror: Gem, jade: Shirt, cap: HatGlasses,
+} satisfies Record<CosmeticCatalogItem['preview']['icon'], typeof Shirt>;
+
+function ItemPreview({ item, large = false }: { item: CosmeticCatalogItem; large?: boolean }) {
+  const { icon, accent, swatch } = item.preview;
+  const Icon = PREVIEW_ICONS[icon];
+  return (
+    <span aria-hidden="true" className={`grid place-items-center rounded-xl ${large ? 'h-24 w-full' : 'size-[70%]'}`}
+      style={{ background: swatch ?? `${accent}19`, color: swatch ? '#1d1a4a' : accent }}>
+      <Icon strokeWidth={large ? 1.65 : 2.1} className={large ? 'size-12' : 'size-[68%] max-w-8'} />
+    </span>
+  );
+}
 
 interface InventoryModalProps {
   open: boolean;
@@ -44,12 +54,13 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({ open, profile, l
   if (!open || !profile.isAuthenticated) return null;
 
   const ownedIds = new Set(profile.inventoryItems.map(({ id }) => id));
-  const items = COSMETIC_CATALOG.filter((item) => ownedIds.has(item.id));
-  const selected = getCosmeticById(items.find((item) => item.id === selectedId)?.id ?? items[0]?.id);
-  const isEquipped = (item: { id: CosmeticItemId; slot: CosmeticSlot }) => profile[LOADOUT_KEY_BY_SLOT[item.slot]] === item.id;
-  const skill = selected?.slot === 'torso'
-    ? selected.benefit.ink && 'Ném mực'
-    : selected?.benefit.grab && 'Túm';
+  const isEquipped = (item: CosmeticCatalogItem) => ownedIds.has(item.id) && profile[LOADOUT_KEY_BY_SLOT[item.slot]] === item.id;
+  const selected = COSMETIC_CATALOG.find((item) => item.id === selectedId)
+    ?? COSMETIC_CATALOG.find(isEquipped)
+    ?? COSMETIC_CATALOG.find((item) => ownedIds.has(item.id))
+    ?? COSMETIC_CATALOG[0];
+  const selectedOwned = Boolean(selected && ownedIds.has(selected.id));
+  const selectedEquipped = Boolean(selected && isEquipped(selected));
 
   return (
     <div className="fixed inset-0 z-50 pointer-events-auto sk-dialog-backdrop sk-backdrop-enter flex items-center justify-center p-4" onClick={onClose}>
@@ -83,66 +94,57 @@ export const InventoryModal: React.FC<InventoryModalProps> = ({ open, profile, l
           {error && <p role="alert" className="mb-3 text-sm font-bold text-[#c81e5a]">{error}</p>}
           {loading ? (
             <p role="status" className="text-sm font-bold text-[#756fa6]">Đang tải kho đồ…</p>
-          ) : !selected ? (
-            !error && <p className="text-sm font-bold text-[#756fa6]">Kho đồ trống. Hoàn thành thành tựu để nhận vật phẩm.</p>
-          ) : (
+          ) : selected && (
             <div className="grid items-start gap-4 sm:grid-cols-[1fr_minmax(0,1fr)]">
-              <div aria-label="Vật phẩm sở hữu" role="group" className="grid grid-cols-4 gap-2">
-                {items.map((item) => {
-                  const Icon = ITEM_ICONS[item.id];
+              <div aria-label="Bộ sưu tập vật phẩm" role="group" className="grid grid-cols-4 gap-2">
+                {COSMETIC_CATALOG.map((item) => {
+                  const owned = ownedIds.has(item.id);
                   const equipped = isEquipped(item);
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      aria-label={equipped ? `${item.name} (Đang dùng)` : item.name}
+                      aria-label={equipped ? `${item.name} (Đang dùng)` : owned ? item.name : `${item.name} (Chưa mở)`}
                       aria-pressed={selected.id === item.id}
                       aria-controls="inventory-details"
                       title={item.name}
                       onClick={() => setSelectedId(item.id)}
                       className={`relative grid aspect-square min-w-0 place-items-center rounded-xl border-2 cursor-pointer transition-colors ${selected.id === item.id ? 'border-[#1d1a4a] bg-[#edeaff] shadow-[2px_2px_0_#8f8df7]' : 'border-[#dad6f4] bg-white hover:border-[#8f8df7]'}`}
                     >
-                      <Icon aria-hidden="true" className="size-1/2 max-w-8" style={{ color: item.accentColor }} />
-                      {equipped && <Check aria-hidden="true" className="absolute right-1 top-1 size-3.5 text-[#166534]" />}
+                      <ItemPreview item={item} />
+                      {(equipped || !owned) && (
+                        <span className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-white/90">
+                          {equipped ? <Check aria-hidden="true" className="size-3.5 text-[#166534]" />
+                            : <LockKeyhole aria-hidden="true" className="size-3 text-[#5c567b]" />}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
 
               <section id="inventory-details" aria-labelledby="inventory-item-name" className="sk-panel-soft min-w-0 space-y-2 p-3.5">
+                <ItemPreview item={selected} large />
                 <h3 id="inventory-item-name" className="font-display text-base font-black text-[#1d1a4a]">{selected.name}</h3>
-                <p className="text-xs font-extrabold text-[#5a4fd8]">
-                  {[selected.slot === 'torso' ? 'Thân' : 'Đầu', skill, selected.benefit.mannequinHex !== undefined && 'Ngoại hình 3D'].filter(Boolean).join(' · ')}
-                </p>
-                <p className="text-sm font-medium text-[#1d1a4a]">{selected.description}</p>
-                <SakugaButton
-                  variant={isEquipped(selected) ? 'secondary' : 'primary'}
-                  disabled={busyItemId !== null || isEquipped(selected)}
-                  onClick={() => onEquip(selected.id)}
-                >
-                  {busyItemId === selected.id ? 'Đang lưu…' : isEquipped(selected) ? 'Đang dùng' : 'Trang bị'}
-                </SakugaButton>
+                <div className="flex flex-wrap gap-1.5 text-xs font-extrabold text-[#5348bb]">
+                  <span className="rounded-full bg-[#edeaff] px-2 py-0.5">{selected.slot === 'torso' ? 'Thân' : 'Đầu'}</span>
+                  {selected.skillStyle && <span className="rounded-full bg-[#edeaff] px-2 py-0.5">{selected.slot === 'torso' ? 'Ném mực' : 'Túm'}</span>}
+                  {selectedEquipped && <span className="rounded-full bg-[#dcfce7] px-2 py-0.5 text-[#166534]">Đang dùng</span>}
+                </div>
+                <p className="text-sm font-semibold text-[#1d1a4a]">{selected.effect}</p>
+                {selectedOwned ? (
+                  <SakugaButton variant={selectedEquipped ? 'secondary' : 'primary'} disabled={busyItemId !== null}
+                    onClick={() => onEquip(selected.id)}>
+                    {busyItemId === selected.id ? 'Đang lưu…' : selectedEquipped ? 'Tháo' : 'Trang bị'}
+                  </SakugaButton>
+                ) : !error && (
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-[#5c567b]">
+                    <LockKeyhole aria-hidden="true" className="size-3.5 shrink-0" />
+                    <span><span className="sr-only">Mở khóa: </span>{selected.unlockHint}</span>
+                  </p>
+                )}
               </section>
             </div>
-          )}
-          {!loading && !error && Boolean(profile.achievementProgress?.length) && (
-            <section aria-labelledby="inventory-achievements-title" className="mt-5 space-y-2">
-              <h3 id="inventory-achievements-title" className="font-display text-base font-black text-[#1d1a4a]">Thành tựu</h3>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {profile.achievementProgress?.map((achievement) => (
-                  <li key={achievement.id} className="sk-panel-soft space-y-1 p-3">
-                    <div className="flex items-center justify-between gap-2 text-sm font-black text-[#1d1a4a]">
-                      <span>{achievement.name}</span>
-                      <span className="shrink-0 text-xs text-[#5a4fd8]">
-                        {achievement.unlocked ? 'Đã hoàn thành' : `${achievement.progress}/${achievement.goal}`}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#756fa6]">{achievement.description}</p>
-                    <p className="text-xs font-extrabold text-[#1d1a4a]">Thưởng: {getCosmeticById(achievement.rewardItemId)?.name}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
           )}
         </div>
       </div>

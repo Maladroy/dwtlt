@@ -18,7 +18,7 @@ export const RARITY_TIERS: readonly RarityTierConfig[] = [
   {
     tier: 6,
     minRarity: 2.7,
-    label: 'Không Chung mâm',
+    label: '0 Chung mâm',
     bubbleBg: '#fef08a',
     bubbleShadow: '#f59e0b',
     bubbleText: '#451a03',
