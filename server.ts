@@ -37,6 +37,8 @@ function positiveInt(value: string | undefined, fallback: number): number {
 }
 
 const SESSION_COOKIE = 'tol_session';
+const GUEST_SESSION_COOKIE = 'tol_guest_session';
+const GUEST_TOKEN_TTL_MS = 1000 * 60 * 60 * 24;
 
 function setSessionCookie(request: FastifyRequest, reply: FastifyReply, token: string) {
   reply.setCookie(SESSION_COOKIE, token, {
@@ -151,7 +153,7 @@ function verifyGuestToken(token: string): string | null {
 
 function signGuestCompatToken(playerId: string): string {
   const payload = Buffer.from(
-    JSON.stringify({ pid: playerId, exp: Date.now() + 1000 * 60 * 60 * 24 }),
+    JSON.stringify({ pid: playerId, exp: Date.now() + GUEST_TOKEN_TTL_MS }),
   ).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `guest.${payload}.${sig}`;
@@ -880,17 +882,30 @@ async function startServer() {
         },
       },
     },
-    async () => {
+    async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
+      const cookie = request.cookies[GUEST_SESSION_COOKIE];
+      const existingId = cookie && verifyGuestToken(cookie);
+      if (existingId) return { playerId: existingId, token: cookie };
+
       const playerId = `guest_${crypto.randomUUID().slice(0, 12)}`;
       const token = signGuestCompatToken(playerId);
+      reply.setCookie(GUEST_SESSION_COOKIE, token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: request.protocol === 'https',
+        path: '/',
+        maxAge: GUEST_TOKEN_TTL_MS / 1000,
+      });
       return { playerId, token };
     },
   );
 
-  fastify.get('/api/rooms', limit(60), async () => {
+  fastify.get('/api/rooms', limit(60), async (_request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     const localRooms = roomManager.listPublicRooms();
     const rooms = clusterBridge
-      ? await clusterBridge.listPublicRoomsMerged(localRooms)
+      ? await clusterBridge.listPublicRoomsMerged(localRooms, (code) => roomManager.hasRoom(code))
       : localRooms;
     return { rooms };
   });
@@ -1074,6 +1089,7 @@ async function startServer() {
 
       const mergedPublic = await clusterBridge.listPublicRoomsMerged(
         roomManager.listPublicRooms(),
+        (code) => roomManager.hasRoom(code),
       );
       return reply.code(404).send({
         error:
@@ -1323,6 +1339,7 @@ async function startServer() {
 
           const roomCode = typeof parsed.roomCode === 'string' ? parsed.roomCode : '';
           const spectate = parsed.spectate === true;
+          const resumeMatchId = typeof parsed.resumeMatchId === 'string' ? parsed.resumeMatchId : undefined;
           const profile = sanitizeProfile(parsed.profile);
 
           if (
@@ -1410,6 +1427,7 @@ async function startServer() {
                   roomCode,
                   profile,
                   spectate,
+                  resumeMatchId,
                 }),
               );
               authed = true;
@@ -1425,7 +1443,7 @@ async function startServer() {
             caller.playerId,
             profile,
             !caller.isAuthenticated,
-            { spectate },
+            { spectate, resumeMatchId },
           );
           if (!attached.ok) {
             ws.send(JSON.stringify({ type: 'error', error: attached.error }));
@@ -1708,6 +1726,7 @@ async function startServer() {
               roomCode?: unknown;
               profile?: unknown;
               spectate?: unknown;
+              resumeMatchId?: unknown;
             };
             if (
               parsed?.type !== 'internal_auth' ||
@@ -1725,7 +1744,10 @@ async function startServer() {
               parsed.playerId,
               sanitizeProfile(parsed.profile),
               !isAuth,
-              { spectate: parsed.spectate === true },
+              {
+                spectate: parsed.spectate === true,
+                resumeMatchId: typeof parsed.resumeMatchId === 'string' ? parsed.resumeMatchId : undefined,
+              },
             );
             if (!attached.ok) {
               ws.send(JSON.stringify({ type: 'error', error: attached.error }));

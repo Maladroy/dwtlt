@@ -53,8 +53,8 @@ export const SERVER_QUESTIONS: QuestionEntry[] = bank.questions.map((q) => ({
   answers: (q.answers ?? []).map(
     (a, idx): QuestionAnswer => ({
       id: a.id || `${q.id}_${idx}`,
-      canonical: a.canonical,
-      aliases: a.aliases ?? [],
+      canonical: a.canonical.normalize('NFC'),
+      aliases: (a.aliases ?? []).map((alias) => alias.normalize('NFC')),
       rarity: typeof a.rarity === 'number' ? a.rarity : 1,
     }),
   ),

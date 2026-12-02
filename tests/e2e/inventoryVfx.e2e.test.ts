@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { COSMETIC_CATALOG, DEFAULT_LOADOUT, type CosmeticItemId } from '../../src/config/cosmetics.ts';
+import { DEFAULT_LOADOUT, type CosmeticItemId } from '../../src/config/cosmetics.ts';
 import type { UserProfile } from '../../src/data/multiplayerService.ts';
 import { equipAuthenticatedItem, unequipAuthenticatedSlot } from '../../src/lib/authClient.ts';
 import { getGrab2dStyle } from '../../src/vfx/grabEffects2d.ts';
@@ -28,7 +28,7 @@ test('the client sends only an object ID and rejects unknown inventory objects a
   assert.equal(getGrab2dStyle('constructor').id, 'grab_classic');
 });
 
-test('the inventory browses locked previews without exposing progress and only allows changing owned equipment', async (t) => {
+test('inventory only shows owned items and explains how each selected item was unlocked', async (t) => {
   const dom = new JSDOM('<!doctype html><button id="opener">Open</button><div id="root"></div>');
   const previous = { window: globalThis.window, document: globalThis.document, HTMLElement: globalThis.HTMLElement, IS_REACT_ACT_ENVIRONMENT: Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT') };
   Object.assign(globalThis, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true });
@@ -62,22 +62,24 @@ test('the inventory browses locked previews without exposing progress and only a
   await render({ ...profile, inventoryItems: [] }, true);
   assert.ok(container.querySelector('[role=status]'));
   await render({ ...profile, inventoryItems: [] });
-  assert.equal(container.querySelectorAll('button[aria-pressed]').length, COSMETIC_CATALOG.length);
+  assert.equal(container.querySelectorAll('button[aria-pressed]').length, 0);
+  assert.match(container.textContent ?? '', /Bạn chưa sở hữu vật phẩm nào/);
   assert.doesNotMatch(container.textContent ?? '', /Thành tựu|Khách Quen|1\/3|Thưởng:/);
-  assert.match(details()?.textContent ?? '', /Đúng 4 câu liên tiếp/);
-  assert.equal(equip(), null);
+  assert.equal(details(), null);
   await render({ ...profile, inventoryItems: [] }, false, '<inventory error>');
   assert.equal(container.querySelector('[role=alert]')?.textContent, '<inventory error>');
 
   await render();
+  assert.equal(container.querySelectorAll('button[aria-pressed]').length, profile.inventoryItems.length);
   assert.match(details()?.textContent ?? '', /Thân.*Ném mực.*thân tím nhạt/);
+  assert.match(details()?.textContent ?? '', /Đã mở khóa: Đúng 4 câu liên tiếp/);
   assert.equal(equip()?.textContent, 'Tháo');
   await React.act(() => equip()?.click());
   assert.equal(calls.at(-1), 'steam_kettle');
-  for (const [name, description, id] of [
-    ['Quạt Cuồng Phong', /Đầu.*Túm.*Đòn gió xoáy/, 'wind_fan'],
-    ['Áo Ngọc', /Thân.*vân đá 3D/, 'jade_coat'],
-    ['Mũ Hổ Phách', /Đầu.*Mũ lưỡi trai hổ phách 3D/, 'amber_cap'],
+  for (const [name, description, id, unlock] of [
+    ['Quạt Cuồng Phong', /Đầu.*Túm.*Đòn gió xoáy/, 'wind_fan', /Đã mở khóa: Đúng 7 câu liên tiếp/],
+    ['Áo Ngọc', /Thân.*vân đá 3D/, 'jade_coat', /Đã mở khóa: Đăng nhập Discord 10 lần/],
+    ['Mũ Hổ Phách', /Đầu.*Mũ lưỡi trai hổ phách 3D/, 'amber_cap', /Đã mở khóa: Đăng nhập Discord 3 lần/],
   ] as const) {
     const item = container.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`);
     assert.ok(item);
@@ -85,13 +87,15 @@ test('the inventory browses locked previews without exposing progress and only a
     assert.equal(item.getAttribute('aria-pressed'), 'true');
     assert.match(details()?.textContent ?? '', description);
     assert.equal(equip()?.disabled, false);
-    assert.doesNotMatch(details()?.textContent ?? '', /Mở khóa:/);
+    assert.match(details()?.textContent ?? '', unlock);
     await React.act(() => equip()?.click());
     assert.equal(calls.at(-1), id);
   }
-  await React.act(() => container.querySelector<HTMLButtonElement>('button[aria-label="Búa Tạ (Chưa mở)"]')?.click());
-  assert.match(details()?.textContent ?? '', /Tìm 5 đáp án hiếm bậc 6/);
-  assert.equal(equip(), null);
+  assert.equal(container.querySelector('button[aria-label*="Búa Tạ"]'), null);
+  assert.doesNotMatch(container.textContent ?? '', /Tìm 5 đáp án hiếm bậc 6|Chưa mở/);
+  await render({ ...profile, inventoryItems: [{ id: 'steam_kettle' }] });
+  assert.match(details()?.textContent ?? '', /Ấm Hơi Nước/);
+  assert.doesNotMatch(container.textContent ?? '', /Mũ Hổ Phách|Đăng nhập Discord 3 lần/);
   await React.act(() => { dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', cancelable: true })); });
   assert.equal(closed, 1);
 });

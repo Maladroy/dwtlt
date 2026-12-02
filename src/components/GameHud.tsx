@@ -14,7 +14,7 @@ import {
 import { ResolvedConfig } from '../config/gameConfig';
 import { getEquippedGrabStyle } from '../config/cosmetics';
 import { getInkActor, getOffTurnGrabActor } from '../engine/gameLogic';
-import { MatchState } from '../engine/gameTypes';
+import { AnswerChoicePrompt, MatchState } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
 import { getGrab2dStyle, triggerGrab2dEffect } from '../vfx/grabEffects2d';
 import { inferToastVariant } from '../lib/toastVariant';
@@ -120,6 +120,8 @@ interface GameHudProps {
   answerInput: string;
   onAnswerInputChange: (val: string) => void;
   onSubmitAnswer: () => void;
+  answerChoice?: AnswerChoicePrompt | null;
+  onChooseAnswer?: (promptId: string, option: number) => void;
   onEarlyTypePenalty: () => void;
   dragMode: DragAbilityMode;
   grabActorId: string | null;
@@ -152,6 +154,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   answerInput,
   onAnswerInputChange,
   onSubmitAnswer,
+  answerChoice,
+  onChooseAnswer,
   onEarlyTypePenalty,
   dragMode,
   grabActorId,
@@ -173,6 +177,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   onToggleMute,
 }) => {
   const inputRef = useRef<SakugaInputHandle>(null);
+  const firstAnswerChoiceRef = useRef<HTMLButtonElement>(null);
   const submitBtnRef = useRef<SakugaButtonHandle>(null);
   const toastRef = useRef<SakugaToastHandle>(null);
   const lastToastIdRef = useRef(0);
@@ -265,6 +270,11 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
     matchState.phase === 'turn' &&
     Boolean(activePlayer && activePlayer.id === localPlayerId);
   const isPassing = matchState.phase === 'passing';
+  const choicePrompt = isMyTurn && !showQuitDialog ? answerChoice : null;
+  const choicePromptId = choicePrompt?.id;
+  useEffect(() => {
+    if (choicePromptId) firstAnswerChoiceRef.current?.focus();
+  }, [choicePromptId]);
 
   const localPlayer = useMemo(
     () =>
@@ -310,11 +320,12 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
       (matchState.phase === 'turn' || matchState.phase === 'passing') &&
       hasActivePlayer &&
       !showQuitDialog &&
+      !choicePromptId &&
       dragMode === 'none'
     ) {
       inputRef.current?.focus();
     }
-  }, [isSpectator, matchState.phase, matchState.activePlayerIndex, hasActivePlayer, showQuitDialog, dragMode, grabBeatActive]);
+  }, [isSpectator, matchState.phase, matchState.activePlayerIndex, hasActivePlayer, showQuitDialog, choicePromptId, dragMode, grabBeatActive]);
 
   const prevClaimCountRef = useRef(matchState.claimedAnswers.length);
   useEffect(() => {
@@ -491,6 +502,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
       }
 
       if (showQuitDialog || matchState.phase === 'victory') return;
+      if (choicePromptId && (e.key === 'Tab' || e.key === 'Enter') &&
+          (e.target as HTMLElement | null)?.closest?.('#answer-choices')) return;
 
       if (e.key === 'Tab') {
         if (!isSpectator && eligibleTargets.length > 0) {
@@ -559,6 +572,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
     showQuitDialog,
     closeQuitDialog,
     openQuitDialog,
+    choicePromptId,
     isSpectator,
     grabTargeting,
     activeGrabActor?.id,
@@ -908,6 +922,20 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                 }`}
               style={{ '--turn-color': activePlayer.color } as React.CSSProperties}
             >
+              {choicePrompt && (
+                <div id="answer-choices" role="group" aria-labelledby="answer-choice-label" className="mb-3">
+                  <p id="answer-choice-label" className="mb-1.5 text-sm font-extrabold text-[#1d1a4a]">Bạn muốn chọn đáp án nào?</p>
+                  <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto sk-scroll">
+                    {choicePrompt.options.map((label, option) => (
+                      <button key={option} ref={option === 0 ? firstAnswerChoiceRef : undefined} type="button"
+                        onClick={() => onChooseAnswer?.(choicePrompt.id, option)}
+                        className="rounded-full border-2 border-[#1d1a4a] bg-[#edeaff] px-3 py-1 text-sm font-bold text-[#1d1a4a] hover:bg-white cursor-pointer">
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
                 <div className="flex-1 min-w-0 flex items-center gap-2 w-full">
                   <div className="flex-1 min-w-0">

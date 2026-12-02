@@ -8,10 +8,11 @@ import {
   sanitizeAvatarDataUrl,
   sanitizeRoomCode,
   sanitizeUsername,
+  type RoomManagerDeps,
 } from '../../server/roomManager.ts';
 import { SERVER_QUESTIONS } from '../../server/questionBank.ts';
 import { FIXTURES } from '../../server/lib/avatar.fixtures.ts';
-import type { MatchState, PlayerSetup } from '../../src/engine/gameTypes.ts';
+import type { AnswerChoicePrompt, MatchState, PlayerSetup } from '../../src/engine/gameTypes.ts';
 
 class MockSocket {
   readyState = 1;
@@ -38,8 +39,8 @@ class MockSocket {
 describe('server/roomManager.ts', () => {
   const managers: RoomManager[] = [];
 
-  function createManager(): RoomManager {
-    const rm = new RoomManager();
+  function createManager(deps?: RoomManagerDeps): RoomManager {
+    const rm = new RoomManager(deps);
     managers.push(rm);
     return rm;
   }
@@ -113,6 +114,69 @@ describe('server/roomManager.ts', () => {
       assert.equal(isValidRoomCodeFormat('AB-12'), false);
       assert.equal(isValidRoomCodeFormat('AB12345'), false);
       assert.equal(isValidRoomCodeFormat('AB1'), false);
+    });
+  });
+
+  describe('Answer choice and match lifecycle', () => {
+    it('offers a private score-free prompt, then scores only a valid choice from the active player', () => {
+      const rm = createManager();
+      const { code } = rm.createRoom('host', { name: 'Host' });
+      const host = attachPlayer(rm, code, 'host');
+      const peer = attachPlayer(rm, code, 'peer');
+      const send = (socket: MockSocket, payload: Record<string, unknown>) =>
+        rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify(payload));
+      send(host, { type: 'match:start' });
+      const room = (rm as unknown as { rooms: Map<string, { matchState: MatchState }> }).rooms.get(code)!;
+      room.matchState.currentQuestion = {
+        ...room.matchState.currentQuestion!,
+        answers: [
+          { id: 'sesame', canonical: 'Hạt mè', aliases: ['Hạt mé'], rarity: 1.36 },
+          { id: 'tamarind', canonical: 'Hạt me', aliases: [], rarity: 1.90 },
+        ],
+      };
+      const before = room.matchState;
+      const actor = before.players[before.activePlayerIndex].id === 'host' ? host : peer;
+      const observer = actor === host ? peer : host;
+      send(actor, { type: 'match:submit_answer', answer: 'Hat me' });
+      const prompt = actor.lastSync()?.answerChoice as AnswerChoicePrompt;
+      assert.ok(prompt);
+      assert.deepEqual(prompt, { id: prompt.id, options: ['Hạt me', 'Hạt mè'] });
+      assert.equal(observer.lastSync()?.answerChoice, undefined);
+      assert.equal(room.matchState, before);
+      const choice = { type: 'match:choose_answer', promptId: prompt.id, option: 1 };
+      send(observer, choice);
+      send(actor, { ...choice, promptId: 'stale' });
+      send(actor, { ...choice, option: 99 });
+      assert.equal(room.matchState, before);
+      send(actor, choice);
+      assert.equal(room.matchState.claimedAnswers[0]?.answerId, 'sesame');
+      assert.equal(room.matchState.claimedAnswers[0]?.inputText, 'Hat me');
+      assert.equal(actor.lastSync()?.answerChoice, undefined);
+      send(actor, choice);
+      assert.equal(room.matchState.claimedAnswers.length, 1);
+    });
+
+    it('publishes a hidden directory snapshot when an answer ends the game and relists the replay lobby', () => {
+      const snapshots: Array<ReturnType<RoomManager['listRoomSnapshots']>[number]> = [];
+      const rm = createManager({ onRoomUpsert: (snapshot) => snapshots.push(snapshot) });
+      const { code } = rm.createRoom('host', { name: 'Host' });
+      const host = attachPlayer(rm, code, 'host');
+      attachPlayer(rm, code, 'peer');
+      const send = (payload: Record<string, unknown>) =>
+        rm.handleSocketMessage(host as unknown as WebSocket, JSON.stringify(payload));
+      send({ type: 'match:start' });
+      assert.equal(rm.listPublicRooms()[0]?.status, 'in_progress');
+      const room = (rm as unknown as { rooms: Map<string, { matchState: MatchState }> }).rooms.get(code)!;
+      room.matchState.activePlayerIndex = room.matchState.players.findIndex((p) => p.id === 'host');
+      room.matchState.players.find((p) => p.id === 'peer')!.alive = false;
+      send({ type: 'match:submit_answer', answer: room.matchState.currentQuestion!.answers[0].canonical });
+      assert.equal(room.matchState.winnerId, 'host');
+      assert.deepEqual(rm.listPublicRooms(), []);
+      assert.equal(snapshots.at(-1)?.listing, null);
+      assert.equal(snapshots.at(-1)?.canJoin, false);
+      send({ type: 'match:play_again' });
+      assert.equal(rm.listPublicRooms()[0]?.status, 'waiting');
+      assert.equal(snapshots.at(-1)?.listing?.status, 'waiting');
     });
   });
 

@@ -21,12 +21,22 @@ function keySubstitutionCost(a: string, b: string): number {
   return 1.0;
 }
 
+function exactKey(raw: string): string {
+  return raw.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function toneKey(exact: string): string {
+  // Grave, acute, tilde, hook above and dot below. Keep the vowel shapes and đ.
+  return exact.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').normalize('NFC');
+}
+
+function unaccentedKey(exact: string): string {
+  return exact.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+}
+
+// Legacy formatting for the optional typo fallback, not for the Vietnamese tiers.
 export function normalizeText(raw: string): string {
-  return raw
-    .replace(/[đĐ]/g, 'd')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
+  return unaccentedKey(exactKey(raw))
     .replace(/['’`]/g, '')
     .replace(/[^a-z0-9\s-]/g, ' ')
     .replace(/-/g, ' ')
@@ -88,21 +98,22 @@ function collapseDoubles(s: string): string {
 interface PreparedSurface {
   answer: QuestionAnswer;
   rawSurface: string;
-  normNoArticle: string;
   compact: string;
-  collapsed: string;
   tokens: string[];
   bigramCount: number;
 }
 
 /**
  * Precomputed per-question search index:
- * - O(1) hash maps for exact, compact (no-spaces), and collapsed (double-char) lookups
+ * - O(1) hash maps for each Vietnamese spelling tier and the legacy formatting fallbacks
  * - Character-bigram inverted index + length buckets to prune fuzzy DP checks when answers/aliases scale into thousands
  */
 interface QuestionSearchIndex {
   surfaces: PreparedSurface[];
   exactMap: Map<string, PreparedSurface[]>;
+  toneMap: Map<string, PreparedSurface[]>;
+  unaccentedMap: Map<string, PreparedSurface[]>;
+  formattedMap: Map<string, PreparedSurface[]>;
   compactMap: Map<string, PreparedSurface[]>;
   collapsedMap: Map<string, PreparedSurface[]>;
   bigramIndex: Map<string, number[]>;
@@ -133,6 +144,9 @@ function getQuestionIndex(question: QuestionEntry): QuestionSearchIndex {
 
   const surfaces: PreparedSurface[] = [];
   const exactMap = new Map<string, PreparedSurface[]>();
+  const toneMap = new Map<string, PreparedSurface[]>();
+  const unaccentedMap = new Map<string, PreparedSurface[]>();
+  const formattedMap = new Map<string, PreparedSurface[]>();
   const compactMap = new Map<string, PreparedSurface[]>();
   const collapsedMap = new Map<string, PreparedSurface[]>();
   const bigramIndex = new Map<string, number[]>();
@@ -142,12 +156,14 @@ function getQuestionIndex(question: QuestionEntry): QuestionSearchIndex {
     const ans = question.answers[i];
     const seenRaw = new Set<string>();
 
-    const addSurface = (rawSurface: string) => {
+    const addSurface = (text: string) => {
+      const rawSurface = text.normalize('NFC');
       if (seenRaw.has(rawSurface)) return;
       seenRaw.add(rawSurface);
 
+      const exact = exactKey(rawSurface);
+      if (!/[\p{L}\p{N}]/u.test(exact)) return;
       const normNoArticle = stripLeadingArticle(normalizeText(rawSurface));
-      if (!normNoArticle) return;
 
       const compact = normNoArticle.replace(/\s+/g, '');
       const collapsed = collapseDoubles(compact);
@@ -166,18 +182,21 @@ function getQuestionIndex(question: QuestionEntry): QuestionSearchIndex {
       const surf: PreparedSurface = {
         answer: ans,
         rawSurface,
-        normNoArticle,
         compact,
-        collapsed,
         tokens: normNoArticle.split(' '),
         bigramCount: addedBigrams.size,
       };
       surfaces.push(surf);
 
-      pushMapList(exactMap, normNoArticle, surf);
-      pushMapList(compactMap, compact, surf);
-      pushMapList(collapsedMap, collapsed, surf);
-      pushMapList(byLength, compact.length, surfIdx);
+      pushMapList(exactMap, exact, surf);
+      pushMapList(toneMap, toneKey(exact), surf);
+      pushMapList(unaccentedMap, unaccentedKey(exact), surf);
+      if (normNoArticle) {
+        pushMapList(formattedMap, normNoArticle, surf);
+        pushMapList(compactMap, compact, surf);
+        pushMapList(collapsedMap, collapsed, surf);
+        pushMapList(byLength, compact.length, surfIdx);
+      }
     };
 
     addSurface(ans.canonical);
@@ -189,6 +208,9 @@ function getQuestionIndex(question: QuestionEntry): QuestionSearchIndex {
   cached = {
     surfaces,
     exactMap,
+    toneMap,
+    unaccentedMap,
+    formattedMap,
     compactMap,
     collapsedMap,
     bigramIndex,
@@ -199,19 +221,6 @@ function getQuestionIndex(question: QuestionEntry): QuestionSearchIndex {
   };
   QUESTION_INDEX_CACHE.set(question, cached);
   return cached;
-}
-
-function pickSurfaceFromBucket(
-  bucket: PreparedSurface[] | undefined,
-  claimedAnswerIds: Set<string>,
-): PreparedSurface | null {
-  if (!bucket || bucket.length === 0) return null;
-  for (let i = 0; i < bucket.length; i++) {
-    if (!claimedAnswerIds.has(bucket[i].answer.id)) {
-      return bucket[i];
-    }
-  }
-  return bucket[0];
 }
 
 function computeFuzzyConfidence(
@@ -249,6 +258,7 @@ export interface MatchResult {
   confidence: number;
   autocorrected: boolean;
   alreadyClaimed: boolean;
+  choices?: QuestionAnswer[];
 }
 
 function makeUnmatched(confidence = 0): MatchResult {
@@ -262,6 +272,26 @@ function makeUnmatched(confidence = 0): MatchResult {
   };
 }
 
+function matchSurface(surf: PreparedSurface, claimed: Set<string>, confidence: number): MatchResult {
+  const alreadyClaimed = claimed.has(surf.answer.id);
+  return {
+    matched: !alreadyClaimed,
+    answer: surf.answer,
+    matchedSurface: surf.rawSurface,
+    confidence,
+    autocorrected: confidence < 1,
+    alreadyClaimed,
+  };
+}
+
+function matchBucket(bucket: PreparedSurface[], claimed: Set<string>, confidence: number): MatchResult {
+  if (bucket.length === 1) return matchSurface(bucket[0], claimed, confidence);
+  const distinct = new Map(bucket.map(({ answer }) => [answer.id, answer]));
+  return distinct.size > 1
+    ? { ...makeUnmatched(confidence), choices: [...distinct.values()] }
+    : matchSurface(bucket[0], claimed, confidence);
+}
+
 export function matchAnswer(
   rawInput: string,
   question: QuestionEntry,
@@ -271,63 +301,40 @@ export function matchAnswer(
     'autocorrectEnabled' | 'matchConfidenceThreshold' | 'shortTokenConfidenceThreshold' | 'shortTokenMaxLength'
   >,
 ): MatchResult {
-  const normInput = normalizeText(rawInput);
-  const normInNoArticle = stripLeadingArticle(normInput);
-  if (!normInNoArticle) {
-    return makeUnmatched();
-  }
-
-  const compactIn = normInNoArticle.replace(/\s+/g, '');
-  const collapsedIn = collapseDoubles(compactIn);
+  const exact = exactKey(rawInput);
+  if (!/[\p{L}\p{N}]/u.test(exact)) return makeUnmatched();
   const index = getQuestionIndex(question);
 
-  // 1. O(1) exact normalized lookup
-  const exactHit = pickSurfaceFromBucket(index.exactMap.get(normInNoArticle), claimedAnswerIds);
-  if (exactHit) {
-    const alreadyClaimed = claimedAnswerIds.has(exactHit.answer.id);
-    return {
-      matched: !alreadyClaimed,
-      answer: exactHit.answer,
-      matchedSurface: exactHit.rawSurface,
-      confidence: 1.0,
-      autocorrected: false,
-      alreadyClaimed,
-    };
+  const exactHits = index.exactMap.get(exact);
+  if (exactHits) {
+    if (exactHits.length === 1) return matchSurface(exactHits[0], claimedAnswerIds, 1);
+    // A literal canonical spelling takes precedence over an identical alias.
+    const canonicalHits = exactHits.filter(({ answer }) => exactKey(answer.canonical) === exact);
+    return matchBucket(canonicalHits.length > 0 ? canonicalHits : exactHits, claimedAnswerIds, 1);
   }
+  const toneHits = index.toneMap.get(toneKey(exact));
+  if (toneHits) return matchBucket(toneHits, claimedAnswerIds, 0.99);
+  const unaccentedHits = index.unaccentedMap.get(unaccentedKey(exact));
+  if (unaccentedHits) return matchBucket(unaccentedHits, claimedAnswerIds, 0.98);
 
-  // 2. O(1) spacing-insensitive compact lookup
-  const compactHit = pickSurfaceFromBucket(index.compactMap.get(compactIn), claimedAnswerIds);
-  if (compactHit) {
-    const alreadyClaimed = claimedAnswerIds.has(compactHit.answer.id);
-    return {
-      matched: !alreadyClaimed,
-      answer: compactHit.answer,
-      matchedSurface: compactHit.rawSurface,
-      confidence: 0.98,
-      autocorrected: true,
-      alreadyClaimed,
-    };
-  }
+  const normInNoArticle = stripLeadingArticle(normalizeText(exact));
+  if (!normInNoArticle) return makeUnmatched();
+  const compactIn = normInNoArticle.replace(/\s+/g, '');
+  const collapsedIn = collapseDoubles(compactIn);
+
+  const formattedHits = index.formattedMap.get(normInNoArticle);
+  if (formattedHits) return matchBucket(formattedHits, claimedAnswerIds, 1);
+  const compactHits = index.compactMap.get(compactIn);
+  if (compactHits) return matchBucket(compactHits, claimedAnswerIds, 0.98);
 
   if (!config.autocorrectEnabled) {
     return makeUnmatched();
   }
 
-  // 3. O(1) double-character collapsed lookup
-  const collapsedHit = pickSurfaceFromBucket(index.collapsedMap.get(collapsedIn), claimedAnswerIds);
-  if (collapsedHit) {
-    const alreadyClaimed = claimedAnswerIds.has(collapsedHit.answer.id);
-    return {
-      matched: !alreadyClaimed,
-      answer: collapsedHit.answer,
-      matchedSurface: collapsedHit.rawSurface,
-      confidence: 0.94,
-      autocorrected: true,
-      alreadyClaimed,
-    };
-  }
+  const collapsedHits = index.collapsedMap.get(collapsedIn);
+  if (collapsedHits) return matchBucket(collapsedHits, claimedAnswerIds, 0.94);
 
-  // 4. Pruned fuzzy search via character-bigram overlap ranking + length-window filtering
+  // Pruned fuzzy search via character-bigram overlap ranking + length-window filtering
   const inTokens = normInNoArticle.split(' ');
   const stamp = ++index.stampSeq;
   if (stamp >= 0x7fffffff) {

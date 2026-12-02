@@ -23,9 +23,12 @@ import {
   type EloChangeResult,
 } from '../src/engine/elo.ts';
 import type {
+  AnswerChoicePrompt,
   LobbyChatMessage,
   MatchState,
   PlayerSetup,
+  QuestionAnswer,
+  QuestionEntry,
   SpectatorSetup,
 } from '../src/engine/gameTypes.ts';
 import { getRarityStyle } from '../src/engine/gameLogic.ts';
@@ -141,6 +144,17 @@ interface ServerGrabBeatdown {
   styleId: GrabStyleId;
 }
 
+interface PendingAnswerChoice {
+  id: string;
+  playerId: string;
+  question: QuestionEntry;
+  rawInput: string;
+  answers: QuestionAnswer[];
+  confidence: number;
+}
+
+const answerLabelOrder = new Intl.Collator('vi');
+
 interface ServerRoom {
   code: string;
   name: string;
@@ -155,7 +169,9 @@ interface ServerRoom {
   spectators: Map<string, ServerRoomSpectator>;
   kickedPlayerIds: Set<string>;
   lobbyChat: LobbyChatMessage[];
+  matchId: string | null;
   matchState: MatchState;
+  pendingAnswerChoice: PendingAnswerChoice | null;
   pendingResults: Map<string, MatchState>;
   waitingForNextLobby: Set<string>;
   hostReturnTimer: NodeJS.Timeout | null;
@@ -325,6 +341,14 @@ function serializeRoomSession(room: ServerRoom, opts?: { slimAvatars?: boolean }
   };
 }
 
+function isLiveMatch({ phase }: MatchState): boolean {
+  return phase !== 'home' && phase !== 'lobby' && phase !== 'victory';
+}
+
+function isPubliclyListed(room: ServerRoom): boolean {
+  return room.isPublic && !room.isRanked && room.players.size > 0 && room.matchState.phase !== 'victory';
+}
+
 function isPublicRoomJoinable(room: ServerRoom): boolean {
   if (room.players.size >= room.config.maxPlayers) return false;
   if (room.matchState.phase === 'lobby') return true;
@@ -467,7 +491,7 @@ export class RoomManager {
       canJoin,
       playerCount: room.players.size,
       maxPlayers: room.config.maxPlayers,
-      listing: room.isPublic && !room.isRanked && room.players.size > 0 ? serializePublicListing(room) : null,
+      listing: isPubliclyListed(room) ? serializePublicListing(room) : null,
     };
   }
 
@@ -586,8 +610,7 @@ export class RoomManager {
   listPublicRooms(): PublicRoomListing[] {
     const out: PublicRoomListing[] = [];
     for (const room of this.rooms.values()) {
-      if (!room.isPublic || room.isRanked) continue;
-      if (room.players.size === 0) continue;
+      if (!isPubliclyListed(room)) continue;
       out.push(serializePublicListing(room));
     }
     return out;
@@ -657,7 +680,9 @@ export class RoomManager {
       spectators: new Map(),
       kickedPlayerIds: new Set(),
       lobbyChat: [],
+      matchId: null,
       matchState: createLobbyStageState(isRanked),
+      pendingAnswerChoice: null,
       pendingResults: new Map(),
       waitingForNextLobby: new Set(),
       hostReturnTimer: null,
@@ -1115,7 +1140,7 @@ export class RoomManager {
     playerId: string,
     profile: { name?: unknown; avatarDataUrl?: unknown; elo?: unknown; rankedGames?: unknown },
     isGuest = false,
-    opts?: { spectate?: boolean },
+    opts?: { spectate?: boolean; resumeMatchId?: string },
   ): { ok: true; joinedAs: 'player' | 'spectator' } | { ok: false; error: string } {
     if (!isValidRoomCodeFormat(rawCode)) {
       return { ok: false, error: 'Mã phòng không hợp lệ (tối đa 6 ký tự chữ hoặc số).' };
@@ -1124,6 +1149,13 @@ export class RoomManager {
     const room = this.rooms.get(code);
     if (!room) {
       return { ok: false, error: `Phòng #${code} không tồn tại hoặc đã đóng.` };
+    }
+    if (opts?.resumeMatchId !== undefined && (
+      room.matchId !== opts.resumeMatchId || !isLiveMatch(room.matchState) ||
+      !room.players.has(playerId) || !room.matchState.players.some((p) => p.id === playerId) ||
+      room.pendingResults.has(playerId) || room.waitingForNextLobby.has(playerId)
+    )) {
+      return { ok: false, error: 'Trận đấu này không còn để tham gia lại.' };
     }
     if (room.kickedPlayerIds.has(playerId)) {
       return { ok: false, error: `Bạn đã bị chủ phòng mời ra khỏi phòng #${code}.` };
@@ -1187,7 +1219,7 @@ export class RoomManager {
         if (spectator.socket && spectator.socket !== ws) {
           try {
             this.socketIndex.delete(spectator.socket);
-            spectator.socket.close(1000, 'Replaced by newer connection');
+            spectator.socket.close(4009, 'Replaced by newer connection');
           } catch {
             // ignore close errors
           }
@@ -1309,7 +1341,7 @@ export class RoomManager {
       if (player.socket && player.socket !== ws) {
         try {
           this.socketIndex.delete(player.socket);
-          player.socket.close(1000, 'Replaced by newer connection');
+          player.socket.close(4009, 'Replaced by newer connection');
         } catch {
           // ignore close errors
         }
@@ -1820,6 +1852,7 @@ export class RoomManager {
         const resolved = resolveGameConfig(room.config);
         room.eloAppliedForMatch = false;
         room.disconnectedEarlyIds.clear();
+        room.matchId = crypto.randomUUID();
         room.matchState = createInitialMatch(setups, resolved, undefined, {
           isRanked: room.isRanked,
         });
@@ -1869,11 +1902,28 @@ export class RoomManager {
         break;
       }
 
-      case 'match:submit_answer': {
-        if (now - player.lastAnswerAt < 120) return;
+      case 'match:submit_answer':
+      case 'match:choose_answer': {
+        const prev = room.matchState;
+        const actor = prev.players[prev.activePlayerIndex];
+        if (prev.phase !== 'turn' || !prev.currentQuestion || !actor?.alive || actor.id !== player.id) return;
+
+        let rawInput: string;
+        let confirmedChoice: { answer: QuestionAnswer; confidence: number } | undefined;
+        if (msg.type === 'match:choose_answer') {
+          const pending = this.getPendingAnswerChoice(room);
+          if (!pending || pending.id !== msg.promptId || typeof msg.option !== 'number' || !Number.isInteger(msg.option)) return;
+          const answer = pending.answers[msg.option];
+          if (!answer) return;
+          rawInput = pending.rawInput;
+          confirmedChoice = { answer, confidence: pending.confidence };
+        } else {
+          if (now - player.lastAnswerAt < 120) return;
+          rawInput = typeof msg.answer === 'string' ? msg.answer.normalize('NFC').trim().slice(0, 120) : '';
+          if (!rawInput) return;
+        }
         player.lastAnswerAt = now;
-        const rawInput = typeof msg.answer === 'string' ? msg.answer.trim().slice(0, 120) : '';
-        if (!rawInput) return;
+        room.pendingAnswerChoice = null;
 
         const grabTargetId =
           room.grabBeatdown &&
@@ -1882,8 +1932,20 @@ export class RoomManager {
             ? room.grabBeatdown.targetId
             : null;
 
-        const prev = room.matchState;
-        const outcome = submitAnswerAction(prev, player.id, rawInput, config, grabTargetId);
+        const outcome = submitAnswerAction(prev, player.id, rawInput, config, grabTargetId, confirmedChoice);
+        if (outcome.answerChoices) {
+          room.pendingAnswerChoice = {
+            id: crypto.randomUUID(),
+            playerId: player.id,
+            question: prev.currentQuestion,
+            rawInput,
+            answers: outcome.answerChoices.answers.sort((a, b) => answerLabelOrder.compare(a.canonical, b.canonical)),
+            confidence: outcome.answerChoices.confidence,
+          };
+          this.broadcastJson(room, { type: 'typing', playerId: player.id, text: '' });
+          this.broadcastSync(room);
+          return;
+        }
         if (outcome.state === prev && outcome.accepted === undefined) return;
 
         room.matchState = outcome.state;
@@ -1916,6 +1978,7 @@ export class RoomManager {
           room.grabTargetingExpiresAt = null;
           room.grabBeatdown = null;
           this.applyRankedVictoryElo(room);
+          this.notifyRoomDirectory(room);
           sounds.push({ kind: 'victory' });
         }
         this.broadcastJson(room, { type: 'typing', playerId: player.id, text: '' });
@@ -2052,7 +2115,9 @@ export class RoomManager {
     this.stopRoomSim(room);
     room.eloAppliedForMatch = false;
     room.disconnectedEarlyIds.clear();
+    room.matchId = null;
     room.matchState = createLobbyStageState(room.isRanked);
+    room.pendingAnswerChoice = null;
     room.waitingForNextLobby.clear();
     room.grabTargetingActorId = null;
     room.grabTargetingExpiresAt = null;
@@ -2503,11 +2568,25 @@ export class RoomManager {
     }
   }
 
+  private getPendingAnswerChoice(room: ServerRoom): PendingAnswerChoice | null {
+    const pending = room.pendingAnswerChoice;
+    if (pending) {
+      const state = room.matchState;
+      const actor = state.players[state.activePlayerIndex];
+      if (state.phase !== 'turn' || state.currentQuestion !== pending.question || !actor?.alive || actor.id !== pending.playerId) {
+        room.pendingAnswerChoice = null;
+        return null;
+      }
+    }
+    return pending;
+  }
+
   private buildSyncPayload(
     room: ServerRoom,
     messages?: string[],
     sounds?: ServerSoundCue[],
     snapshot?: MatchState,
+    answerChoice?: AnswerChoicePrompt,
   ): string {
     const now = Date.now();
     const slimMatch = sanitizeMatchStateForClient(snapshot ?? room.matchState);
@@ -2523,6 +2602,8 @@ export class RoomManager {
     return JSON.stringify({
       type: 'sync',
       room: serializeRoomSession(room, { slimAvatars: true }),
+      ...(isLiveMatch(slimMatch) && room.matchId ? { matchId: room.matchId } : {}),
+      ...(answerChoice ? { answerChoice } : {}),
       ...(slimMatch.phase === 'lobby' ? { lobbyChat: room.lobbyChat } : {}),
       matchState: {
         ...slimMatch,
@@ -2548,6 +2629,7 @@ export class RoomManager {
     sounds?: ServerSoundCue[],
     tickOnly = false,
   ): void {
+    const pending = this.getPendingAnswerChoice(room);
     const raw = this.buildSyncPayload(room, messages, sounds);
     let resultsPayloads: Map<MatchState, string> | undefined;
     let waitingPayload: string | undefined;
@@ -2567,6 +2649,11 @@ export class RoomManager {
           if (tickOnly) continue;
           waitingPayload ??= this.buildSyncPayload(room, undefined, undefined, createLobbyStageState(room.isRanked));
           p.socket.send(waitingPayload);
+        } else if (pending?.playerId === p.id) {
+          p.socket.send(this.buildSyncPayload(room, messages, sounds, undefined, {
+            id: pending.id,
+            options: pending.answers.map((answer) => answer.canonical),
+          }));
         } else {
           p.socket.send(raw);
         }

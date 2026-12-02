@@ -12,6 +12,7 @@ import type {
   MatchState,
   PlayerSetup,
   PlayerState,
+  QuestionAnswer,
   QuestionEntry,
   SceneEffectEvent,
 } from '../src/engine/gameTypes.ts';
@@ -285,6 +286,7 @@ export interface ActionOutcome {
   alreadyClaimed?: boolean;
   floorEnded?: FloorEndReason;
   rarity?: number;
+  answerChoices?: { answers: QuestionAnswer[]; confidence: number };
 }
 
 export function submitAnswerAction(
@@ -293,6 +295,7 @@ export function submitAnswerAction(
   rawInput: string,
   config: ResolvedConfig,
   grabTargetId?: string | null,
+  confirmedChoice?: { answer: QuestionAnswer; confidence: number },
 ): ActionOutcome {
   if (state.phase !== 'turn' || !state.currentQuestion) {
     return { state, messages: [] };
@@ -302,7 +305,18 @@ export function submitAnswerAction(
   if (!actor || !actor.alive || actor.id !== playerId) return { state, messages: [] };
 
   const claimedSet = new Set(state.claimedAnswers.map((c) => c.answerId));
-  const result = matchAnswer(rawInput, state.currentQuestion, claimedSet, config);
+  const result = confirmedChoice
+    ? {
+        ...confirmedChoice,
+        matched: !claimedSet.has(confirmedChoice.answer.id),
+        alreadyClaimed: claimedSet.has(confirmedChoice.answer.id),
+        autocorrected: true,
+        choices: undefined,
+      }
+    : matchAnswer(rawInput, state.currentQuestion, claimedSet, config);
+  if (result.choices) {
+    return { state, messages: [], answerChoices: { answers: result.choices, confidence: result.confidence } };
+  }
 
   if (!result.matched || !result.answer) {
     const newTurnRemaining = Math.max(0, state.turnTimeRemaining - config.wrongSubmissionPenaltySeconds);

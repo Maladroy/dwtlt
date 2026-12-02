@@ -9,6 +9,7 @@ import type { RoomSession } from '../../src/data/multiplayerService.ts';
 export interface SyncMessage {
   type: 'sync';
   room: Omit<RoomSession, 'isHost'>;
+  matchId?: string;
   lobbyChat?: LobbyChatMessage[];
   matchState: MatchState;
   grabTargetingActorId: string | null;
@@ -149,6 +150,7 @@ export class TestWsClient {
     params: {
       token: string;
       roomCode: string;
+      resumeMatchId?: string;
       profile: { name: string; avatarDataUrl?: string | null; elo?: number; rankedGames?: number };
     },
   ): Promise<TestWsClient> {
@@ -162,6 +164,7 @@ export class TestWsClient {
       type: 'auth',
       token: params.token,
       roomCode: params.roomCode,
+      resumeMatchId: params.resumeMatchId,
       profile: params.profile,
     });
     return client;

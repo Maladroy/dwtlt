@@ -472,7 +472,7 @@ export class ClusterBridge {
     });
   }
 
-  async listPublicRoomsMerged(localRooms: PublicRoomListing[]): Promise<PublicRoomListing[]> {
+  async listPublicRoomsMerged(localRooms: PublicRoomListing[], isLocalRoom: (code: string) => boolean): Promise<PublicRoomListing[]> {
     if (!this.isClusterWorker && !this.redisStore.isConnected()) {
       return localRooms;
     }
@@ -480,7 +480,7 @@ export class ClusterBridge {
       const fromPrimary = await this.rpc<PublicRoomListing[]>({ action: 'list_public_rooms' });
       if (Array.isArray(fromPrimary)) {
         const merged = new Map<string, PublicRoomListing>();
-        for (const item of fromPrimary) merged.set(item.code, item);
+        for (const item of fromPrimary) if (!isLocalRoom(item.code)) merged.set(item.code, item);
         for (const item of localRooms) merged.set(item.code, item);
         return Array.from(merged.values());
       }
@@ -489,7 +489,7 @@ export class ClusterBridge {
       const entries = await this.redisStore.listRoomDirectoryEntries();
       const merged = new Map<string, PublicRoomListing>();
       for (const rec of entries) {
-        if (!rec.isPublic || rec.isRanked || rec.playerCount <= 0 || !rec.listingJson) continue;
+        if (isLocalRoom(rec.code) || !rec.isPublic || rec.isRanked || rec.playerCount <= 0 || !rec.listingJson) continue;
         try {
           const parsed = JSON.parse(rec.listingJson) as PublicRoomListing;
           merged.set(parsed.code, parsed);

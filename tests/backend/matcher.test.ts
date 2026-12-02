@@ -39,6 +39,65 @@ describe('server/matcher.ts', () => {
     });
   });
 
+  describe('Vietnamese spelling tiers', () => {
+    it('normalizes the answer bank, aliases and input to NFC before preferring exact matches', () => {
+      const q = makeQuestion([
+        { id: 'tamarind', canonical: 'Hạt me', aliases: ['Hạt mè'] },
+        { id: 'sesame', canonical: 'Hạt mè'.normalize('NFD'), aliases: ['Vừng'.normalize('NFD')] },
+      ]);
+      const result = matchAnswer('HẠT MÈ'.normalize('NFD'), q, new Set(), baseConfig);
+      assert.equal(result.answer?.id, 'sesame');
+      assert.equal(result.autocorrected, false);
+      assert.equal(matchAnswer('Hạt me', q, new Set(), baseConfig).answer?.id, 'tamarind');
+      assert.equal(matchAnswer('Vừng', q, new Set(), baseConfig).answer?.id, 'sesame');
+      const claimed = matchAnswer('Hạt mè', q, new Set(['sesame']), baseConfig);
+      assert.equal(claimed.answer?.id, 'sesame');
+      assert.equal(claimed.alreadyClaimed, true);
+    });
+
+    it('ignores tone placement and only the five tone marks, preserving Vietnamese letter shapes', () => {
+      const q = makeQuestion([
+        { id: 'old', canonical: 'Hòa thủy' },
+        { id: 'dưa', canonical: 'dưa' },
+        { id: 'đũa', canonical: 'đũa' },
+        { id: 'mơ', canonical: 'mơ' },
+        { id: 'mô', canonical: 'mô' },
+        { id: 'shapes', canonical: 'ắ ầ đ ể ỗ ợ ự' },
+        { id: 'unshaped', canonical: 'ạ á d ẽ ó o ủ' },
+      ]);
+      for (const [input, id] of [['Hoà thuỷ', 'old'], ['dừa', 'dưa'], ['đủa', 'đũa'], ['mớ', 'mơ'], ['mộ', 'mô'], ['ă â đ ê ô ơ ư', 'shapes']]) {
+        const result = matchAnswer(input, q, new Set(), baseConfig);
+        assert.equal(result.answer?.id, id);
+        assert.equal(result.confidence, 0.99);
+      }
+    });
+
+    it('returns distinct choices on tone or unaccented collisions before any fallback, regardless of claims', () => {
+      const q = makeQuestion([
+        { id: 'sesame', canonical: 'Hạt mè', aliases: ['Hạt mé', 'Hạt mè'], rarity: 1.36 },
+        { id: 'tamarind', canonical: 'Hạt me', rarity: 1.90 },
+      ]);
+      const withModifiers = makeQuestion([
+        { id: 'dưa', canonical: 'dưa', aliases: ['dứa'] },
+        { id: 'đũa', canonical: 'đũa' },
+      ]);
+      for (const [input, question, ids, confidence] of [
+        ['Hạt mẻ', q, ['sesame', 'tamarind'], 0.99],
+        ['dua', withModifiers, ['dưa', 'đũa'], 0.98],
+      ] as const) {
+        const result = matchAnswer(input, question, new Set([ids[0]]), { ...baseConfig, autocorrectEnabled: false });
+        assert.equal(result.matched, false);
+        assert.equal(result.answer, null);
+        assert.equal(result.confidence, confidence);
+        assert.deepEqual(result.choices?.map((answer) => answer.id), ids);
+      }
+      const unique = makeQuestion([{ id: 'đũa', canonical: 'Đũa' }]);
+      const result = matchAnswer('dua', unique, new Set(), baseConfig);
+      assert.equal(result.answer?.id, 'đũa');
+      assert.equal(result.confidence, 0.98);
+    });
+  });
+
   describe('O(1) lookup tiers (exact, compact, collapsed)', () => {
     const q = makeQuestion([
       { id: 'a1', canonical: 'United States', aliases: ['USA', 'America'] },
@@ -135,16 +194,16 @@ describe('server/matcher.ts', () => {
       assert.equal(fuzzyClaimed.answer?.id, 'py');
     });
 
-    it('prefers unclaimed exact/alias match when multiple answers share a normalized surface', () => {
+    it('does not replace a claimed exact canonical with another answer sharing its alias', () => {
       const dupQ = makeQuestion([
         { id: 'first', canonical: 'Mercury', aliases: ['Hg'] },
         { id: 'second', canonical: 'Mercury (Element)', aliases: ['Mercury'] },
       ]);
       const claimed = new Set(['first']);
       const res = matchAnswer('Mercury', dupQ, claimed, baseConfig);
-      assert.equal(res.matched, true);
-      assert.equal(res.answer?.id, 'second');
-      assert.equal(res.alreadyClaimed, false);
+      assert.equal(res.matched, false);
+      assert.equal(res.answer?.id, 'first');
+      assert.equal(res.alreadyClaimed, true);
     });
 
     it('enforces higher shortTokenConfidenceThreshold for short tokens (<= 3 chars)', () => {

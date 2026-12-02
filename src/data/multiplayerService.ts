@@ -5,7 +5,7 @@ import {
 } from '../config/cosmetics';
 import { QuestionPackId, RoomConfigOverrides } from '../config/gameConfig';
 import { BASELINE_ELO } from '../engine/elo';
-import { LobbyChatMessage, MatchState, PlayerSetup, SpectatorSetup } from '../engine/gameTypes';
+import { AnswerChoicePrompt, LobbyChatMessage, MatchState, PlayerSetup, SpectatorSetup } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
 import {
   sanitizeAccentColor,
@@ -101,6 +101,38 @@ export interface ServerSoundCue {
 }
 
 const LOCAL_PROFILE_STORAGE_KEY = 'tower_of_lang_son_profile_v1';
+const ACTIVE_MATCH_STORAGE_KEY = 'tower_of_lang_son_active_match_v1';
+
+export interface ActiveMatchResume {
+  code: string;
+  playerId: string;
+  matchId: string;
+}
+
+// A tab only remembers the match reference. The server verifies identity and membership.
+export function loadActiveMatchResume(): ActiveMatchResume | null {
+  try {
+    const raw = window.sessionStorage.getItem(ACTIVE_MATCH_STORAGE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as Partial<ActiveMatchResume> | null;
+    if (data && typeof data.code === 'string' && /^[A-Z0-9]{4,6}$/.test(data.code) &&
+        typeof data.playerId === 'string' && typeof data.matchId === 'string' && data.matchId.length === 36) {
+      return { code: data.code, playerId: data.playerId, matchId: data.matchId };
+    }
+  } catch {
+    // Storage can be unavailable in private or embedded browsers.
+  }
+  return null;
+}
+
+export function saveActiveMatchResume(resume: ActiveMatchResume | null): void {
+  try {
+    if (resume) window.sessionStorage.setItem(ACTIVE_MATCH_STORAGE_KEY, JSON.stringify(resume));
+    else window.sessionStorage.removeItem(ACTIVE_MATCH_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors; playing the match does not require storage.
+  }
+}
 
 // In-memory session credentials (never persisted to localStorage/sessionStorage)
 let authSessionCache: { playerId: string; token: string } | null = null;
@@ -122,7 +154,7 @@ export function getAuthenticatedToken(): string | null {
 export async function ensureGuestSession(): Promise<{ playerId: string; token: string }> {
   if (guestSessionCache) return guestSessionCache;
   if (!guestSessionPromise) {
-    guestSessionPromise = fetch('/api/session/guest', { method: 'POST' })
+    guestSessionPromise = fetch('/api/session/guest', { method: 'POST', credentials: 'same-origin' })
       .then(async (res) => {
         if (!res.ok) throw new Error('Không thể khởi tạo phiên chơi khách.');
         const data = (await res.json()) as { playerId: string; token: string };
@@ -463,6 +495,8 @@ export async function joinRoomWithCode(
 
 export interface RoomSyncPayload {
   room: RawServerRoomSession;
+  matchId?: string;
+  answerChoice?: AnswerChoicePrompt;
   lobbyChat?: LobbyChatMessage[];
   matchState: MatchState;
   grabTargetingActorId: string | null;
@@ -497,6 +531,7 @@ export class RoomSocketClient {
     rankedGames?: number;
   };
   private spectate: boolean;
+  private resumeMatchId: string | undefined;
   private callbacks: RoomSocketCallbacks;
 
   constructor(
@@ -508,11 +543,12 @@ export class RoomSocketClient {
       rankedGames?: number;
     },
     callbacks: RoomSocketCallbacks,
-    opts?: { spectate?: boolean },
+    opts?: { spectate?: boolean; resumeMatchId?: string },
   ) {
     this.roomCode = roomCode;
     this.profile = profile;
     this.spectate = Boolean(opts?.spectate);
+    this.resumeMatchId = opts?.resumeMatchId;
     this.callbacks = callbacks;
     this.connect();
   }
@@ -573,6 +609,7 @@ export class RoomSocketClient {
             token,
             roomCode: this.roomCode,
             spectate: this.spectate,
+            resumeMatchId: this.resumeMatchId,
             profile: {
               name: sanitizeUsername(this.profile.name),
               avatarDataUrl: this.profile.avatarDataUrl,
@@ -610,6 +647,7 @@ export class RoomSocketClient {
         } else if (msg.type === 'sync') {
           const payload = this.hydrateSyncPayload(msg as unknown as RoomSyncPayload);
           this.receivedRoomSync = true;
+          this.resumeMatchId = undefined;
           this.callbacks.onSync(payload, this.localPlayerId);
           if (this.replayOnReconnect) {
             this.replayOnReconnect = false;
@@ -637,7 +675,7 @@ export class RoomSocketClient {
           this.pingTimer = null;
         }
         this.ws = null;
-        if (evt.code === 4003 || evt.code === 4004) {
+        if (evt.code === 4003 || evt.code === 4004 || evt.code === 4009) {
           this.callbacks.onError(evt.reason || 'Mất kết nối khỏi phòng.');
           return;
         }
@@ -731,6 +769,10 @@ export class RoomSocketClient {
     this.send({ type: 'match:submit_answer', answer });
   }
 
+  chooseAnswer(promptId: string, option: number): void {
+    this.send({ type: 'match:choose_answer', promptId, option });
+  }
+
   skipTurn(): void {
     this.send({ type: 'match:skip_turn' });
   }
@@ -756,6 +798,10 @@ export class RoomSocketClient {
   }
 
   leave(): void {
+    this.disconnect(true);
+  }
+
+  disconnect(leaveRoom = false): void {
     if (this.closedExplicitly) return;
     this.closedExplicitly = true;
     if (this.reconnectTimer !== null) {
@@ -766,9 +812,9 @@ export class RoomSocketClient {
       window.clearInterval(this.pingTimer);
       this.pingTimer = null;
     }
-    this.send({ type: 'room:leave' });
+    if (leaveRoom) this.send({ type: 'room:leave' });
     try {
-      this.ws?.close(1000, 'Left room');
+      this.ws?.close(1000, leaveRoom ? 'Left room' : 'Disconnected');
     } catch {
       // ignore
     }

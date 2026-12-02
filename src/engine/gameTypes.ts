@@ -19,6 +19,11 @@ export interface QuestionEntry {
   answerCount?: number;
 }
 
+export interface AnswerChoicePrompt {
+  id: string;
+  options: string[];
+}
+
 export interface PlayerIdentity extends Partial<CosmeticLoadout> {
   id: string;
   name: string;

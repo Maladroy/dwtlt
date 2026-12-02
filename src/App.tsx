@@ -19,6 +19,7 @@ import {
   resolveGameConfig,
 } from './config/gameConfig';
 import {
+  ActiveMatchResume,
   clearAuthenticatedSession,
   createHostedRoomSession,
   ensureGuestSession,
@@ -28,12 +29,14 @@ import {
   joinRoomWithCode,
   leaveRankedMatchmakingQueue,
   listAvailablePublicRooms,
+  loadActiveMatchResume,
   loadCachedGuestProfile,
   pollRankedMatchmakingQueue,
   PublicRoomListing,
   RankedQueueStatus,
   RoomSession,
   RoomSocketClient,
+  saveActiveMatchResume,
   saveCachedGuestProfile,
   ServerSoundCue,
   setAuthenticatedSession,
@@ -41,7 +44,7 @@ import {
   UserProfile,
 } from './data/multiplayerService';
 import { getInkActor, getOffTurnGrabActor } from './engine/gameLogic';
-import { GamePhase, LobbyChatMessage, MatchState, PlayerSetup } from './engine/gameTypes';
+import { AnswerChoicePrompt, GamePhase, LobbyChatMessage, MatchState, PlayerSetup } from './engine/gameTypes';
 import {
   equipAuthenticatedItem,
   fetchAuthenticatedInventory,
@@ -125,6 +128,8 @@ function playServerSounds(cues: ServerSoundCue[] | undefined): void {
 }
 
 export default function App() {
+  const [initialResume] = useState(loadActiveMatchResume);
+  const [recoveringMatch, setRecoveringMatch] = useState(initialResume !== null);
   const [userProfile, setUserProfile] = useState<UserProfile>(loadCachedGuestProfile);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -150,6 +155,7 @@ export default function App() {
 
   const [matchState, setMatchState] = useState<MatchState>(() => createStageMatchState('home'));
   const [answerInput, setAnswerInput] = useState('');
+  const [answerChoice, setAnswerChoice] = useState<AnswerChoicePrompt | null>(null);
   const [dragMode, setDragMode] = useState<DragAbilityMode>('none');
   const [grabActorId, setGrabActorId] = useState<string | null>(null);
   const [inkActorId, setInkActorId] = useState<string | null>(null);
@@ -247,7 +253,7 @@ export default function App() {
         window.clearTimeout(cloudSyncTimerRef.current);
       }
       leaveRankedMatchmakingQueue().catch(() => { });
-      socketRef.current?.leave();
+      socketRef.current?.disconnect();
       socketRef.current = null;
     };
   }, []);
@@ -316,29 +322,6 @@ export default function App() {
     },
     [refreshRooms],
   );
-
-  useEffect(() => {
-    let active = true;
-    setAuthBusy(true);
-    refreshRooms().catch(() => { });
-    void (async () => {
-      try {
-        const session = await restoreSession();
-        if (!active) return;
-        if (session) {
-          applyServerSession(session.token, session.profile);
-          return;
-        }
-        const { playerId } = await ensureGuestSession();
-        if (active) setUserProfile((prev) => prev.isAuthenticated ? prev : { ...prev, id: playerId });
-      } catch {
-        // The next room action can retry guest session creation.
-      } finally {
-        if (active) setAuthBusy(false);
-      }
-    })();
-    return () => { active = false; };
-  }, [applyServerSession, refreshRooms]);
 
   const handleDiscordLogin = useCallback(async () => {
     setAuthBusy(true);
@@ -441,20 +424,27 @@ export default function App() {
   }, [applyInventory]);
 
   const connectToRoomSession = useCallback(
-    (session: RoomSession, resolvedPlayerId: string) => {
+    (session: RoomSession | ActiveMatchResume, resolvedPlayerId: string) => {
       socketRef.current?.leave();
       socketRef.current = null;
+      const resume = 'matchId' in session ? session : null;
+      let awaitingResume = resume !== null;
+      let savedMatchId: string | undefined;
 
       setUserProfile((prev) =>
         prev.id === resolvedPlayerId ? prev : { ...prev, id: resolvedPlayerId },
       );
-      setRoomSession(session);
-      setPlayers(session.players);
-      setRoomConfig(session.config);
-      const lobby = createStageMatchState('lobby');
-      matchStateRef.current = lobby;
-      setMatchState(lobby);
+      if (!('matchId' in session)) {
+        saveActiveMatchResume(null);
+        setRoomSession(session);
+        setPlayers(session.players);
+        setRoomConfig(session.config);
+        const lobby = createStageMatchState('lobby');
+        matchStateRef.current = lobby;
+        setMatchState(lobby);
+      }
       setAnswerInput('');
+      setAnswerChoice(null);
       setDragMode('none');
       setGrabActorId(null);
       setInkActorId(null);
@@ -480,8 +470,21 @@ export default function App() {
         },
         {
           onSync: (payload, localId) => {
+            if (awaitingResume) {
+              awaitingResume = false;
+              setRecoveringMatch(false);
+              setRenderedStage('game');
+              setStageExiting(false);
+            }
             setUserProfile((prev) => (prev.id === localId ? prev : { ...prev, id: localId }));
             const nextSession = toClientRoomSession(payload.room, localId);
+            const liveMatchId = !nextSession.isSpectator && payload.matchState.players.some((p) => p.id === localId)
+              ? payload.matchId
+              : undefined;
+            if (liveMatchId !== savedMatchId) {
+              savedMatchId = liveMatchId;
+              saveActiveMatchResume(liveMatchId ? { code: nextSession.code, playerId: localId, matchId: liveMatchId } : null);
+            }
             setRoomSession(nextSession);
             setPlayers(nextSession.players);
             setRoomConfig(nextSession.config);
@@ -491,6 +494,7 @@ export default function App() {
 
             matchStateRef.current = payload.matchState;
             setMatchState(payload.matchState);
+            setAnswerChoice((prev) => prev?.id === payload.answerChoice?.id ? prev : payload.answerChoice ?? null);
             setGrabActorId(payload.grabTargetingActorId ?? null);
             setGrabBeatdown(payload.grabBeatdown ?? null);
 
@@ -526,9 +530,12 @@ export default function App() {
             pushToasts(messages);
           },
           onError: (errMsg) => {
-            pushHomeNotice(errMsg);
-            socketRef.current?.leave();
+            if (!awaitingResume) pushHomeNotice(errMsg);
+            setRecoveringMatch(false);
+            saveActiveMatchResume(null);
+            socketRef.current?.disconnect();
             socketRef.current = null;
+            setAnswerChoice(null);
             setRoomSession(null);
             setPlayers([]);
             setLobbyMessages([]);
@@ -540,11 +547,48 @@ export default function App() {
             refreshRooms().catch(() => { });
           },
         },
-        { spectate: session.isSpectator },
+        { spectate: 'isSpectator' in session && session.isSpectator, resumeMatchId: resume?.matchId },
       );
     },
     [pushToasts, setPlayerTyping, refreshRooms, pushHomeNotice],
   );
+
+  useEffect(() => {
+    let active = true;
+    setAuthBusy(true);
+    refreshRooms().catch(() => { });
+    void (async () => {
+      let resuming = false;
+      try {
+        const session = await restoreSession();
+        if (!active) return;
+        let playerId: string;
+        if (session) {
+          applyServerSession(session.token, session.profile);
+          playerId = session.profile.id;
+        } else {
+          ({ playerId } = await ensureGuestSession());
+          if (!active) return;
+          setUserProfile((prev) => prev.isAuthenticated ? prev : { ...prev, id: playerId });
+        }
+        if (initialResume?.playerId === playerId && !socketRef.current) {
+          connectToRoomSession(initialResume, playerId);
+          resuming = true;
+        }
+      } catch {
+        // The next room action can retry guest session creation.
+      } finally {
+        if (active) {
+          setAuthBusy(false);
+          if (!resuming) {
+            if (initialResume && !socketRef.current) saveActiveMatchResume(null);
+            setRecoveringMatch(false);
+          }
+        }
+      }
+    })();
+    return () => { active = false; };
+  }, [applyServerSession, connectToRoomSession, initialResume, refreshRooms]);
 
   const handleCreateRoom = useCallback(
     async (opts?: { isPrivate?: boolean }) => {
@@ -715,6 +759,7 @@ export default function App() {
   }, []);
 
   const handleBackToHome = useCallback(() => {
+    saveActiveMatchResume(null);
     socketRef.current?.leave();
     socketRef.current = null;
     setRoomSession(null);
@@ -724,6 +769,7 @@ export default function App() {
     matchStateRef.current = home;
     setMatchState(home);
     setAnswerInput('');
+    setAnswerChoice(null);
     setDragMode('none');
     setGrabActorId(null);
     setInkActorId(null);
@@ -855,6 +901,11 @@ export default function App() {
     setAnswerInput('');
     socketRef.current?.submitAnswer(trimmed);
   }, [answerInput, setPlayerTyping]);
+
+  const handleChooseAnswer = useCallback((promptId: string, option: number) => {
+    setAnswerInput('');
+    socketRef.current?.chooseAnswer(promptId, option);
+  }, []);
 
   const handleCompleteInk = useCallback((targetId: string) => {
     setDragMode('none');
@@ -1040,7 +1091,8 @@ export default function App() {
         spectateTargetId={roomSession?.isSpectator ? spectateTargetId : null}
       />
 
-      {renderedStage !== 'none' && (
+      {recoveringMatch && <div role="status" className="sk-panel fixed left-1/2 top-5 z-10 -translate-x-1/2 px-4 py-2 text-sm font-bold">Đang trở lại trận đấu…</div>}
+      {!recoveringMatch && renderedStage !== 'none' && (
         <div
           key={renderedStage}
           className={`fixed inset-0 z-[5] pointer-events-none ${stageExiting ? 'sk-hud-exit' : 'sk-hud-enter'
@@ -1110,6 +1162,8 @@ export default function App() {
               answerInput={answerInput}
               onAnswerInputChange={setAnswerInput}
               onSubmitAnswer={handleSubmitAnswer}
+              answerChoice={answerChoice}
+              onChooseAnswer={handleChooseAnswer}
               onEarlyTypePenalty={handleEarlyTypePenalty}
               dragMode={dragMode}
               grabActorId={grabActorId}
