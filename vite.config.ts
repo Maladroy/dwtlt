@@ -34,6 +34,10 @@ export default defineConfig(() => {
       },
     },
     server: {
+      fs: {
+        // Setting deny replaces Vite's defaults, so keep them alongside the bank rule.
+        deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/server/data/**'],
+      },
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.

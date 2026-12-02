@@ -82,12 +82,13 @@ interface SakugaButtonProps {
   variant?: 'primary' | 'secondary';
   disabled?: boolean;
   onClick?: () => void;
+  stageTransition?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
 
 export const SakugaButton = React.forwardRef<SakugaButtonHandle, SakugaButtonProps>(
-  ({ children, variant = 'primary', disabled = false, onClick, className, style }, ref) => {
+  ({ children, variant = 'primary', disabled = false, onClick, stageTransition, className, style }, ref) => {
     const btnRef = useRef<HTMLButtonElement>(null);
     const [popActive, setPopActive] = useState(false);
     const popTimerRef = useRef<number | null>(null);
@@ -132,6 +133,7 @@ export const SakugaButton = React.forwardRef<SakugaButtonHandle, SakugaButtonPro
         ref={btnRef}
         type="button"
         disabled={disabled}
+        data-stage-transition={stageTransition ? '' : undefined}
         onClick={() => {
           if (disabled) return;
           const btn = btnRef.current;
@@ -166,7 +168,7 @@ type SakugaButtonHostElement = HTMLElement & {
 };
 
 export const SakugaPrimaryButton = React.forwardRef<SakugaButtonHandle, SakugaButtonProps>(
-  ({ children, variant = 'primary', disabled = false, onClick, className, style }, ref) => {
+  ({ children, variant = 'primary', disabled = false, onClick, stageTransition, className, style }, ref) => {
     const elRef = useRef<SakugaButtonHostElement>(null);
 
     useEffect(() => {
@@ -191,6 +193,7 @@ export const SakugaPrimaryButton = React.forwardRef<SakugaButtonHandle, SakugaBu
         ref={elRef as React.Ref<HTMLElement>}
         variant={variant === 'secondary' ? 'secondary' : undefined}
         disabled={disabled ? true : undefined}
+        data-stage-transition={stageTransition ? '' : undefined}
         onClick={() => {
           if (disabled) return;
           onClick?.();

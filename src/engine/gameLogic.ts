@@ -18,6 +18,10 @@ export function getValidInkTargets(state: MatchState, actorId: string): PlayerSt
   return state.players.filter((p) => p.id !== actor.id && p.alive);
 }
 
+export function isValidGrabTarget(actorId: string, target: PlayerState | null | undefined): target is PlayerState {
+  return Boolean(target && target.id !== actorId && target.alive && target.health > 1);
+}
+
 export function getInkActor(
   state: MatchState,
   config: ResolvedConfig,
@@ -49,5 +53,6 @@ export function getOffTurnGrabActor(
   if (state.phase === 'turn' && active && localPlayer.id === active.id) {
     return null;
   }
+  if (!state.players.some((p) => isValidGrabTarget(localPlayer.id, p))) return null;
   return localPlayer;
 }

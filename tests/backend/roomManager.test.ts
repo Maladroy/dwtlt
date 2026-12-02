@@ -10,8 +10,9 @@ import {
   sanitizeUsername,
   type RoomManagerDeps,
 } from '../../server/roomManager.ts';
-import { SERVER_QUESTIONS } from '../../server/questionBank.ts';
+import { SERVER_QUESTION_PACK_IDS, SERVER_QUESTIONS } from '../../server/questionBank.ts';
 import { FIXTURES } from '../../server/lib/avatar.fixtures.ts';
+import { DEFAULT_GAME_CONFIG } from '../../src/config/gameConfig.ts';
 import type { AnswerChoicePrompt, MatchState, PlayerSetup } from '../../src/engine/gameTypes.ts';
 
 class MockSocket {
@@ -263,6 +264,26 @@ describe('server/roomManager.ts', () => {
   });
 
   describe('Host controls, lobby chat, mute, censor skin & kick', () => {
+    it('defaults to discovered packs and only accepts IDs from that catalog', () => {
+      const rm = createManager();
+      const room = rm.createRoom('host', { name: 'Host' });
+      const ws = attachPlayer(rm, room.code, 'host', { name: 'Host' });
+      const readSelection = () => (ws.lastSync()!.room as { config: { questionPacks: string[] } }).config.questionPacks;
+      assert.deepEqual(readSelection(), [...SERVER_QUESTION_PACK_IDS]);
+
+      const selected = SERVER_QUESTION_PACK_IDS.at(-1)!;
+      const unknown = `${selected} invalid`;
+      const select = (questionPacks: string[]) => rm.handleSocketMessage(
+        ws as unknown as WebSocket,
+        JSON.stringify({ type: 'room:update_config', questionPacks }),
+      );
+      select([unknown, selected, selected]);
+      assert.deepEqual(readSelection(), [selected]);
+      select([unknown]);
+      assert.deepEqual(readSelection(), [selected]);
+      cleanupRoomSockets(rm, [ws]);
+    });
+
     it('enforces config clamping, chat sanitization/mute, skin censorship into match, and kick blocklist', () => {
       const rm = createManager();
       const session = rm.createRoom('host', { name: 'Host' }, { isPublic: true, isGuest: false });
@@ -515,7 +536,8 @@ describe('server/roomManager.ts', () => {
   });
 
   describe('In-match Ink masking of typing indicators', () => {
-    it('masks typing indicator with •••• when active player is inked', () => {
+    it('masks typing with •••• until Ink expires after 15 seconds', (t) => {
+      t.mock.timers.enable({ apis: ['Date', 'setInterval'], now: Date.now() });
       const rm = createManager();
       const session = rm.createRoom('p1', { name: 'P1' }, { isPublic: true });
       const ws1 = attachPlayer(rm, session.code, 'p1', { name: 'P1' });
@@ -524,10 +546,11 @@ describe('server/roomManager.ts', () => {
 
       // Give players power and ink P1
       const internal = rm as unknown as {
-        rooms: Map<string, { matchState: { players: Array<{ id: string; power: number }> } }>;
+        rooms: Map<string, { matchState: MatchState }>;
       };
       const room = internal.rooms.get(session.code)!;
-      room.matchState.players.forEach((p) => (p.power = 100));
+      room.matchState.turnTimeRemaining = 20;
+      room.matchState.players.forEach((p) => (p.power = DEFAULT_GAME_CONFIG.powerBarMax));
 
       rm.handleSocketMessage(ws2 as unknown as WebSocket, JSON.stringify({ type: 'match:use_ink', targetId: 'p1' }));
       rm.handleSocketMessage(ws1 as unknown as WebSocket, JSON.stringify({ type: 'match:typing', text: 'secret answer' }));
@@ -535,7 +558,45 @@ describe('server/roomManager.ts', () => {
       const typingEvt = ws2.sent.find((m) => m.type === 'typing');
       assert.ok(typingEvt);
       assert.equal(typingEvt.text, '••••');
+
+      for (let i = 0; i < 299; i++) t.mock.timers.tick(50);
+      assert.ok(room.matchState.players[0].inkRemaining > 0);
+      // Allow one additional simulation tick for floating-point countdown rounding.
+      t.mock.timers.tick(50);
+      t.mock.timers.tick(50);
+      assert.equal(room.matchState.players[0].inkRemaining, 0);
+      assert.equal(room.matchState.players[0].inkStyleId, null);
+      rm.handleSocketMessage(ws1 as unknown as WebSocket, JSON.stringify({ type: 'match:typing', text: 'visible answer' }));
+      assert.equal(ws2.sent.filter((m) => m.type === 'typing').at(-1)?.text, 'visible answer');
     });
+  });
+
+  it('rejects a 1-HP Grab target without consuming the pending selection', () => {
+    const rm = createManager();
+    const { code } = rm.createRoom('p1', { name: 'P1' });
+    const ws1 = attachPlayer(rm, code, 'p1');
+    const ws2 = attachPlayer(rm, code, 'p2');
+    attachPlayer(rm, code, 'p3');
+    const send = (socket: MockSocket, type: string, targetId?: string) =>
+      rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify({ type, targetId }));
+    send(ws1, 'match:start');
+
+    const room = (rm as unknown as { rooms: Map<string, {
+      matchState: MatchState;
+      grabTargetingActorId: string | null;
+      grabBeatdown: { targetId: string } | null;
+    }> }).rooms.get(code)!;
+    room.matchState.players.find((p) => p.id === 'p1')!.health = 1;
+    room.matchState.players.find((p) => p.id === 'p2')!.power = DEFAULT_GAME_CONFIG.powerBarMax;
+    send(ws2, 'match:activate_grab');
+    assert.equal(room.grabTargetingActorId, 'p2');
+    send(ws2, 'match:select_grab_target', 'p1');
+    assert.equal(room.grabTargetingActorId, 'p2');
+    assert.equal(room.grabBeatdown, null);
+
+    send(ws2, 'match:select_grab_target', 'p3');
+    assert.equal(room.grabTargetingActorId, null);
+    assert.equal((room.grabBeatdown as { targetId: string } | null)?.targetId, 'p3');
   });
 
   describe('[BUG PROBE] RoomManager Security, Concurrency & Gameplay Bugs', () => {

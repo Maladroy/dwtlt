@@ -6,6 +6,7 @@ import {
   type GrabStyleId,
 } from '../src/config/cosmetics.ts';
 import type { ResolvedConfig } from '../src/config/gameConfig.ts';
+import { isValidGrabTarget } from '../src/engine/gameLogic.ts';
 import type {
   ClaimedAnswerRecord,
   FloorEndReason,
@@ -375,7 +376,7 @@ export function submitAnswerAction(
 
   const messages: string[] = [];
   const grabTarget = grabTargetId
-    ? players.find((pl) => pl.id === grabTargetId && pl.alive && pl.id !== p.id) ?? null
+    ? players.find((pl) => pl.id === grabTargetId && isValidGrabTarget(p.id, pl)) ?? null
     : null;
 
   const grabStyleId = getEquippedGrabStyle(p);
@@ -708,9 +709,8 @@ export function completeGrabBeatdown(
     return { state, messages: [] };
   }
   const actor = state.players.find((p) => p.id === actorId);
-  const targetIdx = state.players.findIndex((p) => p.id === targetId);
-  const target = targetIdx >= 0 ? state.players[targetIdx] : null;
-  if (!actor || !actor.alive || !target || !target.alive || actor.id === target.id) {
+  const target = state.players.find((p) => p.id === targetId);
+  if (!actor?.alive || !isValidGrabTarget(actor.id, target)) {
     return { state, messages: [] };
   }
 
@@ -729,7 +729,7 @@ export function completeGrabBeatdown(
     nextEffect('grabKnock', { actorId: actor.id, targetId: target.id, styleId: grabStyleId }),
   ];
 
-  let nextState = applyKnock(
+  const nextState = applyKnock(
     { ...state, players },
     target.id,
     1,
@@ -737,41 +737,14 @@ export function completeGrabBeatdown(
     messages,
     effectList,
   );
-  nextState = {
-    ...nextState,
-    lastResolutionBanner: `${target.name} rớt 1 bậc sau đòn Túm! (-1 HP)`,
-    lastEffect: effectList[effectList.length - 1],
-  };
-
-  const vic = checkVictory(nextState);
-  if (vic) {
-    return { state: vic, messages, floorEnded: 'LastSurvivor' };
-  }
-
-  const updatedTarget = nextState.players[targetIdx];
-  if (
-    updatedTarget &&
-    !updatedTarget.alive &&
-    nextState.activePlayerIndex === targetIdx &&
-    (nextState.phase === 'turn' || nextState.phase === 'burn')
-  ) {
-    const nextIdx = getNextAlivePlayerIndex(nextState.players, targetIdx);
-    const nextHolder = nextState.players[nextIdx];
-    nextState = {
+  return {
+    state: {
       ...nextState,
-      phase: 'passing',
-      previousHolderIndex: targetIdx,
-      activePlayerIndex: nextIdx,
-      earlyTypePenalized: false,
-      phaseDelayRemainingMs: config.potPassDelayMs,
-      lastEffect: nextEffect('passPot', {
-        actorId: target.id,
-        targetId: nextHolder?.id,
-      }),
-    };
-  }
-
-  return { state: nextState, messages };
+      lastResolutionBanner: `${target.name} rớt 1 bậc sau đòn Túm! (-1 HP)`,
+      lastEffect: effectList[effectList.length - 1],
+    },
+    messages,
+  };
 }
 
 export function useInkAbility(
@@ -861,6 +834,12 @@ export function activateGrabAbility(
   if (state.phase === 'turn' && active && actor.id === active.id) {
     return {
       outcome: { state, messages: ['Kỹ năng Túm chỉ dùng được khi chưa tới lượt bạn.'] },
+      activated: false,
+    };
+  }
+  if (!state.players.some((p) => isValidGrabTarget(actor.id, p))) {
+    return {
+      outcome: { state, messages: ['Không có mục tiêu Túm nào trên 1 HP.'] },
       activated: false,
     };
   }

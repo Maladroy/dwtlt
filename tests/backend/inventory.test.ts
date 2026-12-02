@@ -13,19 +13,19 @@ test('equipping changes only the object’s own slot and never grants an item', 
   const other = await repo.upsertDiscordUser({ discordId: '2', username: 'Peer' });
   const initial = await repo.getInventory(user.id);
   assert.deepEqual(initial, { ...DEFAULT_LOADOUT, items: [] });
-  assert.deepEqual(await repo.equipItem(user.id, 'steam_kettle'), { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' });
+  assert.deepEqual(await repo.equipItem(user.id, 'soap_romano'), { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' });
 
   await repo.recordAchievementProgress([
     { userId: user.id, achievementId: 'streak_4', value: 7 },
     { userId: user.id, achievementId: 'streak_7', value: 7 },
-    { userId: user.id, achievementId: 'login_10', value: 10 },
   ]);
+  for (let day = 1; day <= 19; day += 2) await repo.recordDailyLogin(user.id, Date.UTC(2026, 0, day));
 
-  for (const id of ['steam_kettle', 'wind_fan', 'jade_coat']) {
+  for (const id of ['soap_romano', 'wind_fan', 'jade_coat']) {
     assert.ok((await repo.equipItem(user.id, id)).ok);
   }
   const equipped = await repo.getInventory(user.id);
-  assert.deepEqual(equipped?.items, [{ id: 'steam_kettle' }, { id: 'wind_fan' }, { id: 'jade_coat' }]);
+  assert.deepEqual(equipped?.items, [{ id: 'soap_romano' }, { id: 'wind_fan' }, { id: 'amber_cap' }, { id: 'jade_coat' }]);
   assert.equal(equipped.equippedTorsoId, 'jade_coat');
   assert.equal(equipped.equippedHeadId, 'wind_fan');
   const denied = await repo.equipItem(user.id, 'black_marker');
@@ -43,9 +43,9 @@ test('equipping changes only the object’s own slot and never grants an item', 
 });
 
 test('empty or mismatched loadouts cannot resolve to unowned or cross-slot visuals', () => {
-  assert.deepEqual(resolveOwnedLoadout({ equippedTorsoId: 'steam_kettle', equippedHeadId: 'wind_fan' }, []), DEFAULT_LOADOUT);
-  assert.deepEqual(resolveOwnedLoadout({ equippedTorsoId: 'wind_fan', equippedHeadId: 'steam_kettle' }, [
-    { id: 'steam_kettle' }, { id: 'wind_fan' },
+  assert.deepEqual(resolveOwnedLoadout({ equippedTorsoId: 'soap_romano', equippedHeadId: 'wind_fan' }, []), DEFAULT_LOADOUT);
+  assert.deepEqual(resolveOwnedLoadout({ equippedTorsoId: 'wind_fan', equippedHeadId: 'soap_romano' }, [
+    { id: 'soap_romano' }, { id: 'wind_fan' },
   ]), DEFAULT_LOADOUT);
   assert.equal(getEquippedInkStyle({ equippedTorsoId: 'jade_coat' }), 'ink_classic');
   assert.equal(getEquippedGrabStyle({ equippedHeadId: 'amber_cap' }), 'grab_classic');
@@ -60,9 +60,9 @@ test('empty or mismatched loadouts cannot resolve to unowned or cross-slot visua
 test('Ink is target-only and changing equipment does not change skill costs, duration, or damage', () => {
   const config = resolveGameConfig({ maxPlayers: 3, powerUpsEnabled: true });
   const initial = createInitialMatch([
-    { id: 'caster', name: 'Caster', color: '#ff5fa8', equippedTorsoId: 'steam_kettle', equippedHeadId: 'wind_fan' },
+    { id: 'caster', name: 'Caster', color: '#ff5fa8', equippedTorsoId: 'soap_romano', equippedHeadId: 'wind_fan' },
     { id: 'target', name: 'Target', color: '#38bdf8' },
-    { id: 'guest', name: 'Guest', color: '#10b981', isGuest: true, equippedTorsoId: 'steam_kettle', equippedHeadId: 'wind_fan' },
+    { id: 'guest', name: 'Guest', color: '#10b981', isGuest: true, equippedTorsoId: 'soap_romano', equippedHeadId: 'wind_fan' },
   ], config);
   assert.equal(initial.players[2].equippedTorsoId, null);
   assert.equal(initial.players[2].equippedHeadId, null);

@@ -9,7 +9,6 @@ import {
   type GrabStyleId,
 } from '../src/config/cosmetics.ts';
 import {
-  ALL_QUESTION_PACKS,
   DEFAULT_GAME_CONFIG,
   DEFAULT_ROOM_OVERRIDES,
   resolveGameConfig,
@@ -31,7 +30,7 @@ import type {
   QuestionEntry,
   SpectatorSetup,
 } from '../src/engine/gameTypes.ts';
-import { getRarityStyle } from '../src/engine/gameLogic.ts';
+import { getRarityStyle, isValidGrabTarget } from '../src/engine/gameLogic.ts';
 import { AchievementBuffer, answerAchievementUpdates } from './achievements.ts';
 import {
   activateGrabAbility,
@@ -52,6 +51,7 @@ import {
 import { sanitizeAvatarDataUrl as validateAvatarDataUrl } from './lib/avatar.ts';
 import { AvatarStore } from './lib/avatarStore.ts';
 import { cleanDisplayName } from './lib/textSafety.ts';
+import { SERVER_QUESTION_PACK_IDS } from './questionBank.ts';
 import {
   InMemoryUserRepository,
   type RankedMatchOutcomeParticipant,
@@ -674,7 +674,7 @@ export class RoomManager {
       config: {
         ...DEFAULT_ROOM_OVERRIDES,
         abilityCosts: { ...DEFAULT_ROOM_OVERRIDES.abilityCosts },
-        questionPacks: [...DEFAULT_ROOM_OVERRIDES.questionPacks],
+        questionPacks: [...SERVER_QUESTION_PACK_IDS],
       },
       players,
       spectators: new Map(),
@@ -1661,7 +1661,7 @@ export class RoomManager {
         if (Array.isArray(msg.questionPacks)) {
           const filtered = msg.questionPacks.filter(
             (id): id is QuestionPackId =>
-              typeof id === 'string' && (ALL_QUESTION_PACKS as string[]).includes(id),
+              typeof id === 'string' && SERVER_QUESTION_PACK_IDS.includes(id),
           );
           const unique = Array.from(new Set(filtered));
           if (unique.length > 0) nextPacks = unique;
@@ -2045,7 +2045,7 @@ export class RoomManager {
         const ms = room.matchState;
         const actor = ms.players.find((p) => p.id === player.id);
         const target = ms.players.find((p) => p.id === targetId);
-        if (!actor?.alive || !target?.alive || actor.id === target.id) return;
+        if (!actor?.alive || !isValidGrabTarget(actor.id, target)) return;
 
         room.grabTargetingActorId = null;
         room.grabTargetingExpiresAt = null;
@@ -2452,7 +2452,7 @@ export class RoomManager {
     if (room.grabBeatdown) {
       const bActor = prev.players.find((p) => p.id === room.grabBeatdown!.actorId);
       const bTarget = prev.players.find((p) => p.id === room.grabBeatdown!.targetId);
-      if (!bActor?.alive || !bTarget?.alive) {
+      if (!bActor?.alive || !isValidGrabTarget(bActor.id, bTarget)) {
         room.grabBeatdown = null;
         importantChange = true;
       } else if (now >= room.grabBeatdown.expiresAt) {

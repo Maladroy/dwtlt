@@ -16,10 +16,10 @@ import {
 import {
   DEFAULT_GAME_CONFIG,
   QuestionPackId,
+  type QuestionPackOption,
   RoomConfigOverrides,
 } from '../config/gameConfig';
 import { RoomSession } from '../data/multiplayerService';
-import { QUESTION_PACKS } from '../data/questions';
 import { getRankTier } from '../engine/elo';
 import { LobbyChatMessage, PlayerSetup } from '../engine/gameTypes';
 import { inferToastVariant } from '../lib/toastVariant';
@@ -40,6 +40,7 @@ interface LobbyPanelProps {
   localPlayerId: string;
   players: PlayerSetup[];
   roomConfig: RoomConfigOverrides;
+  questionPacks: readonly QuestionPackOption[] | null;
   lobbyMessages: LobbyChatMessage[];
   onChangeConfig: (cfg: RoomConfigOverrides) => void;
   onChangePrivacy: (isPublic: boolean) => void;
@@ -63,6 +64,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
   localPlayerId,
   players,
   roomConfig,
+  questionPacks,
   lobbyMessages,
   onChangeConfig,
   onChangePrivacy,
@@ -176,6 +178,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
       <div className="fixed top-5 left-5 z-10 pointer-events-auto sk-panel px-5 py-3.5 flex items-center gap-3">
         <button
           type="button"
+          data-stage-transition=""
           onClick={onBackHome}
           className="px-2.5 py-1.5 rounded-xl border-2 border-[#1d1a4a] bg-white hover:bg-[#f2f0fa] text-xs font-extrabold text-[#1d1a4a] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
         >
@@ -550,8 +553,13 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                 {roomSession.isHost ? 'Chọn một hoặc nhiều gói' : 'Chủ phòng thiết lập'}
               </span>
             </div>
+            {!questionPacks?.length && (
+              <p role="status" className="text-xs font-semibold text-[#756fa6]">
+                {questionPacks === null ? 'Đang tải gói câu hỏi…' : 'Không tải được gói câu hỏi. Hãy thử tải lại trang.'}
+              </p>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {QUESTION_PACKS.map((pack) => {
+              {questionPacks?.map((pack) => {
                 const checked = roomConfig.questionPacks.includes(pack.id);
                 const disableUncheck =
                   !roomSession.isHost || (checked && roomConfig.questionPacks.length <= 1);
@@ -595,7 +603,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                   : `Đang chờ ${roomSession.hostName} bắt đầu...`}
           </div>
           {roomSession.isHost && !isSpectator && (
-            <SakugaPrimaryButton disabled={!canStart} onClick={onStartMatch}>
+            <SakugaPrimaryButton stageTransition disabled={!canStart} onClick={onStartMatch}>
               Bắt Đầu Leo Tháp
             </SakugaPrimaryButton>
           )}
@@ -656,7 +664,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
               <SakugaButton variant="secondary" onClick={() => setShowLobbyMenu(false)}>
                 Tiếp tục (Esc)
               </SakugaButton>
-              <SakugaButton onClick={onBackHome}>Rời phòng</SakugaButton>
+              <SakugaButton stageTransition onClick={onBackHome}>Rời phòng</SakugaButton>
             </div>
           </div>
         </div>

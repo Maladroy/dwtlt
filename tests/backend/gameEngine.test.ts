@@ -23,6 +23,7 @@ import {
 } from '../../server/gameEngine.ts';
 import type { QuestionSourceProvider } from '../../server/questionBank.ts';
 import { resolveGameConfig } from '../../src/config/gameConfig.ts';
+import { getOffTurnGrabActor } from '../../src/engine/gameLogic.ts';
 import type { PlayerSetup, QuestionEntry } from '../../src/engine/gameTypes.ts';
 
 const TEST_QUESTION: QuestionEntry = {
@@ -156,7 +157,7 @@ describe('server/gameEngine.ts', () => {
     it('heals +1 HP once per floor when powerBarMax reached; leaves full when powerUpsEnabled=true vs resets to 0 when false', () => {
       const base = createInitialMatch(makePlayers(2), cfg, TEST_PROVIDER);
       const hurtPlayers = base.players.map((p, idx) =>
-        idx === 0 ? { ...p, health: 1, power: 95 } : p,
+        idx === 0 ? { ...p, health: 1, power: cfg.powerBarMax - 5 } : p,
       );
 
       const withPowerUps = submitAnswerAction({ ...base, players: hurtPlayers }, 'p1', 'Answer0', cfg);
@@ -244,13 +245,13 @@ describe('server/gameEngine.ts', () => {
       assert.equal(useSkipTurnAbility(rich, 'p1', disabledCfg).state, rich);
     });
 
-    it('enforces Ink, Skip, and off-turn Grab rules and passes pot if Grab knocks out active holder', () => {
+    it('protects 1-HP Grab targets while allowing Ink and Skip as usual', () => {
       const base = createInitialMatch(makePlayers(3), cfg, TEST_PROVIDER);
       const rich = {
         ...base,
         players: base.players.map((p, idx) => ({
           ...p,
-          power: 100,
+          power: cfg.powerBarMax,
           health: idx === 0 ? 1 : 2,
         })),
       };
@@ -261,23 +262,35 @@ describe('server/gameEngine.ts', () => {
       // Off-turn player P2 can Grab
       const grabRes = activateGrabAbility(rich, 'p2', cfg);
       assert.equal(grabRes.activated, true);
-      assert.equal(grabRes.outcome.state.players[1].power, 100 - cfg.abilityCosts.grab);
+      assert.equal(grabRes.outcome.state.players[1].power, cfg.powerBarMax - cfg.abilityCosts.grab);
 
-      // Ink sets inkRemaining
-      const inkRes = useInkAbility(grabRes.outcome.state, 'p1', 'p3', cfg);
-      assert.equal(inkRes.state.players[2].inkRemaining, cfg.inkDurationSeconds);
+      // Ink can still target the 1-HP holder and lasts only 15 seconds.
+      const inkRes = useInkAbility(grabRes.outcome.state, 'p3', 'p1', cfg);
+      assert.equal(inkRes.state.players[0].inkRemaining, 15);
 
-      // Complete grab against active holder P1 (1 HP -> eliminated -> pot passes to alive P2)
-      const beatRes = completeGrabBeatdown(inkRes.state, 'p2', 'p1', cfg);
-      assert.equal(beatRes.state.players[0].alive, false);
-      assert.equal(beatRes.state.phase, 'passing');
-      assert.equal(beatRes.state.activePlayerIndex, 1);
+      assert.equal(completeGrabBeatdown(inkRes.state, 'p2', 'p1', cfg).state, inkRes.state);
+      const beatRes = completeGrabBeatdown(inkRes.state, 'p2', 'p3', cfg);
+      assert.equal(beatRes.state.players[2].health, 1);
+      assert.equal(beatRes.state.players[2].alive, true);
+      assert.equal(beatRes.state.players[1].grabsLanded, 1);
+      assert.equal(beatRes.state.activePlayerIndex, 0);
 
       // Skip turn when active
-      const turnState = finishPotPass(beatRes.state, cfg);
-      const skipRes = useSkipTurnAbility(turnState, 'p2', cfg);
+      const skipRes = useSkipTurnAbility(beatRes.state, 'p1', cfg);
       assert.equal(skipRes.state.phase, 'passing');
-      assert.equal(skipRes.state.activePlayerIndex, 2);
+      assert.equal(skipRes.state.activePlayerIndex, 1);
+    });
+
+    it('does not activate Grab or charge power when all opponents have 1 HP', () => {
+      const base = createInitialMatch(makePlayers(2), cfg, TEST_PROVIDER);
+      const state = {
+        ...base,
+        players: base.players.map((p) => ({ ...p, health: 1, power: cfg.powerBarMax })),
+      };
+      assert.equal(getOffTurnGrabActor(state, cfg, 'p2'), null);
+      const result = activateGrabAbility(state, 'p2', cfg);
+      assert.equal(result.activated, false);
+      assert.equal(result.outcome.state, state);
     });
 
     it('eliminates disconnected player and triggers Victory when 1 survivor remains', () => {

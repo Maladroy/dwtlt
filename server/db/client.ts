@@ -85,6 +85,13 @@ async function runSchemaMigration(pool: pg.Pool): Promise<void> {
       PRIMARY KEY (user_id, achievement_id)
     );
 
+    CREATE TABLE IF NOT EXISTS user_login_activity (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      login_day INTEGER NOT NULL,
+      login_count INTEGER NOT NULL,
+      login_streak INTEGER NOT NULL
+    );
+
     DO $$
     BEGIN
       IF NOT EXISTS (

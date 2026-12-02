@@ -1,0 +1,2028 @@
+{
+  "pack": {
+    "id": "tech",
+    "label": "Công nghệ & Lập trình",
+    "description": "Ngôn ngữ lập trình, hệ điều hành và các hãng công nghệ lớn."
+  },
+  "questions": [
+    {
+      "id": "programming_langs",
+      "prompt": "Kể tên một Ngôn ngữ Lập trình",
+      "category": "Công nghệ & Thiết kế",
+      "hint": "Ngôn ngữ phổ biến, hệ thống, script, hàm hoặc ngôn ngữ kinh điển đều được tính.",
+      "answers": [
+        {
+          "id": "pl_0",
+          "canonical": "Python",
+          "aliases": [
+            "py"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "pl_1",
+          "canonical": "JavaScript",
+          "aliases": [
+            "js"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "pl_2",
+          "canonical": "Java",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "pl_3",
+          "canonical": "C",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "pl_4",
+          "canonical": "C++",
+          "aliases": [
+            "cpp",
+            "c plus plus"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "pl_5",
+          "canonical": "C#",
+          "aliases": [
+            "csharp",
+            "c sharp"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "pl_6",
+          "canonical": "TypeScript",
+          "aliases": [
+            "ts"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "pl_7",
+          "canonical": "Ruby",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_8",
+          "canonical": "Go",
+          "aliases": [
+            "golang"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_9",
+          "canonical": "Rust",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_10",
+          "canonical": "Swift",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_11",
+          "canonical": "Kotlin",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "pl_12",
+          "canonical": "PHP",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "pl_13",
+          "canonical": "SQL",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pl_14",
+          "canonical": "R",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "pl_15",
+          "canonical": "Dart",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "pl_16",
+          "canonical": "Scala",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "pl_17",
+          "canonical": "Perl",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "pl_18",
+          "canonical": "Lua",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "pl_19",
+          "canonical": "Haskell",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_20",
+          "canonical": "Elixir",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pl_21",
+          "canonical": "Clojure",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "pl_22",
+          "canonical": "F#",
+          "aliases": [
+            "fsharp",
+            "f sharp"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "pl_23",
+          "canonical": "Assembly",
+          "aliases": [
+            "asm",
+            "hop ngu"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "pl_24",
+          "canonical": "COBOL",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "pl_25",
+          "canonical": "Fortran",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_26",
+          "canonical": "Pascal",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "pl_27",
+          "canonical": "MATLAB",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "pl_28",
+          "canonical": "Julia",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pl_29",
+          "canonical": "Erlang",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "pl_30",
+          "canonical": "OCaml",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "pl_31",
+          "canonical": "Zig",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pl_32",
+          "canonical": "Solidity",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pl_33",
+          "canonical": "Lisp",
+          "aliases": [
+            "common lisp",
+            "scheme"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "pl_34",
+          "canonical": "Prolog",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pl_35",
+          "canonical": "Ada",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "pl_36",
+          "canonical": "Groovy",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pl_37",
+          "canonical": "Visual Basic",
+          "aliases": [
+            "vb",
+            "vba"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "pl_38",
+          "canonical": "Brainfuck",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "pl_39",
+          "canonical": "Nim",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "pl_40",
+          "canonical": "Crystal",
+          "aliases": [],
+          "rarity": 2.4
+        }
+      ]
+    },
+    {
+      "id": "operating_systems",
+      "prompt": "Kể tên một Hệ điều hành hoặc Bản phân phối",
+      "category": "Công nghệ",
+      "hint": "Bao gồm Windows, macOS, Android, iOS lẫn Ubuntu, Arch Linux, FreeBSD!",
+      "answers": [
+        {
+          "id": "os_0",
+          "canonical": "Windows",
+          "aliases": [
+            "microsoft windows",
+            "win",
+            "win10",
+            "win11"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_1",
+          "canonical": "macOS",
+          "aliases": [
+            "mac os",
+            "osx",
+            "os x"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_2",
+          "canonical": "Linux",
+          "aliases": [
+            "gnu/linux"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_3",
+          "canonical": "Android",
+          "aliases": [
+            "an roi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_4",
+          "canonical": "iOS",
+          "aliases": [
+            "iphone os"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "os_5",
+          "canonical": "Ubuntu",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "os_6",
+          "canonical": "iPadOS",
+          "aliases": [
+            "ipad os"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "os_7",
+          "canonical": "Debian",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "os_8",
+          "canonical": "Fedora",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "os_9",
+          "canonical": "Arch Linux",
+          "aliases": [
+            "arch"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "os_10",
+          "canonical": "ChromeOS",
+          "aliases": [
+            "chrome os"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "os_11",
+          "canonical": "watchOS",
+          "aliases": [
+            "watch os"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "os_12",
+          "canonical": "HarmonyOS",
+          "aliases": [
+            "harmony os",
+            "hongmeng"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "os_13",
+          "canonical": "Kali Linux",
+          "aliases": [
+            "kali"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "os_14",
+          "canonical": "Red Hat",
+          "aliases": [
+            "rhel",
+            "red hat enterprise linux"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "os_15",
+          "canonical": "CentOS",
+          "aliases": [
+            "cent os"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "os_16",
+          "canonical": "Linux Mint",
+          "aliases": [
+            "mint"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "os_17",
+          "canonical": "FreeBSD",
+          "aliases": [
+            "bsd"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "os_18",
+          "canonical": "Alpine Linux",
+          "aliases": [
+            "alpine"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "os_19",
+          "canonical": "MS-DOS",
+          "aliases": [
+            "dos"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "os_20",
+          "canonical": "Symbian",
+          "aliases": [
+            "symbian os"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "os_21",
+          "canonical": "SteamOS",
+          "aliases": [
+            "steam os"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "os_22",
+          "canonical": "NixOS",
+          "aliases": [
+            "nix os"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "os_23",
+          "canonical": "openSUSE",
+          "aliases": [
+            "suse"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "os_24",
+          "canonical": "Solaris",
+          "aliases": [
+            "sunos"
+          ],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "tech_brands",
+      "prompt": "Kể tên một Hãng hoặc Nền tảng Công nghệ Lớn",
+      "category": "Công nghệ",
+      "hint": "Apple, Google, Microsoft, NVIDIA, OpenAI hay FPT, Viettel đều tính!",
+      "answers": [
+        {
+          "id": "tb_0",
+          "canonical": "Apple",
+          "aliases": [
+            "nha tao",
+            "tao khuyet",
+            "apple inc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_1",
+          "canonical": "Google",
+          "aliases": [
+            "alphabet",
+            "gg"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_2",
+          "canonical": "Microsoft",
+          "aliases": [
+            "msft"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_3",
+          "canonical": "Samsung",
+          "aliases": [
+            "sam sung"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "tb_4",
+          "canonical": "Meta",
+          "aliases": [
+            "facebook",
+            "fb",
+            "meta platforms"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "tb_5",
+          "canonical": "Amazon",
+          "aliases": [
+            "aws",
+            "amazon web services"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "tb_6",
+          "canonical": "NVIDIA",
+          "aliases": [
+            "nvi dia"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tb_7",
+          "canonical": "Intel",
+          "aliases": [],
+          "rarity": 1.12
+        },
+        {
+          "id": "tb_8",
+          "canonical": "AMD",
+          "aliases": [
+            "advanced micro devices"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_9",
+          "canonical": "Sony",
+          "aliases": [],
+          "rarity": 1.14
+        },
+        {
+          "id": "tb_10",
+          "canonical": "OpenAI",
+          "aliases": [
+            "open ai",
+            "chatgpt",
+            "chat gpt"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tb_11",
+          "canonical": "Tesla",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_12",
+          "canonical": "SpaceX",
+          "aliases": [
+            "space x"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_13",
+          "canonical": "Xiaomi",
+          "aliases": [
+            "mi",
+            "xiao mi"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "tb_14",
+          "canonical": "Huawei",
+          "aliases": [
+            "hoa vi"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "tb_15",
+          "canonical": "IBM",
+          "aliases": [
+            "international business machines"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_16",
+          "canonical": "Adobe",
+          "aliases": [],
+          "rarity": 1.28
+        },
+        {
+          "id": "tb_17",
+          "canonical": "Oracle",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "tb_18",
+          "canonical": "ASUS",
+          "aliases": [],
+          "rarity": 1.22
+        },
+        {
+          "id": "tb_19",
+          "canonical": "Dell",
+          "aliases": [],
+          "rarity": 1.22
+        },
+        {
+          "id": "tb_20",
+          "canonical": "HP",
+          "aliases": [
+            "hewlett packard",
+            "hewlett-packard"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_21",
+          "canonical": "Lenovo",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_22",
+          "canonical": "GitHub",
+          "aliases": [
+            "git hub"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_23",
+          "canonical": "Cloudflare",
+          "aliases": [
+            "cloud flare"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "tb_24",
+          "canonical": "TSMC",
+          "aliases": [
+            "taiwan semiconductor"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "tb_25",
+          "canonical": "Qualcomm",
+          "aliases": [
+            "snapdragon"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "tb_26",
+          "canonical": "FPT",
+          "aliases": [
+            "fpt software",
+            "fpt telecom",
+            "tap doan fpt"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_27",
+          "canonical": "Viettel",
+          "aliases": [
+            "tap doan viettel",
+            "viettel telecom"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tb_28",
+          "canonical": "VNG",
+          "aliases": [
+            "vinagame",
+            "vina game"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_29",
+          "canonical": "ASML",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "tb_30",
+          "canonical": "YouTube",
+          "aliases": [
+            "yt",
+            "ytb"
+          ],
+          "rarity": 1.03
+        },
+        {
+          "id": "tb_31",
+          "canonical": "TikTok",
+          "aliases": [
+            "tik tok",
+            "douyin"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "tb_32",
+          "canonical": "Zalo",
+          "aliases": [
+            "za lo"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "tb_33",
+          "canonical": "Shopee",
+          "aliases": [],
+          "rarity": 1.08
+        },
+        {
+          "id": "tb_34",
+          "canonical": "Instagram",
+          "aliases": [
+            "ig",
+            "insta"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "tb_35",
+          "canonical": "Netflix",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tb_36",
+          "canonical": "Grab",
+          "aliases": [],
+          "rarity": 1.18
+        },
+        {
+          "id": "tb_37",
+          "canonical": "OPPO",
+          "aliases": [],
+          "rarity": 1.19
+        },
+        {
+          "id": "tb_38",
+          "canonical": "LG",
+          "aliases": [
+            "lg electronics"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tb_39",
+          "canonical": "X",
+          "aliases": [
+            "twitter"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "tb_40",
+          "canonical": "MoMo",
+          "aliases": [
+            "vi momo"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "tb_41",
+          "canonical": "Nokia",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_42",
+          "canonical": "Lazada",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "tb_43",
+          "canonical": "Spotify",
+          "aliases": [],
+          "rarity": 1.28
+        },
+        {
+          "id": "tb_44",
+          "canonical": "Acer",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_45",
+          "canonical": "MSI",
+          "aliases": [
+            "micro-star international"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_46",
+          "canonical": "Telegram",
+          "aliases": [
+            "tele"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tb_47",
+          "canonical": "Discord",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "tb_48",
+          "canonical": "Vivo",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "tb_49",
+          "canonical": "Zoom",
+          "aliases": [
+            "zoom video"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "tb_50",
+          "canonical": "Canva",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tb_51",
+          "canonical": "VNPT",
+          "aliases": [
+            "vinaphone"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "tb_52",
+          "canonical": "Garena",
+          "aliases": [],
+          "rarity": 1.38
+        },
+        {
+          "id": "tb_53",
+          "canonical": "Steam",
+          "aliases": [
+            "valve"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "tb_54",
+          "canonical": "Tiki",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "tb_55",
+          "canonical": "Cốc Cốc",
+          "aliases": [
+            "coccoc"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "tb_56",
+          "canonical": "Nintendo",
+          "aliases": [],
+          "rarity": 1.44
+        },
+        {
+          "id": "tb_57",
+          "canonical": "Threads",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "tb_58",
+          "canonical": "VNPay",
+          "aliases": [
+            "vn pay"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "tb_59",
+          "canonical": "Roblox",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "tb_60",
+          "canonical": "Yahoo",
+          "aliases": [],
+          "rarity": 1.48
+        },
+        {
+          "id": "tb_61",
+          "canonical": "MobiFone",
+          "aliases": [
+            "mobi fone"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "tb_62",
+          "canonical": "Panasonic",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_63",
+          "canonical": "Canon",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_64",
+          "canonical": "PayPal",
+          "aliases": [
+            "pay pal"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tb_65",
+          "canonical": "Alibaba",
+          "aliases": [
+            "aliyun",
+            "alibaba cloud"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_66",
+          "canonical": "WhatsApp",
+          "aliases": [
+            "whats app"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_67",
+          "canonical": "Realme",
+          "aliases": [
+            "real me"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "tb_68",
+          "canonical": "Tencent",
+          "aliases": [
+            "dang tan"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "tb_69",
+          "canonical": "Duolingo",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "tb_70",
+          "canonical": "Logitech",
+          "aliases": [
+            "logi"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tb_71",
+          "canonical": "DeepSeek",
+          "aliases": [
+            "deep seek"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tb_72",
+          "canonical": "LinkedIn",
+          "aliases": [
+            "linked in"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "tb_73",
+          "canonical": "Figma",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "tb_74",
+          "canonical": "Notion",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "tb_75",
+          "canonical": "Reddit",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_76",
+          "canonical": "Wikipedia",
+          "aliases": [
+            "wiki",
+            "wikimedia"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_77",
+          "canonical": "Zing",
+          "aliases": [
+            "zing mp3"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tb_78",
+          "canonical": "Uber",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "tb_79",
+          "canonical": "ZaloPay",
+          "aliases": [
+            "zalo pay"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "tb_80",
+          "canonical": "Toshiba",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "tb_81",
+          "canonical": "Bkav",
+          "aliases": [
+            "bkav corporation"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "tb_82",
+          "canonical": "Epic Games",
+          "aliases": [
+            "epic"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tb_83",
+          "canonical": "Riot Games",
+          "aliases": [
+            "riot"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tb_84",
+          "canonical": "Gigabyte",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "tb_85",
+          "canonical": "ByteDance",
+          "aliases": [
+            "byte dance"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_86",
+          "canonical": "Pinterest",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "tb_87",
+          "canonical": "Binance",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "tb_88",
+          "canonical": "Kaspersky",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "tb_89",
+          "canonical": "Snapchat",
+          "aliases": [
+            "snap chat"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "tb_90",
+          "canonical": "Twitch",
+          "aliases": [],
+          "rarity": 1.72
+        },
+        {
+          "id": "tb_91",
+          "canonical": "Cisco",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "tb_92",
+          "canonical": "Be",
+          "aliases": [
+            "be group"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "tb_93",
+          "canonical": "Foxconn",
+          "aliases": [
+            "hon hai"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "tb_94",
+          "canonical": "Razer",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_95",
+          "canonical": "Kingston",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "tb_96",
+          "canonical": "TP-Link",
+          "aliases": [
+            "tp link"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "tb_97",
+          "canonical": "WeChat",
+          "aliases": [
+            "we chat",
+            "weixin"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "tb_98",
+          "canonical": "WordPress",
+          "aliases": [
+            "word press",
+            "automattic"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "tb_99",
+          "canonical": "SAP",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_100",
+          "canonical": "Anthropic",
+          "aliases": [
+            "claude"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "tb_101",
+          "canonical": "MediaTek",
+          "aliases": [
+            "media tek"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_102",
+          "canonical": "DJI",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_103",
+          "canonical": "SanDisk",
+          "aliases": [
+            "san disk"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "tb_104",
+          "canonical": "Skype",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "tb_105",
+          "canonical": "Mozilla",
+          "aliases": [
+            "firefox"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "tb_106",
+          "canonical": "Salesforce",
+          "aliases": [
+            "sales force"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_107",
+          "canonical": "Shopify",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_108",
+          "canonical": "Airbnb",
+          "aliases": [
+            "air bnb"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "tb_109",
+          "canonical": "Slack",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_110",
+          "canonical": "Nikon",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tb_111",
+          "canonical": "Grammarly",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_112",
+          "canonical": "Baidu",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "tb_113",
+          "canonical": "Dyson",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "tb_114",
+          "canonical": "Anker",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "tb_115",
+          "canonical": "SoundCloud",
+          "aliases": [
+            "sound cloud"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tb_116",
+          "canonical": "GoPro",
+          "aliases": [
+            "go pro"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "tb_117",
+          "canonical": "ARM",
+          "aliases": [
+            "arm holdings"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "tb_118",
+          "canonical": "OnePlus",
+          "aliases": [
+            "one plus"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "tb_119",
+          "canonical": "Garmin",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "tb_120",
+          "canonical": "Dropbox",
+          "aliases": [
+            "drop box"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "tb_121",
+          "canonical": "eBay",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "tb_122",
+          "canonical": "Midjourney",
+          "aliases": [
+            "mid journey"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "tb_123",
+          "canonical": "xAI",
+          "aliases": [
+            "x ai",
+            "grok"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "tb_124",
+          "canonical": "Perplexity",
+          "aliases": [
+            "perplexity ai"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "tb_125",
+          "canonical": "TeamViewer",
+          "aliases": [
+            "team viewer"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "tb_126",
+          "canonical": "MISA",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "tb_127",
+          "canonical": "Unity",
+          "aliases": [
+            "unity technologies"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tb_128",
+          "canonical": "Docker",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "tb_129",
+          "canonical": "Sendo",
+          "aliases": [
+            "sen do"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "tb_130",
+          "canonical": "Western Digital",
+          "aliases": [
+            "wd"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "tb_131",
+          "canonical": "Seagate",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "tb_132",
+          "canonical": "Corsair",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_133",
+          "canonical": "Honor",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_134",
+          "canonical": "BlackBerry",
+          "aliases": [
+            "black berry",
+            "rim"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tb_135",
+          "canonical": "Broadcom",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "tb_136",
+          "canonical": "Atlassian",
+          "aliases": [
+            "jira",
+            "trello"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_137",
+          "canonical": "GitLab",
+          "aliases": [
+            "git lab"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_138",
+          "canonical": "Coursera",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "tb_139",
+          "canonical": "VMware",
+          "aliases": [
+            "vm ware"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tb_140",
+          "canonical": "Raspberry Pi",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "tb_141",
+          "canonical": "Boston Dynamics",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "tb_142",
+          "canonical": "Stripe",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_143",
+          "canonical": "Alipay",
+          "aliases": [
+            "ali pay"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "tb_144",
+          "canonical": "LINE",
+          "aliases": [
+            "line corp"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "tb_145",
+          "canonical": "Waymo",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_146",
+          "canonical": "ELSA",
+          "aliases": [
+            "elsa speak"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_147",
+          "canonical": "Motorola",
+          "aliases": [
+            "moto"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_148",
+          "canonical": "HTC",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "tb_149",
+          "canonical": "KiotViet",
+          "aliases": [
+            "kiot viet"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "tb_150",
+          "canonical": "Udemy",
+          "aliases": [],
+          "rarity": 2.24
+        },
+        {
+          "id": "tb_151",
+          "canonical": "Micron",
+          "aliases": [
+            "micron technology"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "tb_152",
+          "canonical": "CrowdStrike",
+          "aliases": [
+            "crowd strike"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_153",
+          "canonical": "NhacCuaTui",
+          "aliases": [
+            "nhac cua tui",
+            "nct"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "tb_154",
+          "canonical": "Hugging Face",
+          "aliases": [
+            "huggingface"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tb_155",
+          "canonical": "Opera",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "tb_156",
+          "canonical": "MongoDB",
+          "aliases": [
+            "mongo db"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "tb_157",
+          "canonical": "AnyDesk",
+          "aliases": [
+            "any desk"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "tb_158",
+          "canonical": "Red Hat",
+          "aliases": [
+            "redhat"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "tb_159",
+          "canonical": "Arduino",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tb_160",
+          "canonical": "SK Hynix",
+          "aliases": [
+            "hynix"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "tb_161",
+          "canonical": "Vercel",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "tb_162",
+          "canonical": "CMC",
+          "aliases": [
+            "cmc corporation",
+            "cmc telecom"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "tb_163",
+          "canonical": "Sky Mavis",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tb_164",
+          "canonical": "McAfee",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tb_165",
+          "canonical": "Palantir",
+          "aliases": [
+            "palantir technologies"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "tb_166",
+          "canonical": "VTC",
+          "aliases": [
+            "vtc game",
+            "vtc intecom"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "tb_167",
+          "canonical": "Databricks",
+          "aliases": [
+            "data bricks"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "tb_168",
+          "canonical": "Ericsson",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "tb_169",
+          "canonical": "Snowflake",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "tb_170",
+          "canonical": "Supabase",
+          "aliases": [
+            "supa base"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "tb_171",
+          "canonical": "Nothing",
+          "aliases": [
+            "nothing technology"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "tb_172",
+          "canonical": "Bitdefender",
+          "aliases": [
+            "bit defender"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "tb_173",
+          "canonical": "JetBrains",
+          "aliases": [
+            "jet brains"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tb_174",
+          "canonical": "DigitalOcean",
+          "aliases": [
+            "digital ocean"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tb_175",
+          "canonical": "Texas Instruments",
+          "aliases": [
+            "ti"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "tb_176",
+          "canonical": "Naver",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "tb_177",
+          "canonical": "Kakao",
+          "aliases": [
+            "kakaotalk"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "tb_178",
+          "canonical": "ServiceNow",
+          "aliases": [
+            "service now"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "tb_179",
+          "canonical": "Palo Alto Networks",
+          "aliases": [
+            "palo alto"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "tb_180",
+          "canonical": "Base.vn",
+          "aliases": [
+            "base vn"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "tb_181",
+          "canonical": "Fortinet",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "tb_182",
+          "canonical": "Twilio",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "tb_183",
+          "canonical": "Canonical",
+          "aliases": [
+            "ubuntu"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tb_184",
+          "canonical": "Ubiquiti",
+          "aliases": [
+            "unifi"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tb_185",
+          "canonical": "Mistral AI",
+          "aliases": [
+            "mistral"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "tb_186",
+          "canonical": "Elastic",
+          "aliases": [
+            "elasticsearch"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "tb_187",
+          "canonical": "SMIC",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "tb_188",
+          "canonical": "VinAI",
+          "aliases": [
+            "vin ai"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "tb_189",
+          "canonical": "Akamai",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "tb_190",
+          "canonical": "Infineon",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "tb_191",
+          "canonical": "NXP",
+          "aliases": [
+            "nxp semiconductors"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "tb_192",
+          "canonical": "GlobalFoundries",
+          "aliases": [
+            "global foundries"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "tb_193",
+          "canonical": "Groq",
+          "aliases": [],
+          "rarity": 2.69
+        },
+        {
+          "id": "tb_194",
+          "canonical": "Carl Zeiss",
+          "aliases": [
+            "zeiss"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "tb_195",
+          "canonical": "Applied Materials",
+          "aliases": [
+            "amat"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "tb_196",
+          "canonical": "Synopsys",
+          "aliases": [],
+          "rarity": 2.76
+        },
+        {
+          "id": "tb_197",
+          "canonical": "HashiCorp",
+          "aliases": [
+            "hashi corp",
+            "terraform"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "tb_198",
+          "canonical": "STMicroelectronics",
+          "aliases": [
+            "st microelectronics"
+          ],
+          "rarity": 2.79
+        },
+        {
+          "id": "tb_199",
+          "canonical": "Cadence",
+          "aliases": [
+            "cadence design systems"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "tb_200",
+          "canonical": "Cerebras",
+          "aliases": [],
+          "rarity": 2.82
+        },
+        {
+          "id": "tb_201",
+          "canonical": "Lam Research",
+          "aliases": [],
+          "rarity": 2.84
+        },
+        {
+          "id": "tb_202",
+          "canonical": "Anduril",
+          "aliases": [
+            "anduril industries"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "tb_203",
+          "canonical": "Tokyo Electron",
+          "aliases": [
+            "tel"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "tb_204",
+          "canonical": "Arista Networks",
+          "aliases": [
+            "arista"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "tb_205",
+          "canonical": "Zscaler",
+          "aliases": [],
+          "rarity": 2.92
+        },
+        {
+          "id": "tb_206",
+          "canonical": "Marvell",
+          "aliases": [
+            "marvell technology"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "tb_207",
+          "canonical": "KLA",
+          "aliases": [
+            "kla corporation"
+          ],
+          "rarity": 2.96
+        }
+      ]
+    }
+  ]
+}

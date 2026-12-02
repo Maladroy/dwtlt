@@ -55,7 +55,7 @@ jobs:
 
       - name: Question bank must never be web-served
         run: |
-          if find dist \( -iname 'questions*' -o -name '*.pb' \) | grep -q .; then
+          if find dist \( -iname 'questions*' -o -name 'question-packs' -o -name '*.pb' \) | grep -q .; then
             echo "::error::question bank files found in dist/"; exit 1
           fi
 
@@ -99,7 +99,11 @@ jobs:
           fi
           echo
           curl -sI http://127.0.0.1:3000/ | grep -i '^x-content-type-options: nosniff'
-          if curl -s http://127.0.0.1:3000/server/data/questions.json | grep -q '"questions"'; then
+          curl -fsS http://127.0.0.1:3000/api/question-packs | node -e '
+            const { packs } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            if (!Array.isArray(packs) || !packs.length || packs.some(p => Object.keys(p).sort().join() !== "description,id,label")) process.exit(1);
+          '
+          if curl -s http://127.0.0.1:3000/server/data/question-packs/01-world-geo.json | grep -q '"questions"'; then
             echo "::error::question bank is being served over HTTP"; exit 1
           fi
           docker rm -f smoke
@@ -126,7 +130,7 @@ jobs:
       packages: write # only this job can push packages
     steps:
       - name: Download image artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf6c8093 # v4.3.0
+        uses: actions/download-artifact@v4.6.2
         with:
           name: image
           path: ${{ runner.temp }}

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { ResolvedConfig } from '../config/gameConfig';
 import { getEquippedGrabStyle } from '../config/cosmetics';
-import { getInkActor, getOffTurnGrabActor } from '../engine/gameLogic';
+import { getInkActor, getOffTurnGrabActor, isValidGrabTarget } from '../engine/gameLogic';
 import { AnswerChoicePrompt, MatchState } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
 import { getGrab2dStyle, triggerGrab2dEffect } from '../vfx/grabEffects2d';
@@ -360,21 +360,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
     prevGrabBeatKeyRef.current = key;
   }, [grabBeatActive, grabBeatdown, grabStyleId]);
 
-  // Grab allows selecting ANY alive climber except the Grab user — INCLUDING the active pot bearer
-  const grabTargetPoolCount = useMemo(() => {
-    if (!activeGrabActor) return 0;
-    let count = 0;
-    for (let i = 0; i < matchState.players.length; i++) {
-      const p = matchState.players[i];
-      if (!p.alive || p.id === activeGrabActor.id) continue;
-      count++;
-    }
-    return count;
-  }, [matchState.players, activeGrabActor]);
-
   const grabCanCancel = grabTargeting && activeGrabActor?.id === localPlayerId;
-  const grabDisabled =
-    grabBeatActive || (!grabCanCancel && (!offTurnGrabActor || grabTargetPoolCount === 0));
+  const grabDisabled = grabBeatActive || (!grabCanCancel && !offTurnGrabActor);
 
   const eligibleInkActor = isSpectator
     ? null
@@ -406,7 +393,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   const eligibleTargets = useMemo(() => {
     if (isSpectator || grabBeatActive) return [];
     if (grabTargeting && activeGrabActor && activeGrabActor.id === localPlayerId) {
-      return matchState.players.filter((p) => p.alive && p.id !== activeGrabActor.id);
+      return matchState.players.filter((p) => isValidGrabTarget(activeGrabActor.id, p));
     }
     if (inkTargeting && activeInkActor && activeInkActor.id === localPlayerId) {
       return matchState.players.filter((p) => p.alive && p.id !== activeInkActor.id);
@@ -908,6 +895,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
 
                 <button
                   type="button"
+                  data-stage-transition=""
                   onClick={onQuitToHome}
                   className="ml-auto px-3 py-1.5 rounded-xl border-2 border-[#1d1a4a] bg-[#fff0f6] hover:bg-[#ffe0ec] text-xs font-extrabold text-[#c81e5a] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                 >
@@ -1068,12 +1056,13 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               {isHost && !isSpectator && (
                 <SakugaButton
                   variant="secondary"
+                  stageTransition
                   onClick={() => closeQuitDialog(onQuitToLobby)}
                 >
                   Phòng chờ
                 </SakugaButton>
               )}
-              <SakugaButton onClick={() => closeQuitDialog(onQuitToHome)}>
+              <SakugaButton stageTransition onClick={() => closeQuitDialog(onQuitToHome)}>
                 Trang chủ
               </SakugaButton>
             </div>

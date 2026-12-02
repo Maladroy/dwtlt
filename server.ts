@@ -16,6 +16,7 @@ import { createUserRepository } from './server/db/userRepository.ts';
 import { sanitizeAvatarDataUrl } from './server/lib/avatar.ts';
 import { isValidAvatarHash } from './server/lib/avatarStore.ts';
 import { cleanDisplayName } from './server/lib/textSafety.ts';
+import { SERVER_QUESTION_PACKS } from './server/questionBank.ts';
 import { createRedisStore } from './server/redis.ts';
 import {
   isValidRoomCodeFormat,
@@ -24,7 +25,6 @@ import {
 } from './server/roomManager.ts';
 import cookie from '@fastify/cookie';
 import 'dotenv/config';
-import { loginAchievementUpdates } from './server/achievements.ts';
 
 // ---------------------------------------------------------------------------
 // Configuration (see .env.example & docker-compose.yml)
@@ -419,6 +419,12 @@ async function startServer() {
     return null;
   }
 
+  async function recordDailyLogin(request: FastifyRequest, userId: string): Promise<void> {
+    await userRepository.recordDailyLogin(userId).catch((err) => {
+      request.log.error({ err }, 'Failed to persist daily login achievement progress');
+    });
+  }
+
   if (isProd) {
     await fastify.register(helmet, {
       contentSecurityPolicy: {
@@ -703,9 +709,6 @@ async function startServer() {
         discordId: discordUser.id,
         username: displayName,
       });
-      await userRepository.recordAchievementProgress(loginAchievementUpdates(profile.id)).catch((err) => {
-        request.log.error({ err }, 'Failed to persist login achievement progress');
-      });
 
       await redisStore.setCachedElo(profile.id, {
         elo: profile.elo,
@@ -720,6 +723,7 @@ async function startServer() {
         { token: sessionToken, uid: profile.id },
         90,
       );
+      await recordDailyLogin(request, profile.id);
 
       return sendPopupHtml({ type: 'DISCORD_OAUTH_SUCCESS', exchangeCode }, 200).header('Cross-Origin-Opener-Policy', 'unsafe-none')
     } catch (err) {
@@ -767,6 +771,7 @@ async function startServer() {
       reply.clearCookie(SESSION_COOKIE, { path: '/' });
       return reply.code(401).send({ error: 'Chưa đăng nhập.' });
     }
+    await recordDailyLogin(request, profile.id);
     return { token, profile };
   });
 
@@ -900,6 +905,13 @@ async function startServer() {
       return { playerId, token };
     },
   );
+
+  fastify.get('/api/question-packs', limit(60), async (_request, reply) => {
+    reply.header('Cache-Control', 'no-cache');
+    return {
+      packs: SERVER_QUESTION_PACKS.map(({ id, label, description }) => ({ id, label, description })),
+    };
+  });
 
   fastify.get('/api/rooms', limit(60), async (_request, reply) => {
     reply.header('Cache-Control', 'no-store');

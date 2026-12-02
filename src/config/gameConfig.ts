@@ -1,4 +1,10 @@
-export type QuestionPackId = 'world-geo' | 'science-nature' | 'culture' | 'sports' | 'tech';
+export type QuestionPackId = string;
+
+export interface QuestionPackOption {
+  id: QuestionPackId;
+  label: string;
+  description: string;
+}
 
 export type RarityTier = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -144,14 +150,6 @@ export interface GameConfig {
   questionPacks: QuestionPackId[];
 }
 
-export const ALL_QUESTION_PACKS: QuestionPackId[] = [
-  'world-geo',
-  'science-nature',
-  'culture',
-  'sports',
-  'tech',
-];
-
 export const DEFAULT_GAME_CONFIG: GameConfig = {
   // Player limits
   minPlayers: 2,
@@ -209,14 +207,15 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
     skip: 250,
   },
   grabDurationSeconds: 6,
-  inkDurationSeconds: 30,
+  inkDurationSeconds: 15,
 
   // Answer Matching & Question Packs
   autocorrectEnabled: true,
   matchConfidenceThreshold: 0.78,
   shortTokenConfidenceThreshold: 0.92,
   shortTokenMaxLength: 3,
-  questionPacks: [...ALL_QUESTION_PACKS],
+  // An empty filter means all packs; the server seeds new rooms with the available IDs.
+  questionPacks: [],
 };
 
 export interface RoomConfigOverrides {

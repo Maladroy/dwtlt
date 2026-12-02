@@ -1,228 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { isDeepStrictEqual } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import protobuf from 'protobufjs';
-import { validateQuestionBank } from './validateQuestionBank.ts';
-
-export interface RawQuestionAnswer {
-  id?: string;
-  canonical: string;
-  aliases?: string[];
-  rarity: number;
-}
-
-export interface RawQuestionEntry {
-  id: string;
-  prompt: string;
-  category: string;
-  pack: string;
-  hint: string;
-  answers: RawQuestionAnswer[];
-}
-
-export interface RawQuestionPackOption {
-  id: string;
-  label: string;
-  description: string;
-}
-
-export interface RawQuestionBank {
-  packs: RawQuestionPackOption[];
-  questions: RawQuestionEntry[];
-}
-
-/** Files up to this size are additionally parsed with JSON.parse and compared with the stream parser. */
-const CROSS_CHECK_MAX_BYTES = 64 * 1024 * 1024;
-const MAX_ERRORS_SHOWN = 50;
-const MAX_WARNINGS_SHOWN = 20;
-
-/**
- * Incrementally extracts balanced JSON objects from top-level arrays ("packs" and "questions")
- * over a file read stream so large JSON banks do not require holding multiple giant parsed copies.
- *
- * Fail-closed: truncated files, duplicate or missing top-level arrays, and anything other than
- * objects inside those arrays throw instead of silently producing a smaller bank.
- */
-async function streamParseQuestionBank(jsonPath: string): Promise<RawQuestionBank> {
-  const packs: RawQuestionPackOption[] = [];
-  const questions: RawQuestionEntry[] = [];
-  const seenArrays = new Set<string>();
-
-  const stream = fs.createReadStream(jsonPath, { encoding: 'utf8', highWaterMark: 64 * 1024 });
-
-  let mode: 'root' | 'key' | 'after_key' | 'array' | 'skip_value' = 'root';
-  let currentKey = '';
-  let targetArray: 'packs' | 'questions' | null = null;
-  let inString = false;
-  let escaped = false;
-  let keyBuf = '';
-  let objDepth = 0;
-  let objBuf = '';
-  let rootDepth = 0;
-
-  for await (const chunk of stream) {
-    for (let i = 0; i < chunk.length; i++) {
-      const ch = chunk[i];
-
-      if (mode === 'array' && objDepth > 0) {
-        objBuf += ch;
-        if (inString) {
-          if (escaped) {
-            escaped = false;
-          } else if (ch === '\\') {
-            escaped = true;
-          } else if (ch === '"') {
-            inString = false;
-          }
-          continue;
-        }
-        if (ch === '"') {
-          inString = true;
-          continue;
-        }
-        if (ch === '{') {
-          objDepth++;
-        } else if (ch === '}') {
-          objDepth--;
-          if (objDepth === 0) {
-            const parsed = JSON.parse(objBuf);
-            if (targetArray === 'packs') {
-              packs.push(parsed as RawQuestionPackOption);
-            } else if (targetArray === 'questions') {
-              questions.push(parsed as RawQuestionEntry);
-            }
-            objBuf = '';
-          }
-        }
-        continue;
-      }
-
-      if (inString) {
-        if (escaped) {
-          if (mode === 'key') keyBuf += ch;
-          escaped = false;
-        } else if (ch === '\\') {
-          if (mode === 'key') keyBuf += ch;
-          escaped = true;
-        } else if (ch === '"') {
-          inString = false;
-          if (mode === 'key') {
-            currentKey = keyBuf;
-            keyBuf = '';
-            mode = 'after_key';
-          }
-        } else if (mode === 'key') {
-          keyBuf += ch;
-        }
-        continue;
-      }
-
-      if (ch === '"') {
-        if (mode === 'array') {
-          throw new Error(`${jsonPath}: "${targetArray}" must contain only objects (found a string)`);
-        }
-        inString = true;
-        if (mode === 'root' && rootDepth === 1) {
-          mode = 'key';
-          keyBuf = '';
-        }
-        continue;
-      }
-
-      if (mode === 'array') {
-        if (ch === '{') {
-          objDepth = 1;
-          objBuf = '{';
-        } else if (ch === ']') {
-          targetArray = null;
-          mode = 'root';
-        } else if (ch !== ',' && ch !== ' ' && ch !== '\n' && ch !== '\r' && ch !== '\t') {
-          throw new Error(`${jsonPath}: "${targetArray}" must contain only objects (found "${ch}")`);
-        }
-        continue;
-      }
-
-      if (mode === 'after_key') {
-        if (ch === '[' && (currentKey === 'packs' || currentKey === 'questions')) {
-          if (seenArrays.has(currentKey)) {
-            throw new Error(`${jsonPath}: duplicate top-level "${currentKey}" array`);
-          }
-          seenArrays.add(currentKey);
-          targetArray = currentKey;
-          mode = 'array';
-        } else if (ch === '{' || ch === '[') {
-          mode = 'skip_value';
-          objDepth = 1;
-        } else if (ch === ',' || ch === '}') {
-          if (ch === '}') rootDepth--;
-          mode = 'root';
-        }
-        continue;
-      }
-
-      if (mode === 'skip_value') {
-        if (ch === '{' || ch === '[') objDepth++;
-        else if (ch === '}' || ch === ']') {
-          objDepth--;
-          if (objDepth <= 0) mode = 'root';
-        }
-        continue;
-      }
-
-      if (ch === '{') rootDepth++;
-      else if (ch === '}') rootDepth--;
-    }
-  }
-
-  if (inString || objDepth !== 0 || mode !== 'root' || rootDepth !== 0 || targetArray !== null) {
-    throw new Error(`${jsonPath}: file ended unexpectedly (truncated or malformed JSON)`);
-  }
-  for (const key of ['packs', 'questions']) {
-    if (!seenArrays.has(key)) throw new Error(`${jsonPath}: missing top-level "${key}" array`);
-  }
-
-  return { packs, questions };
-}
-
-/**
- * Differential check: the hand-written stream parser must agree exactly with JSON.parse.
- * Catches parser bugs and inputs crafted so that two parsers would read different content.
- */
-function crossCheckWithJsonParse(jsonPath: string, streamed: RawQuestionBank): void {
-  const size = fs.statSync(jsonPath).size;
-  if (size > CROSS_CHECK_MAX_BYTES) {
-    console.warn(
-      `warning: ${jsonPath} is larger than ${CROSS_CHECK_MAX_BYTES / (1024 * 1024)} MiB; skipping the JSON.parse cross-check`,
-    );
-    return;
-  }
-  const full = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as Record<string, unknown>;
-  if (!isDeepStrictEqual(full.packs, streamed.packs) || !isDeepStrictEqual(full.questions, streamed.questions)) {
-    throw new Error(
-      `${jsonPath}: the stream parser and JSON.parse disagree about the file contents. ` +
-        'Look for duplicate keys, stray values, or malformed JSON.',
-    );
-  }
-  const extra = Object.keys(full).filter((k) => k !== 'packs' && k !== 'questions');
-  if (extra.length > 0) {
-    console.warn(`warning: ignoring unexpected top-level keys in ${jsonPath}: ${extra.join(', ')}`);
-  }
-}
-
-function assertValid(bank: RawQuestionBank): void {
-  const { errors, warnings } = validateQuestionBank(bank);
-  for (const w of warnings.slice(0, MAX_WARNINGS_SHOWN)) console.warn(`warning: ${w}`);
-  if (warnings.length > MAX_WARNINGS_SHOWN) {
-    console.warn(`warning: ... and ${warnings.length - MAX_WARNINGS_SHOWN} more warnings`);
-  }
-  if (errors.length > 0) {
-    const shown = errors.slice(0, MAX_ERRORS_SHOWN).map((e) => `  - ${e}`);
-    if (errors.length > MAX_ERRORS_SHOWN) {
-      shown.push(`  ... and ${errors.length - MAX_ERRORS_SHOWN} more`);
-    }
-    throw new Error(`Question bank failed validation (${errors.length} problem(s)):\n${shown.join('\n')}`);
-  }
-}
+import {
+  QUESTION_BANK_PB_PATH,
+  QUESTION_BANK_PROTO_PATH,
+  QUESTION_PACKS_DIR,
+  readQuestionPackBank,
+} from '../questionPackFiles.ts';
 
 /** Returns a description of the first difference, or null when `actual` contains everything in `expected`. */
 function firstMismatch(expected: unknown, actual: unknown, at: string): string | null {
@@ -254,13 +39,11 @@ function firstMismatch(expected: unknown, actual: unknown, at: string): string |
 }
 
 export async function compileQuestionBankToProtobuf(
-  jsonPath = path.resolve(process.cwd(), 'server/data/questions.json'),
-  pbPath = path.resolve(process.cwd(), 'server/data/questions.pb'),
-  protoPath = path.resolve(process.cwd(), 'server/proto/question_bank.proto'),
+  packsDir = QUESTION_PACKS_DIR,
+  pbPath = QUESTION_BANK_PB_PATH,
+  protoPath = QUESTION_BANK_PROTO_PATH,
 ): Promise<{ packsCount: number; questionsCount: number; answersCount: number; bytes: number }> {
-  const bank = await streamParseQuestionBank(jsonPath);
-  crossCheckWithJsonParse(jsonPath, bank);
-  assertValid(bank);
+  const bank = readQuestionPackBank(packsDir);
 
   const root = await protobuf.load(protoPath);
   const QuestionBankType = root.lookupType('langson.QuestionBank');
@@ -324,7 +107,7 @@ export async function compileQuestionBankToProtobuf(
 
 const isCliRun =
   typeof process.argv[1] === 'string' &&
-  path.resolve(process.argv[1]).endsWith('buildQuestionBank.ts');
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isCliRun) {
   compileQuestionBankToProtobuf()

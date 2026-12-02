@@ -1,6 +1,14 @@
+import { SampledAudio } from './sampledAudio.ts';
+
 class SoundFxEngine {
   private ctx: AudioContext | null = null;
-  public muted = false;
+  private muted = false;
+  readonly samples = new SampledAudio();
+
+  setMuted(muted: boolean) {
+    this.muted = muted;
+    this.samples.setMuted(muted);
+  }
 
   private ensureContext(): AudioContext | null {
     if (this.muted || typeof window === 'undefined') return null;
@@ -194,28 +202,6 @@ class SoundFxEngine {
       gain.connect(ctx.destination);
       osc.start(now + i * 0.08);
       osc.stop(now + i * 0.08 + 0.34);
-    });
-  }
-
-  playVictoryFanfare() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = i === notes.length - 1 ? 'sine' : 'triangle';
-      const t0 = now + i * 0.095;
-      const dur = i === notes.length - 1 ? 0.65 : 0.28;
-      osc.frequency.setValueAtTime(freq, t0);
-      gain.gain.setValueAtTime(0.001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.13, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
     });
   }
 }

@@ -1,0 +1,3836 @@
+{
+  "pack": {
+    "id": "world-geo",
+    "label": "Thế giới & Địa danh",
+    "description": "Quốc gia, thủ đô, kỳ quan nổi tiếng và các tiểu bang."
+  },
+  "questions": [
+    {
+      "id": "eu_countries",
+      "prompt": "Kể tên một Quốc gia Có chủ quyền tại Châu Âu",
+      "category": "Địa lý Thế giới",
+      "hint": "Bao gồm cả các tiểu quốc như Andorra, San Marino và các nước liên lục địa như Thổ Nhĩ Kỳ.",
+      "answers": [
+        {
+          "id": "eu_0",
+          "canonical": "Pháp",
+          "aliases": [
+            "france",
+            "french republic",
+            "fra",
+            "cong hoa phap"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_1",
+          "canonical": "Đức",
+          "aliases": [
+            "germany",
+            "deutschland",
+            "ger",
+            "cong hoa lien bang duc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_2",
+          "canonical": "Ý",
+          "aliases": [
+            "italy",
+            "italia",
+            "ita",
+            "italia"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_3",
+          "canonical": "Tây Ban Nha",
+          "aliases": [
+            "spain",
+            "espana",
+            "esp",
+            "vuong quoc tay ban nha"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_4",
+          "canonical": "Anh",
+          "aliases": [
+            "united kingdom",
+            "uk",
+            "britain",
+            "great britain",
+            "england",
+            "scotland",
+            "wales",
+            "vuong quoc anh",
+            "nuoc anh"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "eu_5",
+          "canonical": "Bồ Đào Nha",
+          "aliases": [
+            "portugal",
+            "prt"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_6",
+          "canonical": "Hà Lan",
+          "aliases": [
+            "netherlands",
+            "holland",
+            "nld",
+            "the netherlands",
+            "dutch"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_7",
+          "canonical": "Bỉ",
+          "aliases": [
+            "belgium",
+            "bel",
+            "vuong quoc bi"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_8",
+          "canonical": "Thụy Sĩ",
+          "aliases": [
+            "switzerland",
+            "che",
+            "swiss",
+            "thuy sy"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_9",
+          "canonical": "Áo",
+          "aliases": [
+            "austria",
+            "aut",
+            "osterreich"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_10",
+          "canonical": "Ba Lan",
+          "aliases": [
+            "poland",
+            "pol",
+            "polska"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_11",
+          "canonical": "Thụy Điển",
+          "aliases": [
+            "sweden",
+            "swe",
+            "sverige"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_12",
+          "canonical": "Na Uy",
+          "aliases": [
+            "norway",
+            "nor",
+            "norge"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_13",
+          "canonical": "Đan Mạch",
+          "aliases": [
+            "denmark",
+            "dnk",
+            "danmark"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_14",
+          "canonical": "Phần Lan",
+          "aliases": [
+            "finland",
+            "fin",
+            "suomi"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "eu_15",
+          "canonical": "Ireland",
+          "aliases": [
+            "ai len",
+            "irl",
+            "eire",
+            "cong hoa ireland"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_16",
+          "canonical": "Hy Lạp",
+          "aliases": [
+            "greece",
+            "grc",
+            "hellas"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "eu_17",
+          "canonical": "Nga",
+          "aliases": [
+            "russia",
+            "rus",
+            "lien bang nga"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "eu_18",
+          "canonical": "Ukraine",
+          "aliases": [
+            "u crai na",
+            "ukr",
+            "ucraina"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "eu_19",
+          "canonical": "Thổ Nhĩ Kỳ",
+          "aliases": [
+            "turkey",
+            "turkiye",
+            "tur"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "eu_20",
+          "canonical": "Séc",
+          "aliases": [
+            "czechia",
+            "czech republic",
+            "cze",
+            "cong hoa sec"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_21",
+          "canonical": "Hungary",
+          "aliases": [
+            "hung ga ri",
+            "hun",
+            "magyarorszag"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "eu_22",
+          "canonical": "Romania",
+          "aliases": [
+            "ru ma ni",
+            "rou",
+            "rom",
+            "rumani"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_23",
+          "canonical": "Bulgaria",
+          "aliases": [
+            "bun ga ri",
+            "bgr"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "eu_24",
+          "canonical": "Croatia",
+          "aliases": [
+            "cro at ti a",
+            "hrv",
+            "hrvatska"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "eu_25",
+          "canonical": "Serbia",
+          "aliases": [
+            "sec bi a",
+            "srb"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "eu_26",
+          "canonical": "Slovakia",
+          "aliases": [
+            "svk",
+            "slovak republic"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "eu_27",
+          "canonical": "Slovenia",
+          "aliases": [
+            "svn"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "eu_28",
+          "canonical": "Litva",
+          "aliases": [
+            "lithuania",
+            "ltu"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_29",
+          "canonical": "Latvia",
+          "aliases": [
+            "lva"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_30",
+          "canonical": "Estonia",
+          "aliases": [
+            "est"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_31",
+          "canonical": "Iceland",
+          "aliases": [
+            "ai xo len",
+            "isl",
+            "bang dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "eu_32",
+          "canonical": "Luxembourg",
+          "aliases": [
+            "luc xam bua",
+            "lux"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "eu_33",
+          "canonical": "Malta",
+          "aliases": [
+            "man ta",
+            "mlt"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "eu_34",
+          "canonical": "Síp",
+          "aliases": [
+            "cyprus",
+            "cyp",
+            "cong hoa sip"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "eu_35",
+          "canonical": "Albania",
+          "aliases": [
+            "an ba ni",
+            "alb",
+            "shqiperia"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "eu_36",
+          "canonical": "Bosnia và Herzegovina",
+          "aliases": [
+            "bosnia and herzegovina",
+            "bosnia",
+            "bih",
+            "herzegovina"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "eu_37",
+          "canonical": "Bắc Macedonia",
+          "aliases": [
+            "north macedonia",
+            "macedonia",
+            "mkd"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_38",
+          "canonical": "Montenegro",
+          "aliases": [
+            "mon te ne gro",
+            "mne"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "eu_39",
+          "canonical": "Moldova",
+          "aliases": [
+            "mon do va",
+            "mda"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "eu_40",
+          "canonical": "Belarus",
+          "aliases": [
+            "be la rut",
+            "blr"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "eu_41",
+          "canonical": "Kosovo",
+          "aliases": [
+            "kosova",
+            "xkx"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "eu_42",
+          "canonical": "Andorra",
+          "aliases": [
+            "an do ra",
+            "and"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "eu_43",
+          "canonical": "Monaco",
+          "aliases": [
+            "mo na co",
+            "mco"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_44",
+          "canonical": "Liechtenstein",
+          "aliases": [
+            "lie"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "eu_45",
+          "canonical": "San Marino",
+          "aliases": [
+            "smr"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "eu_46",
+          "canonical": "Vatican",
+          "aliases": [
+            "vatican city",
+            "holy see",
+            "vat",
+            "toa thanh vatican"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "eu_47",
+          "canonical": "Georgia",
+          "aliases": [
+            "gruzia",
+            "geo"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "eu_48",
+          "canonical": "Armenia",
+          "aliases": [
+            "ac me ni a",
+            "arm"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "eu_49",
+          "canonical": "Azerbaijan",
+          "aliases": [
+            "a dec bai gian",
+            "aze"
+          ],
+          "rarity": 2.25
+        }
+      ]
+    },
+    {
+      "id": "world_capitals",
+      "prompt": "Kể tên một Thủ đô trên Thế giới",
+      "category": "Địa lý Thế giới",
+      "hint": "Đừng chỉ nghĩ đến Paris hay Tokyo—Canberra, Ottawa, Bern hay Reykjavik đều tính!",
+      "answers": [
+        {
+          "id": "cap_0",
+          "canonical": "Paris",
+          "aliases": [
+            "ba le",
+            "pa ri",
+            "paris france"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_1",
+          "canonical": "London",
+          "aliases": [
+            "luan don",
+            "london uk"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_2",
+          "canonical": "Tokyo",
+          "aliases": [
+            "to ky o",
+            "tokio"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_3",
+          "canonical": "Washington, D.C.",
+          "aliases": [
+            "washington",
+            "washington dc",
+            "dc",
+            "hoa thinh don",
+            "oat xing ton"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "cap_4",
+          "canonical": "Rome",
+          "aliases": [
+            "ro ma",
+            "roma"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "cap_5",
+          "canonical": "Berlin",
+          "aliases": [
+            "bec lin"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "cap_6",
+          "canonical": "Madrid",
+          "aliases": [
+            "ma drit"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "cap_7",
+          "canonical": "Moscow",
+          "aliases": [
+            "mat xco va",
+            "moskva",
+            "matxcova"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "cap_8",
+          "canonical": "Bắc Kinh",
+          "aliases": [
+            "beijing",
+            "peking"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "cap_9",
+          "canonical": "Ottawa",
+          "aliases": [
+            "ot ta oa"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "cap_10",
+          "canonical": "Canberra",
+          "aliases": [
+            "can be ra"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "cap_11",
+          "canonical": "Seoul",
+          "aliases": [
+            "xo un"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "cap_12",
+          "canonical": "Bangkok",
+          "aliases": [
+            "bang coc",
+            "krung thep"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "cap_13",
+          "canonical": "Cairo",
+          "aliases": [
+            "cai ro",
+            "al qahirah"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_14",
+          "canonical": "Athens",
+          "aliases": [
+            "a ten",
+            "athina"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "cap_15",
+          "canonical": "Lisbon",
+          "aliases": [
+            "li xbon",
+            "lisboa",
+            "li xbon bo dao nha"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "cap_16",
+          "canonical": "Amsterdam",
+          "aliases": [
+            "am xtec dam"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "cap_17",
+          "canonical": "Brussels",
+          "aliases": [
+            "brux xen",
+            "bruxelles",
+            "brussel"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_18",
+          "canonical": "Vienna",
+          "aliases": [
+            "vi en",
+            "wien",
+            "vien"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_19",
+          "canonical": "Bern",
+          "aliases": [
+            "beoc no",
+            "berne"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "cap_20",
+          "canonical": "Stockholm",
+          "aliases": [
+            "xtoc khom"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "cap_21",
+          "canonical": "Oslo",
+          "aliases": [
+            "ox lo"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "cap_22",
+          "canonical": "Copenhagen",
+          "aliases": [
+            "kobenhavn",
+            "co pen ha gen"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "cap_23",
+          "canonical": "Helsinki",
+          "aliases": [
+            "hen xin ki"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "cap_24",
+          "canonical": "Dublin",
+          "aliases": [
+            "dup lin"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "cap_25",
+          "canonical": "Warsaw",
+          "aliases": [
+            "vac xa va",
+            "warszawa"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "cap_26",
+          "canonical": "Prague",
+          "aliases": [
+            "pra ha",
+            "praha"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "cap_27",
+          "canonical": "Budapest",
+          "aliases": [
+            "bu da pet"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "cap_28",
+          "canonical": "Mexico City",
+          "aliases": [
+            "cdmx",
+            "ciudad de mexico",
+            "thanh pho mexico"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "cap_29",
+          "canonical": "Brasilia",
+          "aliases": [
+            "bra xi li a"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "cap_30",
+          "canonical": "Buenos Aires",
+          "aliases": [
+            "bu e not ai ret"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "cap_31",
+          "canonical": "Santiago",
+          "aliases": [
+            "xan ti a go"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "cap_32",
+          "canonical": "Lima",
+          "aliases": [
+            "li ma"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "cap_33",
+          "canonical": "Bogotá",
+          "aliases": [
+            "bo go ta"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "cap_34",
+          "canonical": "New Delhi",
+          "aliases": [
+            "delhi",
+            "niu de li"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "cap_35",
+          "canonical": "Hà Nội",
+          "aliases": [
+            "hanoi",
+            "ha noi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "cap_36",
+          "canonical": "Jakarta",
+          "aliases": [
+            "gia cac ta"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "cap_37",
+          "canonical": "Manila",
+          "aliases": [
+            "ma ni la"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "cap_38",
+          "canonical": "Kuala Lumpur",
+          "aliases": [
+            "kl",
+            "cua la lam po"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "cap_39",
+          "canonical": "Singapore",
+          "aliases": [
+            "dao quoc su tu",
+            "singapo",
+            "xin ga po",
+            "sinh ga po"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "cap_40",
+          "canonical": "Wellington",
+          "aliases": [
+            "oe linh ton"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "cap_41",
+          "canonical": "Nairobi",
+          "aliases": [
+            "nai ro bi"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "cap_42",
+          "canonical": "Rabat",
+          "aliases": [
+            "ra bat"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "cap_43",
+          "canonical": "Ankara",
+          "aliases": [
+            "an ca ra"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "cap_44",
+          "canonical": "Reykjavik",
+          "aliases": [
+            "ray ki a vic"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "cap_45",
+          "canonical": "Tallinn",
+          "aliases": [
+            "ta lin"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "cap_46",
+          "canonical": "Riga",
+          "aliases": [
+            "ri ga"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "cap_47",
+          "canonical": "Vilnius",
+          "aliases": [
+            "vin ni ut"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "cap_48",
+          "canonical": "Ljubljana",
+          "aliases": [
+            "lu bli a na"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "cap_49",
+          "canonical": "Thimphu",
+          "aliases": [
+            "thim phu"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "cap_50",
+          "canonical": "Ulaanbaatar",
+          "aliases": [
+            "ulan bator",
+            "u lan ba to"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "cap_51",
+          "canonical": "Ouagadougou",
+          "aliases": [
+            "oa ga du gu"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "cap_52",
+          "canonical": "Viêng Chăn",
+          "aliases": [
+            "vientiane",
+            "vien chan"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "cap_53",
+          "canonical": "Phnôm Pênh",
+          "aliases": [
+            "phnom penh",
+            "nam vang"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "cap_54",
+          "canonical": "Bình Nhưỡng",
+          "aliases": [
+            "pyongyang"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "cap_55",
+          "canonical": "Naypyidaw",
+          "aliases": [
+            "nay pyi taw"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "cap_56",
+          "canonical": "Bandar Seri Begawan",
+          "aliases": [
+            "bandar seri"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "cap_57",
+          "canonical": "Dili",
+          "aliases": [
+            "di li"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "cap_58",
+          "canonical": "Tehran",
+          "aliases": [
+            "te he ran"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "cap_59",
+          "canonical": "Baghdad",
+          "aliases": [
+            "bat da"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "cap_60",
+          "canonical": "Riyadh",
+          "aliases": [
+            "ri at"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "cap_61",
+          "canonical": "Jerusalem",
+          "aliases": [
+            "gie ru xa lem",
+            "al quds"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "cap_62",
+          "canonical": "Doha",
+          "aliases": [
+            "do ha"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "cap_63",
+          "canonical": "Abu Dhabi",
+          "aliases": [
+            "a bu da bi"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "cap_64",
+          "canonical": "Kabul",
+          "aliases": [
+            "ca bun"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "cap_65",
+          "canonical": "Islamabad",
+          "aliases": [
+            "i xla ma bat"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "cap_66",
+          "canonical": "Dhaka",
+          "aliases": [
+            "dac ca"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "cap_67",
+          "canonical": "Kathmandu",
+          "aliases": [
+            "cat man du"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "cap_68",
+          "canonical": "Damascus",
+          "aliases": [
+            "da mat",
+            "dimashq"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "cap_69",
+          "canonical": "Beirut",
+          "aliases": [
+            "bay rut"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "cap_70",
+          "canonical": "Astana",
+          "aliases": [
+            "a xta na"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "cap_71",
+          "canonical": "Colombo",
+          "aliases": [
+            "co lom bo"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "cap_72",
+          "canonical": "Sri Jayawardenepura Kotte",
+          "aliases": [
+            "kotte"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "cap_73",
+          "canonical": "Kuwait City",
+          "aliases": [
+            "thanh pho kuwait",
+            "kuwait"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "cap_74",
+          "canonical": "Amman",
+          "aliases": [
+            "am man"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "cap_75",
+          "canonical": "Muscat",
+          "aliases": [
+            "mut cat"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "cap_76",
+          "canonical": "Tashkent",
+          "aliases": [
+            "tat ken"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "cap_77",
+          "canonical": "Baku",
+          "aliases": [
+            "ba cu"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "cap_78",
+          "canonical": "Tbilisi",
+          "aliases": [
+            "tbi li xi"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "cap_79",
+          "canonical": "Yerevan",
+          "aliases": [
+            "e re van"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "cap_80",
+          "canonical": "Manama",
+          "aliases": [
+            "ma na ma"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "cap_81",
+          "canonical": "Sana'a",
+          "aliases": [
+            "sanaa"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_82",
+          "canonical": "Malé",
+          "aliases": [
+            "ma le"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "cap_83",
+          "canonical": "Ramallah",
+          "aliases": [
+            "ra ma la"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_84",
+          "canonical": "Nicosia",
+          "aliases": [
+            "ni co xi a",
+            "lefkosia"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "cap_85",
+          "canonical": "Bishkek",
+          "aliases": [
+            "bit kec"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "cap_86",
+          "canonical": "Ashgabat",
+          "aliases": [
+            "at ga bat"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "cap_87",
+          "canonical": "Dushanbe",
+          "aliases": [
+            "du san be"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "cap_88",
+          "canonical": "Putrajaya",
+          "aliases": [
+            "pu tra gia ya"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "cap_89",
+          "canonical": "Kyiv",
+          "aliases": [
+            "kiev",
+            "ki ep"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "cap_90",
+          "canonical": "Vatican City",
+          "aliases": [
+            "vatican",
+            "thanh quoc vatican",
+            "toa thanh vatican"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "cap_91",
+          "canonical": "Monaco",
+          "aliases": [
+            "mo na co",
+            "monaco ville"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "cap_92",
+          "canonical": "Luxembourg",
+          "aliases": [
+            "luxembourg city",
+            "luc xam bua",
+            "thanh pho luxembourg"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "cap_93",
+          "canonical": "Bucharest",
+          "aliases": [
+            "bu ca ret",
+            "bucuresti"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "cap_94",
+          "canonical": "Sofia",
+          "aliases": [
+            "xo phi a"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "cap_95",
+          "canonical": "Zagreb",
+          "aliases": [
+            "da grep"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "cap_96",
+          "canonical": "Belgrade",
+          "aliases": [
+            "ben grat",
+            "beograd"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "cap_97",
+          "canonical": "Minsk",
+          "aliases": [
+            "min xco"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "cap_98",
+          "canonical": "Bratislava",
+          "aliases": [
+            "bra ti xla va"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "cap_99",
+          "canonical": "Sarajevo",
+          "aliases": [
+            "xa ra e vo"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "cap_100",
+          "canonical": "Tirana",
+          "aliases": [
+            "ti ra na"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "cap_101",
+          "canonical": "Skopje",
+          "aliases": [
+            "xkop gie"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "cap_102",
+          "canonical": "Chișinău",
+          "aliases": [
+            "kishinev"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "cap_103",
+          "canonical": "Valletta",
+          "aliases": [
+            "va let ta"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "cap_104",
+          "canonical": "Podgorica",
+          "aliases": [
+            "pot go ri ca"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "cap_105",
+          "canonical": "San Marino",
+          "aliases": [
+            "city of san marino"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "cap_106",
+          "canonical": "Andorra la Vella",
+          "aliases": [
+            "an do ra la ve la"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "cap_107",
+          "canonical": "Vaduz",
+          "aliases": [
+            "va dut"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "cap_108",
+          "canonical": "The Hague",
+          "aliases": [
+            "la haye",
+            "den haag"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "cap_109",
+          "canonical": "Cape Town",
+          "aliases": [
+            "kep tao"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "cap_110",
+          "canonical": "Pretoria",
+          "aliases": [
+            "pre to ri a"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "cap_111",
+          "canonical": "Bloemfontein",
+          "aliases": [
+            "blom phon ten"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "cap_112",
+          "canonical": "Algiers",
+          "aliases": [
+            "an gie",
+            "alger"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "cap_113",
+          "canonical": "Tunis",
+          "aliases": [
+            "tu nit"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "cap_114",
+          "canonical": "Tripoli",
+          "aliases": [
+            "tri po li"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "cap_115",
+          "canonical": "Addis Ababa",
+          "aliases": [
+            "a dit a be ba"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "cap_116",
+          "canonical": "Abuja",
+          "aliases": [
+            "a bu gia"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "cap_117",
+          "canonical": "Accra",
+          "aliases": [
+            "ac cra"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "cap_118",
+          "canonical": "Dakar",
+          "aliases": [
+            "da ca"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "cap_119",
+          "canonical": "Khartoum",
+          "aliases": [
+            "khac tum"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "cap_120",
+          "canonical": "Kinshasa",
+          "aliases": [
+            "kin sa xa"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "cap_121",
+          "canonical": "Luanda",
+          "aliases": [
+            "lu an da"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "cap_122",
+          "canonical": "Kampala",
+          "aliases": [
+            "cam pa la"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "cap_123",
+          "canonical": "Kigali",
+          "aliases": [
+            "ki ga li"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "cap_124",
+          "canonical": "Harare",
+          "aliases": [
+            "ha ra re"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "cap_125",
+          "canonical": "Maputo",
+          "aliases": [
+            "ma pu to"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "cap_126",
+          "canonical": "Yaoundé",
+          "aliases": [
+            "ya un de"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "cap_127",
+          "canonical": "Antananarivo",
+          "aliases": [
+            "an ta na na ri vo"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_128",
+          "canonical": "Lusaka",
+          "aliases": [
+            "lu xa ca"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "cap_129",
+          "canonical": "Brazzaville",
+          "aliases": [
+            "bra da vin"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "cap_130",
+          "canonical": "Mogadishu",
+          "aliases": [
+            "mo ga di su"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "cap_131",
+          "canonical": "Bamako",
+          "aliases": [
+            "ba ma co"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "cap_132",
+          "canonical": "Windhoek",
+          "aliases": [
+            "vin huc"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "cap_133",
+          "canonical": "Gaborone",
+          "aliases": [
+            "ga bo ro ne"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "cap_134",
+          "canonical": "Monrovia",
+          "aliases": [
+            "mon ro vi a"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "cap_135",
+          "canonical": "Freetown",
+          "aliases": [
+            "phri tao"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "cap_136",
+          "canonical": "Conakry",
+          "aliases": [
+            "co na cri"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "cap_137",
+          "canonical": "Niamey",
+          "aliases": [
+            "ni a may"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "cap_138",
+          "canonical": "N'Djamena",
+          "aliases": [
+            "ndjamena"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "cap_139",
+          "canonical": "Libreville",
+          "aliases": [
+            "li bro vin"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "cap_140",
+          "canonical": "Djibouti",
+          "aliases": [
+            "djibouti city",
+            "gi bu ti"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "cap_141",
+          "canonical": "Asmara",
+          "aliases": [
+            "at ma ra"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "cap_142",
+          "canonical": "Bangui",
+          "aliases": [
+            "ban ghi"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "cap_143",
+          "canonical": "Juba",
+          "aliases": [
+            "giu ba"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "cap_144",
+          "canonical": "Port Louis",
+          "aliases": [
+            "po lu i"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "cap_145",
+          "canonical": "Victoria",
+          "aliases": [
+            "vic to ri a"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "cap_146",
+          "canonical": "Lilongwe",
+          "aliases": [
+            "li long oe"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "cap_147",
+          "canonical": "Lomé",
+          "aliases": [
+            "lo me"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "cap_148",
+          "canonical": "Porto-Novo",
+          "aliases": [
+            "porto novo"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "cap_149",
+          "canonical": "Cotonou",
+          "aliases": [
+            "co to nu"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "cap_150",
+          "canonical": "Bissau",
+          "aliases": [
+            "bit xao"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "cap_151",
+          "canonical": "Maseru",
+          "aliases": [
+            "ma xe ru"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "cap_152",
+          "canonical": "Bujumbura",
+          "aliases": [
+            "bu giu bu ra"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "cap_153",
+          "canonical": "Abidjan",
+          "aliases": [
+            "a bit gian"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "cap_154",
+          "canonical": "Dodoma",
+          "aliases": [
+            "do do ma"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "cap_155",
+          "canonical": "Banjul",
+          "aliases": [
+            "ban giun"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "cap_156",
+          "canonical": "Praia",
+          "aliases": [
+            "prai a"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "cap_157",
+          "canonical": "Moroni",
+          "aliases": [
+            "mo ro ni"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "cap_158",
+          "canonical": "Nouakchott",
+          "aliases": [
+            "nu ak sot"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "cap_159",
+          "canonical": "São Tomé",
+          "aliases": [
+            "xao to me"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "cap_160",
+          "canonical": "Yamoussoukro",
+          "aliases": [
+            "ya mu xu cro"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "cap_161",
+          "canonical": "Mbabane",
+          "aliases": [
+            "m ba ba ne"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "cap_162",
+          "canonical": "Gitega",
+          "aliases": [
+            "ghi te ga"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "cap_163",
+          "canonical": "Lobamba",
+          "aliases": [
+            "lo bam ba"
+          ],
+          "rarity": 2.95
+        },
+        {
+          "id": "cap_164",
+          "canonical": "Ciudad de la Paz",
+          "aliases": [
+            "oyala",
+            "djibloho"
+          ],
+          "rarity": 2.98
+        },
+        {
+          "id": "cap_165",
+          "canonical": "Havana",
+          "aliases": [
+            "la habana",
+            "ha va na"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "cap_166",
+          "canonical": "Panama City",
+          "aliases": [
+            "thanh pho panama",
+            "ciudad de panama",
+            "panama"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "cap_167",
+          "canonical": "Caracas",
+          "aliases": [
+            "ca ra cat"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "cap_168",
+          "canonical": "Montevideo",
+          "aliases": [
+            "mon te vi de o"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "cap_169",
+          "canonical": "Quito",
+          "aliases": [
+            "ki to"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "cap_170",
+          "canonical": "La Paz",
+          "aliases": [
+            "la pat"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "cap_171",
+          "canonical": "Sucre",
+          "aliases": [
+            "xu cre"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "cap_172",
+          "canonical": "Asunción",
+          "aliases": [
+            "a xun xi on"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "cap_173",
+          "canonical": "San José",
+          "aliases": [
+            "xan ho xe"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "cap_174",
+          "canonical": "Kingston",
+          "aliases": [
+            "king xton"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "cap_175",
+          "canonical": "Guatemala City",
+          "aliases": [
+            "thanh pho guatemala",
+            "ciudad de guatemala",
+            "guatemala"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "cap_176",
+          "canonical": "Santo Domingo",
+          "aliases": [
+            "xan to do min go"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "cap_177",
+          "canonical": "Port-au-Prince",
+          "aliases": [
+            "port au prince"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "cap_178",
+          "canonical": "San Salvador",
+          "aliases": [
+            "xan xan va do"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "cap_179",
+          "canonical": "Nassau",
+          "aliases": [
+            "nat xau"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "cap_180",
+          "canonical": "Tegucigalpa",
+          "aliases": [
+            "te gu xi gan pa"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "cap_181",
+          "canonical": "Managua",
+          "aliases": [
+            "ma na goa"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "cap_182",
+          "canonical": "Port of Spain",
+          "aliases": [
+            "cang tay ban nha"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "cap_183",
+          "canonical": "Bridgetown",
+          "aliases": [
+            "brit tao"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "cap_184",
+          "canonical": "Georgetown",
+          "aliases": [
+            "gioc gi tao"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "cap_185",
+          "canonical": "Paramaribo",
+          "aliases": [
+            "pa ra ma ri bo"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "cap_186",
+          "canonical": "Belmopan",
+          "aliases": [
+            "ben mo pan"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "cap_187",
+          "canonical": "Saint George's",
+          "aliases": [
+            "st george's",
+            "st georges",
+            "saint georges"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "cap_188",
+          "canonical": "Castries",
+          "aliases": [
+            "cat tri"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "cap_189",
+          "canonical": "Saint John's",
+          "aliases": [
+            "st john's",
+            "st johns",
+            "saint johns"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "cap_190",
+          "canonical": "Kingstown",
+          "aliases": [
+            "king xtao"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "cap_191",
+          "canonical": "Roseau",
+          "aliases": [
+            "ro xo"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "cap_192",
+          "canonical": "Basseterre",
+          "aliases": [
+            "bat te"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "cap_193",
+          "canonical": "Suva",
+          "aliases": [
+            "xu va"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "cap_194",
+          "canonical": "Port Moresby",
+          "aliases": [
+            "po mo xbi"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "cap_195",
+          "canonical": "Apia",
+          "aliases": [
+            "a pi a"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "cap_196",
+          "canonical": "Nuku'alofa",
+          "aliases": [
+            "nukualofa"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "cap_197",
+          "canonical": "Honiara",
+          "aliases": [
+            "ho ni a ra"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "cap_198",
+          "canonical": "Port Vila",
+          "aliases": [
+            "po vi la"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "cap_199",
+          "canonical": "Tarawa",
+          "aliases": [
+            "south tarawa"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "cap_200",
+          "canonical": "Funafuti",
+          "aliases": [
+            "phu na phu ti"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "cap_201",
+          "canonical": "Majuro",
+          "aliases": [
+            "ma giu ro"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "cap_202",
+          "canonical": "Yaren",
+          "aliases": [
+            "yaren district"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "cap_203",
+          "canonical": "Palikir",
+          "aliases": [
+            "pa li kia"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "cap_204",
+          "canonical": "Ngerulmud",
+          "aliases": [
+            "nge run mut"
+          ],
+          "rarity": 2.96
+        }
+      ]
+    },
+    {
+      "id": "famous_landmarks",
+      "prompt": "Kể tên một Địa danh hoặc Kỳ quan Nổi tiếng Thế giới",
+      "category": "Địa lý Thế giới",
+      "hint": "Tòa tháp, tượng đài, di tích cổ, cây cầu và kỳ quan thiên nhiên.",
+      "answers": [
+        {
+          "id": "lm_0",
+          "canonical": "Tháp Eiffel",
+          "aliases": [
+            "eiffel tower",
+            "eiffel",
+            "tháp ép phen"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "lm_1",
+          "canonical": "Tượng Nữ thần Tự do",
+          "aliases": [
+            "statue of liberty",
+            "nữ thần tự do"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "lm_2",
+          "canonical": "Vạn Lý Trường Thành",
+          "aliases": [
+            "great wall of china",
+            "great wall",
+            "trường thành"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "lm_3",
+          "canonical": "Taj Mahal",
+          "aliases": [
+            "đền taj mahal",
+            "lăng taj mahal"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "lm_4",
+          "canonical": "Đấu trường La Mã",
+          "aliases": [
+            "colosseum",
+            "roman colosseum",
+            "đấu trường colosseum"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "lm_5",
+          "canonical": "Kim tự tháp Giza",
+          "aliases": [
+            "pyramids of giza",
+            "great pyramid",
+            "pyramids",
+            "kim tự tháp",
+            "kim tự tháp ai cập",
+            "đại kim tự tháp"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "lm_6",
+          "canonical": "Tháp Big Ben",
+          "aliases": [
+            "big ben",
+            "elizabeth tower",
+            "tháp elizabeth",
+            "đồng hồ big ben"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "lm_7",
+          "canonical": "Cầu Cổng Vàng",
+          "aliases": [
+            "golden gate bridge",
+            "golden gate"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "lm_8",
+          "canonical": "Machu Picchu",
+          "aliases": [
+            "thành cổ machu picchu"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "lm_9",
+          "canonical": "Nhà hát Opera Sydney",
+          "aliases": [
+            "sydney opera house",
+            "nhà hát con sò",
+            "nhà hát sydney"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "lm_10",
+          "canonical": "Stonehenge",
+          "aliases": [
+            "bãi đá cổ stonehenge",
+            "vòng tròn đá stonehenge"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "lm_11",
+          "canonical": "Tháp nghiêng Pisa",
+          "aliases": [
+            "leaning tower of pisa",
+            "tower of pisa",
+            "pisa"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "lm_12",
+          "canonical": "Núi Rushmore",
+          "aliases": [
+            "mount rushmore",
+            "tượng 4 tổng thống mỹ",
+            "núi tổng thống"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "lm_13",
+          "canonical": "Tượng Chúa Cứu Thế",
+          "aliases": [
+            "christ the redeemer",
+            "tượng chúa giang tay",
+            "tượng chúa rio"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "lm_14",
+          "canonical": "Burj Khalifa",
+          "aliases": [
+            "tháp burj khalifa",
+            "tòa tháp burj khalifa"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "lm_15",
+          "canonical": "Thành cổ Acropolis",
+          "aliases": [
+            "acropolis",
+            "parthenon",
+            "đền parthenon",
+            "thành acropolis"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "lm_16",
+          "canonical": "Petra",
+          "aliases": [
+            "thành cổ petra",
+            "khu khảo cổ petra"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "lm_17",
+          "canonical": "Angkor Wat",
+          "aliases": [
+            "ăng co vát",
+            "đền angkor wat"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "lm_18",
+          "canonical": "Nhà thờ Sagrada Familia",
+          "aliases": [
+            "sagrada familia",
+            "la sagrada familia",
+            "nhà thờ thánh gia"
+          ],
+          "rarity": 1.79
+        },
+        {
+          "id": "lm_19",
+          "canonical": "Cổng Brandenburg",
+          "aliases": [
+            "brandenburg gate",
+            "khải hoàn môn berlin"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "lm_20",
+          "canonical": "Tòa nhà Empire State",
+          "aliases": [
+            "empire state building",
+            "empire state",
+            "tháp empire state"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "lm_21",
+          "canonical": "Space Needle",
+          "aliases": [
+            "tháp space needle"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "lm_22",
+          "canonical": "Tháp CN",
+          "aliases": [
+            "cn tower",
+            "tháp truyền hình cn",
+            "tháp toronto"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "lm_23",
+          "canonical": "Bảo tàng Louvre",
+          "aliases": [
+            "louvre",
+            "louvre museum",
+            "kim tự tháp louvre",
+            "viện bảo tàng louvre"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "lm_24",
+          "canonical": "Nhà thờ Đức Bà Paris",
+          "aliases": [
+            "notre dame",
+            "notre-dame",
+            "notre dame de paris"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "lm_25",
+          "canonical": "Cung điện Buckingham",
+          "aliases": [
+            "buckingham palace",
+            "buckingham"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "lm_26",
+          "canonical": "Cầu Tháp London",
+          "aliases": [
+            "tower bridge",
+            "cầu tháp luân đôn"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "lm_27",
+          "canonical": "Núi Phú Sĩ",
+          "aliases": [
+            "mount fuji",
+            "fuji",
+            "núi fuji",
+            "phú sĩ"
+          ],
+          "rarity": 1.17
+        },
+        {
+          "id": "lm_28",
+          "canonical": "Hẻm núi Grand Canyon",
+          "aliases": [
+            "grand canyon",
+            "đại vực grand canyon"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "lm_29",
+          "canonical": "Thác Niagara",
+          "aliases": [
+            "niagara falls",
+            "niagara"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "lm_30",
+          "canonical": "Chichen Itza",
+          "aliases": [
+            "thành cổ chichen itza",
+            "kim tự tháp el castillo",
+            "el castillo"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "lm_31",
+          "canonical": "Cung điện Alhambra",
+          "aliases": [
+            "alhambra",
+            "pháo đài alhambra"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "lm_32",
+          "canonical": "Hagia Sophia",
+          "aliases": [
+            "nhà thờ hagia sophia",
+            "thánh đường hagia sophia"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "lm_33",
+          "canonical": "Lâu đài Neuschwanstein",
+          "aliases": [
+            "neuschwanstein castle",
+            "neuschwanstein",
+            "lâu đài thiên nga"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "lm_34",
+          "canonical": "Tượng Moai Đảo Phục Sinh",
+          "aliases": [
+            "moai",
+            "easter island statues",
+            "đảo phục sinh",
+            "tượng moai",
+            "easter island",
+            "tượng đá đảo phục sinh"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "lm_35",
+          "canonical": "Tượng Nhân sư",
+          "aliases": [
+            "sphinx",
+            "great sphinx",
+            "đại nhân sư",
+            "tượng nhân sư giza"
+          ],
+          "rarity": 1.19
+        },
+        {
+          "id": "lm_36",
+          "canonical": "Nhà thờ Thánh Basil",
+          "aliases": [
+            "st basils cathedral",
+            "saint basils cathedral",
+            "st. basil's cathedral",
+            "saint basil's cathedral",
+            "nhà thờ thánh vasily",
+            "nhà thờ củ hành"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "lm_37",
+          "canonical": "Tượng thần Mặt Trời Rhodes",
+          "aliases": [
+            "colossus of rhodes",
+            "tượng thần mặt trời ở rhodes",
+            "tượng khổng lồ rhodes"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "lm_38",
+          "canonical": "Tháp đôi Petronas",
+          "aliases": [
+            "petronas towers",
+            "petronas twin towers",
+            "tháp đôi malaysia",
+            "tháp petronas"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "lm_39",
+          "canonical": "Vịnh Hạ Long",
+          "aliases": [
+            "ha long bay",
+            "hạ long"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "lm_40",
+          "canonical": "Tử Cấm Thành",
+          "aliases": [
+            "forbidden city",
+            "cố cung bắc kinh",
+            "cố cung"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "lm_41",
+          "canonical": "Đỉnh Everest",
+          "aliases": [
+            "mount everest",
+            "everest",
+            "đỉnh chomolungma"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "lm_42",
+          "canonical": "Cầu Vàng",
+          "aliases": [
+            "golden bridge",
+            "cầu bàn tay",
+            "cầu vàng đà nẵng"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "lm_43",
+          "canonical": "Khải Hoàn Môn Paris",
+          "aliases": [
+            "arc de triomphe",
+            "khải hoàn môn"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "lm_44",
+          "canonical": "Rạn san hô Great Barrier",
+          "aliases": [
+            "great barrier reef",
+            "rạn san hô lớn"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "lm_45",
+          "canonical": "Quảng trường Đỏ",
+          "aliases": [
+            "red square"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "lm_46",
+          "canonical": "Nhà Trắng",
+          "aliases": [
+            "the white house",
+            "white house"
+          ],
+          "rarity": 1.47
+        },
+        {
+          "id": "lm_47",
+          "canonical": "Hang Sơn Đoòng",
+          "aliases": [
+            "son doong cave",
+            "sơn đoòng",
+            "hang sơn đoòng quảng bình"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "lm_48",
+          "canonical": "Vườn treo Babylon",
+          "aliases": [
+            "hanging gardens of babylon",
+            "vườn treo ba bi lon"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "lm_49",
+          "canonical": "Điện Kremlin",
+          "aliases": [
+            "kremlin",
+            "moscow kremlin",
+            "điện crem li"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "lm_50",
+          "canonical": "Cố đô Huế",
+          "aliases": [
+            "imperial city of hue",
+            "kinh thành huế",
+            "đại nội huế",
+            "hoàng thành huế"
+          ],
+          "rarity": 1.67
+        },
+        {
+          "id": "lm_51",
+          "canonical": "Phố cổ Hội An",
+          "aliases": [
+            "hoi an ancient town",
+            "hội an"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "lm_52",
+          "canonical": "Lăng mộ Tần Thủy Hoàng",
+          "aliases": [
+            "terracotta army",
+            "đội quân đất nung",
+            "binh mã dũng",
+            "lăng tần thủy hoàng"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "lm_53",
+          "canonical": "Marina Bay Sands",
+          "aliases": [
+            "khách sạn marina bay sands",
+            "tòa nhà marina bay sands"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "lm_54",
+          "canonical": "Cung điện Versailles",
+          "aliases": [
+            "palace of versailles",
+            "versailles",
+            "lâu đài versailles"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "lm_55",
+          "canonical": "Tháp Tokyo",
+          "aliases": [
+            "tokyo tower"
+          ],
+          "rarity": 1.83
+        },
+        {
+          "id": "lm_56",
+          "canonical": "Cầu Brooklyn",
+          "aliases": [
+            "brooklyn bridge"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "lm_57",
+          "canonical": "Tòa nhà Taipei 101",
+          "aliases": [
+            "taipei 101",
+            "tháp đài bắc 101",
+            "đài bắc 101"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "lm_58",
+          "canonical": "Tháp Tokyo Skytree",
+          "aliases": [
+            "tokyo skytree",
+            "skytree"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "lm_59",
+          "canonical": "Cung điện Gyeongbokgung",
+          "aliases": [
+            "gyeongbokgung",
+            "cảnh phúc cung",
+            "cung cảnh phúc"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "lm_60",
+          "canonical": "Đảo Santorini",
+          "aliases": [
+            "santorini"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "lm_61",
+          "canonical": "Tượng thần Zeus ở Olympia",
+          "aliases": [
+            "statue of zeus at olympia",
+            "tượng thần zeus",
+            "tượng thần dớt"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "lm_62",
+          "canonical": "Tháp Namsan Seoul",
+          "aliases": [
+            "n seoul tower",
+            "tháp namsan",
+            "tháp seoul"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "lm_63",
+          "canonical": "Hải đăng Alexandria",
+          "aliases": [
+            "lighthouse of alexandria",
+            "ngọn hải đăng alexandria",
+            "pharos of alexandria"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "lm_64",
+          "canonical": "Thành cổ Pompeii",
+          "aliases": [
+            "pompeii",
+            "thành phố cổ pompeii"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "lm_65",
+          "canonical": "Thác Victoria",
+          "aliases": [
+            "victoria falls"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "lm_66",
+          "canonical": "Thánh địa Mỹ Sơn",
+          "aliases": [
+            "my son sanctuary",
+            "mỹ sơn"
+          ],
+          "rarity": 2.03
+        },
+        {
+          "id": "lm_67",
+          "canonical": "Núi Kilimanjaro",
+          "aliases": [
+            "mount kilimanjaro",
+            "kilimanjaro"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "lm_68",
+          "canonical": "Đền Artemis",
+          "aliases": [
+            "temple of artemis",
+            "đền artemis ở ephesus"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "lm_69",
+          "canonical": "Quần thể danh thắng Tràng An",
+          "aliases": [
+            "tràng an",
+            "quần thể tràng an",
+            "khu du lịch tràng an",
+            "trang an scenic landscape complex"
+          ],
+          "rarity": 2.07
+        },
+        {
+          "id": "lm_70",
+          "canonical": "Tháp truyền hình Minh Châu Phương Đông",
+          "aliases": [
+            "oriental pearl tower",
+            "tháp minh châu phương đông",
+            "tháp truyền hình thượng hải"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "lm_71",
+          "canonical": "Cung điện Potala",
+          "aliases": [
+            "potala palace",
+            "potala",
+            "cung điện tây tạng"
+          ],
+          "rarity": 2.11
+        },
+        {
+          "id": "lm_72",
+          "canonical": "Đền Borobudur",
+          "aliases": [
+            "borobudur"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "lm_73",
+          "canonical": "Khách sạn Burj Al Arab",
+          "aliases": [
+            "burj al arab",
+            "tháp cánh buồm",
+            "khách sạn cánh buồm"
+          ],
+          "rarity": 2.13
+        },
+        {
+          "id": "lm_74",
+          "canonical": "Đảo Cọ Palm Jumeirah",
+          "aliases": [
+            "palm jumeirah",
+            "đảo cọ dubai",
+            "đảo cọ"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "lm_75",
+          "canonical": "Lâu đài Himeji",
+          "aliases": [
+            "himeji castle",
+            "lâu đài hạc trắng"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "lm_76",
+          "canonical": "Chùa Vàng Kinkaku-ji",
+          "aliases": [
+            "kinkaku-ji",
+            "kinkakuji",
+            "chùa vàng kyoto",
+            "kim các tự"
+          ],
+          "rarity": 2.17
+        },
+        {
+          "id": "lm_77",
+          "canonical": "Cố đô Bagan",
+          "aliases": [
+            "bagan",
+            "thung lũng đền chùa bagan"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "lm_78",
+          "canonical": "Kênh đào Panama",
+          "aliases": [
+            "panama canal"
+          ],
+          "rarity": 2.19
+        },
+        {
+          "id": "lm_79",
+          "canonical": "Kênh đào Suez",
+          "aliases": [
+            "suez canal",
+            "kênh đào xuy ê"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "lm_80",
+          "canonical": "Đài phun nước Trevi",
+          "aliases": [
+            "trevi fountain",
+            "đài phun nước ước nguyện"
+          ],
+          "rarity": 2.21
+        },
+        {
+          "id": "lm_81",
+          "canonical": "Tháp Willis",
+          "aliases": [
+            "willis tower",
+            "sears tower",
+            "tháp sears"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "lm_82",
+          "canonical": "Bức tường Berlin",
+          "aliases": [
+            "berlin wall"
+          ],
+          "rarity": 2.23
+        },
+        {
+          "id": "lm_83",
+          "canonical": "Biển Chết",
+          "aliases": [
+            "dead sea"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "lm_84",
+          "canonical": "Nhà thờ Hồi giáo Sheikh Zayed",
+          "aliases": [
+            "sheikh zayed grand mosque",
+            "sheikh zayed mosque",
+            "đại thánh đường sheikh zayed"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "lm_85",
+          "canonical": "Cappadocia",
+          "aliases": [
+            "thung lũng cappadocia"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "lm_86",
+          "canonical": "Salar de Uyuni",
+          "aliases": [
+            "cánh đồng muối uyuni",
+            "cánh đồng muối bolivia",
+            "uyuni salt flat"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "lm_87",
+          "canonical": "Lăng mộ Halicarnassus",
+          "aliases": [
+            "mausoleum at halicarnassus",
+            "lăng mộ vua mausolus"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "lm_88",
+          "canonical": "Lạc Sơn Đại Phật",
+          "aliases": [
+            "leshan giant buddha",
+            "tượng phật lạc sơn"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "lm_89",
+          "canonical": "Núi Matterhorn",
+          "aliases": [
+            "matterhorn"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "lm_90",
+          "canonical": "Vườn quốc gia Trương Gia Giới",
+          "aliases": [
+            "zhangjiajie",
+            "trương gia giới",
+            "núi avatar"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "lm_91",
+          "canonical": "Lâu đài Windsor",
+          "aliases": [
+            "windsor castle"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "lm_92",
+          "canonical": "Cánh đồng Chum",
+          "aliases": [
+            "plain of jars"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "lm_93",
+          "canonical": "Cầu cạn Millau",
+          "aliases": [
+            "millau viaduct",
+            "cầu millau"
+          ],
+          "rarity": 2.39
+        },
+        {
+          "id": "lm_94",
+          "canonical": "Lâu đài Bran",
+          "aliases": [
+            "bran castle",
+            "lâu đài dracula"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "lm_95",
+          "canonical": "Nhà nguyện Sistine",
+          "aliases": [
+            "sistine chapel"
+          ],
+          "rarity": 2.41
+        },
+        {
+          "id": "lm_96",
+          "canonical": "Đập Tam Hiệp",
+          "aliases": [
+            "three gorges dam"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "lm_97",
+          "canonical": "Pamukkale",
+          "aliases": [
+            "lâu đài bông pamukkale",
+            "lâu đài bông"
+          ],
+          "rarity": 2.43
+        },
+        {
+          "id": "lm_98",
+          "canonical": "Cung điện mùa hè Peterhof",
+          "aliases": [
+            "peterhof palace",
+            "peterhof",
+            "cung điện mùa hè nga"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "lm_99",
+          "canonical": "Chùa Shwedagon",
+          "aliases": [
+            "shwedagon pagoda",
+            "shwedagon",
+            "chùa vàng myanmar"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "lm_100",
+          "canonical": "Teotihuacan",
+          "aliases": [
+            "kim tự tháp mặt trời teotihuacan"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "lm_101",
+          "canonical": "Đập Hoover",
+          "aliases": [
+            "hoover dam"
+          ],
+          "rarity": 2.47
+        },
+        {
+          "id": "lm_102",
+          "canonical": "Cung điện Mùa đông Hermitage",
+          "aliases": [
+            "winter palace",
+            "hermitage museum",
+            "bảo tàng hermitage",
+            "cung điện mùa đông"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "lm_103",
+          "canonical": "Hồ Baikal",
+          "aliases": [
+            "lake baikal",
+            "baikal"
+          ],
+          "rarity": 2.49
+        },
+        {
+          "id": "lm_104",
+          "canonical": "Pháo đài Đỏ Delhi",
+          "aliases": [
+            "red fort",
+            "lal qila",
+            "pháo đài đỏ"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "lm_105",
+          "canonical": "Thác Angel",
+          "aliases": [
+            "angel falls"
+          ],
+          "rarity": 2.51
+        },
+        {
+          "id": "lm_106",
+          "canonical": "Cổng Địa Ngục Darvaza",
+          "aliases": [
+            "darvaza gas crater",
+            "door to hell",
+            "hố lửa darvaza",
+            "cổng địa ngục"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "lm_107",
+          "canonical": "Tu viện Mont-Saint-Michel",
+          "aliases": [
+            "mont-saint-michel",
+            "mont saint michel",
+            "lâu đài mont saint michel"
+          ],
+          "rarity": 2.53
+        },
+        {
+          "id": "lm_108",
+          "canonical": "Cầu Charles",
+          "aliases": [
+            "charles bridge",
+            "cầu karluv"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "lm_109",
+          "canonical": "Cối xay gió Kinderdijk",
+          "aliases": [
+            "kinderdijk",
+            "làng cối xay gió kinderdijk"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "lm_110",
+          "canonical": "Đường hầm eo biển Manche",
+          "aliases": [
+            "channel tunnel",
+            "chunnel",
+            "eurotunnel"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "lm_111",
+          "canonical": "Uluru",
+          "aliases": [
+            "ayers rock",
+            "núi đá uluru"
+          ],
+          "rarity": 2.57
+        },
+        {
+          "id": "lm_112",
+          "canonical": "Nhà thờ Cologne",
+          "aliases": [
+            "cologne cathedral",
+            "kölner dom"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "lm_113",
+          "canonical": "Thác Iguazu",
+          "aliases": [
+            "iguazu falls"
+          ],
+          "rarity": 2.59
+        },
+        {
+          "id": "lm_114",
+          "canonical": "Cổng vòm Gateway Arch",
+          "aliases": [
+            "gateway arch",
+            "cổng vòm st. louis",
+            "cổng vòm st louis"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "lm_115",
+          "canonical": "Đền Abu Simbel",
+          "aliases": [
+            "abu simbel"
+          ],
+          "rarity": 2.61
+        },
+        {
+          "id": "lm_116",
+          "canonical": "Vách đá Moher",
+          "aliases": [
+            "cliffs of moher"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "lm_117",
+          "canonical": "Cầu Akashi Kaikyo",
+          "aliases": [
+            "akashi kaikyo bridge",
+            "cầu ngọc trai"
+          ],
+          "rarity": 2.63
+        },
+        {
+          "id": "lm_118",
+          "canonical": "Hố Xanh Lớn",
+          "aliases": [
+            "great blue hole",
+            "hố xanh belize"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "lm_119",
+          "canonical": "Giant's Causeway",
+          "aliases": [
+            "giants causeway",
+            "con đường của người khổng lồ"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "lm_120",
+          "canonical": "Đền Karnak",
+          "aliases": [
+            "karnak",
+            "karnak temple",
+            "quần thể đền karnak"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "lm_121",
+          "canonical": "Thung lũng các vị vua",
+          "aliases": [
+            "valley of the kings"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "lm_122",
+          "canonical": "Thành cổ Troy",
+          "aliases": [
+            "troy",
+            "thành troy",
+            "thành tơ roa"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "lm_123",
+          "canonical": "Đài thiên văn Greenwich",
+          "aliases": [
+            "royal observatory greenwich",
+            "greenwich observatory",
+            "đài thiên văn hoàng gia greenwich"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "lm_124",
+          "canonical": "Cầu cạn Pont du Gard",
+          "aliases": [
+            "pont du gard",
+            "cầu dẫn nước pont du gard"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "lm_125",
+          "canonical": "Hang Đom đóm Waitomo",
+          "aliases": [
+            "waitomo glowworm caves",
+            "waitomo caves",
+            "hang waitomo"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "lm_126",
+          "canonical": "Thành cổ Sigiriya",
+          "aliases": [
+            "sigiriya",
+            "lion rock",
+            "đá sư tử sigiriya"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "lm_127",
+          "canonical": "Huyền Không Tự",
+          "aliases": [
+            "hanging temple",
+            "hanging monastery",
+            "tu viện treo huyền không"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "lm_128",
+          "canonical": "Đường hầm Tình yêu",
+          "aliases": [
+            "tunnel of love",
+            "đường hầm tình yêu ukraine"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "lm_129",
+          "canonical": "Thành phố dưới lòng đất Derinkuyu",
+          "aliases": [
+            "derinkuyu",
+            "derinkuyu underground city",
+            "thành phố ngầm derinkuyu"
+          ],
+          "rarity": 2.82
+        },
+        {
+          "id": "lm_130",
+          "canonical": "Khu di tích Göbekli Tepe",
+          "aliases": [
+            "göbekli tepe",
+            "gobekli tepe"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "lm_131",
+          "canonical": "Đền Mặt Trời Konark",
+          "aliases": [
+            "konark sun temple",
+            "đền konark"
+          ],
+          "rarity": 2.87
+        },
+        {
+          "id": "lm_132",
+          "canonical": "Quần thể nhà thờ đá Lalibela",
+          "aliases": [
+            "lalibela",
+            "rock-hewn churches of lalibela",
+            "nhà thờ đá lalibela"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "lm_133",
+          "canonical": "Đại thánh đường Djenné",
+          "aliases": [
+            "great mosque of djenne",
+            "nhà thờ hồi giáo lớn djenné",
+            "nhà thờ bùn djenné"
+          ],
+          "rarity": 2.93
+        },
+        {
+          "id": "lm_134",
+          "canonical": "Vườn đá Tsingy de Bemaraha",
+          "aliases": [
+            "tsingy de bemaraha",
+            "rừng đá tsingy",
+            "tsingy"
+          ],
+          "rarity": 2.96
+        },
+        {
+          "id": "lm_135",
+          "canonical": "Thành phố cổ Nan Madol",
+          "aliases": [
+            "nan madol"
+          ],
+          "rarity": 2.99
+        }
+      ]
+    },
+    {
+      "id": "us_states",
+      "prompt": "Kể tên một Tiểu bang của Hoa Kỳ (Mỹ)",
+      "category": "Địa lý Thế giới",
+      "hint": "Không tính tên các thành phố, thủ đô hoặc lãnh thổ.",
+      "answers": [
+        {
+          "id": "us_0",
+          "canonical": "California",
+          "aliases": [
+            "ca li"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_1",
+          "canonical": "Texas",
+          "aliases": [
+            "tec xat"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_2",
+          "canonical": "New York",
+          "aliases": [
+            "niu ooc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "us_3",
+          "canonical": "Florida",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "us_4",
+          "canonical": "Illinois",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_5",
+          "canonical": "Pennsylvania",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_6",
+          "canonical": "Ohio",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_7",
+          "canonical": "Georgia",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_8",
+          "canonical": "North Carolina",
+          "aliases": [
+            "bac carolina"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_9",
+          "canonical": "Michigan",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_10",
+          "canonical": "New Jersey",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_11",
+          "canonical": "Virginia",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_12",
+          "canonical": "Washington",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_13",
+          "canonical": "Arizona",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_14",
+          "canonical": "Massachusetts",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_15",
+          "canonical": "Tennessee",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_16",
+          "canonical": "Indiana",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_17",
+          "canonical": "Maryland",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_18",
+          "canonical": "Missouri",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_19",
+          "canonical": "Wisconsin",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_20",
+          "canonical": "Colorado",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "us_21",
+          "canonical": "Minnesota",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_22",
+          "canonical": "South Carolina",
+          "aliases": [
+            "nam carolina"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_23",
+          "canonical": "Alabama",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_24",
+          "canonical": "Louisiana",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_25",
+          "canonical": "Kentucky",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_26",
+          "canonical": "Oregon",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_27",
+          "canonical": "Oklahoma",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_28",
+          "canonical": "Connecticut",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_29",
+          "canonical": "Utah",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "us_30",
+          "canonical": "Iowa",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_31",
+          "canonical": "Nevada",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "us_32",
+          "canonical": "Arkansas",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_33",
+          "canonical": "Mississippi",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_34",
+          "canonical": "Kansas",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_35",
+          "canonical": "New Mexico",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_36",
+          "canonical": "Nebraska",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_37",
+          "canonical": "Idaho",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_38",
+          "canonical": "West Virginia",
+          "aliases": [
+            "tay virginia"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_39",
+          "canonical": "Hawaii",
+          "aliases": [
+            "ha oai"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "us_40",
+          "canonical": "New Hampshire",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "us_41",
+          "canonical": "Maine",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "us_42",
+          "canonical": "Rhode Island",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "us_43",
+          "canonical": "Montana",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "us_44",
+          "canonical": "Delaware",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "us_45",
+          "canonical": "South Dakota",
+          "aliases": [
+            "nam dakota"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "us_46",
+          "canonical": "North Dakota",
+          "aliases": [
+            "bac dakota"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "us_47",
+          "canonical": "Alaska",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "us_48",
+          "canonical": "Vermont",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "us_49",
+          "canonical": "Wyoming",
+          "aliases": [],
+          "rarity": 2.55
+        }
+      ]
+    }
+  ]
+}

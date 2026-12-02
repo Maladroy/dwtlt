@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isValidGrabTarget } from '../engine/gameLogic';
 import { MatchState } from '../engine/gameTypes';
 import { PlayerRig, SceneDragMode } from './sceneConstants';
 
@@ -41,7 +42,7 @@ export function createPointerController(deps: PointerControllerDeps) {
 
     for (let i = 0; i < ms.players.length; i++) {
       const p = ms.players[i];
-      if (!p.alive || p.id === actorId) continue;
+      if (mode === 'grab' ? !isValidGrabTarget(actorId, p) : !p.alive || p.id === actorId) continue;
       eligibleIdsBuf.push(p.id);
     }
     return eligibleIdsBuf;

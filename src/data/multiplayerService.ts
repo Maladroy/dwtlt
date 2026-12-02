@@ -3,7 +3,7 @@ import {
   type CosmeticLoadout,
   type InventoryItem,
 } from '../config/cosmetics';
-import { QuestionPackId, RoomConfigOverrides } from '../config/gameConfig';
+import type { QuestionPackId, QuestionPackOption, RoomConfigOverrides } from '../config/gameConfig';
 import { BASELINE_ELO } from '../engine/elo';
 import { AnswerChoicePrompt, LobbyChatMessage, MatchState, PlayerSetup, SpectatorSetup } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
@@ -259,6 +259,14 @@ export function toClientRoomSession(raw: RawServerRoomSession, localPlayerId: st
     spectators,
     config: raw.config,
   };
+}
+
+export async function listQuestionPacks(signal?: AbortSignal): Promise<QuestionPackOption[]> {
+  const res = await fetch('/api/question-packs', { signal });
+  if (!res.ok) throw new Error('Could not load the question pack catalog');
+  const { packs } = (await res.json()) as { packs?: QuestionPackOption[] };
+  if (!Array.isArray(packs)) throw new Error('Invalid question pack catalog');
+  return packs;
 }
 
 export async function listAvailablePublicRooms(): Promise<PublicRoomListing[]> {

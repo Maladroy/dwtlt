@@ -3,11 +3,12 @@ import type { RarityTier } from '../src/config/gameConfig.ts';
 
 type AchievementCondition =
   | { kind: 'login_count' }
+  | { kind: 'login_streak' }
   | { kind: 'answer_streak' }
   | { kind: 'rarity_count'; tier: RarityTier }
   | { kind: 'answer_match'; questionId: string; answerId?: string };
 
-interface AchievementDefinition {
+export interface AchievementDefinition {
   id: string;
   goal: number;
   rewardItemId: CosmeticItemId;
@@ -25,8 +26,12 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     goal: 10, rewardItemId: 'jade_coat', condition: { kind: 'login_count' }
   },
   {
+    id: 'login_streak_7',
+    goal: 7, rewardItemId: 'ruby_coat', condition: { kind: 'login_streak' }
+  },
+  {
     id: 'streak_4',
-    goal: 4, rewardItemId: 'steam_kettle', condition: { kind: 'answer_streak' }
+    goal: 4, rewardItemId: 'soap_romano', condition: { kind: 'answer_streak' }
   },
   {
     id: 'streak_7',
@@ -49,13 +54,17 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     goal: 1, rewardItemId: 'manga_sheet', condition: { kind: 'answer_match', questionId: 'operating_systems' }
   },
   {
-    id: 'tech_apple',
+    id: 'nerd',
     goal: 1, rewardItemId: 'black_marker', condition: { kind: 'answer_match', questionId: 'periodic_elements', answerId: 'el_39' }
   },
 ];
 
-const byId = new Map(ACHIEVEMENTS.map((rule) => [rule.id, rule]));
-const loginRules = ACHIEVEMENTS.filter((rule) => rule.condition.kind === 'login_count');
+function isDailyLoginRule(rule: AchievementDefinition): boolean {
+  return rule.condition.kind === 'login_count' || rule.condition.kind === 'login_streak';
+}
+
+export const DAILY_LOGIN_RULES: readonly AchievementDefinition[] = ACHIEVEMENTS.filter(isDailyLoginRule);
+const answerRulesById = new Map(ACHIEVEMENTS.filter((rule) => !isDailyLoginRule(rule)).map((rule) => [rule.id, rule]));
 const streakRules = ACHIEVEMENTS.filter((rule) => rule.condition.kind === 'answer_streak');
 const byTier = new Map<RarityTier, AchievementDefinition[]>();
 const byQuestion = new Map<string, AchievementDefinition[]>();
@@ -83,12 +92,13 @@ export interface SavedAchievement {
   unlocked: boolean;
 }
 
-export function getAchievementRule(id: string): AchievementDefinition | undefined {
-  return byId.get(id);
+export function getAnswerAchievementRule(id: string): AchievementDefinition | undefined {
+  return answerRulesById.get(id);
 }
 
-export function loginAchievementUpdates(userId: string): AchievementUpdate[] {
-  return loginRules.map(({ id }) => ({ userId, achievementId: id, value: 1 }));
+export function vietnamLoginDay(nowMs: number): number {
+  // Vietnam uses UTC+07:00 year-round. An integer day also makes adjacency independent of month/year boundaries.
+  return Math.floor((nowMs + 7 * 60 * 60 * 1000) / (24 * 60 * 60 * 1000));
 }
 
 export function answerAchievementUpdates(userId: string, answer: {
@@ -108,6 +118,8 @@ export function answerAchievementUpdates(userId: string, answer: {
 }
 
 export function mergeProgress(previous: number, value: number, rule: AchievementDefinition): number {
+  // Login values are absolute snapshots; a streak may drop after a missed day.
+  if (isDailyLoginRule(rule)) return Math.min(rule.goal, value);
   return Math.min(rule.goal, rule.condition.kind === 'answer_streak' ? Math.max(previous, value) : previous + value);
 }
 
@@ -126,12 +138,13 @@ export class AchievementBuffer {
 
   add(updates: readonly AchievementUpdate[]): void {
     for (const update of updates) {
-      const rule = getAchievementRule(update.achievementId);
-      if (!rule) continue;
+      const rule = getAnswerAchievementRule(update.achievementId);
+      if (!rule || !Number.isSafeInteger(update.value) || update.value <= 0) continue;
       let playerUpdates = this.updates.get(update.userId);
       if (!playerUpdates) this.updates.set(update.userId, playerUpdates = new Map());
       const previous = playerUpdates.get(update.achievementId)?.value ?? 0;
-      playerUpdates.set(update.achievementId, { ...update, value: mergeProgress(previous, update.value, rule) });
+      const value = mergeProgress(previous, update.value, rule);
+      if (value !== previous) playerUpdates.set(update.achievementId, { ...update, value });
     }
     if (this.updates.size > 0 && !this.timer && !this.writing) this.schedule();
   }

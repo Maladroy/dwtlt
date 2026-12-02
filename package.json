@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run build:questions && PORT=3000 tsx server.ts",
+    "dev": "tsx server.ts",
     "build:questions": "tsx server/scripts/buildQuestionBank.ts",
     "build": "npm run build:questions && vite build",
     "start": "node server.ts",
@@ -16,6 +16,7 @@
     "test:backend": "tsx --test tests/backend/*.test.ts",
     "test:e2e": "tsx --test tests/e2e/*.e2e.test.ts",
     "test:perf": "tsx --test tests/perf/*.perf.test.ts",
+    "test:perf:achievements": "node --expose-gc --import tsx --test --test-isolation=none tests/perf/achievements.perf.test.ts",
     "test": "tsx --test --test-skip-pattern=\"\\\\[(BUG|DISCONNECT) PROBE\\\\]\" server/lib/*.test.ts server/scripts/*.test.ts tests/backend/*.test.ts tests/e2e/*.e2e.test.ts"
   },
   "dependencies": {

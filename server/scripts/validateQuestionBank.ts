@@ -1,11 +1,11 @@
 /**
- * Strict, fail-closed validation of server/data/questions.json.
+ * Strict, fail-closed validation of the assembled question pack bank.
  *
- * The bank is compiled into questions.pb and shipped to every player, so a bad
- * entry (accidental or malicious) reaches everyone. This runs in the build, so a
- * bad bank breaks CI instead of reaching production.
+ * The bank is served by the game server and compiled into questions.pb for
+ * deployment. This runs on source loads and in the build so bad entries fail
+ * before they can reach players.
  *
- * Schema (inferred from buildQuestionBank.ts):
+ * Assembled schema (also used by the Protobuf build):
  *   { packs:     [{ id, label, description }],
  *     questions: [{ id, prompt, category, pack, hint,
  *                   answers: [{ id?, canonical, aliases?, rarity }] }] }
@@ -219,8 +219,13 @@ function checkAnswers(r: Report, qPath: string, qId: string | undefined, answers
   });
 }
 
-/** Validates the parsed `{ packs, questions }` object. Never throws. */
-export function validateQuestionBank(bank: unknown): ValidationResult {
+interface BankLocations {
+  packs: readonly string[];
+  questions: readonly string[];
+}
+
+/** Validates the assembled `{ packs, questions }` object. Never throws for parsed JSON. */
+export function validateQuestionBank(bank: unknown, locations?: BankLocations): ValidationResult {
   const r = new Report();
 
   if (!isPlainObject(bank)) {
@@ -236,7 +241,7 @@ export function validateQuestionBank(bank: unknown): ValidationResult {
     if (packs.length < 1) r.error('packs', 'must contain at least one pack');
     if (packs.length > LIMITS.maxPacks) r.error('packs', `has more than ${LIMITS.maxPacks} packs`);
     packs.forEach((p, i) => {
-      const path = `packs[${i}]`;
+      const path = locations?.packs[i] ?? `packs[${i}]`;
       if (!isPlainObject(p)) {
         r.error(path, 'must be an object');
         return;
@@ -268,7 +273,7 @@ export function validateQuestionBank(bank: unknown): ValidationResult {
   const questionIds = new Set<string>();
   const perPack = new Map<string, number>();
   questions.forEach((q, i) => {
-    const path = `questions[${i}]`;
+    const path = locations?.questions[i] ?? `questions[${i}]`;
     if (!isPlainObject(q)) {
       r.error(path, 'must be an object');
       return;

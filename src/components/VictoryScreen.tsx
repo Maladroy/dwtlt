@@ -143,12 +143,12 @@ export const VictoryScreen: React.FC<VictoryScreenProps> = ({
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           {onBackHome && (
-            <SakugaButton variant="secondary" onClick={onBackHome}>
+            <SakugaButton stageTransition variant="secondary" onClick={onBackHome}>
               Trang chủ
             </SakugaButton>
           )}
           {!isSpectator ? (
-            <SakugaButton onClick={onPlayAgain}>Chơi Lại</SakugaButton>
+            <SakugaButton stageTransition onClick={onPlayAgain}>Chơi Lại</SakugaButton>
           ) : (
             <span className="text-xs font-bold text-[#756fa6]">
               Đang xem kết quả · Chờ ván mới...

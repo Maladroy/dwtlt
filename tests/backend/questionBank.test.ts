@@ -1,33 +1,20 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  SERVER_QUESTION_PACKS,
   SERVER_QUESTIONS,
   sanitizeQuestionForClient,
   serverQuestionSource,
 } from '../../server/questionBank.ts';
-import type { RawQuestionBank } from '../../server/scripts/buildQuestionBank.ts';
-import { ALL_QUESTION_PACKS } from '../../src/config/gameConfig.ts';
-import { QUESTION_PACKS } from '../../src/data/questions.ts';
+import { readQuestionPackBank } from '../../server/questionPackFiles.ts';
 
-const JSON_PATH = path.resolve(process.cwd(), 'server/data/questions.json');
-const PB_PATH = path.resolve(process.cwd(), 'server/data/questions.pb');
+describe('server question bank', () => {
+  const source = readQuestionPackBank();
 
-describe('server/questionBank.ts & Protobuf / Frontend Parity', () => {
-  const rawJson = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')) as RawQuestionBank;
-
-  it('has valid server/data/questions.json and compiled questions.pb on disk', () => {
-    assert.ok(fs.existsSync(JSON_PATH), 'questions.json must exist');
-    assert.ok(fs.existsSync(PB_PATH), 'questions.pb must exist');
-    assert.ok(rawJson.questions.length > 0, 'questions.json must contain questions');
-  });
-
-  it('matches Protobuf-decoded SERVER_QUESTIONS 1:1 with questions.json (single source of truth)', () => {
-    assert.equal(SERVER_QUESTIONS.length, rawJson.questions.length);
-
-    for (let i = 0; i < rawJson.questions.length; i++) {
-      const jq = rawJson.questions[i];
+  it('loads every question and preserves its answers and IDs', () => {
+    assert.equal(SERVER_QUESTIONS.length, source.questions.length);
+    for (let i = 0; i < source.questions.length; i++) {
+      const jq = source.questions[i];
       const pq = SERVER_QUESTIONS[i];
       assert.equal(pq.id, jq.id);
       assert.equal(pq.prompt, jq.prompt);
@@ -39,6 +26,7 @@ describe('server/questionBank.ts & Protobuf / Frontend Parity', () => {
       for (let j = 0; j < jq.answers.length; j++) {
         const ja = jq.answers[j];
         const pa = pq.answers[j];
+        assert.equal(pa.id, ja.id || `${jq.id}_${j}`);
         assert.equal(pa.canonical, ja.canonical);
         assert.deepEqual(pa.aliases, ja.aliases ?? []);
         assert.equal(pa.rarity, ja.rarity);
@@ -48,7 +36,7 @@ describe('server/questionBank.ts & Protobuf / Frontend Parity', () => {
 
   it('has unique question IDs, unique answer IDs per question, valid rarities, and >= 5 answers each', () => {
     const seenQIds = new Set<string>();
-    const validPackIds = new Set<string>(ALL_QUESTION_PACKS);
+    const validPackIds = new Set(SERVER_QUESTION_PACKS.map((p) => p.id));
 
     for (const q of SERVER_QUESTIONS) {
       assert.ok(q.id.trim().length > 0);
@@ -73,38 +61,24 @@ describe('server/questionBank.ts & Protobuf / Frontend Parity', () => {
     }
   });
 
-  it('keeps frontend QUESTION_PACKS and ALL_QUESTION_PACKS in exact parity with server/data/questions.json packs', () => {
-    assert.deepEqual(
-      QUESTION_PACKS.map((p) => p.id),
-      ALL_QUESTION_PACKS,
-    );
-    assert.deepEqual(
-      rawJson.packs.map((p) => p.id),
-      ALL_QUESTION_PACKS,
-    );
-    for (let i = 0; i < rawJson.packs.length; i++) {
-      assert.equal(QUESTION_PACKS[i].id, rawJson.packs[i].id);
-      assert.equal(QUESTION_PACKS[i].label, rawJson.packs[i].label);
-      assert.equal(QUESTION_PACKS[i].description, rawJson.packs[i].description);
-    }
-
-    // Every configured pack has at least 1 question available
-    for (const packId of ALL_QUESTION_PACKS) {
-      const subset = serverQuestionSource.getQuestions([packId]);
+  it('uses the source metadata as the catalog and can select every discovered pack', () => {
+    assert.deepEqual(SERVER_QUESTION_PACKS, source.packs);
+    for (const { id } of SERVER_QUESTION_PACKS) {
+      const subset = serverQuestionSource.getQuestions([id]);
       assert.ok(
-        subset.length > 0 && subset.every((q) => q.pack === packId),
-        `Pack ${packId} must have at least 1 dedicated question`,
+        subset.length > 0 && subset.every((q) => q.pack === id),
+        `Pack ${id} must have at least 1 dedicated question`,
       );
     }
   });
 
   it('filters questions by requested packs and falls back to all questions when empty', () => {
-    const techOnly = serverQuestionSource.getQuestions(['tech']);
-    assert.ok(techOnly.length > 0);
-    assert.ok(techOnly.every((q) => q.pack === 'tech'));
+    const ids = SERVER_QUESTION_PACKS.map((p) => p.id);
+    const onePack = serverQuestionSource.getQuestions(ids.slice(0, 1));
+    assert.ok(onePack.length > 0 && onePack.every((q) => q.pack === ids[0]));
 
-    const twoPacks = serverQuestionSource.getQuestions(['culture', 'sports']);
-    assert.ok(twoPacks.every((q) => q.pack === 'culture' || q.pack === 'sports'));
+    const selection = ids.slice(0, 2);
+    assert.deepEqual(serverQuestionSource.getQuestions(selection), SERVER_QUESTIONS.filter((q) => selection.includes(q.pack)));
 
     const emptyFallback = serverQuestionSource.getQuestions([]);
     assert.equal(emptyFallback.length, SERVER_QUESTIONS.length);

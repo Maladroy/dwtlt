@@ -1,0 +1,649 @@
+{
+  "pack": {
+    "id": "sports",
+    "label": "Thể thao & Trò chơi",
+    "description": "Môn thi đấu Olympic, võ thuật và các game kinh điển."
+  },
+  "questions": [
+    {
+      "id": "olympic_sports",
+      "prompt": "Kể tên một Môn thể thao Olympic (Mùa hè hoặc Mùa đông)",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Bao gồm cả các môn mới như Trượt ván, Lướt sóng, Leo núi thể thao và Breaking.",
+      "answers": [
+        {
+          "id": "oly_0",
+          "canonical": "Bơi lội",
+          "aliases": [
+            "swimming",
+            "swim",
+            "boi"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_1",
+          "canonical": "Điền kinh",
+          "aliases": [
+            "athletics",
+            "track and field",
+            "running",
+            "sprinting",
+            "marathon",
+            "chay bo"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_2",
+          "canonical": "Thể dục dụng cụ",
+          "aliases": [
+            "gymnastics",
+            "artistic gymnastics",
+            "rhythmic gymnastics"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_3",
+          "canonical": "Bóng rổ",
+          "aliases": [
+            "basketball"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_4",
+          "canonical": "Bóng đá",
+          "aliases": [
+            "soccer",
+            "football"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "oly_5",
+          "canonical": "Quần vợt",
+          "aliases": [
+            "tennis"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "oly_6",
+          "canonical": "Bóng chuyền",
+          "aliases": [
+            "volleyball",
+            "beach volleyball"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "oly_7",
+          "canonical": "Đua xe đạp",
+          "aliases": [
+            "cycling",
+            "bmx",
+            "track cycling",
+            "road cycling",
+            "xe dap"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_8",
+          "canonical": "Quyền Anh",
+          "aliases": [
+            "boxing"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_9",
+          "canonical": "Đấu vật",
+          "aliases": [
+            "wrestling",
+            "vat"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_10",
+          "canonical": "Nhảy cầu",
+          "aliases": [
+            "diving"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_11",
+          "canonical": "Bắn cung",
+          "aliases": [
+            "archery"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_12",
+          "canonical": "Đấu kiếm",
+          "aliases": [
+            "fencing"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_13",
+          "canonical": "Chèo thuyền",
+          "aliases": [
+            "rowing"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_14",
+          "canonical": "Cử tạ",
+          "aliases": [
+            "weightlifting"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_15",
+          "canonical": "Golf",
+          "aliases": [
+            "gon",
+            "danh golf"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_16",
+          "canonical": "Cầu lông",
+          "aliases": [
+            "badminton"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "oly_17",
+          "canonical": "Bóng bàn",
+          "aliases": [
+            "table tennis",
+            "ping pong"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_18",
+          "canonical": "Trượt băng nghệ thuật",
+          "aliases": [
+            "figure skating",
+            "ice skating",
+            "truot bang"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_19",
+          "canonical": "Trượt băng tốc độ",
+          "aliases": [
+            "speed skating",
+            "short track"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_20",
+          "canonical": "Khúc côn cầu trên băng",
+          "aliases": [
+            "ice hockey",
+            "hockey"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_21",
+          "canonical": "Trượt tuyết",
+          "aliases": [
+            "skiing",
+            "alpine skiing",
+            "cross country skiing",
+            "freestyle skiing"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "oly_22",
+          "canonical": "Trượt ván tuyết",
+          "aliases": [
+            "snowboarding"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "oly_23",
+          "canonical": "Bi đá trên băng",
+          "aliases": [
+            "curling"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_24",
+          "canonical": "Xe trượt băng lòng máng",
+          "aliases": [
+            "bobsleigh",
+            "bobsled"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_25",
+          "canonical": "Luge",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_26",
+          "canonical": "Skeleton",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "oly_27",
+          "canonical": "Hai môn phối hợp mùa đông",
+          "aliases": [
+            "biathlon"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "oly_28",
+          "canonical": "Trượt tuyết nhảy xa",
+          "aliases": [
+            "ski jumping"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_29",
+          "canonical": "Judo",
+          "aliases": [
+            "nhu dao"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_30",
+          "canonical": "Taekwondo",
+          "aliases": [
+            "thai cuc dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_31",
+          "canonical": "Karate",
+          "aliases": [
+            "ka ra te"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_32",
+          "canonical": "Đua ngựa",
+          "aliases": [
+            "equestrian",
+            "horseback riding",
+            "dressage",
+            "cuoi ngua"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_33",
+          "canonical": "Đua thuyền buồm",
+          "aliases": [
+            "sailing"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_34",
+          "canonical": "Canoeing",
+          "aliases": [
+            "kayaking",
+            "canoe",
+            "cheo thuyen kayak"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_35",
+          "canonical": "Bóng nước",
+          "aliases": [
+            "water polo"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "oly_36",
+          "canonical": "Bóng ném",
+          "aliases": [
+            "handball"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "oly_37",
+          "canonical": "Khúc côn cầu trên cỏ",
+          "aliases": [
+            "field hockey"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "oly_38",
+          "canonical": "Bóng bầu dục",
+          "aliases": [
+            "rugby sevens",
+            "rugby"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_39",
+          "canonical": "Ba môn phối hợp",
+          "aliases": [
+            "triathlon"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "oly_40",
+          "canonical": "Bắn súng",
+          "aliases": [
+            "shooting"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_41",
+          "canonical": "Trượt ván",
+          "aliases": [
+            "skateboarding"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "oly_42",
+          "canonical": "Lướt sóng",
+          "aliases": [
+            "surfing"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "oly_43",
+          "canonical": "Leo núi thể thao",
+          "aliases": [
+            "sport climbing",
+            "rock climbing",
+            "climbing",
+            "leo nui"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "oly_44",
+          "canonical": "Breaking",
+          "aliases": [
+            "breakdancing",
+            "nhay breakdance"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_45",
+          "canonical": "Năm môn phối hợp hiện đại",
+          "aliases": [
+            "modern pentathlon",
+            "pentathlon"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "oly_46",
+          "canonical": "Bơi nghệ thuật",
+          "aliases": [
+            "synchronized swimming",
+            "artistic swimming"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "oly_47",
+          "canonical": "Nhảy bạt lò xo",
+          "aliases": [
+            "trampoline"
+          ],
+          "rarity": 2.5
+        }
+      ]
+    },
+    {
+      "id": "martial_arts",
+      "prompt": "Kể tên một Môn Võ thuật trên Thế giới",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Từ Vovinam, Karate, Taekwondo, Judo cho tới Muay Thái, BJJ hay Capoeira!",
+      "answers": [
+        {
+          "id": "ma_0",
+          "canonical": "Karate",
+          "aliases": [
+            "karatedo",
+            "ka ra te"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_1",
+          "canonical": "Taekwondo",
+          "aliases": [
+            "thai cuc dao",
+            "tae kwon do"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_2",
+          "canonical": "Judo",
+          "aliases": [
+            "nhu dao"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ma_3",
+          "canonical": "Vovinam",
+          "aliases": [
+            "viet vo dao"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_4",
+          "canonical": "Boxing",
+          "aliases": [
+            "quyen anh",
+            "dam boc"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ma_5",
+          "canonical": "Muay Thái",
+          "aliases": [
+            "muay thai",
+            "thai boxing"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_6",
+          "canonical": "Kung Fu",
+          "aliases": [
+            "wushu",
+            "vo thuat trung quoc",
+            "cong phu"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ma_7",
+          "canonical": "MMA",
+          "aliases": [
+            "mixed martial arts",
+            "vo tong hop"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ma_8",
+          "canonical": "Aikido",
+          "aliases": [
+            "hiep khi dao"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_9",
+          "canonical": "Brazilian Jiu-Jitsu",
+          "aliases": [
+            "bjj",
+            "jiu jitsu",
+            "nhu thuat"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ma_10",
+          "canonical": "Vật",
+          "aliases": [
+            "wrestling",
+            "dau vat"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ma_11",
+          "canonical": "Võ cổ truyền",
+          "aliases": [
+            "vo co truyen viet nam"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_12",
+          "canonical": "Kickboxing",
+          "aliases": [
+            "kick boxing"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ma_13",
+          "canonical": "Thái cực quyền",
+          "aliases": [
+            "tai chi",
+            "taiji"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ma_14",
+          "canonical": "Vịnh Xuân quyền",
+          "aliases": [
+            "wing chun",
+            "vinh xuan"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ma_15",
+          "canonical": "Sumo",
+          "aliases": [
+            "su mo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ma_16",
+          "canonical": "Kendo",
+          "aliases": [
+            "kiem dao"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ma_17",
+          "canonical": "Pencak Silat",
+          "aliases": [
+            "silat"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ma_18",
+          "canonical": "Capoeira",
+          "aliases": [
+            "ca po ei ra"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "ma_19",
+          "canonical": "Krav Maga",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "ma_20",
+          "canonical": "Sambo",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "ma_21",
+          "canonical": "Thiếu Lâm",
+          "aliases": [
+            "shaolin",
+            "thieu lam tu"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ma_22",
+          "canonical": "Hapkido",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "ma_23",
+          "canonical": "Savate",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "ma_24",
+          "canonical": "Escrima",
+          "aliases": [
+            "kali",
+            "arnis"
+          ],
+          "rarity": 2.65
+        }
+      ]
+    }
+  ]
+}

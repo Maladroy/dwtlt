@@ -10,11 +10,14 @@ import {
   type InventorySnapshot,
 } from '../../src/config/cosmetics.ts';
 import { BASELINE_ELO, clampElo } from '../../src/engine/elo.ts';
-import { getAchievementRule, mergeProgress, type AchievementUpdate, type SavedAchievement } from '../achievements.ts';
+import {
+  DAILY_LOGIN_RULES, getAnswerAchievementRule, mergeProgress, vietnamLoginDay,
+  type AchievementDefinition, type AchievementUpdate, type SavedAchievement,
+} from '../achievements.ts';
 import { sanitizeAvatarDataUrl } from '../lib/avatar.ts';
 import { cleanDisplayName } from '../lib/textSafety.ts';
 import { closeDb, getDb, isPostgresConfigured, pingPostgres, type AppDatabase } from './client.ts';
-import { rankedMatches, rankedMatchParticipants, userAchievementProgress, userInventory, users } from './schema.ts';
+import { rankedMatches, rankedMatchParticipants, userAchievementProgress, userInventory, userLoginActivity, users } from './schema.ts';
 
 export interface UserProfileRecord extends CosmeticLoadout {
   id: string;
@@ -66,6 +69,7 @@ export interface UserRepository {
     patch: { username?: unknown; accentColor?: unknown; avatarDataUrl?: unknown },
   ): Promise<UserProfileRecord | null>;
   getInventory(uid: string): Promise<InventorySnapshot | null>;
+  recordDailyLogin(uid: string, nowMs?: number): Promise<void>;
   recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void>;
   equipItem(uid: string, itemId: unknown, clearSlot?: unknown): Promise<EquipItemResult>;
   getAuthoritativeStats(uid: string): Promise<{ elo: number; rankedGames: number } & CosmeticLoadout>;
@@ -136,6 +140,10 @@ function extractAuthoritativeStats(profile: UserProfileRecord | null) {
     equippedHeadId: profile.equippedHeadId,
   } : { elo: BASELINE_ELO, rankedGames: 0, ...DEFAULT_LOADOUT };
 }
+
+const dailyLoginRulesJson = JSON.stringify(DAILY_LOGIN_RULES.map((rule) => ({
+  achievement_id: rule.id, goal: rule.goal, is_streak: rule.condition.kind === 'login_streak', reward: rule.rewardItemId,
+})));
 
 export class PostgresUserRepository implements UserRepository {
   isPersistentDb(): boolean {
@@ -218,9 +226,49 @@ export class PostgresUserRepository implements UserRepository {
     return { items, ...resolveOwnedLoadout(existing.row, items) };
   }
 
+  async recordDailyLogin(uid: string, nowMs = Date.now()): Promise<void> {
+    const day = vietnamLoginDay(nowMs);
+    const db = await getDb();
+    if (!db) return;
+    // Skip already-recorded days without row locks. The conflict check also covers concurrent requests.
+    // Update the day, both counters, and any rewards in one statement so retries cannot split them.
+    await db.execute(sql`
+      WITH activity AS (
+        INSERT INTO ${userLoginActivity} AS saved (user_id, login_day, login_count, login_streak)
+        SELECT u.id, ${day}, 1, 1 FROM ${users} u WHERE u.id = ${uid}
+        AND NOT EXISTS (
+          SELECT 1 FROM ${userLoginActivity} a WHERE a.user_id = u.id AND a.login_day >= ${day}
+        )
+        ON CONFLICT (user_id) DO UPDATE SET
+          login_day = excluded.login_day,
+          login_count = saved.login_count + 1,
+          login_streak = CASE WHEN saved.login_day = excluded.login_day - 1 THEN saved.login_streak + 1 ELSE 1 END
+        WHERE saved.login_day < excluded.login_day
+        RETURNING user_id, login_count, login_streak
+      ), rules AS (
+        SELECT * FROM jsonb_to_recordset(${dailyLoginRulesJson}::jsonb)
+          AS rule(achievement_id text, goal integer, is_streak boolean, reward text)
+      ), progressed AS (
+        INSERT INTO ${userAchievementProgress} AS saved (user_id, achievement_id, progress, unlocked)
+        SELECT a.user_id, r.achievement_id, LEAST(r.goal, v.value), v.value >= r.goal
+        FROM activity a CROSS JOIN rules r CROSS JOIN LATERAL (
+          SELECT CASE WHEN r.is_streak THEN a.login_streak ELSE a.login_count END AS value
+        ) v
+        ORDER BY r.achievement_id
+        ON CONFLICT (user_id, achievement_id) DO UPDATE SET progress = excluded.progress, unlocked = excluded.unlocked
+        WHERE NOT saved.unlocked
+        RETURNING user_id, achievement_id, unlocked
+      )
+      INSERT INTO ${userInventory} (user_id, item_id)
+      SELECT p.user_id, r.reward FROM progressed p JOIN rules r USING (achievement_id)
+      WHERE p.unlocked ORDER BY r.reward
+      ON CONFLICT DO NOTHING
+    `);
+  }
+
   async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
     const batch = updates.flatMap(({ userId, achievementId, value }) => {
-      const rule = getAchievementRule(achievementId);
+      const rule = getAnswerAchievementRule(achievementId);
       if (!rule || !Number.isSafeInteger(value) || value <= 0) return [];
       return [{ user_id: userId, achievement_id: achievementId, value: Math.min(value, rule.goal),
         goal: rule.goal, use_max: rule.condition.kind === 'answer_streak', reward: rule.rewardItemId }];
@@ -391,6 +439,7 @@ export class InMemoryUserRepository implements UserRepository {
   private profiles = new Map<string, UserProfileRecord>();
   private inventories = new Map<string, readonly InventoryItem[]>();
   private achievements = new Map<string, Map<string, SavedAchievement>>();
+  private loginActivity = new Map<string, { loginDay: number; loginCount: number; loginStreak: number }>();
   private processedMatchIds = new Set<string>();
 
   isPersistentDb(): boolean {
@@ -461,22 +510,39 @@ export class InMemoryUserRepository implements UserRepository {
     return { items, ...resolveOwnedLoadout(existing, items) };
   }
 
+  async recordDailyLogin(uid: string, nowMs = Date.now()): Promise<void> {
+    if (!this.profiles.has(uid)) return;
+    const loginDay = vietnamLoginDay(nowMs);
+    const previous = this.loginActivity.get(uid);
+    if (previous && loginDay <= previous.loginDay) return;
+    const loginCount = (previous?.loginCount ?? 0) + 1;
+    const loginStreak = previous && loginDay === previous.loginDay + 1 ? previous.loginStreak + 1 : 1;
+    this.loginActivity.set(uid, { loginDay, loginCount, loginStreak });
+    for (const rule of DAILY_LOGIN_RULES) {
+      this.saveProgress(uid, rule, rule.condition.kind === 'login_streak' ? loginStreak : loginCount);
+    }
+  }
+
   async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
     for (const { userId, achievementId, value } of updates) {
-      const rule = getAchievementRule(achievementId);
+      const rule = getAnswerAchievementRule(achievementId);
       if (!rule || !Number.isSafeInteger(value) || value <= 0 || !this.profiles.has(userId)) continue;
-      let rows = this.achievements.get(userId);
-      if (!rows) this.achievements.set(userId, rows = new Map());
-      const previous = rows.get(achievementId);
-      if (previous?.unlocked) continue;
-      const progress = mergeProgress(previous?.progress ?? 0, value, rule);
-      const unlocked = progress >= rule.goal;
-      rows.set(achievementId, { achievementId, progress, unlocked });
-      if (unlocked) {
-        const items = this.inventories.get(userId) ?? [];
-        if (!items.some(({ id }) => id === rule.rewardItemId)) {
-          this.inventories.set(userId, [...items, { id: rule.rewardItemId }]);
-        }
+      this.saveProgress(userId, rule, value);
+    }
+  }
+
+  private saveProgress(userId: string, rule: AchievementDefinition, value: number): void {
+    let rows = this.achievements.get(userId);
+    if (!rows) this.achievements.set(userId, rows = new Map());
+    const previous = rows.get(rule.id);
+    if (previous?.unlocked) return;
+    const progress = mergeProgress(previous?.progress ?? 0, value, rule);
+    const unlocked = progress >= rule.goal;
+    rows.set(rule.id, { achievementId: rule.id, progress, unlocked });
+    if (unlocked) {
+      const items = this.inventories.get(userId) ?? [];
+      if (!items.some(({ id }) => id === rule.rewardItemId)) {
+        this.inventories.set(userId, [...items, { id: rule.rewardItemId }]);
       }
     }
   }

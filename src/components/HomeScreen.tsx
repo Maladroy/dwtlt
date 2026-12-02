@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Backpack, Eye, LogIn, LogOut, Plus, RefreshCw, Shuffle, Trophy, Users, X } from 'lucide-react';
-import { QUESTION_PACKS } from '../data/questions';
+import type { QuestionPackOption } from '../config/gameConfig';
 import {
   PublicRoomListing,
   RankedQueueStatus,
@@ -26,6 +26,7 @@ interface HomeScreenProps {
   homeNotice?: { id: number; text: string; variant?: SakugaToastVariant } | null;
   onDismissAuthError?: () => void;
   publicRooms: PublicRoomListing[];
+  questionPacks: readonly QuestionPackOption[];
   roomsLoading: boolean;
   rankedQueue: RankedQueueStatus;
   matchmakingBusy: boolean;
@@ -51,6 +52,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   homeNotice = null,
   onDismissAuthError,
   publicRooms,
+  questionPacks,
   roomsLoading,
   rankedQueue,
   matchmakingBusy,
@@ -105,7 +107,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const getPackShortNames = (ids: string[]) =>
     ids
-      .map((id) => QUESTION_PACKS.find((q) => q.id === id)?.label ?? id)
+      .map((id) => questionPacks.find((q) => q.id === id)?.label ?? id)
       .join(' · ');
 
   return (
@@ -226,10 +228,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {/* Primary 3 matchmaking buttons next to each other */}
                 <div className="flex flex-wrap items-center gap-2.5">
                   <SakugaPrimaryButton
+                    stageTransition
                     disabled={matchmakingBusy || isWaitingRanked}
                     onClick={() => onCreateRoom()}
                   >
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap hover:bg-[#1d1a4a] hover:text-white transition-colors">
                       <Plus className="w-4 h-4" />
                       Tạo Phòng
                     </span>
@@ -237,6 +240,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                   <SakugaButton
                     variant="secondary"
+                    stageTransition
                     disabled={matchmakingBusy || isWaitingRanked}
                     onClick={onJoinRandomRoom}
                   >
@@ -248,6 +252,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                   <SakugaButton
                     variant="secondary"
+                    stageTransition
                     disabled={matchmakingBusy || isWaitingRanked || !profile.isAuthenticated}
                     onClick={onJoinRankedQueue}
                     className={profile.isAuthenticated ? 'bg-[#fef9c3] hover:bg-[#fef08a]' : ''}
@@ -310,6 +315,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     </div>
                     <SakugaButton
                       variant="secondary"
+                      stageTransition
                       disabled={joiningCode || sanitizeRoomCode(roomCodeInput).length < 4 || isWaitingRanked}
                       onClick={handleJoinCodeSubmit}
                     >
@@ -387,6 +393,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                           <SakugaButton
                             variant="secondary"
+                            stageTransition
                             disabled={!canInteract}
                             onClick={() =>
                               onJoinPublicRoom(room, { spectate: !canJoinAsPlayer })

@@ -39,6 +39,13 @@ export const userAchievementProgress = pgTable(
   (table) => [primaryKey({ columns: [table.userId, table.achievementId] })],
 );
 
+export const userLoginActivity = pgTable('user_login_activity', {
+  userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
+  loginDay: integer('login_day').notNull(),
+  loginCount: integer('login_count').notNull(),
+  loginStreak: integer('login_streak').notNull(),
+});
+
 export const rankedMatches = pgTable('ranked_matches', {
   id: text('id').primaryKey(),
   roomCode: text('room_code').notNull(),

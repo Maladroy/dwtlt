@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { TURN_WARNING_SECONDS } from './audio/sampledAudio';
 import { soundFx } from './audio/soundFx';
 import { AvatarSide } from './components/AvatarPainter';
 import { GameHud, DragAbilityMode } from './components/GameHud';
@@ -15,6 +16,7 @@ import { VictoryScreen } from './components/VictoryScreen';
 import { getCosmeticById, LOADOUT_KEY_BY_SLOT, sanitizeLoadout, type CosmeticItemId, type InventorySnapshot } from './config/cosmetics';
 import {
   DEFAULT_ROOM_OVERRIDES,
+  type QuestionPackOption,
   RoomConfigOverrides,
   resolveGameConfig,
 } from './config/gameConfig';
@@ -29,6 +31,7 @@ import {
   joinRoomWithCode,
   leaveRankedMatchmakingQueue,
   listAvailablePublicRooms,
+  listQuestionPacks,
   loadActiveMatchResume,
   loadCachedGuestProfile,
   pollRankedMatchmakingQueue,
@@ -43,7 +46,7 @@ import {
   toClientRoomSession,
   UserProfile,
 } from './data/multiplayerService';
-import { getInkActor, getOffTurnGrabActor } from './engine/gameLogic';
+import { getInkActor, getOffTurnGrabActor, isValidGrabTarget } from './engine/gameLogic';
 import { AnswerChoicePrompt, GamePhase, LobbyChatMessage, MatchState, PlayerSetup } from './engine/gameTypes';
 import {
   equipAuthenticatedItem,
@@ -120,11 +123,12 @@ function playServerSounds(cues: ServerSoundCue[] | undefined): void {
       case 'grabKnock':
         soundFx.playCollision(1);
         break;
-      case 'victory':
-        soundFx.playVictoryFanfare();
-        break;
     }
   }
+}
+
+function getUiControl(target: EventTarget | null) {
+  return target instanceof Element ? target.closest('button, sakuga-button, sakuga-toggle') : null;
 }
 
 export default function App() {
@@ -135,6 +139,7 @@ export default function App() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [homeNotice, setHomeNotice] = useState<ToastNotice | null>(null);
   const [publicRooms, setPublicRooms] = useState<PublicRoomListing[]>([]);
+  const [questionPacks, setQuestionPacks] = useState<QuestionPackOption[] | null>(null);
   const [roomsLoading, setRoomsLoading] = useState(false);
   const [rankedQueue, setRankedQueue] = useState<RankedQueueStatus>({ status: 'idle' });
   const [matchmakingBusy, setMatchmakingBusy] = useState(false);
@@ -246,6 +251,15 @@ export default function App() {
     }, 5000);
     return () => window.clearInterval(timer);
   }, [matchState.phase, refreshRooms]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    listQuestionPacks(controller.signal).then(
+      (packs) => { if (!controller.signal.aborted) setQuestionPacks(packs); },
+      () => { if (!controller.signal.aborted) setQuestionPacks([]); },
+    );
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -661,6 +675,7 @@ export default function App() {
       if (status.status === 'matched') {
         connectToRoomSession(status.room, status.playerId);
       } else {
+        soundFx.samples.playUi('select');
         setRankedQueue(status);
       }
     } catch (err) {
@@ -719,12 +734,10 @@ export default function App() {
   }, []);
 
   const handleToggleMute = useCallback(() => {
-    setMuted((prev) => {
-      const next = !prev;
-      soundFx.muted = next;
-      return next;
-    });
-  }, []);
+    const next = !muted;
+    soundFx.setMuted(next);
+    setMuted(next);
+  }, [muted]);
 
   const handleStartMatch = useCallback(() => {
     socketRef.current?.startMatch();
@@ -875,6 +888,28 @@ export default function App() {
     !roomSession?.isSpectator &&
     matchState.phase === 'turn' &&
     activeHolderId === userProfile.id;
+  const musicTrack = matchState.phase === 'victory' ? 'victory' : isMatchLive ? 'game' : null;
+  const turnWarningActive = localIsActiveTurn && activePlayer?.alive === true &&
+    matchState.turnTimeRemaining > 0 && matchState.turnTimeRemaining <= TURN_WARNING_SECONDS;
+  const floorTransition = matchState.phase === 'floorEnd';
+
+  useEffect(() => {
+    soundFx.samples.setMusic(musicTrack, matchState.floor);
+  }, [musicTrack, matchState.floor]);
+
+  useEffect(() => {
+    soundFx.samples.setTurnWarning(turnWarningActive);
+  }, [turnWarningActive]);
+
+  useEffect(() => {
+    if (floorTransition) soundFx.samples.playUi('transition');
+  }, [floorTransition]);
+
+  useEffect(() => () => {
+    soundFx.samples.setMusic(null);
+    soundFx.samples.setTurnWarning(false);
+  }, []);
+
   useEffect(() => {
     if (localIsActiveTurn) {
       setPlayerTyping(userProfile.id, answerInput);
@@ -919,6 +954,8 @@ export default function App() {
   }, []);
 
   const handleCompleteGrab = useCallback((targetId: string) => {
+    const target = matchStateRef.current.players.find((p) => p.id === targetId);
+    if (!isValidGrabTarget(userProfileRef.current.id, target)) return;
     setDragMode('none');
     setHighlightedTargetId(null);
     socketRef.current?.selectGrabTarget(targetId);
@@ -1018,6 +1055,7 @@ export default function App() {
       setRenderedStage(targetStage);
       return;
     }
+    soundFx.samples.playUi('transition');
     setStageExiting(true);
     const timer = window.setTimeout(() => {
       setRenderedStage(targetStage);
@@ -1066,6 +1104,24 @@ export default function App() {
   return (
     <main
       className="relative w-screen h-screen overflow-hidden select-none transition-transform duration-75"
+      onPointerDownCapture={() => soundFx.samples.resumeMusic()}
+      onKeyDownCapture={() => soundFx.samples.resumeMusic()}
+      onClickCapture={(event) => {
+        soundFx.samples.resumeMusic();
+        const control = getUiControl(event.target);
+        if (!stageExiting && !floorTransition && control &&
+          !control.matches(':disabled, [disabled], [aria-disabled="true"], [data-stage-transition]')) {
+          soundFx.samples.playUi('select');
+        }
+      }}
+      onPointerOverCapture={(event) => {
+        if (event.pointerType === 'touch') return;
+        const control = getUiControl(event.target);
+        if (control && control !== getUiControl(event.relatedTarget) &&
+          !control.matches(':disabled, [disabled], [aria-disabled="true"]')) {
+          soundFx.samples.playUi('hover');
+        }
+      }}
       style={
         screenShake.x !== 0 || screenShake.y !== 0
           ? { transform: `translate3d(${screenShake.x}px, ${screenShake.y}px, 0)` }
@@ -1106,6 +1162,7 @@ export default function App() {
               homeNotice={homeNotice}
               onDismissAuthError={clearHomeNotice}
               publicRooms={publicRooms}
+              questionPacks={questionPacks ?? []}
               roomsLoading={roomsLoading}
               rankedQueue={rankedQueue}
               matchmakingBusy={matchmakingBusy}
@@ -1131,6 +1188,7 @@ export default function App() {
               localPlayerId={userProfile.id}
               players={activeLobbyData.players}
               roomConfig={activeLobbyData.roomConfig}
+              questionPacks={questionPacks}
               lobbyMessages={activeLobbyData.lobbyMessages}
               onChangeConfig={handleChangeConfig}
               onChangePrivacy={handleChangeRoomPrivacy}

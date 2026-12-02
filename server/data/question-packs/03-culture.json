@@ -1,0 +1,3125 @@
+{
+  "pack": {
+    "id": "culture",
+    "label": "Văn hóa & Nghệ thuật",
+    "description": "Nhạc cụ, thần thoại, trường phái hội họa và ẩm thực thế giới."
+  },
+  "questions": [
+    {
+      "id": "musical_instruments",
+      "prompt": "Kể tên một Nhạc cụ",
+      "category": "Nghệ thuật & Văn hóa",
+      "hint": "Nhạc cụ giao hưởng, ban nhạc, dân tộc, điện tử hay bộ gõ đều được chấp nhận.",
+      "answers": [
+        {
+          "id": "inst_0",
+          "canonical": "Piano",
+          "aliases": [
+            "grand piano",
+            "keyboard",
+            "dan piano",
+            "duong cam"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_1",
+          "canonical": "Guitar",
+          "aliases": [
+            "acoustic guitar",
+            "electric guitar",
+            "dan ghi ta",
+            "ghi ta"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_2",
+          "canonical": "Violin",
+          "aliases": [
+            "fiddle",
+            "vi o long",
+            "vi cam"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_3",
+          "canonical": "Trống",
+          "aliases": [
+            "drums",
+            "drum",
+            "drum kit",
+            "drum set"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "inst_4",
+          "canonical": "Sáo",
+          "aliases": [
+            "flute",
+            "sao truc"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "inst_5",
+          "canonical": "Kèn Trumpet",
+          "aliases": [
+            "trumpet"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "inst_6",
+          "canonical": "Saxophone",
+          "aliases": [
+            "sax",
+            "ken sax"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "inst_7",
+          "canonical": "Clarinet",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_8",
+          "canonical": "Cello",
+          "aliases": [
+            "violoncello"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_9",
+          "canonical": "Trombone",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_10",
+          "canonical": "Đàn Hạc",
+          "aliases": [
+            "harp",
+            "dan harp"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_11",
+          "canonical": "Guitar Bass",
+          "aliases": [
+            "bass guitar",
+            "bass",
+            "electric bass"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_12",
+          "canonical": "Contrabass",
+          "aliases": [
+            "double bass",
+            "upright bass"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_13",
+          "canonical": "Ukulele",
+          "aliases": [
+            "uke"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_14",
+          "canonical": "Banjo",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "inst_15",
+          "canonical": "Đàn Phong cầm",
+          "aliases": [
+            "accordion",
+            "ac cooc de ong"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_16",
+          "canonical": "Harmonica",
+          "aliases": [
+            "mouth organ",
+            "ken mieng"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "inst_17",
+          "canonical": "Tuba",
+          "aliases": [
+            "ken tuba"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_18",
+          "canonical": "Kèn Cor",
+          "aliases": [
+            "french horn",
+            "horn"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_19",
+          "canonical": "Oboe",
+          "aliases": [
+            "ken oboe"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_20",
+          "canonical": "Bassoon",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "inst_21",
+          "canonical": "Viola",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_22",
+          "canonical": "Mộc cầm",
+          "aliases": [
+            "xylophone"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_23",
+          "canonical": "Marimba",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "inst_24",
+          "canonical": "Trống lắc tay",
+          "aliases": [
+            "tambourine"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "inst_25",
+          "canonical": "Kẻng tam giác",
+          "aliases": [
+            "triangle"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_26",
+          "canonical": "Kèn túi",
+          "aliases": [
+            "bagpipes",
+            "bagpipe"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_27",
+          "canonical": "Mandolin",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "inst_28",
+          "canonical": "Harpsichord",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "inst_29",
+          "canonical": "Đại phong cầm",
+          "aliases": [
+            "organ",
+            "pipe organ"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_30",
+          "canonical": "Synthesizer",
+          "aliases": [
+            "synth"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "inst_31",
+          "canonical": "Trống Bongo",
+          "aliases": [
+            "bongos",
+            "bongo"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "inst_32",
+          "canonical": "Trống định âm",
+          "aliases": [
+            "timpani",
+            "kettle drum"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_33",
+          "canonical": "Đàn Sitar",
+          "aliases": [
+            "sitar"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_34",
+          "canonical": "Didgeridoo",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_35",
+          "canonical": "Theremin",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "inst_36",
+          "canonical": "Ocarina",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_37",
+          "canonical": "Kalimba",
+          "aliases": [
+            "thumb piano",
+            "dan kalimba"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "inst_38",
+          "canonical": "Hurdy-Gurdy",
+          "aliases": [
+            "hurdy gurdy"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "inst_39",
+          "canonical": "Balalaika",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "inst_40",
+          "canonical": "Đàn Koto",
+          "aliases": [
+            "koto"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "inst_41",
+          "canonical": "Đàn Nhị",
+          "aliases": [
+            "erhu",
+            "dan co"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "inst_42",
+          "canonical": "Glockenspiel",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "inst_43",
+          "canonical": "Sousaphone",
+          "aliases": [],
+          "rarity": 2.1
+        }
+      ]
+    },
+    {
+      "id": "ice_cream",
+      "prompt": "Kể tên một Hương vị Kem",
+      "category": "Ẩm thực",
+      "hint": "Từ các vị cổ điển như Vani, Sô-cô-la cho đến Matcha, Khoai môn (Ube) hay Mè đen.",
+      "answers": [
+        {
+          "id": "ice_0",
+          "canonical": "Vani",
+          "aliases": [
+            "vanilla",
+            "french vanilla",
+            "vanilla bean"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_1",
+          "canonical": "Sô-cô-la",
+          "aliases": [
+            "chocolate",
+            "dark chocolate",
+            "milk chocolate",
+            "socola"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_2",
+          "canonical": "Dâu tây",
+          "aliases": [
+            "strawberry",
+            "kem dau",
+            "dau"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "ice_3",
+          "canonical": "Bạc hà sô-cô-la",
+          "aliases": [
+            "mint chocolate chip",
+            "mint chip",
+            "mint choc chip",
+            "bac ha"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ice_4",
+          "canonical": "Bánh quy kem",
+          "aliases": [
+            "cookies and cream",
+            "oreo",
+            "kem oreo"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "ice_5",
+          "canonical": "Cookie Dough",
+          "aliases": [
+            "chocolate chip cookie dough"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "ice_6",
+          "canonical": "Rocky Road",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "ice_7",
+          "canonical": "Bơ hồ đào",
+          "aliases": [
+            "butter pecan"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_8",
+          "canonical": "Hạt dẻ cười",
+          "aliases": [
+            "pistachio"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_9",
+          "canonical": "Cà phê",
+          "aliases": [
+            "coffee",
+            "espresso"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_10",
+          "canonical": "Neapolitan",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "ice_11",
+          "canonical": "Caramel muối",
+          "aliases": [
+            "salted caramel",
+            "caramel"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "ice_12",
+          "canonical": "Xoài",
+          "aliases": [
+            "mango",
+            "kem xoai"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ice_13",
+          "canonical": "Matcha",
+          "aliases": [
+            "green tea",
+            "tra xanh"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_14",
+          "canonical": "Kẹo cao su",
+          "aliases": [
+            "bubblegum",
+            "bubble gum"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_15",
+          "canonical": "Kẹo bông gòn",
+          "aliases": [
+            "cotton candy"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_16",
+          "canonical": "Bánh sinh nhật",
+          "aliases": [
+            "birthday cake",
+            "cake batter"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_17",
+          "canonical": "Bơ đậu phộng",
+          "aliases": [
+            "peanut butter cup",
+            "peanut butter"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ice_18",
+          "canonical": "Moose Tracks",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "ice_19",
+          "canonical": "Rhum nho khô",
+          "aliases": [
+            "rum raisin"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "ice_20",
+          "canonical": "Anh đào đen",
+          "aliases": [
+            "cherry garcia",
+            "black cherry",
+            "cherry"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "ice_21",
+          "canonical": "Chuối",
+          "aliases": [
+            "banana",
+            "banana split"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_22",
+          "canonical": "Chanh",
+          "aliases": [
+            "lemon",
+            "lemon sorbet"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_23",
+          "canonical": "Dừa",
+          "aliases": [
+            "coconut",
+            "kem dua"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_24",
+          "canonical": "Hạt phỉ",
+          "aliases": [
+            "hazelnut",
+            "nocciola"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ice_25",
+          "canonical": "Stracciatella",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "ice_26",
+          "canonical": "Khoai môn",
+          "aliases": [
+            "ube",
+            "purple yam",
+            "khoai mo tim"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "ice_27",
+          "canonical": "Mè đen",
+          "aliases": [
+            "black sesame",
+            "sesame",
+            "vung den"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "ice_28",
+          "canonical": "Oải hương",
+          "aliases": [
+            "lavender",
+            "honey lavender"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "ice_29",
+          "canonical": "Kẹo hạt dẻ",
+          "aliases": [
+            "pralines and cream",
+            "praline"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "ice_30",
+          "canonical": "Brownie",
+          "aliases": [
+            "fudge brownie",
+            "chocolate fudge brownie"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ice_31",
+          "canonical": "Superman",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "ice_32",
+          "canonical": "Spumoni",
+          "aliases": [],
+          "rarity": 2.7
+        },
+        {
+          "id": "ice_33",
+          "canonical": "Tiramisu",
+          "aliases": [
+            "ti ra mi su"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "ice_34",
+          "canonical": "Quế",
+          "aliases": [
+            "cinnamon"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "ice_35",
+          "canonical": "Phong óc chó",
+          "aliases": [
+            "maple walnut"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "ice_36",
+          "canonical": "Trà bá tước",
+          "aliases": [
+            "earl grey"
+          ],
+          "rarity": 2.5
+        }
+      ]
+    },
+    {
+      "id": "greek_myth",
+      "prompt": "Kể tên một Nhân vật trong Thần thoại Hy Lạp",
+      "category": "Nghệ thuật & Văn hóa",
+      "hint": "Các vị thần, Titan, anh hùng hoặc quái vật nổi tiếng như Medusa và Cerberus.",
+      "answers": [
+        {
+          "id": "myth_0",
+          "canonical": "Zeus",
+          "aliases": [
+            "thien than zeus",
+            "than zeus",
+            "dot"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "myth_1",
+          "canonical": "Poseidon",
+          "aliases": [
+            "po xei don"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_2",
+          "canonical": "Hades",
+          "aliases": [
+            "ha det"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_3",
+          "canonical": "Athena",
+          "aliases": [
+            "a te na"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_4",
+          "canonical": "Apollo",
+          "aliases": [
+            "a po lo"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_5",
+          "canonical": "Artemis",
+          "aliases": [
+            "ac te mit"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_6",
+          "canonical": "Ares",
+          "aliases": [
+            "a ret"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_7",
+          "canonical": "Aphrodite",
+          "aliases": [
+            "a pho ro di te"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_8",
+          "canonical": "Hermes",
+          "aliases": [
+            "hec met"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_9",
+          "canonical": "Hera",
+          "aliases": [
+            "he ra"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_10",
+          "canonical": "Hephaestus",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_11",
+          "canonical": "Dionysus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_12",
+          "canonical": "Demeter",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_13",
+          "canonical": "Hestia",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_14",
+          "canonical": "Persephone",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_15",
+          "canonical": "Hercules",
+          "aliases": [
+            "heracles",
+            "hec quyn"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "myth_16",
+          "canonical": "Achilles",
+          "aliases": [
+            "a sin"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "myth_17",
+          "canonical": "Odysseus",
+          "aliases": [
+            "ulysses",
+            "o di xe"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_18",
+          "canonical": "Perseus",
+          "aliases": [
+            "pec xe"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "myth_19",
+          "canonical": "Theseus",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_20",
+          "canonical": "Jason",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_21",
+          "canonical": "Icarus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_22",
+          "canonical": "Daedalus",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_23",
+          "canonical": "Medusa",
+          "aliases": [
+            "me du sa"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "myth_24",
+          "canonical": "Minotaur",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_25",
+          "canonical": "Cerberus",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_26",
+          "canonical": "Pegasus",
+          "aliases": [
+            "ngua than pegasus"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "myth_27",
+          "canonical": "Cyclops",
+          "aliases": [
+            "polyphemus",
+            "nguoi khong lo mot mat"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_28",
+          "canonical": "Prometheus",
+          "aliases": [
+            "pro me te"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "myth_29",
+          "canonical": "Atlas",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "myth_30",
+          "canonical": "Cronus",
+          "aliases": [
+            "kronos"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_31",
+          "canonical": "Gaia",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_32",
+          "canonical": "Uranus",
+          "aliases": [
+            "ouranos"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_33",
+          "canonical": "Helios",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_34",
+          "canonical": "Selene",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "myth_35",
+          "canonical": "Nike",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_36",
+          "canonical": "Nemesis",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "myth_37",
+          "canonical": "Eros",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "myth_38",
+          "canonical": "Pan",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "myth_39",
+          "canonical": "Orpheus",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_40",
+          "canonical": "Eurydice",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "myth_41",
+          "canonical": "Hector",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "myth_42",
+          "canonical": "Helen thành Troy",
+          "aliases": [
+            "helen of troy",
+            "helen"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "myth_43",
+          "canonical": "Cassandra",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "myth_44",
+          "canonical": "Sisyphus",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "myth_45",
+          "canonical": "Tantalus",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "myth_46",
+          "canonical": "Chiron",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "id": "myth_47",
+          "canonical": "Hecate",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "myth_48",
+          "canonical": "Nyx",
+          "aliases": [],
+          "rarity": 2.65
+        }
+      ]
+    },
+    {
+      "id": "coffee_tea",
+      "prompt": "Kể tên một Món Cà phê hoặc Trà",
+      "category": "Ẩm thực",
+      "hint": "Từ Espresso, Bạc xỉu, Cà phê sữa đá cho tới Trà sữa, Matcha hay Ô long.",
+      "answers": [
+        {
+          "id": "bev_0",
+          "canonical": "Espresso",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "bev_1",
+          "canonical": "Latte",
+          "aliases": [
+            "caffe latte"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "bev_2",
+          "canonical": "Cappuccino",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "id": "bev_3",
+          "canonical": "Americano",
+          "aliases": [
+            "caffe americano"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_4",
+          "canonical": "Mocha",
+          "aliases": [
+            "caffe mocha"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_5",
+          "canonical": "Macchiato",
+          "aliases": [
+            "caramel macchiato"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_6",
+          "canonical": "Cold Brew",
+          "aliases": [
+            "ca phe u lanh"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_7",
+          "canonical": "Cà phê đá",
+          "aliases": [
+            "iced coffee",
+            "ca phe sua da",
+            "bac xiu"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_8",
+          "canonical": "Flat White",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_9",
+          "canonical": "Cortado",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_10",
+          "canonical": "Affogato",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "bev_11",
+          "canonical": "Frappuccino",
+          "aliases": [
+            "frappe"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_12",
+          "canonical": "Trà xanh",
+          "aliases": [
+            "green tea",
+            "sencha",
+            "tra thai nguyen"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bev_13",
+          "canonical": "Trà đen",
+          "aliases": [
+            "black tea",
+            "hong tra"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_14",
+          "canonical": "Matcha",
+          "aliases": [
+            "matcha latte",
+            "tra xanh nhat"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_15",
+          "canonical": "Trà Chai",
+          "aliases": [
+            "chai",
+            "masala chai",
+            "chai latte"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "bev_16",
+          "canonical": "Trà Bá tước",
+          "aliases": [
+            "earl grey"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_17",
+          "canonical": "Trà hoa cúc",
+          "aliases": [
+            "chamomile",
+            "chamomile tea"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_18",
+          "canonical": "Trà bạc hà",
+          "aliases": [
+            "peppermint tea",
+            "mint tea",
+            "peppermint"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bev_19",
+          "canonical": "Trà Ô long",
+          "aliases": [
+            "oolong",
+            "oolong tea",
+            "o long"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_20",
+          "canonical": "Bạch trà",
+          "aliases": [
+            "white tea",
+            "tra trang"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_21",
+          "canonical": "Trà hoa nhài",
+          "aliases": [
+            "jasmine tea",
+            "jasmine",
+            "tra lai"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bev_22",
+          "canonical": "English Breakfast",
+          "aliases": [
+            "tra buoi sang anh"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_23",
+          "canonical": "Hồng trà Nam Phi",
+          "aliases": [
+            "rooibos",
+            "red bush tea"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_24",
+          "canonical": "Yerba Mate",
+          "aliases": [
+            "mate"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_25",
+          "canonical": "Trà sữa",
+          "aliases": [
+            "bubble tea",
+            "boba",
+            "milk tea",
+            "tra sua tran chau"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_26",
+          "canonical": "Cà phê Thổ Nhĩ Kỳ",
+          "aliases": [
+            "turkish coffee"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_27",
+          "canonical": "Cà phê Ai-len",
+          "aliases": [
+            "irish coffee"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_28",
+          "canonical": "Pour Over",
+          "aliases": [
+            "drip coffee",
+            "ca phe phin"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_29",
+          "canonical": "Ristretto",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "bev_30",
+          "canonical": "Lungo",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "bev_31",
+          "canonical": "Trà Darjeeling",
+          "aliases": [
+            "darjeeling"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_32",
+          "canonical": "Trà Assam",
+          "aliases": [
+            "assam"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "bev_33",
+          "canonical": "Trà Phổ Nhĩ",
+          "aliases": [
+            "pu erh",
+            "puerh",
+            "pu-erh"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_34",
+          "canonical": "Trà gạo lứt",
+          "aliases": [
+            "genmaicha"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "bev_35",
+          "canonical": "Trà hoa dâm bụt",
+          "aliases": [
+            "hibiscus tea",
+            "hibiscus",
+            "agua de jamaica",
+            "atiso do"
+          ],
+          "rarity": 1.75
+        }
+      ]
+    },
+    {
+      "id": "famous_painters",
+      "prompt": "Kể tên một Họa sĩ Nổi tiếng Thế giới",
+      "category": "Nghệ thuật & Văn hóa",
+      "hint": "Gõ họ hoặc tên đầy đủ (ví dụ: Monet, Picasso, Van Gogh, Tô Ngọc Vân, Bùi Xuân Phái) đều hợp lệ — có dấu hay không dấu đều được!",
+      "answers": [
+        {
+          "id": "art_0",
+          "canonical": "Leonardo da Vinci",
+          "aliases": [
+            "da vinci",
+            "davinci",
+            "leonardo",
+            "leonardo davinci"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_1",
+          "canonical": "Vincent van Gogh",
+          "aliases": [
+            "van gogh",
+            "vangogh",
+            "van go",
+            "van goc",
+            "vincent"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_2",
+          "canonical": "Pablo Picasso",
+          "aliases": [
+            "picasso",
+            "pi ca xo",
+            "pi cat xo"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "art_3",
+          "canonical": "Claude Monet",
+          "aliases": [
+            "monet",
+            "mo ne"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "art_4",
+          "canonical": "Michelangelo",
+          "aliases": [
+            "michelangelo buonarroti",
+            "buonarroti",
+            "michael angelo"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "art_5",
+          "canonical": "Salvador Dali",
+          "aliases": [
+            "dali",
+            "salvador"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "art_6",
+          "canonical": "Frida Kahlo",
+          "aliases": [
+            "kahlo",
+            "frida"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "art_7",
+          "canonical": "Andy Warhol",
+          "aliases": [
+            "warhol"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "art_8",
+          "canonical": "Rembrandt",
+          "aliases": [
+            "rembrandt van rijn",
+            "rembrandt harmenszoon van rijn"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "art_9",
+          "canonical": "Johannes Vermeer",
+          "aliases": [
+            "vermeer",
+            "jan vermeer"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "art_10",
+          "canonical": "Bob Ross",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "art_11",
+          "canonical": "Banksy",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "art_12",
+          "canonical": "Edvard Munch",
+          "aliases": [
+            "munch"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "art_13",
+          "canonical": "Gustav Klimt",
+          "aliases": [
+            "klimt"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "art_14",
+          "canonical": "Henri Matisse",
+          "aliases": [
+            "matisse"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_15",
+          "canonical": "Georgia O'Keeffe",
+          "aliases": [
+            "okeeffe",
+            "georgia okeeffe",
+            "georgia o keeffe",
+            "o keeffe",
+            "o'keeffe"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_16",
+          "canonical": "Jackson Pollock",
+          "aliases": [
+            "pollock"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "art_17",
+          "canonical": "Raphael",
+          "aliases": [
+            "raffaello",
+            "raffaello sanzio",
+            "raphael sanzio",
+            "rafael"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "art_18",
+          "canonical": "Sandro Botticelli",
+          "aliases": [
+            "botticelli"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_19",
+          "canonical": "Pierre-Auguste Renoir",
+          "aliases": [
+            "renoir",
+            "pierre auguste renoir",
+            "auguste renoir"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_20",
+          "canonical": "Edgar Degas",
+          "aliases": [
+            "degas"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "art_21",
+          "canonical": "Paul Cezanne",
+          "aliases": [
+            "cezanne"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_22",
+          "canonical": "Jean-Michel Basquiat",
+          "aliases": [
+            "basquiat",
+            "jean michel basquiat"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_23",
+          "canonical": "Keith Haring",
+          "aliases": [
+            "haring"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_24",
+          "canonical": "Katsushika Hokusai",
+          "aliases": [
+            "hokusai"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_25",
+          "canonical": "Yayoi Kusama",
+          "aliases": [
+            "kusama"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "art_26",
+          "canonical": "Diego Rivera",
+          "aliases": [
+            "rivera"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_27",
+          "canonical": "Caravaggio",
+          "aliases": [
+            "michelangelo merisi da caravaggio",
+            "merisi"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_28",
+          "canonical": "Francisco Goya",
+          "aliases": [
+            "goya",
+            "francisco de goya"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "art_29",
+          "canonical": "Diego Velazquez",
+          "aliases": [
+            "velazquez"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "art_30",
+          "canonical": "Wassily Kandinsky",
+          "aliases": [
+            "kandinsky",
+            "vasily kandinsky",
+            "vassily kandinsky"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "art_31",
+          "canonical": "Piet Mondrian",
+          "aliases": [
+            "mondrian"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "art_32",
+          "canonical": "Edward Hopper",
+          "aliases": [
+            "hopper"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_33",
+          "canonical": "Norman Rockwell",
+          "aliases": [
+            "rockwell"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "art_34",
+          "canonical": "Rene Magritte",
+          "aliases": [
+            "magritte"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_35",
+          "canonical": "Hieronymus Bosch",
+          "aliases": [
+            "bosch",
+            "jheronimus bosch"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_36",
+          "canonical": "Artemisia Gentileschi",
+          "aliases": [
+            "gentileschi",
+            "artemisia"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "art_37",
+          "canonical": "Joan Miro",
+          "aliases": [
+            "miro"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_38",
+          "canonical": "Egon Schiele",
+          "aliases": [
+            "schiele"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_39",
+          "canonical": "Tô Ngọc Vân",
+          "aliases": [
+            "ngoc van"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_40",
+          "canonical": "Bùi Xuân Phái",
+          "aliases": [
+            "xuan phai"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_41",
+          "canonical": "Nguyễn Phan Chánh",
+          "aliases": [
+            "phan chanh"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_42",
+          "canonical": "Nguyễn Gia Trí",
+          "aliases": [
+            "gia tri"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_43",
+          "canonical": "Trần Văn Cẩn",
+          "aliases": [
+            "van can"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "art_44",
+          "canonical": "Nguyễn Sáng",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_45",
+          "canonical": "Nguyễn Tư Nghiêm",
+          "aliases": [
+            "tu nghiem"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_46",
+          "canonical": "Dương Bích Liên",
+          "aliases": [
+            "bich lien"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_47",
+          "canonical": "Lê Phổ",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_48",
+          "canonical": "Mai Trung Thứ",
+          "aliases": [
+            "mai thu"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_49",
+          "canonical": "Vũ Cao Đàm",
+          "aliases": [
+            "cao dam"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_50",
+          "canonical": "Lê Thị Lựu",
+          "aliases": [
+            "thi luu"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_51",
+          "canonical": "Nguyễn Tường Lân",
+          "aliases": [
+            "tuong lan"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_52",
+          "canonical": "Nguyễn Đỗ Cung",
+          "aliases": [
+            "do cung"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_53",
+          "canonical": "Thành Chương",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_54",
+          "canonical": "Victor Tardieu",
+          "aliases": [
+            "tardieu"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_55",
+          "canonical": "Edouard Manet",
+          "aliases": [
+            "manet"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "art_56",
+          "canonical": "Paul Gauguin",
+          "aliases": [
+            "gauguin"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_57",
+          "canonical": "Henri de Toulouse-Lautrec",
+          "aliases": [
+            "toulouse lautrec",
+            "henri de toulouse lautrec",
+            "henri toulouse lautrec",
+            "lautrec"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_58",
+          "canonical": "Georges Seurat",
+          "aliases": [
+            "seurat"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_59",
+          "canonical": "Camille Pissarro",
+          "aliases": [
+            "pissarro"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_60",
+          "canonical": "Henri Rousseau",
+          "aliases": [
+            "le douanier rousseau",
+            "douanier rousseau",
+            "rousseau"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_61",
+          "canonical": "Mary Cassatt",
+          "aliases": [
+            "cassatt"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_62",
+          "canonical": "Berthe Morisot",
+          "aliases": [
+            "morisot"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_63",
+          "canonical": "Alfred Sisley",
+          "aliases": [
+            "sisley"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_64",
+          "canonical": "Gustave Courbet",
+          "aliases": [
+            "courbet"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_65",
+          "canonical": "Eugene Delacroix",
+          "aliases": [
+            "delacroix"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_66",
+          "canonical": "Jacques-Louis David",
+          "aliases": [
+            "jacques louis david",
+            "louis david"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_67",
+          "canonical": "Jean-Auguste-Dominique Ingres",
+          "aliases": [
+            "ingres",
+            "jean auguste dominique ingres"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_68",
+          "canonical": "Theodore Gericault",
+          "aliases": [
+            "gericault"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_69",
+          "canonical": "Jean-Francois Millet",
+          "aliases": [
+            "jean francois millet",
+            "millet"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_70",
+          "canonical": "Peter Paul Rubens",
+          "aliases": [
+            "rubens"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_71",
+          "canonical": "Albrecht Durer",
+          "aliases": [
+            "durer"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_72",
+          "canonical": "Titian",
+          "aliases": [
+            "tiziano",
+            "tiziano vecellio"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_73",
+          "canonical": "El Greco",
+          "aliases": [
+            "greco",
+            "domenikos theotokopoulos"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_74",
+          "canonical": "Jan van Eyck",
+          "aliases": [
+            "van eyck",
+            "eyck"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_75",
+          "canonical": "Pieter Bruegel the Elder",
+          "aliases": [
+            "bruegel",
+            "brueghel",
+            "pieter bruegel",
+            "pieter brueghel",
+            "peter bruegel"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_76",
+          "canonical": "Giotto",
+          "aliases": [
+            "giotto di bondone"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "art_77",
+          "canonical": "Marc Chagall",
+          "aliases": [
+            "chagall"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_78",
+          "canonical": "Amedeo Modigliani",
+          "aliases": [
+            "modigliani"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "art_79",
+          "canonical": "Georges Braque",
+          "aliases": [
+            "braque"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_80",
+          "canonical": "Paul Klee",
+          "aliases": [
+            "klee"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_81",
+          "canonical": "Max Ernst",
+          "aliases": [
+            "ernst"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_82",
+          "canonical": "Giorgio de Chirico",
+          "aliases": [
+            "de chirico",
+            "chirico"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_83",
+          "canonical": "Kazimir Malevich",
+          "aliases": [
+            "malevich",
+            "malevitch"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_84",
+          "canonical": "Alphonse Mucha",
+          "aliases": [
+            "mucha"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_85",
+          "canonical": "Roy Lichtenstein",
+          "aliases": [
+            "lichtenstein"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_86",
+          "canonical": "Mark Rothko",
+          "aliases": [
+            "rothko"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_87",
+          "canonical": "Francis Bacon",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_88",
+          "canonical": "Lucian Freud",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_89",
+          "canonical": "David Hockney",
+          "aliases": [
+            "hockney"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_90",
+          "canonical": "Jeff Koons",
+          "aliases": [
+            "koons"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_91",
+          "canonical": "Takashi Murakami",
+          "aliases": [
+            "murakami"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_92",
+          "canonical": "Fernando Botero",
+          "aliases": [
+            "botero"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_93",
+          "canonical": "Ivan Aivazovsky",
+          "aliases": [
+            "aivazovsky",
+            "aivazovski",
+            "ayvazovsky"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_94",
+          "canonical": "Ilya Repin",
+          "aliases": [
+            "repin",
+            "ilia repin"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_95",
+          "canonical": "Caspar David Friedrich",
+          "aliases": [
+            "friedrich",
+            "caspar friedrich"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_96",
+          "canonical": "J.M.W. Turner",
+          "aliases": [
+            "jmw turner",
+            "j m w turner",
+            "joseph mallord william turner",
+            "william turner",
+            "turner"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_97",
+          "canonical": "John Constable",
+          "aliases": [
+            "constable"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_98",
+          "canonical": "Thomas Gainsborough",
+          "aliases": [
+            "gainsborough"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_99",
+          "canonical": "Utagawa Hiroshige",
+          "aliases": [
+            "hiroshige",
+            "ando hiroshige"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_100",
+          "canonical": "Qi Baishi",
+          "aliases": [
+            "qi bai shi",
+            "te bach thach"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "art_101",
+          "canonical": "James McNeill Whistler",
+          "aliases": [
+            "whistler",
+            "james whistler"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_102",
+          "canonical": "John Singer Sargent",
+          "aliases": [
+            "sargent",
+            "john sargent"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_103",
+          "canonical": "Winslow Homer",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_104",
+          "canonical": "Grant Wood",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_105",
+          "canonical": "Hilma af Klint",
+          "aliases": [
+            "af klint",
+            "hilma"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "art_106",
+          "canonical": "Zdzislaw Beksinski",
+          "aliases": [
+            "beksinski",
+            "zdzisław beksiński"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "art_107",
+          "canonical": "Tamara de Lempicka",
+          "aliases": [
+            "lempicka"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_108",
+          "canonical": "Ilya Kuvshinov",
+          "aliases": [
+            "kuvshinov"
+          ],
+          "rarity": 2.1
+        }
+      ]
+    },
+    {
+      "id": "seeds_and_nuts",
+      "prompt": "Kể tên một Loại Hạt",
+      "category": "Ẩm thực & Thiên nhiên",
+      "hint": "Hạt điều, hạt hướng dương, đậu phộng hay hạt gạo, hạt chia đều tính!",
+      "answers": [
+        {
+          "id": "sn_0",
+          "canonical": "Hạt điều",
+          "aliases": [
+            "đào lộn hột",
+            "hat dao lon hot",
+            "cashew"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sn_1",
+          "canonical": "Hạt đậu phộng",
+          "aliases": [
+            "đậu phộng",
+            "đậu phụng",
+            "hạt đậu phụng",
+            "lạc",
+            "hạt lạc",
+            "peanut"
+          ],
+          "rarity": 1
+        },
+        {
+          "id": "sn_2",
+          "canonical": "Hạt hướng dương",
+          "aliases": [
+            "hướng dương",
+            "sunflower seed"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "sn_3",
+          "canonical": "Hạt dưa",
+          "aliases": [
+            "hạt dưa hấu",
+            "watermelon seed"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "sn_4",
+          "canonical": "Hạt bí",
+          "aliases": [
+            "hạt bí ngô",
+            "hạt bí đỏ",
+            "pumpkin seed"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "sn_5",
+          "canonical": "Hạt sen",
+          "aliases": [
+            "lotus seed"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "sn_6",
+          "canonical": "Hạt gạo",
+          "aliases": [
+            "gạo",
+            "hạt thóc",
+            "thóc",
+            "hạt lúa",
+            "lúa",
+            "rice"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "sn_7",
+          "canonical": "Hạt óc chó",
+          "aliases": [
+            "óc chó",
+            "quả óc chó",
+            "walnut"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "sn_8",
+          "canonical": "Hạt hạnh nhân",
+          "aliases": [
+            "hạnh nhân",
+            "almond"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "sn_9",
+          "canonical": "Hạt dẻ",
+          "aliases": [
+            "chestnut"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "sn_10",
+          "canonical": "Hạt dẻ cười",
+          "aliases": [
+            "dẻ cười",
+            "pistachio"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "sn_11",
+          "canonical": "Hạt mắc ca",
+          "aliases": [
+            "mắc ca",
+            "macca",
+            "hạt macca",
+            "macadamia"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "sn_12",
+          "canonical": "Hạt chia",
+          "aliases": [
+            "chia seed"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "sn_13",
+          "canonical": "Hạt đậu xanh",
+          "aliases": [
+            "đậu xanh",
+            "đỗ xanh",
+            "hạt đỗ xanh",
+            "mung bean"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "sn_14",
+          "canonical": "Hạt đậu đen",
+          "aliases": [
+            "đậu đen",
+            "đỗ đen",
+            "hạt đỗ đen",
+            "black bean"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "sn_15",
+          "canonical": "Hạt đậu đỏ",
+          "aliases": [
+            "đậu đỏ",
+            "đỗ đỏ",
+            "hạt đỗ đỏ",
+            "red bean",
+            "adzuki bean"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "sn_16",
+          "canonical": "Hạt đậu nành",
+          "aliases": [
+            "đậu nành",
+            "đậu tương",
+            "hạt đậu tương",
+            "soybean"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "sn_17",
+          "canonical": "Hạt vừng",
+          "aliases": [
+            "vừng",
+            "hạt mè",
+            "mè",
+            "sesame",
+            "sesame seed"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "sn_18",
+          "canonical": "Hạt ngô",
+          "aliases": [
+            "ngô",
+            "hạt bắp",
+            "bắp",
+            "corn kernel"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "sn_19",
+          "canonical": "Hạt tiêu",
+          "aliases": [
+            "hồ tiêu",
+            "hạt hồ tiêu",
+            "peppercorn"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "sn_20",
+          "canonical": "Hạt cà phê",
+          "aliases": [
+            "cà phê",
+            "coffee bean"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "sn_21",
+          "canonical": "Hạt yến mạch",
+          "aliases": [
+            "yến mạch",
+            "oat"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "sn_22",
+          "canonical": "Hạt é",
+          "aliases": [
+            "basil seed"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "sn_23",
+          "canonical": "Hạt đác",
+          "aliases": [
+            "đác",
+            "sugar palm seed"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "sn_24",
+          "canonical": "Hạt mít",
+          "aliases": [
+            "jackfruit seed"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "sn_25",
+          "canonical": "Hạt ươi",
+          "aliases": [
+            "lười ươi",
+            "hạt lười ươi",
+            "đười ươi",
+            "hạt đười ươi",
+            "malva nut"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "sn_26",
+          "canonical": "Hạt đậu Hà Lan",
+          "aliases": [
+            "đậu hà lan",
+            "green pea"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "sn_27",
+          "canonical": "Hạt ca cao",
+          "aliases": [
+            "ca cao",
+            "cacao",
+            "cocoa bean",
+            "cacao bean"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "sn_28",
+          "canonical": "Hạt thông",
+          "aliases": [
+            "pine nut"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "sn_29",
+          "canonical": "Hạt lanh",
+          "aliases": [
+            "flaxseed",
+            "flax seed"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "sn_30",
+          "canonical": "Hạt đậu gà",
+          "aliases": [
+            "đậu gà",
+            "chickpea"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "sn_31",
+          "canonical": "Hạt bàng",
+          "aliases": [
+            "tropical almond"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "sn_32",
+          "canonical": "Hạt kê",
+          "aliases": [
+            "millet"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "sn_33",
+          "canonical": "Hạt lúa mì",
+          "aliases": [
+            "lúa mì",
+            "wheat"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "sn_34",
+          "canonical": "Hạt lúa mạch",
+          "aliases": [
+            "lúa mạch",
+            "barley"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "sn_35",
+          "canonical": "Hạt diêm mạch",
+          "aliases": [
+            "diêm mạch",
+            "quinoa",
+            "hạt quinoa"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "sn_36",
+          "canonical": "Hạt gấc",
+          "aliases": [
+            "gac seed"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "sn_37",
+          "canonical": "Hạt bưởi",
+          "aliases": [
+            "pomelo seed"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "sn_38",
+          "canonical": "Hạt phỉ",
+          "aliases": [
+            "hazelnut"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "sn_39",
+          "canonical": "Hạt hồ đào",
+          "aliases": [
+            "hồ đào",
+            "pecan"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "sn_40",
+          "canonical": "Hạt đậu lăng",
+          "aliases": [
+            "đậu lăng",
+            "lentil"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "sn_41",
+          "canonical": "Hạt kiều mạch",
+          "aliases": [
+            "kiều mạch",
+            "tam giác mạch",
+            "hạt tam giác mạch",
+            "buckwheat"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "sn_42",
+          "canonical": "Hạt bo bo",
+          "aliases": [
+            "bo bo",
+            "ý dĩ",
+            "hạt ý dĩ",
+            "cườm thảo",
+            "job's tears"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "sn_43",
+          "canonical": "Hạt dổi",
+          "aliases": [
+            "michelia tonkinensis seed"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "sn_44",
+          "canonical": "Hạt mắc khén",
+          "aliases": [
+            "mắc khén"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "sn_45",
+          "canonical": "Hạt Brazil",
+          "aliases": [
+            "hạt quả hạch brazil",
+            "quả hạch brazil",
+            "brazil nut"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "sn_46",
+          "canonical": "Hạt mùi",
+          "aliases": [
+            "hạt mùi già",
+            "coriander seed"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "sn_47",
+          "canonical": "Hạt đậu trắng",
+          "aliases": [
+            "đậu trắng",
+            "đỗ trắng",
+            "hạt đỗ trắng",
+            "white bean"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "sn_48",
+          "canonical": "Hạt đậu ngự",
+          "aliases": [
+            "đậu ngự",
+            "lima bean"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "sn_49",
+          "canonical": "Hạt đậu thận",
+          "aliases": [
+            "đậu thận",
+            "kidney bean"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "sn_50",
+          "canonical": "Hạt cải",
+          "aliases": [
+            "mustard seed",
+            "hạt mù tạt",
+            "mù tạt"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "sn_51",
+          "canonical": "Hạt lựu",
+          "aliases": [
+            "pomegranate seed"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "sn_52",
+          "canonical": "Hạt cau",
+          "aliases": [
+            "betel nut",
+            "areca nut"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "sn_53",
+          "canonical": "Hạt bạch quả",
+          "aliases": [
+            "bạch quả",
+            "ngân hạnh",
+            "hạt ngân hạnh",
+            "ginkgo nut"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "sn_54",
+          "canonical": "Hạt sồi",
+          "aliases": [
+            "quả sồi",
+            "acorn"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "sn_55",
+          "canonical": "Hạt điều màu",
+          "aliases": [
+            "hạt điều đỏ",
+            "annatto seed"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "sn_56",
+          "canonical": "Hạt anh túc",
+          "aliases": [
+            "poppy seed"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "sn_57",
+          "canonical": "Hạt thảo quả",
+          "aliases": [
+            "thảo quả",
+            "black cardamom"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "sn_58",
+          "canonical": "Hạt thì là",
+          "aliases": [
+            "dill seed",
+            "fennel seed"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "sn_59",
+          "canonical": "Hạt gai dầu",
+          "aliases": [
+            "hạt cây gai dầu",
+            "hemp seed"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "sn_60",
+          "canonical": "Hạt đậu cúc",
+          "aliases": [
+            "đậu cúc",
+            "pinto bean"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "sn_61",
+          "canonical": "Hạt nhục đậu khấu",
+          "aliases": [
+            "nhục đậu khấu",
+            "nutmeg"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "sn_62",
+          "canonical": "Hạt đậu ván",
+          "aliases": [
+            "đậu ván",
+            "hyacinth bean"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "sn_63",
+          "canonical": "Hạt cao lương",
+          "aliases": [
+            "cao lương",
+            "sorghum"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "sn_64",
+          "canonical": "Hạt chùm ngây",
+          "aliases": [
+            "moringa seed"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "sn_65",
+          "canonical": "Hạt sang",
+          "aliases": [
+            "hat sang trang",
+            "hat sang rung"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "sn_66",
+          "canonical": "Hạt đậu rồng",
+          "aliases": [
+            "đậu rồng",
+            "winged bean"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "sn_67",
+          "canonical": "Hạt tía tô",
+          "aliases": [
+            "perilla seed"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "sn_68",
+          "canonical": "Hạt đậu mắt đen",
+          "aliases": [
+            "đậu mắt đen",
+            "đậu trắng mắt đen",
+            "black-eyed pea"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "sn_69",
+          "canonical": "Hạt đậu răng ngựa",
+          "aliases": [
+            "đậu răng ngựa",
+            "fava bean",
+            "broad bean"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "sn_70",
+          "canonical": "Hạt thì là Ai Cập",
+          "aliases": [
+            "hạt cumin",
+            "cumin",
+            "tiểu hồi Ai Cập"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "sn_71",
+          "canonical": "Hạt tiểu hồi",
+          "aliases": [
+            "tiểu hồi",
+            "aniseed"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "sn_72",
+          "canonical": "Hạt cỏ cà ri",
+          "aliases": [
+            "cỏ cà ri",
+            "hạt methi",
+            "fenugreek"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "sn_73",
+          "canonical": "Hạt bạch đậu khấu",
+          "aliases": [
+            "bạch đậu khấu",
+            "cardamom"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "sn_74",
+          "canonical": "Hạt bồ kết",
+          "aliases": [
+            "bồ kết",
+            "gleditsia seed"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "sn_75",
+          "canonical": "Hạt dầu cọ",
+          "aliases": [
+            "palm kernel"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "sn_76",
+          "canonical": "Hạt cải dầu",
+          "aliases": [
+            "rapeseed",
+            "canola seed"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "sn_77",
+          "canonical": "Hạt bông",
+          "aliases": [
+            "hạt gòn",
+            "cottonseed"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "sn_78",
+          "canonical": "Hạt trẩu",
+          "aliases": [
+            "tung seed"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "sn_79",
+          "canonical": "Hạt sở",
+          "aliases": [
+            "camellia oleifera seed"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "sn_80",
+          "canonical": "Hạt Jojoba",
+          "aliases": [
+            "jojoba",
+            "jojoba seed"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "sn_81",
+          "canonical": "Hạt thì là đen",
+          "aliases": [
+            "nigella",
+            "black cumin"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "sn_82",
+          "canonical": "Hạt cỏ linh lăng",
+          "aliases": [
+            "alfalfa seed"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "sn_83",
+          "canonical": "Hạt thầu dầu",
+          "aliases": [
+            "thầu dầu",
+            "castor bean",
+            "castor seed"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "sn_84",
+          "canonical": "Hạt Sacha Inchi",
+          "aliases": [
+            "hạt sachi",
+            "sachi",
+            "sacha inchi"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "sn_85",
+          "canonical": "Hạt Kola",
+          "aliases": [
+            "kola",
+            "kola nut"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "sn_86",
+          "canonical": "Hạt Guarana",
+          "aliases": [
+            "guarana"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "sn_87",
+          "canonical": "Hạt mã tiền",
+          "aliases": [
+            "mã tiền",
+            "strychnine seed",
+            "nux vomica"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "sn_88",
+          "canonical": "Hạt tương tư",
+          "aliases": [
+            "hạt cam thảo dây",
+            "cam thảo dây",
+            "rosary pea",
+            "abrus precatorius"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "sn_89",
+          "canonical": "Hạt Coco de Mer",
+          "aliases": [
+            "coco de mer",
+            "dừa biển seychelles",
+            "lodoicea"
+          ],
+          "rarity": 2.98
+        }
+      ]
+    }
+  ]
+}
