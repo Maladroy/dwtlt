@@ -3,6 +3,7 @@ import { afterEach, describe, it } from 'node:test';
 import type { WebSocket } from 'ws';
 import {
   RoomManager,
+  REPLAY_HOST_GRACE_MS,
   isValidRoomCodeFormat,
   sanitizeAvatarDataUrl,
   sanitizeRoomCode,
@@ -10,6 +11,7 @@ import {
 } from '../../server/roomManager.ts';
 import { SERVER_QUESTIONS } from '../../server/questionBank.ts';
 import { FIXTURES } from '../../server/lib/avatar.fixtures.ts';
+import type { MatchState, PlayerSetup } from '../../src/engine/gameTypes.ts';
 
 class MockSocket {
   readyState = 1;
@@ -277,6 +279,98 @@ describe('server/roomManager.ts', () => {
       const syncRoom = wsP2.lastSync()!.room as { hostId: string; players: Array<{ id: string; muted: boolean }> };
       assert.equal(syncRoom.hostId, 'p2');
       assert.equal(syncRoom.players[0].muted, false);
+    });
+  });
+
+  describe('Return to the same room after results', () => {
+    function setupReplay() {
+      const rm = createManager();
+      const room = rm.createRoom('host', { name: 'Host' }, { isPublic: false, isGuest: true });
+      const attach = (id: string) => attachPlayer(rm, room.code, id, { isGuest: true });
+      const sockets = { host: attach('host'), peer: attach('peer'), third: attach('third'), fourth: attach('fourth') };
+      const send = (socket: MockSocket, type: string) => rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify({ type }));
+      const state = (socket: MockSocket) => socket.lastSync() as unknown as {
+        room: { code: string; hostId: string; players: PlayerSetup[] }; matchState: MatchState;
+      };
+      send(sockets.host, 'match:start');
+      const internal = (rm as unknown as { rooms: Map<string, { matchState: MatchState }> }).rooms.get(room.code)!;
+      internal.matchState = { ...internal.matchState, phase: 'victory', winnerId: 'peer' };
+      const watch = new MockSocket();
+      assert.deepEqual(rm.attachPlayerSocket(watch as unknown as WebSocket, room.code, 'watch', { name: 'Watch' }, true, { spectate: true }),
+        { ok: true, joinedAs: 'spectator' });
+      send(watch, 'match:play_again');
+      assert.equal(state(sockets.peer).matchState.phase, 'victory');
+      return { rm, room, sockets, state, send, attach };
+    }
+
+    it('lets non-hosts return independently and keeps a host who returns before the deadline', (t) => {
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      const { room, sockets: { host, peer, third }, state, send } = setupReplay();
+      send(peer, 'match:play_again');
+      assert.equal(state(peer).matchState.phase, 'lobby');
+      assert.equal(state(peer).room.code, room.code);
+      assert.equal(state(peer).room.hostId, 'host');
+      assert.equal(state(host).matchState.phase, 'victory');
+      assert.equal(state(third).matchState.winnerId, 'peer');
+      send(peer, 'match:start');
+      assert.equal(state(peer).matchState.phase, 'lobby');
+      t.mock.timers.tick(REPLAY_HOST_GRACE_MS - 1);
+      send(host, 'match:play_again');
+      t.mock.timers.tick(2);
+      assert.equal(state(peer).room.hostId, 'host');
+      assert.equal(state(host).matchState.phase, 'lobby');
+      send(host, 'match:start');
+      assert.deepEqual(state(host).matchState.players.map(({ id }) => id), ['host', 'peer']);
+      assert.equal(state(third).matchState.phase, 'victory');
+      send(third, 'match:play_again');
+      assert.equal(state(third).matchState.phase, 'lobby');
+      assert.equal(state(third).room.players.find(({ id }) => id === 'third')?.waitingForNextMatch, true);
+      send(host, 'match:back_to_lobby');
+      assert.equal(state(third).room.players.find(({ id }) => id === 'third')?.waitingForNextMatch, false);
+    });
+
+    it('promotes only a connected returned player and does not let a late host take back the role', (t) => {
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      const { room, sockets: { host, peer, third, fourth }, state, send } = setupReplay();
+      send(third, 'match:play_again');
+      t.mock.timers.tick(REPLAY_HOST_GRACE_MS);
+      assert.equal(state(third).room.hostId, 'third');
+      send(third, 'match:start');
+      assert.equal(state(third).matchState.phase, 'lobby');
+      send(host, 'match:play_again');
+      assert.equal(state(host).room.hostId, 'third');
+      assert.equal(state(host).room.code, room.code);
+      assert.equal(state(peer).matchState.phase, 'victory');
+      assert.equal(state(fourth).matchState.phase, 'victory');
+      send(third, 'match:start');
+      assert.deepEqual(state(third).matchState.players.map(({ id }) => id), ['host', 'third']);
+    });
+
+    it('allows the host to reconnect during the replay window without early eviction', (t) => {
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      const { rm, sockets: { host, peer }, state, send, attach } = setupReplay();
+      rm.handleSocketDisconnect(host as unknown as WebSocket);
+      t.mock.timers.tick(REPLAY_HOST_GRACE_MS - 100);
+      send(peer, 'match:play_again');
+      t.mock.timers.tick(101);
+      assert.equal(state(peer).room.hostId, 'host');
+      const reconnected = attach('host');
+      assert.equal(state(reconnected).matchState.phase, 'victory');
+      send(reconnected, 'match:play_again');
+      assert.equal(state(peer).room.hostId, 'host');
+      assert.equal(state(reconnected).matchState.phase, 'lobby');
+    });
+
+    it('evicts a still disconnected host at the deadline and keeps the returning players in their room', (t) => {
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      const { rm, room, sockets: { host, peer }, state, send } = setupReplay();
+      rm.handleSocketDisconnect(host as unknown as WebSocket);
+      send(peer, 'match:play_again');
+      t.mock.timers.tick(REPLAY_HOST_GRACE_MS);
+      assert.equal(state(peer).room.hostId, 'peer');
+      assert.equal(state(peer).room.code, room.code);
+      assert.equal(state(peer).matchState.phase, 'lobby');
+      assert.ok(!state(peer).room.players.some(({ id }) => id === 'host'));
     });
   });
 

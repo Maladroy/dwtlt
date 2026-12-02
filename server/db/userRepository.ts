@@ -1,40 +1,30 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, exists, sql } from 'drizzle-orm';
 import {
-  DEFAULT_GRAB_ITEM_ID,
-  DEFAULT_INK_ITEM_ID,
+  DEFAULT_LOADOUT,
   getCosmeticById,
-  isValidCosmeticId,
-  sanitizeCosmeticForSlot,
-  STARTER_COSMETIC_IDS,
-  type CosmeticItemId,
-  type CosmeticSlot,
-  type GrabItemId,
-  type InkItemId,
+  LOADOUT_KEY_BY_SLOT,
+  resolveOwnedLoadout,
+  type CosmeticLoadout,
+  type InventoryItem,
+  type InventorySnapshot,
 } from '../../src/config/cosmetics.ts';
 import { BASELINE_ELO, clampElo } from '../../src/engine/elo.ts';
+import { describeAchievementProgress, getAchievementRule, mergeProgress, type AchievementUpdate, type SavedAchievement } from '../achievements.ts';
 import { sanitizeAvatarDataUrl } from '../lib/avatar.ts';
 import { cleanDisplayName } from '../lib/textSafety.ts';
-import { closeDb, getDb, isPostgresConfigured, pingPostgres } from './client.ts';
-import { rankedMatches, rankedMatchParticipants, userInventory, users } from './schema.ts';
+import { closeDb, getDb, isPostgresConfigured, pingPostgres, type AppDatabase } from './client.ts';
+import { rankedMatches, rankedMatchParticipants, userAchievementProgress, userInventory, users } from './schema.ts';
 
-export interface UserProfileRecord {
+export interface UserProfileRecord extends CosmeticLoadout {
   id: string;
   discordId: string;
   username: string;
   accentColor: string;
   avatarDataUrl: string | null;
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
   elo: number;
   peakElo: number;
   rankedGames: number;
   rankedWins: number;
-}
-
-export interface UserInventoryRecord {
-  items: CosmeticItemId[];
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
 }
 
 export interface RankedMatchOutcomeParticipant {
@@ -58,7 +48,7 @@ export interface RecordRankedMatchParams {
 }
 
 export type EquipItemResult =
-  | { ok: true; inventory: UserInventoryRecord; profile: UserProfileRecord }
+  | { ok: true; inventory: InventorySnapshot }
   | { ok: false; status: number; error: string };
 
 export interface UserRepository {
@@ -74,11 +64,10 @@ export interface UserRepository {
     uid: string,
     patch: { username?: unknown; accentColor?: unknown; avatarDataUrl?: unknown },
   ): Promise<UserProfileRecord | null>;
-  getInventory(uid: string): Promise<UserInventoryRecord | null>;
-  equipItem(uid: string, slot: unknown, itemId: unknown): Promise<EquipItemResult>;
-  getAuthoritativeStats(
-    uid: string,
-  ): Promise<{ elo: number; rankedGames: number; equippedInkId: InkItemId; equippedGrabId: GrabItemId }>;
+  getInventory(uid: string): Promise<InventorySnapshot | null>;
+  recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void>;
+  equipItem(uid: string, itemId: unknown): Promise<EquipItemResult>;
+  getAuthoritativeStats(uid: string): Promise<{ elo: number; rankedGames: number } & CosmeticLoadout>;
   recordRankedMatchResults(
     params: RecordRankedMatchParams,
   ): Promise<Record<string, UserProfileRecord>>;
@@ -93,21 +82,18 @@ function normalizeName(raw: unknown): string {
   return cleanDisplayName(raw, 24) ?? 'Người leo';
 }
 
-function toProfileRecord(row: typeof users.$inferSelect): UserProfileRecord {
+function toProfileRecord(row: typeof users.$inferSelect, items: readonly InventoryItem[]): UserProfileRecord {
   const elo = clampElo(row.elo);
   const peakElo = Math.max(elo, clampElo(row.peakElo));
   const rankedGames = Math.max(0, row.rankedGames);
   const rankedWins = Math.max(0, Math.min(rankedGames, row.rankedWins));
-  const equippedInkId = sanitizeCosmeticForSlot(row.equippedInkId, 'ink') as InkItemId;
-  const equippedGrabId = sanitizeCosmeticForSlot(row.equippedGrabId, 'grab') as GrabItemId;
   return {
     id: row.id,
     discordId: row.discordId,
     username: normalizeName(row.username),
     accentColor: sanitizeAccentColor(row.accentColor),
     avatarDataUrl: row.avatarDataUrl ? sanitizeAvatarDataUrl(row.avatarDataUrl) || null : null,
-    equippedInkId,
-    equippedGrabId,
+    ...resolveOwnedLoadout(row, items),
     elo,
     peakElo,
     rankedGames,
@@ -115,21 +101,34 @@ function toProfileRecord(row: typeof users.$inferSelect): UserProfileRecord {
   };
 }
 
-function validateEquipRequest(
-  slot: unknown,
-  itemId: unknown,
-): { ok: true; slot: CosmeticSlot; itemId: CosmeticItemId } | { ok: false; status: number; error: string } {
-  if (slot !== 'ink' && slot !== 'grab') {
-    return { ok: false, status: 400, error: 'Loại vật phẩm trang bị không hợp lệ.' };
-  }
-  if (!isValidCosmeticId(itemId)) {
-    return { ok: false, status: 400, error: 'Vật phẩm không tồn tại trong kho đồ.' };
-  }
-  const item = getCosmeticById(itemId);
-  if (!item || item.slot !== slot) {
-    return { ok: false, status: 400, error: 'Vật phẩm không khớp với ô trang bị.' };
-  }
-  return { ok: true, slot, itemId: item.id };
+function toInventoryItems(rows: readonly { itemId: string | null }[]): InventoryItem[] {
+  return rows.flatMap(({ itemId }) => {
+    const item = getCosmeticById(itemId);
+    return item ? [{ id: item.id }] : [];
+  });
+}
+
+async function readOwnedItems(db: Pick<AppDatabase, 'select'>, uid: string): Promise<InventoryItem[]> {
+  return toInventoryItems(await db.select({ itemId: userInventory.itemId })
+    .from(userInventory).where(eq(userInventory.userId, uid)));
+}
+
+function userWithInventorySelection(db: AppDatabase) {
+  const ownedIds = db.select({ id: userInventory.itemId }).from(userInventory).where(eq(userInventory.userId, users.id));
+  return { row: users, ownedIds: sql<string[]>`ARRAY${ownedIds}` };
+}
+
+function inventoryFromIds(ownedIds: readonly string[]): InventoryItem[] {
+  return toInventoryItems(ownedIds.map((itemId) => ({ itemId })));
+}
+
+function extractAuthoritativeStats(profile: UserProfileRecord | null) {
+  return profile ? {
+    elo: profile.elo,
+    rankedGames: profile.rankedGames,
+    equippedTorsoId: profile.equippedTorsoId,
+    equippedHeadId: profile.equippedHeadId,
+  } : { elo: BASELINE_ELO, rankedGames: 0, ...DEFAULT_LOADOUT };
 }
 
 export class PostgresUserRepository implements UserRepository {
@@ -144,17 +143,8 @@ export class PostgresUserRepository implements UserRepository {
   async getProfile(uid: string): Promise<UserProfileRecord | null> {
     const db = await getDb();
     if (!db) return null;
-    const rows = await db.select().from(users).where(eq(users.id, uid)).limit(1);
-    return rows[0] ? toProfileRecord(rows[0]) : null;
-  }
-
-  private async ensureStarterInventory(uid: string): Promise<void> {
-    const db = await getDb();
-    if (!db || STARTER_COSMETIC_IDS.length === 0) return;
-    await db
-      .insert(userInventory)
-      .values(STARTER_COSMETIC_IDS.map((itemId) => ({ userId: uid, itemId })))
-      .onConflictDoNothing();
+    const [existing] = await db.select(userWithInventorySelection(db)).from(users).where(eq(users.id, uid));
+    return existing ? toProfileRecord(existing.row, inventoryFromIds(existing.ownedIds)) : null;
   }
 
   async upsertDiscordUser(input: {
@@ -168,40 +158,13 @@ export class PostgresUserRepository implements UserRepository {
     }
     const uid = `discord:${input.discordId}`;
     const safeName = normalizeName(input.username);
-    const safeAvatar =
-      input.avatarDataUrl !== undefined ? sanitizeAvatarDataUrl(input.avatarDataUrl) || null : null;
-
-    const existing = await db.select().from(users).where(eq(users.id, uid)).limit(1);
-    if (existing[0]) {
-      await this.ensureStarterInventory(uid);
-      return toProfileRecord(existing[0]);
-    }
-
-    const inserted = await db
-      .insert(users)
-      .values({
-        id: uid,
-        discordId: input.discordId,
-        username: safeName,
-        accentColor: '#ff5fa8',
-        avatarDataUrl: safeAvatar,
-        equippedInkId: DEFAULT_INK_ITEM_ID,
-        equippedGrabId: DEFAULT_GRAB_ITEM_ID,
-        elo: BASELINE_ELO,
-        peakElo: BASELINE_ELO,
-        rankedGames: 0,
-        rankedWins: 0,
-      })
-      .onConflictDoNothing({ target: users.id })
-      .returning();
-
-    await this.ensureStarterInventory(uid);
-
-    if (inserted[0]) {
-      return toProfileRecord(inserted[0]);
-    }
-    const retry = await db.select().from(users).where(eq(users.id, uid)).limit(1);
-    return toProfileRecord(retry[0]);
+    const safeAvatar = input.avatarDataUrl !== undefined ? sanitizeAvatarDataUrl(input.avatarDataUrl) || null : null;
+    const [created] = await db.insert(users).values({
+      id: uid, discordId: input.discordId, username: safeName, avatarDataUrl: safeAvatar,
+    }).onConflictDoNothing({ target: users.id }).returning();
+    const profile = created ? toProfileRecord(created, []) : await this.getProfile(uid);
+    if (!profile) throw new Error('Discord user no longer exists.');
+    return profile;
   }
 
   async updateCustomization(
@@ -237,97 +200,93 @@ export class PostgresUserRepository implements UserRepository {
       .where(eq(users.id, uid))
       .returning();
 
-    return updated[0] ? toProfileRecord(updated[0]) : null;
+    return updated[0] ? toProfileRecord(updated[0], await readOwnedItems(db, uid)) : null;
   }
 
-  async getInventory(uid: string): Promise<UserInventoryRecord | null> {
+  async getInventory(uid: string): Promise<InventorySnapshot | null> {
     const db = await getDb();
     if (!db) return null;
-    const existing = await db.select().from(users).where(eq(users.id, uid)).limit(1);
-    if (!existing[0]) return null;
-
-    await this.ensureStarterInventory(uid);
-    const rows = await db
-      .select({ itemId: userInventory.itemId })
-      .from(userInventory)
-      .where(eq(userInventory.userId, uid));
-    const items = rows.map((r) => r.itemId).filter(isValidCosmeticId);
-    const profile = toProfileRecord(existing[0]);
-
-    return {
-      items,
-      equippedInkId: profile.equippedInkId,
-      equippedGrabId: profile.equippedGrabId,
-    };
+    const [existing] = await db.select({
+      ...userWithInventorySelection(db),
+      achievements: sql<SavedAchievement[]>`(
+        SELECT COALESCE(jsonb_agg(jsonb_build_object(
+          'achievementId', ${userAchievementProgress.achievementId}, 'progress', ${userAchievementProgress.progress},
+          'unlocked', ${userAchievementProgress.unlocked}
+        )), '[]'::jsonb)
+        FROM ${userAchievementProgress} WHERE ${userAchievementProgress.userId} = ${users.id}
+      )`,
+    }).from(users).where(eq(users.id, uid));
+    if (!existing) return null;
+    const items = inventoryFromIds(existing.ownedIds);
+    return { items, ...resolveOwnedLoadout(existing.row, items), achievements: describeAchievementProgress(existing.achievements) };
   }
 
-  async equipItem(uid: string, slot: unknown, itemId: unknown): Promise<EquipItemResult> {
-    const check = validateEquipRequest(slot, itemId);
-    if ('error' in check) {
-      return { ok: false, status: check.status, error: check.error };
-    }
+  async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
+    const batch = updates.flatMap(({ userId, achievementId, value }) => {
+      const rule = getAchievementRule(achievementId);
+      if (!rule || !Number.isSafeInteger(value) || value <= 0) return [];
+      return [{ user_id: userId, achievement_id: achievementId, value: Math.min(value, rule.goal),
+        goal: rule.goal, use_max: rule.condition.kind === 'answer_streak', reward: rule.rewardItemId }];
+    });
+    if (batch.length === 0) return;
+    const db = await getDb();
+    if (!db) return;
+    // One atomic statement: row locks serialize concurrent worker updates; only a newly unlocked row grants a reward.
+    await db.execute(sql`
+      WITH batch AS (
+        SELECT * FROM jsonb_to_recordset(${JSON.stringify(batch)}::jsonb)
+          AS event(user_id text, achievement_id text, value integer, goal integer, use_max boolean, reward text)
+      ), incoming AS (
+        SELECT user_id, achievement_id, goal, use_max, reward,
+          LEAST(goal, CASE WHEN use_max THEN MAX(value) ELSE SUM(value) END)::integer AS value
+        FROM batch GROUP BY user_id, achievement_id, goal, use_max, reward
+      ), progressed AS (
+        INSERT INTO ${userAchievementProgress} AS saved (user_id, achievement_id, progress, unlocked)
+        SELECT i.user_id, i.achievement_id, i.value, i.value >= i.goal
+        FROM incoming i JOIN ${users} u ON u.id = i.user_id
+        ORDER BY i.user_id, i.achievement_id
+        ON CONFLICT (user_id, achievement_id) DO UPDATE SET (progress, unlocked) = (
+          SELECT computed.progress, computed.progress >= i.goal
+          FROM incoming i CROSS JOIN LATERAL (
+            SELECT LEAST(i.goal, CASE WHEN i.use_max THEN GREATEST(saved.progress, i.value)
+              ELSE saved.progress + i.value END) AS progress
+          ) computed
+          WHERE i.user_id = excluded.user_id AND i.achievement_id = excluded.achievement_id
+        ) WHERE NOT saved.unlocked
+        RETURNING user_id, achievement_id, unlocked
+      )
+      INSERT INTO ${userInventory} (user_id, item_id)
+      SELECT p.user_id, i.reward FROM progressed p JOIN incoming i USING (user_id, achievement_id)
+      WHERE p.unlocked ORDER BY p.user_id, i.reward
+      ON CONFLICT DO NOTHING
+    `);
+  }
 
+  async equipItem(uid: string, itemId: unknown): Promise<EquipItemResult> {
+    const item = getCosmeticById(itemId);
+    if (!item) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
     const db = await getDb();
     if (!db) return { ok: false, status: 503, error: 'Cơ sở dữ liệu chưa sẵn sàng.' };
-
-    const existing = await db.select().from(users).where(eq(users.id, uid)).limit(1);
-    if (!existing[0]) {
-      return { ok: false, status: 404, error: 'Không tìm thấy hồ sơ người chơi.' };
-    }
-
-    await this.ensureStarterInventory(uid);
-    const invRows = await db
-      .select({ itemId: userInventory.itemId })
-      .from(userInventory)
-      .where(eq(userInventory.userId, uid));
-    const ownedItems = invRows.map((r) => r.itemId).filter(isValidCosmeticId);
-    if (!ownedItems.includes(check.itemId)) {
-      return { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' };
-    }
-
-    const [updatedRow] = await db
-      .update(users)
-      .set(
-        check.slot === 'ink'
-          ? { equippedInkId: check.itemId, updatedAt: new Date() }
-          : { equippedGrabId: check.itemId, updatedAt: new Date() },
-      )
-      .where(eq(users.id, uid))
-      .returning();
-
-    if (!updatedRow) {
-      return { ok: false, status: 404, error: 'Không tìm thấy hồ sơ người chơi.' };
-    }
-    const profile = toProfileRecord(updatedRow);
-    return {
-      ok: true,
-      profile,
-      inventory: {
-        items: ownedItems,
-        equippedInkId: profile.equippedInkId,
-        equippedGrabId: profile.equippedGrabId,
-      },
-    };
+    return db.transaction(async (tx) => {
+      const owned = tx.select({ id: userInventory.itemId }).from(userInventory)
+        .where(and(eq(userInventory.userId, uid), eq(userInventory.itemId, item.id)))
+        .for('key share');
+      const [row] = await tx.update(users)
+        .set({ [LOADOUT_KEY_BY_SLOT[item.slot]]: item.id, updatedAt: new Date() })
+        .where(and(eq(users.id, uid), exists(owned))).returning();
+      if (!row) {
+        const [user] = await tx.select({ id: users.id }).from(users).where(eq(users.id, uid));
+        return user
+          ? { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' }
+          : { ok: false, status: 404, error: 'Không tìm thấy hồ sơ người chơi.' };
+      }
+      const items = await readOwnedItems(tx, uid);
+      return { ok: true, inventory: { items, ...resolveOwnedLoadout(row, items) } };
+    });
   }
 
-  async getAuthoritativeStats(
-    uid: string,
-  ): Promise<{ elo: number; rankedGames: number; equippedInkId: InkItemId; equippedGrabId: GrabItemId }> {
-    const profile = await this.getProfile(uid);
-    if (!profile) {
-      return {
-        elo: BASELINE_ELO,
-        rankedGames: 0,
-        equippedInkId: DEFAULT_INK_ITEM_ID,
-        equippedGrabId: DEFAULT_GRAB_ITEM_ID,
-      };
-    }
-    return {
-      elo: profile.elo,
-      rankedGames: profile.rankedGames,
-      equippedInkId: profile.equippedInkId,
-      equippedGrabId: profile.equippedGrabId,
-    };
+  async getAuthoritativeStats(uid: string) {
+    return extractAuthoritativeStats(await this.getProfile(uid));
   }
 
   async recordRankedMatchResults(
@@ -393,8 +352,7 @@ export class PostgresUserRepository implements UserRepository {
               username: 'Người leo',
               accentColor: '#ff5fa8',
               avatarDataUrl: null,
-              equippedInkId: DEFAULT_INK_ITEM_ID,
-              equippedGrabId: DEFAULT_GRAB_ITEM_ID,
+              ...DEFAULT_LOADOUT,
               elo: clampedAfter,
               peakElo: Math.max(BASELINE_ELO, clampedAfter),
               rankedGames: 1,
@@ -405,7 +363,7 @@ export class PostgresUserRepository implements UserRepository {
         }
 
         if (updatedRow) {
-          updatedRecords[p.playerId] = toProfileRecord(updatedRow);
+          updatedRecords[p.playerId] = toProfileRecord(updatedRow, await readOwnedItems(tx, p.playerId));
         }
 
         await tx
@@ -435,7 +393,8 @@ export class PostgresUserRepository implements UserRepository {
 
 export class InMemoryUserRepository implements UserRepository {
   private profiles = new Map<string, UserProfileRecord>();
-  private inventories = new Map<string, Set<CosmeticItemId>>();
+  private inventories = new Map<string, readonly InventoryItem[]>();
+  private achievements = new Map<string, Map<string, SavedAchievement>>();
   private processedMatchIds = new Set<string>();
 
   isPersistentDb(): boolean {
@@ -448,16 +407,7 @@ export class InMemoryUserRepository implements UserRepository {
 
   async getProfile(uid: string): Promise<UserProfileRecord | null> {
     const existing = this.profiles.get(uid);
-    return existing ? { ...existing } : null;
-  }
-
-  private ensureStarterInventory(uid: string): Set<CosmeticItemId> {
-    let owned = this.inventories.get(uid);
-    if (!owned) {
-      owned = new Set<CosmeticItemId>(STARTER_COSMETIC_IDS);
-      this.inventories.set(uid, owned);
-    }
-    return owned;
+    return existing ? { ...existing, ...resolveOwnedLoadout(existing, this.inventories.get(uid) ?? []) } : null;
   }
 
   async upsertDiscordUser(input: {
@@ -466,11 +416,7 @@ export class InMemoryUserRepository implements UserRepository {
     avatarDataUrl?: string | null;
   }): Promise<UserProfileRecord> {
     const uid = `discord:${input.discordId}`;
-    const existing = this.profiles.get(uid);
-    if (existing) {
-      this.ensureStarterInventory(uid);
-      return { ...existing };
-    }
+    if (this.profiles.has(uid)) return (await this.getProfile(uid))!;
     const created: UserProfileRecord = {
       id: uid,
       discordId: input.discordId,
@@ -478,15 +424,13 @@ export class InMemoryUserRepository implements UserRepository {
       accentColor: '#ff5fa8',
       avatarDataUrl:
         input.avatarDataUrl !== undefined ? sanitizeAvatarDataUrl(input.avatarDataUrl) || null : null,
-      equippedInkId: DEFAULT_INK_ITEM_ID,
-      equippedGrabId: DEFAULT_GRAB_ITEM_ID,
+      ...DEFAULT_LOADOUT,
       elo: BASELINE_ELO,
       peakElo: BASELINE_ELO,
       rankedGames: 0,
       rankedWins: 0,
     };
     this.profiles.set(uid, created);
-    this.ensureStarterInventory(uid);
     return { ...created };
   }
 
@@ -511,70 +455,61 @@ export class InMemoryUserRepository implements UserRepository {
           : existing.avatarDataUrl,
     };
     this.profiles.set(uid, updated);
-    return { ...updated };
+    return this.getProfile(uid);
   }
 
-  async getInventory(uid: string): Promise<UserInventoryRecord | null> {
+  async getInventory(uid: string): Promise<InventorySnapshot | null> {
     const existing = this.profiles.get(uid);
     if (!existing) return null;
-    const owned = this.ensureStarterInventory(uid);
-    return {
-      items: Array.from(owned),
-      equippedInkId: existing.equippedInkId,
-      equippedGrabId: existing.equippedGrabId,
-    };
+    const items = (this.inventories.get(uid) ?? []).map(({ id }) => ({ id }));
+    const progress = [...(this.achievements.get(uid)?.values() ?? [])];
+    return { items, ...resolveOwnedLoadout(existing, items), achievements: describeAchievementProgress(progress) };
   }
 
-  async equipItem(uid: string, slot: unknown, itemId: unknown): Promise<EquipItemResult> {
-    const check = validateEquipRequest(slot, itemId);
-    if ('error' in check) {
-      return { ok: false, status: check.status, error: check.error };
+  async recordAchievementProgress(updates: readonly AchievementUpdate[]): Promise<void> {
+    for (const { userId, achievementId, value } of updates) {
+      const rule = getAchievementRule(achievementId);
+      if (!rule || !Number.isSafeInteger(value) || value <= 0 || !this.profiles.has(userId)) continue;
+      let rows = this.achievements.get(userId);
+      if (!rows) this.achievements.set(userId, rows = new Map());
+      const previous = rows.get(achievementId);
+      if (previous?.unlocked) continue;
+      const progress = mergeProgress(previous?.progress ?? 0, value, rule);
+      const unlocked = progress >= rule.goal;
+      rows.set(achievementId, { achievementId, progress, unlocked });
+      if (unlocked) {
+        const items = this.inventories.get(userId) ?? [];
+        if (!items.some(({ id }) => id === rule.rewardItemId)) {
+          this.inventories.set(userId, [...items, { id: rule.rewardItemId }]);
+        }
+      }
     }
+  }
+
+  async equipItem(uid: string, itemId: unknown): Promise<EquipItemResult> {
+    const item = getCosmeticById(itemId);
+    if (!item) return { ok: false, status: 400, error: 'Vật phẩm không hợp lệ.' };
     const existing = this.profiles.get(uid);
     if (!existing) {
       return { ok: false, status: 404, error: 'Không tìm thấy hồ sơ người chơi.' };
     }
-    const owned = this.ensureStarterInventory(uid);
-    if (!owned.has(check.itemId)) {
+    const items = (this.inventories.get(uid) ?? []).map(({ id }) => ({ id }));
+    if (!items.some(({ id }) => id === item.id)) {
       return { ok: false, status: 403, error: 'Bạn chưa sở hữu vật phẩm này.' };
     }
     const updated: UserProfileRecord = {
       ...existing,
-      equippedInkId:
-        check.slot === 'ink' ? (check.itemId as InkItemId) : existing.equippedInkId,
-      equippedGrabId:
-        check.slot === 'grab' ? (check.itemId as GrabItemId) : existing.equippedGrabId,
+      [LOADOUT_KEY_BY_SLOT[item.slot]]: item.id,
     };
     this.profiles.set(uid, updated);
     return {
       ok: true,
-      profile: { ...updated },
-      inventory: {
-        items: Array.from(owned),
-        equippedInkId: updated.equippedInkId,
-        equippedGrabId: updated.equippedGrabId,
-      },
+      inventory: { items, ...resolveOwnedLoadout(updated, items) },
     };
   }
 
-  async getAuthoritativeStats(
-    uid: string,
-  ): Promise<{ elo: number; rankedGames: number; equippedInkId: InkItemId; equippedGrabId: GrabItemId }> {
-    const existing = this.profiles.get(uid);
-    if (!existing) {
-      return {
-        elo: BASELINE_ELO,
-        rankedGames: 0,
-        equippedInkId: DEFAULT_INK_ITEM_ID,
-        equippedGrabId: DEFAULT_GRAB_ITEM_ID,
-      };
-    }
-    return {
-      elo: existing.elo,
-      rankedGames: existing.rankedGames,
-      equippedInkId: existing.equippedInkId,
-      equippedGrabId: existing.equippedGrabId,
-    };
+  async getAuthoritativeStats(uid: string) {
+    return extractAuthoritativeStats(await this.getProfile(uid));
   }
 
   async recordRankedMatchResults(
@@ -603,15 +538,14 @@ export class InMemoryUserRepository implements UserRepository {
             username: 'Người leo',
             accentColor: '#ff5fa8',
             avatarDataUrl: null,
-            equippedInkId: DEFAULT_INK_ITEM_ID,
-            equippedGrabId: DEFAULT_GRAB_ITEM_ID,
+            ...DEFAULT_LOADOUT,
             elo: clampedAfter,
             peakElo: Math.max(BASELINE_ELO, clampedAfter),
             rankedGames: 1,
             rankedWins: p.won ? 1 : 0,
           };
       this.profiles.set(p.playerId, next);
-      out[p.playerId] = { ...next };
+      out[p.playerId] = { ...next, ...resolveOwnedLoadout(next, this.inventories.get(p.playerId) ?? []) };
     }
     return out;
   }

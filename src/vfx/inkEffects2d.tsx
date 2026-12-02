@@ -1,7 +1,6 @@
 import React, { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  DEFAULT_INK_ITEM_ID,
-  InkItemId,
+  InkStyleId,
   SakugaCensorCover,
   sanitizeCosmeticForSlot,
 } from '../config/cosmetics';
@@ -26,7 +25,7 @@ export function getSakugaFxRuntime(): SakugaFxRuntime | undefined {
 }
 
 export interface Ink2dEffectDef {
-  id: InkItemId;
+  id: InkStyleId;
   mode: 'classic' | 'censor';
   cover?: SakugaCensorCover;
   accentColor: string;
@@ -46,7 +45,7 @@ function triggerAtAnchor(
   cb(fx, pt);
 }
 
-export const INK_2D_EFFECTS: Record<InkItemId, Ink2dEffectDef> = {
+export const INK_2D_EFFECTS: Record<InkStyleId, Ink2dEffectDef> = {
   ink_classic: {
     id: 'ink_classic',
     mode: 'classic',
@@ -123,8 +122,7 @@ export const INK_2D_EFFECTS: Record<InkItemId, Ink2dEffectDef> = {
 };
 
 export function getInk2dEffect(styleId?: string | null): Ink2dEffectDef {
-  const safeId = sanitizeCosmeticForSlot(styleId ?? DEFAULT_INK_ITEM_ID, 'ink') as InkItemId;
-  return INK_2D_EFFECTS[safeId] ?? INK_2D_EFFECTS.ink_classic;
+  return INK_2D_EFFECTS[sanitizeCosmeticForSlot(styleId, 'ink')];
 }
 
 
@@ -378,7 +376,6 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
       if (!el) return;
       if ((el.value ?? '') !== value) {
         el.value = value;
-        el.setAttribute('value', value);
       }
     }, [value]);
 

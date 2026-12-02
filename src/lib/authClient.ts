@@ -1,4 +1,4 @@
-import type { CosmeticItemId, CosmeticSlot, GrabItemId, InkItemId } from '../config/cosmetics';
+import { getCosmeticById, resolveOwnedLoadout, type AchievementProgress, type CosmeticItemId, type CosmeticLoadout, type InventorySnapshot } from '../config/cosmetics';
 
 export function sanitizeUsername(raw: string): string {
   const trimmed = raw.trim().replace(/\s+/g, ' ');
@@ -23,24 +23,16 @@ export function sanitizeRoomCode(raw: string): string {
     .slice(0, 6);
 }
 
-export interface ServerProfileDTO {
+export interface ServerProfileDTO extends CosmeticLoadout {
   id: string;
   discordId: string;
   username: string;
   accentColor: string;
   avatarDataUrl: string | null;
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
   elo: number;
   peakElo: number;
   rankedGames: number;
   rankedWins: number;
-}
-
-export interface InventoryDTO {
-  items: CosmeticItemId[];
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
 }
 
 export interface ServerSession {
@@ -202,54 +194,55 @@ export async function saveAuthenticatedProfile(
   return data.profile;
 }
 
-export async function fetchAuthenticatedInventory(token: string): Promise<InventoryDTO> {
+async function readInventoryResponse(res: Response, fallback: string): Promise<InventorySnapshot> {
+  const data = await res.json() as (Partial<Record<keyof InventorySnapshot | 'error', unknown>>) | null;
+  if (!res.ok || !data || !Array.isArray(data.items)) {
+    throw new Error(typeof data?.error === 'string' ? data.error : fallback);
+  }
+  const ids = new Set<CosmeticItemId>();
+  for (const entry of data.items) {
+    if (!entry || typeof entry !== 'object' || !Object.hasOwn(entry, 'id')) continue;
+    const item = getCosmeticById(entry.id);
+    if (item) ids.add(item.id);
+  }
+  const items = [...ids].map((id) => ({ id }));
+  const inventory: InventorySnapshot = { items, ...resolveOwnedLoadout(data, items) };
+  if (Array.isArray(data.achievements)) {
+    inventory.achievements = data.achievements.flatMap((row: Partial<AchievementProgress> | null) => {
+      const reward = getCosmeticById(row?.rewardItemId);
+      if (!row || !reward || typeof row.id !== 'string' || typeof row.name !== 'string' ||
+        typeof row.description !== 'string' || typeof row.goal !== 'number' || !Number.isSafeInteger(row.goal) || row.goal < 1 ||
+        typeof row.progress !== 'number' || !Number.isSafeInteger(row.progress) || typeof row.unlocked !== 'boolean') return [];
+      return [{ id: row.id, name: row.name, description: row.description, rewardItemId: reward.id,
+        goal: row.goal, progress: Math.max(0, Math.min(row.goal, row.progress)), unlocked: row.unlocked }];
+    });
+  }
+  return inventory;
+}
+
+export async function fetchAuthenticatedInventory(token: string): Promise<InventorySnapshot> {
   const res = await fetch('/api/inventory', {
     method: 'GET',
+    credentials: 'omit',
     headers: { Authorization: `Bearer ${token}` },
   });
-  const data = (await res.json()) as Partial<InventoryDTO> & { error?: string };
-  if (!res.ok || !Array.isArray(data.items) || !data.equippedInkId || !data.equippedGrabId) {
-    throw new Error(data.error || 'Không thể tải kho đồ người chơi.');
-  }
-  return {
-    items: data.items,
-    equippedInkId: data.equippedInkId,
-    equippedGrabId: data.equippedGrabId,
-  };
+  return readInventoryResponse(res, 'Không thể tải kho đồ người chơi.');
 }
 
 export async function equipAuthenticatedItem(
   token: string,
-  slot: CosmeticSlot,
   itemId: CosmeticItemId,
-): Promise<InventoryDTO & { profile: ServerProfileDTO }> {
+): Promise<InventorySnapshot> {
   const res = await fetch('/api/inventory/equip', {
     method: 'POST',
+    credentials: 'omit',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ slot, itemId }),
+    body: JSON.stringify({ itemId }),
   });
-  const data = (await res.json()) as Partial<InventoryDTO> & {
-    profile?: ServerProfileDTO;
-    error?: string;
-  };
-  if (
-    !res.ok ||
-    !Array.isArray(data.items) ||
-    !data.equippedInkId ||
-    !data.equippedGrabId ||
-    !data.profile
-  ) {
-    throw new Error(data.error || 'Không thể trang bị vật phẩm.');
-  }
-  return {
-    items: data.items,
-    equippedInkId: data.equippedInkId,
-    equippedGrabId: data.equippedGrabId,
-    profile: data.profile,
-  };
+  return readInventoryResponse(res, 'Không thể trang bị vật phẩm.');
 }
 
 export async function logoutDiscordSession(token: string | null): Promise<void> {

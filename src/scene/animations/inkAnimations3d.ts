@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import {
-  COSMETIC_CATALOG,
-  DEFAULT_INK_ITEM_ID,
-  InkItemId,
+  DEFAULT_INK_STYLE_ID,
+  InkStyleId,
   sanitizeCosmeticForSlot,
 } from '../../config/cosmetics';
 import { MatchState, PlayerState } from '../../engine/gameTypes';
@@ -25,7 +24,7 @@ export interface Ink3dImpactContext {
 }
 
 export interface Ink3dAnimPreset {
-  id: InkItemId;
+  id: InkStyleId;
   presetKey: string;
   /** null = classic random neon palette per throw; otherwise fixed catalog hex */
   balloonHex: number | null;
@@ -36,56 +35,51 @@ export interface Ink3dAnimPreset {
   onImpact?: (ctx: Ink3dImpactContext) => void;
 }
 
-function catalogInkItem(id: InkItemId) {
-  return COSMETIC_CATALOG.find((item) => item.id === id);
-}
-
-export const INK_3D_ANIMATIONS: Record<InkItemId, Ink3dAnimPreset> = {
+export const INK_3D_ANIMATIONS: Record<InkStyleId, Ink3dAnimPreset> = {
   ink_classic: {
     id: 'ink_classic',
-    presetKey: catalogInkItem('ink_classic')?.anim3dPreset ?? 'ink-balloon-classic',
+    presetKey: 'ink-balloon-classic',
     balloonHex: null,
-    overlayTintHex: catalogInkItem('ink_classic')?.overlayTintHex ?? 0xffffff,
+    overlayTintHex: 0xffffff,
     burstCount: 28,
     speedScale: 1.15,
   },
   ink_steam: {
     id: 'ink_steam',
-    presetKey: catalogInkItem('ink_steam')?.anim3dPreset ?? 'ink-steam-cloud',
-    balloonHex: catalogInkItem('ink_steam')?.projectileHex ?? 0xb8b3ff,
-    overlayTintHex: catalogInkItem('ink_steam')?.overlayTintHex ?? 0xe9e6ff,
+    presetKey: 'ink-steam-cloud',
+    balloonHex: 0xb8b3ff,
+    overlayTintHex: 0xe9e6ff,
     burstCount: 26,
     speedScale: 1.0,
   },
   ink_bar: {
     id: 'ink_bar',
-    presetKey: catalogInkItem('ink_bar')?.anim3dPreset ?? 'ink-censor-slam',
-    balloonHex: catalogInkItem('ink_bar')?.projectileHex ?? 0x1d1a4a,
-    overlayTintHex: catalogInkItem('ink_bar')?.overlayTintHex ?? 0xc9c6e8,
+    presetKey: 'ink-censor-slam',
+    balloonHex: 0x1d1a4a,
+    overlayTintHex: 0xc9c6e8,
     burstCount: 24,
     speedScale: 1.25,
   },
   ink_tone: {
     id: 'ink_tone',
-    presetKey: catalogInkItem('ink_tone')?.anim3dPreset ?? 'ink-manga-tone',
-    balloonHex: catalogInkItem('ink_tone')?.projectileHex ?? 0x8f8df7,
-    overlayTintHex: catalogInkItem('ink_tone')?.overlayTintHex ?? 0xd9d4ff,
+    presetKey: 'ink-manga-tone',
+    balloonHex: 0x8f8df7,
+    overlayTintHex: 0xd9d4ff,
     burstCount: 26,
     speedScale: 1.1,
   },
   ink_mosaic: {
     id: 'ink_mosaic',
-    presetKey: catalogInkItem('ink_mosaic')?.anim3dPreset ?? 'ink-mosaic-cubes',
-    balloonHex: catalogInkItem('ink_mosaic')?.projectileHex ?? 0xff5fa8,
-    overlayTintHex: catalogInkItem('ink_mosaic')?.overlayTintHex ?? 0xffd2e8,
+    presetKey: 'ink-mosaic-cubes',
+    balloonHex: 0xff5fa8,
+    overlayTintHex: 0xffd2e8,
     burstCount: 30,
     speedScale: 1.2,
   },
 };
 
 export function getInk3dPreset(styleId?: string | null): Ink3dAnimPreset {
-  const safeId = sanitizeCosmeticForSlot(styleId ?? DEFAULT_INK_ITEM_ID, 'ink') as InkItemId;
-  return INK_3D_ANIMATIONS[safeId] ?? INK_3D_ANIMATIONS.ink_classic;
+  return INK_3D_ANIMATIONS[sanitizeCosmeticForSlot(styleId, 'ink')];
 }
 
 function wrapAngle(a: number): number {
@@ -135,7 +129,7 @@ export function createInkThrowController3d(deps: InkThrowControllerDeps) {
       mat,
       actorId: '',
       targetId: '',
-      styleId: DEFAULT_INK_ITEM_ID as string,
+      styleId: DEFAULT_INK_STYLE_ID as string,
       t: 0,
       windupDur: 0.28,
       flightDur: 0.34,

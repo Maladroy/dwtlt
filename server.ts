@@ -22,9 +22,9 @@ import {
   RoomManager,
   sanitizeRoomCode,
 } from './server/roomManager.ts';
-import type { GrabItemId, InkItemId } from './src/config/cosmetics.ts';
 import cookie from '@fastify/cookie';
 import 'dotenv/config';
+import { loginAchievementUpdates } from './server/achievements.ts';
 
 // ---------------------------------------------------------------------------
 // Configuration (see .env.example & docker-compose.yml)
@@ -420,7 +420,6 @@ async function startServer() {
   if (isProd) {
     await fastify.register(helmet, {
       contentSecurityPolicy: {
-        reportOnly: true,
         directives: {
           defaultSrc: ["'self'"],
           scriptSrc: ["'self'"],
@@ -702,6 +701,9 @@ async function startServer() {
         discordId: discordUser.id,
         username: displayName,
       });
+      await userRepository.recordAchievementProgress(loginAchievementUpdates(profile.id)).catch((err) => {
+        request.log.error({ err }, 'Failed to persist login achievement progress');
+      });
 
       await redisStore.setCachedElo(profile.id, {
         elo: profile.elo,
@@ -754,6 +756,7 @@ async function startServer() {
   });
 
   fastify.post('/api/auth/session', limit(30), async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     const token = request.cookies[SESSION_COOKIE];
     const caller = await verifyCallerToken(token);
     const profile =
@@ -799,6 +802,7 @@ async function startServer() {
   });
 
   fastify.get('/api/inventory', limit(60), async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     const caller = await verifyCallerToken(extractBearerToken(request));
     if (!caller) {
       return reply.code(401).send({ error: 'Phiên đăng nhập không hợp lệ.' });
@@ -816,6 +820,7 @@ async function startServer() {
   });
 
   fastify.post('/api/inventory/equip', limit(30), async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     const caller = await verifyCallerToken(extractBearerToken(request));
     if (!caller) {
       return reply.code(401).send({ error: 'Phiên đăng nhập không hợp lệ.' });
@@ -825,31 +830,21 @@ async function startServer() {
         error: 'Tài khoản khách không thể trang bị vật phẩm. Vui lòng đăng nhập Discord.',
       });
     }
-    const body = (request.body && typeof request.body === 'object' ? request.body : {}) as {
-      slot?: unknown;
-      itemId?: unknown;
-    };
-    const result = await userRepository.equipItem(caller.playerId, body.slot, body.itemId);
+    const origin = request.headers.origin;
+    if (origin && origin !== resolveRequestOrigin(request) && origin !== originOf(process.env.APP_URL ?? '')) {
+      return reply.code(403).send({ error: 'Nguồn yêu cầu không hợp lệ.' });
+    }
+    const body = request.body;
+    if (!body || typeof body !== 'object' || !Object.hasOwn(body, 'itemId') || Object.keys(body).length !== 1) {
+      return reply.code(400).send({ error: 'Chỉ được gửi mã vật phẩm.' });
+    }
+    const result = await userRepository.equipItem(caller.playerId, (body as { itemId: unknown }).itemId);
     if ('error' in result) {
       return reply.code(result.status).send({ error: result.error });
     }
-    roomManager.updatePlayerCosmetics(
-      caller.playerId,
-      result.inventory.equippedInkId,
-      result.inventory.equippedGrabId,
-    );
-    clusterBridge?.broadcastCosmeticUpdate(
-      caller.playerId,
-      result.inventory.equippedInkId,
-      result.inventory.equippedGrabId,
-    );
-    return {
-      ok: true,
-      items: result.inventory.items,
-      equippedInkId: result.inventory.equippedInkId,
-      equippedGrabId: result.inventory.equippedGrabId,
-      profile: result.profile,
-    };
+    roomManager.updatePlayerCosmetics(caller.playerId, result.inventory);
+    clusterBridge?.broadcastCosmeticUpdate(caller.playerId, result.inventory);
+    return result.inventory;
   });
 
   fastify.post('/api/auth/logout', limit(20), async (request, reply) => {
@@ -1782,8 +1777,8 @@ async function startServer() {
         roomCount: roomManager.getRoomCount(),
         wsCount: wss.clients.size,
       }),
-      onRemoteCosmeticsApply: (playerId, inkId, grabId) => {
-        roomManager.updatePlayerCosmetics(playerId, inkId as InkItemId, grabId as GrabItemId);
+      onRemoteCosmeticsApply: (playerId, loadout) => {
+        roomManager.updatePlayerCosmetics(playerId, loadout);
       },
       onPrimaryShutdownRequested: () => {
         shutdownHandler?.('IPC_SHUTDOWN');
@@ -1812,11 +1807,10 @@ async function startServer() {
       force.unref();
       Promise.allSettled([
         clusterBridge?.close(),
-        roomManager.flushPendingPersistence(),
         fastify.close(),
         internalApp?.close(),
         redisStore.close(),
-        userRepository.close(),
+        roomManager.flushPendingPersistence().finally(() => userRepository.close()),
       ]).finally(() => process.exit(0));
     };
     process.once('SIGTERM', () => shutdownHandler?.('SIGTERM'));
@@ -1839,10 +1833,9 @@ async function startServer() {
     const force = setTimeout(() => process.exit(1), 5000);
     force.unref();
     Promise.allSettled([
-      roomManager.flushPendingPersistence(),
       fastify.close(),
       redisStore.close(),
-      userRepository.close(),
+      roomManager.flushPendingPersistence().finally(() => userRepository.close()),
     ]).finally(() => process.exit(0));
   };
   process.once('SIGTERM', () => shutdown('SIGTERM'));

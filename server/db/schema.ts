@@ -6,8 +6,8 @@ export const users = pgTable('users', {
   username: text('username').notNull(),
   accentColor: text('accent_color').notNull().default('#ff5fa8'),
   avatarDataUrl: text('avatar_data_url'),
-  equippedInkId: text('equipped_ink_id').notNull().default('ink_classic'),
-  equippedGrabId: text('equipped_grab_id').notNull().default('grab_classic'),
+  equippedTorsoId: text('equipped_torso_id'),
+  equippedHeadId: text('equipped_head_id'),
   elo: integer('elo').notNull().default(500),
   peakElo: integer('peak_elo').notNull().default(500),
   rankedGames: integer('ranked_games').notNull().default(0),
@@ -26,6 +26,17 @@ export const userInventory = pgTable(
     acquiredAt: timestamp('acquired_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.itemId] })],
+);
+
+export const userAchievementProgress = pgTable(
+  'user_achievement_progress',
+  {
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    achievementId: text('achievement_id').notNull(),
+    progress: integer('progress').notNull(),
+    unlocked: boolean('unlocked').notNull().default(false),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.achievementId] })],
 );
 
 export const rankedMatches = pgTable('ranked_matches', {

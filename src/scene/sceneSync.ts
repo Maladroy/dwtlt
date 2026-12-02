@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { getMannequinPartHex } from '../config/cosmetics';
 import { MatchState, PlayerState } from '../engine/gameTypes';
 import {
   injectRagdollImpulse,
@@ -143,6 +144,8 @@ export interface SceneSyncDeps {
       color: string;
       avatarDataUrl?: string | null;
       skinCensored?: boolean;
+      equippedTorsoId?: PlayerState['equippedTorsoId'];
+      equippedHeadId?: PlayerState['equippedHeadId'];
     }[];
     homePreviewSide?: 'front' | 'back';
     typingByPlayer?: Record<string, string>;
@@ -196,6 +199,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
     | 'color'
     | 'avatarDataUrl'
     | 'skinCensored'
+    | 'equippedTorsoId'
+    | 'equippedHeadId'
     | 'health'
     | 'power'
     | 'alive'
@@ -331,6 +336,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       | 'color'
       | 'avatarDataUrl'
       | 'skinCensored'
+      | 'equippedTorsoId'
+      | 'equippedHeadId'
       | 'health'
       | 'power'
       | 'alive'
@@ -351,6 +358,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
             color: p.color,
             avatarDataUrl: effAvatar,
             skinCensored: censored,
+            equippedTorsoId: p.equippedTorsoId,
+            equippedHeadId: p.equippedHeadId,
             health: 2,
             power: 0,
             alive: true,
@@ -363,6 +372,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
           slot.color = p.color;
           slot.avatarDataUrl = effAvatar;
           slot.skinCensored = censored;
+          slot.equippedTorsoId = p.equippedTorsoId;
+          slot.equippedHeadId = p.equippedHeadId;
         }
       }
       displayPlayers = lobbyDisplayScratch;
@@ -545,6 +556,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       const spriteComp = 1 / Math.pow(Math.max(0.5, nextScale), 0.52);
 
       updateRigAvatarTexture(rig, p.skinCensored ? null : p.avatarDataUrl ?? null);
+      rig.torsoMat.color.setHex(getMannequinPartHex(p.equippedTorsoId, 'torso', p.skinCensored));
+      rig.headMat.color.setHex(getMannequinPartHex(p.equippedHeadId, 'head', p.skinCensored));
 
       // Update active Grab Beatdown state once per frame on first loop pass
       if (idx === 0) {

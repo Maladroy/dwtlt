@@ -1,24 +1,18 @@
 import {
-  CosmeticItemId,
-  CosmeticSlot,
-  DEFAULT_GRAB_ITEM_ID,
-  DEFAULT_INK_ITEM_ID,
-  GrabItemId,
-  InkItemId,
+  DEFAULT_LOADOUT,
+  type AchievementProgress,
+  type CosmeticLoadout,
+  type InventoryItem,
 } from '../config/cosmetics';
 import { QuestionPackId, RoomConfigOverrides } from '../config/gameConfig';
 import { BASELINE_ELO } from '../engine/elo';
 import { LobbyChatMessage, MatchState, PlayerSetup, SpectatorSetup } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
 import {
-  equipAuthenticatedItem,
-  fetchAuthenticatedInventory,
-  InventoryDTO,
   sanitizeAccentColor,
   sanitizeAvatarDataUrl,
   sanitizeRoomCode,
   sanitizeUsername,
-  ServerProfileDTO,
 } from '../lib/authClient';
 
 export const PLAYER_COLORS = [
@@ -32,7 +26,7 @@ export const PLAYER_COLORS = [
   '#14b8a6',
 ];
 
-export interface UserProfile {
+export interface UserProfile extends CosmeticLoadout {
   id: string;
   username: string;
   accentColor: string;
@@ -43,9 +37,8 @@ export interface UserProfile {
   peakElo: number;
   rankedGames: number;
   rankedWins: number;
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
-  inventoryItems?: CosmeticItemId[];
+  inventoryItems: InventoryItem[];
+  achievementProgress?: AchievementProgress[];
 }
 
 export interface RoomSession {
@@ -169,8 +162,7 @@ export function loadCachedGuestProfile(): UserProfile {
         peakElo: BASELINE_ELO,
         rankedGames: 0,
         rankedWins: 0,
-        equippedInkId: DEFAULT_INK_ITEM_ID,
-        equippedGrabId: DEFAULT_GRAB_ITEM_ID,
+        ...DEFAULT_LOADOUT,
         inventoryItems: [],
       };
     }
@@ -188,27 +180,9 @@ export function loadCachedGuestProfile(): UserProfile {
     peakElo: BASELINE_ELO,
     rankedGames: 0,
     rankedWins: 0,
-    equippedInkId: DEFAULT_INK_ITEM_ID,
-    equippedGrabId: DEFAULT_GRAB_ITEM_ID,
+    ...DEFAULT_LOADOUT,
     inventoryItems: [],
   };
-}
-
-export async function fetchUserInventory(): Promise<InventoryDTO> {
-  if (!authSessionCache?.token) {
-    throw new Error('Yêu cầu đăng nhập Discord để xem kho đồ.');
-  }
-  return fetchAuthenticatedInventory(authSessionCache.token);
-}
-
-export async function equipUserInventoryItem(
-  slot: CosmeticSlot,
-  itemId: CosmeticItemId,
-): Promise<InventoryDTO & { profile: ServerProfileDTO }> {
-  if (!authSessionCache?.token) {
-    throw new Error('Yêu cầu đăng nhập Discord để trang bị vật phẩm.');
-  }
-  return equipAuthenticatedItem(authSessionCache.token, slot, itemId);
 }
 
 export function saveCachedGuestProfile(profile: UserProfile): void {
@@ -512,6 +486,8 @@ export class RoomSocketClient {
   private closedExplicitly = false;
   private reconnectAttempt = 0;
   private reconnectTimer: number | null = null;
+  private replayOnReconnect = false;
+  private receivedRoomSync = false;
   private pingTimer: number | null = null;
   private avatarCache = new Map<string, string>();
   private localPlayerId = '';
@@ -588,6 +564,7 @@ export class RoomSocketClient {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const ws = new WebSocket(`${proto}//${window.location.host}/ws`);
       this.ws = ws;
+      this.receivedRoomSync = false;
 
       ws.onopen = () => {
         if (this.closedExplicitly || this.ws !== ws) return;
@@ -617,7 +594,7 @@ export class RoomSocketClient {
       };
 
       ws.onmessage = (evt) => {
-        if (typeof evt.data !== 'string') return;
+        if (this.closedExplicitly || this.ws !== ws || typeof evt.data !== 'string') return;
         let msg: Record<string, unknown>;
         try {
           msg = JSON.parse(evt.data) as Record<string, unknown>;
@@ -633,10 +610,13 @@ export class RoomSocketClient {
             }
           }
         } else if (msg.type === 'sync') {
-          this.callbacks.onSync(
-            this.hydrateSyncPayload(msg as unknown as RoomSyncPayload),
-            this.localPlayerId,
-          );
+          const payload = this.hydrateSyncPayload(msg as unknown as RoomSyncPayload);
+          this.receivedRoomSync = true;
+          this.callbacks.onSync(payload, this.localPlayerId);
+          if (this.replayOnReconnect) {
+            this.replayOnReconnect = false;
+            if (payload.matchState.phase === 'victory') this.playAgain();
+          }
         } else if (msg.type === 'lobby:chat') {
           if (msg.message && typeof msg.message === 'object') {
             this.callbacks.onLobbyChat?.(msg.message as LobbyChatMessage);
@@ -653,12 +633,12 @@ export class RoomSocketClient {
       };
 
       ws.onclose = (evt) => {
+        if (this.closedExplicitly || this.ws !== ws) return;
         if (this.pingTimer !== null) {
           window.clearInterval(this.pingTimer);
           this.pingTimer = null;
         }
-        if (this.ws === ws) this.ws = null;
-        if (this.closedExplicitly) return;
+        this.ws = null;
         if (evt.code === 4003 || evt.code === 4004) {
           this.callbacks.onError(evt.reason || 'Mất kết nối khỏi phòng.');
           return;
@@ -731,6 +711,14 @@ export class RoomSocketClient {
 
   startMatch(): void {
     this.send({ type: 'match:start' });
+  }
+
+  playAgain(): void {
+    if (this.receivedRoomSync && this.ws?.readyState === WebSocket.OPEN) {
+      this.send({ type: 'match:play_again' });
+    } else if (!this.closedExplicitly) {
+      this.replayOnReconnect = true;
+    }
   }
 
   backToLobby(): void {

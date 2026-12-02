@@ -41,7 +41,7 @@ async function getFreePort(): Promise<number> {
   });
 }
 
-export async function startIsolatedTestServer(): Promise<TestServerHandle> {
+export async function startIsolatedTestServer(options?: { preload?: string; env?: NodeJS.ProcessEnv }): Promise<TestServerHandle> {
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const wsUrl = `ws://127.0.0.1:${port}/ws`;
@@ -49,11 +49,12 @@ export async function startIsolatedTestServer(): Promise<TestServerHandle> {
 
   const child: ChildProcess = spawn(
     process.execPath,
-    ['--import', 'tsx', 'server.ts'],
+    ['--import', 'tsx', ...(options?.preload ? ['--import', options.preload] : []), 'server.ts'],
     {
       cwd: process.cwd(),
       env: {
         ...process.env,
+        ...options?.env,
         PORT: String(port),
         NODE_ENV: hasBuiltDist ? 'production' : 'development',
         DISABLE_HMR: 'true',

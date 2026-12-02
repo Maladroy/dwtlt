@@ -1,290 +1,149 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Backpack, Check, Sparkles, Swords, Droplets, X } from 'lucide-react';
-import {
-  COSMETIC_CATALOG,
-  CosmeticCatalogItem,
-  CosmeticItemId,
-  CosmeticSlot,
-  getCosmeticsBySlot,
-  GrabItemId,
-  InkItemId,
-} from '../config/cosmetics';
-import { UserProfile } from '../data/multiplayerService';
-import { getGrab2dStyle, triggerGrab2dEffect } from '../vfx/grabEffects2d';
-import { SakugaButton, SakugaInput } from './SakugaBridge';
+import { Backpack, Check, CookingPot, Fan, FlaskConical, Gem, Grip, Hammer, HandFist, HatGlasses, Paintbrush, Shirt, X } from 'lucide-react';
+import { COSMETIC_CATALOG, getCosmeticById, LOADOUT_KEY_BY_SLOT, type CosmeticItemId, type CosmeticSlot } from '../config/cosmetics';
+import type { UserProfile } from '../data/multiplayerService';
+import { SakugaButton } from './SakugaBridge';
+
+const ITEM_ICONS = {
+  neon_ink_bottle: FlaskConical, steam_kettle: CookingPot, black_marker: Paintbrush,
+  manga_sheet: Grip, mosaic_tile: Grip, boxing_gloves: HandFist, wind_fan: Fan,
+  shock_hammer: Hammer, mirror_charm: Gem, jade_coat: Shirt, amber_cap: HatGlasses,
+} satisfies Record<CosmeticItemId, typeof Shirt>;
 
 interface InventoryModalProps {
   open: boolean;
   profile: UserProfile;
+  loading: boolean;
   busyItemId: CosmeticItemId | null;
   error: string | null;
-  onEquip: (slot: CosmeticSlot, itemId: CosmeticItemId) => void;
+  onEquip: (itemId: CosmeticItemId) => void;
   onClose: () => void;
 }
 
-export const InventoryModal: React.FC<InventoryModalProps> = ({
-  open,
-  profile,
-  busyItemId,
-  error,
-  onEquip,
-  onClose,
-}) => {
-  const [activeTab, setActiveTab] = useState<CosmeticSlot>('ink');
-  const [previewInkId, setPreviewInkId] = useState<InkItemId>(profile.equippedInkId);
-  const [previewGrabId, setPreviewGrabId] = useState<GrabItemId>(profile.equippedGrabId);
-  const [previewText, setPreviewText] = useState('Tháp Lạng Sơn');
-  const [inkHit, setInkHit] = useState(true);
-  const inkTimerRef = useRef<number | null>(null);
-  const grabBannerRef = useRef<HTMLDivElement>(null);
+export const InventoryModal: React.FC<InventoryModalProps> = ({ open, profile, loading, busyItemId, error, onEquip, onClose }) => {
+  const [selectedId, setSelectedId] = useState<CosmeticItemId | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    setPreviewInkId(profile.equippedInkId);
-    setPreviewGrabId(profile.equippedGrabId);
-    setInkHit(true);
-  }, [open, profile.equippedInkId, profile.equippedGrabId]);
-
-  useEffect(() => {
-    if (!open) return;
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.isComposing || e.keyCode === 229) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        onClose();
-      }
+      if (e.key !== 'Escape' || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
     };
     window.addEventListener('keydown', handleKeyDown, { capture: true });
-    return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, { capture: true });
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
   }, [open, onClose]);
 
-  useEffect(
-    () => () => {
-      if (inkTimerRef.current !== null) window.clearTimeout(inkTimerRef.current);
-    },
-    [],
-  );
+  if (!open || !profile.isAuthenticated) return null;
 
-  if (!open) return null;
-
-  const ownedSet = new Set<string>(
-    profile.inventoryItems && profile.inventoryItems.length > 0
-      ? profile.inventoryItems
-      : COSMETIC_CATALOG.map((c) => c.id),
-  );
-
-  const slotItems = getCosmeticsBySlot(activeTab);
-  const selectedId = activeTab === 'ink' ? previewInkId : previewGrabId;
-  const selectedItem: CosmeticCatalogItem =
-    slotItems.find((i) => i.id === selectedId) ?? slotItems[0];
-
-  const grabStyle = getGrab2dStyle(previewGrabId);
-
-  const handlePreviewTrigger = () => {
-    if (activeTab === 'ink') {
-      // replay the hit: the cover comes off, then goes back on with the style's impact effect
-      if (inkTimerRef.current !== null) window.clearTimeout(inkTimerRef.current);
-      setInkHit(false);
-      inkTimerRef.current = window.setTimeout(() => setInkHit(true), 350);
-    } else {
-      triggerGrab2dEffect(previewGrabId, grabBannerRef.current);
-    }
-  };
-
-  const handleSelectItem = (item: CosmeticCatalogItem) => {
-    if (item.slot === 'ink') {
-      setPreviewInkId(item.id as InkItemId);
-    } else {
-      setPreviewGrabId(item.id as GrabItemId);
-    }
-  };
+  const ownedIds = new Set(profile.inventoryItems.map(({ id }) => id));
+  const items = COSMETIC_CATALOG.filter((item) => ownedIds.has(item.id));
+  const selected = getCosmeticById(items.find((item) => item.id === selectedId)?.id ?? items[0]?.id);
+  const isEquipped = (item: { id: CosmeticItemId; slot: CosmeticSlot }) => profile[LOADOUT_KEY_BY_SLOT[item.slot]] === item.id;
+  const skill = selected?.slot === 'torso'
+    ? selected.benefit.ink && 'Ném mực'
+    : selected?.benefit.grab && 'Túm';
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Kho Đồ Sakuga"
-      className="fixed inset-0 z-50 pointer-events-auto sk-dialog-backdrop sk-backdrop-enter flex items-center justify-center p-4"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 pointer-events-auto sk-dialog-backdrop sk-backdrop-enter flex items-center justify-center p-4" onClick={onClose}>
       <div
-        className="sk-panel sk-hud-enter w-full max-w-[760px] max-h-[90vh] flex flex-col overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="inventory-title"
+        className="sk-panel sk-hud-enter w-full max-w-[640px] max-h-[90dvh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key !== 'Tab') return;
+          const buttons = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+          const first = buttons[0];
+          const last = buttons.at(-1);
+          if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
+            e.preventDefault();
+            (e.shiftKey ? last : first)?.focus();
+          }
+        }}
       >
-        {/* Header */}
-        <div className="px-5 py-4 border-b-[2.6px] border-[#1d1a4a] bg-[#faf9ff] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl border-2 border-[#1d1a4a] bg-[#8f8df7] text-white flex items-center justify-center shrink-0">
-              <Backpack className="w-5 h-5" />
-            </div>
-            <h2 className="font-display text-lg font-black italic text-[#1d1a4a] leading-tight truncate">
-              Kho Đồ Sakuga
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Đóng kho đồ"
-            onClick={onClose}
-            className="w-9 h-9 rounded-xl border-2 border-[#1d1a4a] bg-white hover:bg-[#ffe4ef] text-[#1d1a4a] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
-          >
-            <X className="w-4 h-4" />
+        <div className="px-4 py-3 border-b-2 border-[#1d1a4a] bg-[#faf9ff] flex items-center justify-between gap-3">
+          <h2 id="inventory-title" className="flex items-center gap-2 font-display text-lg font-black text-[#1d1a4a]">
+            <Backpack aria-hidden="true" className="size-5 text-[#5a4fd8]" /> Kho đồ
+          </h2>
+          <button ref={closeRef} type="button" aria-label="Đóng kho đồ" onClick={onClose} className="grid size-9 place-items-center rounded-xl border-2 border-[#1d1a4a] bg-white hover:bg-[#ffe4ef] text-[#1d1a4a] cursor-pointer">
+            <X aria-hidden="true" className="size-4" />
           </button>
         </div>
 
-        {/* Slot Tabs */}
-        <div className="px-5 pt-3.5 pb-2.5 border-b border-[#e5e2f7] flex flex-wrap items-center justify-between gap-2 bg-white">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab('ink')}
-              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${activeTab === 'ink'
-                  ? 'bg-[#8f8df7] text-white shadow-[3px_4px_0_#1d1a4a]'
-                  : 'bg-[#f4f2fc] text-[#1d1a4a] hover:bg-[#eae6fb]'
-                }`}
-            >
-              <Droplets className="w-3.5 h-3.5" />
-              Hiệu Ứng Mực ({getCosmeticsBySlot('ink').length})
-            </button>
+        <div className="p-4 overflow-y-auto sk-scroll" aria-busy={loading}>
+          {error && <p role="alert" className="mb-3 text-sm font-bold text-[#c81e5a]">{error}</p>}
+          {loading ? (
+            <p role="status" className="text-sm font-bold text-[#756fa6]">Đang tải kho đồ…</p>
+          ) : !selected ? (
+            !error && <p className="text-sm font-bold text-[#756fa6]">Kho đồ trống. Hoàn thành thành tựu để nhận vật phẩm.</p>
+          ) : (
+            <div className="grid items-start gap-4 sm:grid-cols-[1fr_minmax(0,1fr)]">
+              <div aria-label="Vật phẩm sở hữu" role="group" className="grid grid-cols-4 gap-2">
+                {items.map((item) => {
+                  const Icon = ITEM_ICONS[item.id];
+                  const equipped = isEquipped(item);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-label={equipped ? `${item.name} (Đang dùng)` : item.name}
+                      aria-pressed={selected.id === item.id}
+                      aria-controls="inventory-details"
+                      title={item.name}
+                      onClick={() => setSelectedId(item.id)}
+                      className={`relative grid aspect-square min-w-0 place-items-center rounded-xl border-2 cursor-pointer transition-colors ${selected.id === item.id ? 'border-[#1d1a4a] bg-[#edeaff] shadow-[2px_2px_0_#8f8df7]' : 'border-[#dad6f4] bg-white hover:border-[#8f8df7]'}`}
+                    >
+                      <Icon aria-hidden="true" className="size-1/2 max-w-8" style={{ color: item.accentColor }} />
+                      {equipped && <Check aria-hidden="true" className="absolute right-1 top-1 size-3.5 text-[#166534]" />}
+                    </button>
+                  );
+                })}
+              </div>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('grab')}
-              className={`px-3.5 py-2 rounded-xl border-2 border-[#1d1a4a] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${activeTab === 'grab'
-                  ? 'bg-[#ff5fa8] text-white shadow-[3px_4px_0_#1d1a4a]'
-                  : 'bg-[#f4f2fc] text-[#1d1a4a] hover:bg-[#eae6fb]'
-                }`}
-            >
-              <Swords className="w-3.5 h-3.5" />
-              Hiệu Ứng Túm ({getCosmeticsBySlot('grab').length})
-            </button>
-          </div>
-
-          {!profile.isAuthenticated && (
-            <div className="text-[11px] font-bold text-[#756fa6]">Yêu cầu đăng nhập Discord</div>
-          )}
-        </div>
-
-        {/* Body */}
-        <div className="p-5 overflow-y-auto sk-scroll space-y-4">
-          {error && (
-            <div className="px-3.5 py-2 rounded-xl border-2 border-[#ff2b6b] bg-[#fff0f6] text-xs font-extrabold text-[#c81e5a]">
-              {error}
+              <section id="inventory-details" aria-labelledby="inventory-item-name" className="sk-panel-soft min-w-0 space-y-2 p-3.5">
+                <h3 id="inventory-item-name" className="font-display text-base font-black text-[#1d1a4a]">{selected.name}</h3>
+                <p className="text-xs font-extrabold text-[#5a4fd8]">
+                  {[selected.slot === 'torso' ? 'Thân' : 'Đầu', skill, selected.benefit.mannequinHex !== undefined && 'Ngoại hình 3D'].filter(Boolean).join(' · ')}
+                </p>
+                <p className="text-sm font-medium text-[#1d1a4a]">{selected.description}</p>
+                <SakugaButton
+                  variant={isEquipped(selected) ? 'secondary' : 'primary'}
+                  disabled={busyItemId !== null || isEquipped(selected)}
+                  onClick={() => onEquip(selected.id)}
+                >
+                  {busyItemId === selected.id ? 'Đang lưu…' : isEquipped(selected) ? 'Đang dùng' : 'Trang bị'}
+                </SakugaButton>
+              </section>
             </div>
           )}
-
-          {/* Live Preview */}
-          <div className="sk-panel-soft p-4 flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-[220px]">
-              {activeTab === 'ink' ? (
-                <SakugaInput
-                  value={previewText}
-                  inkStyleId={previewInkId}
-                  inkedRemaining={inkHit ? 6 : 0}
-                  showTimer={false}
-                  label="Đáp án"
-                  placeholder="Gõ thử..."
-                  onChange={setPreviewText}
-                  style={{ '--sk-input-width': '100%' } as React.CSSProperties}
-                />
-              ) : (
-                <div
-                  ref={grabBannerRef}
-                  className={`px-4 py-3 rounded-xl border-[2.6px] ${grabStyle.borderClass} ${grabStyle.bgClass} shadow-[4px_5px_0_#b8b3ff] flex flex-wrap items-center justify-between gap-2`}
-                >
-                  <div className="min-w-0">
-                    <div className={`text-xs font-black ${grabStyle.accentTextClass}`}>
-                      {grabStyle.activeBannerPrefix}: {profile.username} → Mục Tiêu
-                    </div>
-                    <div className="text-xs font-bold text-[#1d1a4a]">
-                      {grabStyle.activeActionText}
-                    </div>
-                  </div>
-                  <span
-                    className="px-2.5 py-1 rounded-lg border-2 border-[#1d1a4a] text-[11px] font-black text-white shrink-0"
-                    style={{ backgroundColor: grabStyle.accentHex }}
-                  >
-                    {selectedItem.shortLabel}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <SakugaButton variant="secondary" onClick={handlePreviewTrigger}>
-              <span className="inline-flex items-center gap-1.5 text-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff5fa8]" />
-                Phát lại
-              </span>
-            </SakugaButton>
-          </div>
-
-          {/* Item Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {slotItems.map((item) => {
-              const owned = ownedSet.has(item.id);
-              const isEquipped =
-                item.slot === 'ink'
-                  ? profile.equippedInkId === item.id
-                  : profile.equippedGrabId === item.id;
-              const isSelected = selectedId === item.id;
-              const isBusy = busyItemId === item.id;
-
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => handleSelectItem(item)}
-                  className={`p-3.5 rounded-xl border-[2.6px] cursor-pointer transition-all flex flex-col justify-between gap-3 ${isSelected
-                      ? 'border-[#1d1a4a] bg-[#f6f4fe] shadow-[4px_5px_0_#8f8df7]'
-                      : 'border-[#c9c5eb] bg-white hover:border-[#1d1a4a]'
-                    }`}
-                >
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <span
-                        className="w-7 h-7 rounded-lg border-2 border-[#1d1a4a] shrink-0 mt-0.5"
-                        style={{ backgroundColor: item.accentColor }}
-                      />
-                      <div className="min-w-0">
-                        <div className="text-sm font-black text-[#1d1a4a] leading-tight">
-                          {item.name}
-                        </div>
-                        <div className="text-[11px] font-semibold text-[#756fa6] mt-0.5 line-clamp-2">
-                          {item.description}
-                        </div>
-                      </div>
-                    </div>
-                    {isEquipped && (
-                      <span className="px-2 py-0.5 rounded-md border border-[#1d1a4a] bg-[#dcfce7] text-[#166534] text-[10px] font-black whitespace-nowrap shrink-0 inline-flex items-center gap-1">
-                        <Check className="w-3 h-3" />
-                        Đang dùng
+          {!loading && !error && Boolean(profile.achievementProgress?.length) && (
+            <section aria-labelledby="inventory-achievements-title" className="mt-5 space-y-2">
+              <h3 id="inventory-achievements-title" className="font-display text-base font-black text-[#1d1a4a]">Thành tựu</h3>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {profile.achievementProgress?.map((achievement) => (
+                  <li key={achievement.id} className="sk-panel-soft space-y-1 p-3">
+                    <div className="flex items-center justify-between gap-2 text-sm font-black text-[#1d1a4a]">
+                      <span>{achievement.name}</span>
+                      <span className="shrink-0 text-xs text-[#5a4fd8]">
+                        {achievement.unlocked ? 'Đã hoàn thành' : `${achievement.progress}/${achievement.goal}`}
                       </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-end pt-1 border-t border-[#ece9fa]">
-                    <div onClick={(e) => e.stopPropagation()}>
-                      <SakugaButton
-                        variant={isEquipped ? 'secondary' : 'primary'}
-                        disabled={!profile.isAuthenticated || !owned || isEquipped || isBusy}
-                        onClick={() => onEquip(item.slot, item.id)}
-                      >
-                        <span className="text-xs">
-                          {isBusy
-                            ? 'Đang lưu...'
-                            : isEquipped
-                              ? 'Đang trang bị'
-                              : owned
-                                ? 'Trang bị'
-                                : 'Chưa sở hữu'}
-                        </span>
-                      </SakugaButton>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                    <p className="text-xs text-[#756fa6]">{achievement.description}</p>
+                    <p className="text-xs font-extrabold text-[#1d1a4a]">Thưởng: {getCosmeticById(achievement.rewardItemId)?.name}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </div>

@@ -12,11 +12,7 @@ import { InventoryModal } from './components/InventoryModal';
 import { LobbyPanel } from './components/LobbyPanel';
 import { SakugaToastVariant } from './components/SakugaBridge';
 import { VictoryScreen } from './components/VictoryScreen';
-import {
-  CosmeticItemId,
-  CosmeticSlot,
-  STARTER_COSMETIC_IDS,
-} from './config/cosmetics';
+import { sanitizeLoadout, type CosmeticItemId, type InventorySnapshot } from './config/cosmetics';
 import {
   DEFAULT_ROOM_OVERRIDES,
   RoomConfigOverrides,
@@ -26,8 +22,6 @@ import {
   clearAuthenticatedSession,
   createHostedRoomSession,
   ensureGuestSession,
-  equipUserInventoryItem,
-  fetchUserInventory,
   getAuthenticatedToken,
   joinRandomPublicRoom,
   joinRankedMatchmakingQueue,
@@ -49,8 +43,11 @@ import {
 import { getInkActor, getOffTurnGrabActor } from './engine/gameLogic';
 import { GamePhase, LobbyChatMessage, MatchState, PlayerSetup } from './engine/gameTypes';
 import {
+  equipAuthenticatedItem,
+  fetchAuthenticatedInventory,
   fetchAuthenticatedProfile,
   logoutDiscordSession,
+  restoreSession,
   sanitizeUsername,
   saveAuthenticatedProfile,
   ServerSession,
@@ -136,8 +133,11 @@ export default function App() {
   const [rankedQueue, setRankedQueue] = useState<RankedQueueStatus>({ status: 'idle' });
   const [matchmakingBusy, setMatchmakingBusy] = useState(false);
   const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [inventoryLoading, setInventoryLoading] = useState(false);
   const [equippingItemId, setEquippingItemId] = useState<CosmeticItemId | null>(null);
   const [inventoryError, setInventoryError] = useState<string | null>(null);
+  const inventoryRequestRef = useRef(0);
+  const equipInFlightRef = useRef<string | null>(null);
 
   const [roomSession, setRoomSession] = useState<RoomSession | null>(null);
   const [players, setPlayers] = useState<PlayerSetup[]>([]);
@@ -231,27 +231,6 @@ export default function App() {
     }
   }, []);
 
-  // Initialize guest session & public room list on startup
-  useEffect(() => {
-    let active = true;
-    const guest = loadCachedGuestProfile();
-    ensureGuestSession()
-      .then(({ playerId }) => {
-        if (!active) return;
-        setUserProfile((prev) =>
-          prev.isAuthenticated ? prev : { ...guest, id: playerId },
-        );
-      })
-      .catch(() => {
-        if (!active) return;
-        setUserProfile((prev) => (prev.isAuthenticated ? prev : guest));
-      });
-    refreshRooms().catch(() => { });
-    return () => {
-      active = false;
-    };
-  }, [refreshRooms]);
-
   // Periodically refresh public rooms while browsing Home screen
   useEffect(() => {
     if (matchState.phase !== 'home') return;
@@ -312,6 +291,11 @@ export default function App() {
 
   const applyServerSession = useCallback(
     (token: string, serverProf: ServerSession['profile']) => {
+      inventoryRequestRef.current++;
+      equipInFlightRef.current = null;
+      setEquippingItemId(null);
+      setInventoryLoading(false);
+      setInventoryError(null);
       setAuthenticatedSession(serverProf.id, token);
       setUserProfile({
         id: serverProf.id,
@@ -324,24 +308,36 @@ export default function App() {
         peakElo: serverProf.peakElo,
         rankedGames: serverProf.rankedGames,
         rankedWins: serverProf.rankedWins,
-        equippedInkId: serverProf.equippedInkId,
-        equippedGrabId: serverProf.equippedGrabId,
-        inventoryItems: [...STARTER_COSMETIC_IDS],
-
+        ...sanitizeLoadout(serverProf),
+        inventoryItems: [],
       });
-      fetchUserInventory()
-        .then((inv) =>
-          setUserProfile((prev) =>
-            prev.id === serverProf.id
-              ? { ...prev, equippedInkId: inv.equippedInkId, equippedGrabId: inv.equippedGrabId, inventoryItems: inv.items }
-              : prev,
-          ),
-        )
-        .catch((err) => console.error('inventory load failed', err));
       refreshRooms().catch(() => { });
     },
     [refreshRooms],
   );
+
+  useEffect(() => {
+    let active = true;
+    setAuthBusy(true);
+    refreshRooms().catch(() => { });
+    void (async () => {
+      try {
+        const session = await restoreSession();
+        if (!active) return;
+        if (session) {
+          applyServerSession(session.token, session.profile);
+          return;
+        }
+        const { playerId } = await ensureGuestSession();
+        if (active) setUserProfile((prev) => prev.isAuthenticated ? prev : { ...prev, id: playerId });
+      } catch {
+        // The next room action can retry guest session creation.
+      } finally {
+        if (active) setAuthBusy(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [applyServerSession, refreshRooms]);
 
   const handleDiscordLogin = useCallback(async () => {
     setAuthBusy(true);
@@ -357,16 +353,20 @@ export default function App() {
     } finally {
       setAuthBusy(false);
     }
-  }, [refreshRooms, clearHomeNotice, pushHomeNotice]);
+  }, [applyServerSession, clearHomeNotice, pushHomeNotice]);
 
   const handleDiscordLogout = useCallback(async () => {
     setAuthBusy(true);
     clearHomeNotice();
+    inventoryRequestRef.current++;
     setInventoryOpen(false);
+    setInventoryLoading(false);
     setInventoryError(null);
     try {
       await logoutDiscordSession(getAuthenticatedToken());
       clearAuthenticatedSession();
+      equipInFlightRef.current = null;
+      setEquippingItemId(null);
       const guest = loadCachedGuestProfile();
       const { playerId } = await ensureGuestSession().catch(() => ({ playerId: guest.id }));
       setUserProfile({ ...guest, id: playerId, isAuthenticated: false });
@@ -378,48 +378,63 @@ export default function App() {
     }
   }, [refreshRooms, clearHomeNotice, pushHomeNotice]);
 
-  const handleOpenInventory = useCallback(() => {
-    if (!userProfileRef.current.isAuthenticated) {
+  const applyInventory = useCallback((playerId: string, token: string, { items, achievements, ...loadout }: InventorySnapshot) => {
+    setUserProfile((prev) => prev.id === playerId && getAuthenticatedToken() === token
+      ? { ...prev, ...loadout, inventoryItems: items, achievementProgress: achievements ?? prev.achievementProgress }
+      : prev);
+  }, []);
+
+  const handleCloseInventory = useCallback(() => setInventoryOpen(false), []);
+
+  const handleOpenInventory = useCallback(async () => {
+    const { id, isAuthenticated } = userProfileRef.current;
+    const token = getAuthenticatedToken();
+    if (!token || !isAuthenticated) {
       pushHomeNotice('Đăng nhập Discord để mở Kho đồ Sakuga.', 'warning');
       return;
     }
     setInventoryError(null);
     setInventoryOpen(true);
-    fetchUserInventory()
-      .then((inv) => {
-        setUserProfile((prev) =>
-          prev.isAuthenticated
-            ? {
-              ...prev,
-              equippedInkId: inv.equippedInkId,
-              equippedGrabId: inv.equippedGrabId,
-              inventoryItems: inv.items,
-            }
-            : prev,
-        );
-      })
-      .catch((err) => {
+    if (equipInFlightRef.current) return;
+    const requestId = ++inventoryRequestRef.current;
+    const isCurrent = () => inventoryRequestRef.current === requestId && getAuthenticatedToken() === token;
+    setInventoryLoading(true);
+    try {
+      const inventory = await fetchAuthenticatedInventory(token);
+      if (isCurrent()) applyInventory(id, token, inventory);
+    } catch (err) {
+      if (isCurrent()) {
+        setUserProfile((prev) => prev.id === id ? { ...prev, inventoryItems: [] } : prev);
         setInventoryError(err instanceof Error ? err.message : 'Không thể tải kho đồ.');
-      });
-  }, []);
+      }
+    } finally {
+      if (isCurrent()) setInventoryLoading(false);
+    }
+  }, [applyInventory, pushHomeNotice]);
 
-  const handleEquipCosmetic = useCallback(async (slot: CosmeticSlot, itemId: CosmeticItemId) => {
+  const handleEquipCosmetic = useCallback(async (itemId: CosmeticItemId) => {
+    const { id, isAuthenticated, inventoryItems } = userProfileRef.current;
+    const token = getAuthenticatedToken();
+    if (!token || !isAuthenticated || equipInFlightRef.current || !inventoryItems.some((item) => item.id === itemId)) return;
+    inventoryRequestRef.current++;
+    equipInFlightRef.current = token;
+    setInventoryLoading(false);
     setEquippingItemId(itemId);
     setInventoryError(null);
     try {
-      const updated = await equipUserInventoryItem(slot, itemId);
-      setUserProfile((prev) => ({
-        ...prev,
-        equippedInkId: updated.equippedInkId,
-        equippedGrabId: updated.equippedGrabId,
-        inventoryItems: updated.items,
-      }));
+      const updated = await equipAuthenticatedItem(token, itemId);
+      if (getAuthenticatedToken() === token) applyInventory(id, token, updated);
     } catch (err) {
-      setInventoryError(err instanceof Error ? err.message : 'Không thể trang bị vật phẩm.');
+      if (getAuthenticatedToken() === token) {
+        setInventoryError(err instanceof Error ? err.message : 'Không thể trang bị vật phẩm.');
+      }
     } finally {
-      setEquippingItemId(null);
+      if (equipInFlightRef.current === token) {
+        equipInFlightRef.current = null;
+        setEquippingItemId(null);
+      }
     }
-  }, []);
+  }, [applyInventory]);
 
   const connectToRoomSession = useCallback(
     (session: RoomSession, resolvedPlayerId: string) => {
@@ -691,6 +706,10 @@ export default function App() {
     socketRef.current?.backToLobby();
   }, []);
 
+  const handlePlayAgain = useCallback(() => {
+    socketRef.current?.playAgain();
+  }, []);
+
   const handleBackToHome = useCallback(() => {
     socketRef.current?.leave();
     socketRef.current = null;
@@ -786,8 +805,6 @@ export default function App() {
                     peakElo: fresh.peakElo,
                     rankedGames: fresh.rankedGames,
                     rankedWins: fresh.rankedWins,
-                    equippedInkId: fresh.equippedInkId,
-                    equippedGrabId: fresh.equippedGrabId,
                   }
                   : prev,
               );
@@ -915,6 +932,8 @@ export default function App() {
           name: sanitizeUsername(userProfile.username),
           color: '#8f8df7',
           avatarDataUrl: userProfile.avatarDataUrl,
+          equippedTorsoId: userProfile.equippedTorsoId,
+          equippedHeadId: userProfile.equippedHeadId,
         },
       ];
     }
@@ -1113,10 +1132,8 @@ export default function App() {
             <VictoryScreen
               matchState={activeVictoryMatchState}
               config={config}
-              isHost={roomSession?.isHost ?? false}
               isSpectator={roomSession?.isSpectator ?? false}
-              onPlayAgain={handleStartMatch}
-              onBackToLobby={handleQuitToLobby}
+              onPlayAgain={handlePlayAgain}
               onBackHome={handleBackToHome}
             />
           )}
@@ -1124,12 +1141,14 @@ export default function App() {
       )}
 
       <InventoryModal
+        key={userProfile.id}
         open={inventoryOpen && userProfile.isAuthenticated}
         profile={userProfile}
+        loading={inventoryLoading}
         busyItemId={equippingItemId}
         error={inventoryError}
         onEquip={handleEquipCosmetic}
-        onClose={() => setInventoryOpen(false)}
+        onClose={handleCloseInventory}
       />
     </main>
   );

@@ -17,7 +17,7 @@ export interface RarityTierConfig {
 export const RARITY_TIERS: readonly RarityTierConfig[] = [
   {
     tier: 6,
-    minRarity: 2.45,
+    minRarity: 2.7,
     label: 'Không Chung mâm',
     bubbleBg: '#fef08a',
     bubbleShadow: '#f59e0b',
@@ -27,7 +27,7 @@ export const RARITY_TIERS: readonly RarityTierConfig[] = [
   },
   {
     tier: 5,
-    minRarity: 2.0,
+    minRarity: 2.25,
     label: 'Khác bọt',
     bubbleBg: '#fbcfe8',
     bubbleShadow: '#f472b6',
@@ -37,7 +37,7 @@ export const RARITY_TIERS: readonly RarityTierConfig[] = [
   },
   {
     tier: 4,
-    minRarity: 1.65,
+    minRarity: 1.85,
     label: 'Out Trình',
     bubbleBg: '#ddd6fe',
     bubbleShadow: '#a78bfa',
@@ -47,7 +47,7 @@ export const RARITY_TIERS: readonly RarityTierConfig[] = [
   },
   {
     tier: 3,
-    minRarity: 1.35,
+    minRarity: 1.5,
     label: 'Có nét',
     bubbleBg: '#a7f3d0',
     bubbleShadow: '#34d399',
@@ -57,7 +57,7 @@ export const RARITY_TIERS: readonly RarityTierConfig[] = [
   },
   {
     tier: 2,
-    minRarity: 1.15,
+    minRarity: 1.2,
     label: 'Công nghiệp',
     bubbleBg: '#bae6fd',
     bubbleShadow: '#38bdf8',
@@ -155,11 +155,11 @@ export const ALL_QUESTION_PACKS: QuestionPackId[] = [
 export const DEFAULT_GAME_CONFIG: GameConfig = {
   // Player limits
   minPlayers: 2,
-  maxPlayersLimit: 8,
+  maxPlayersLimit: 10,
   defaultRoomMaxPlayers: 4,
 
   // Health & Tower Floors
-  startingHealth: 2,
+  startingHealth: 3,
   defaultMaxHealth: 3,
   minMaxHealth: 2,
   maxMaxHealthLimit: 5,
@@ -191,7 +191,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   floorTimerReductionSeconds: 2.0,
 
   // Power Bar, Rarity & Abilities
-  powerBarMax: 100,
+  powerBarMax: 500,
   powerBaseFill: 18,
   powerStreakBonus: 6,
   powerMaxStreakBonusSteps: 5,
@@ -204,9 +204,9 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   healResetIntervalFloors: 5,
   healLeavesBarFull: true,
   abilityCosts: {
-    grab: 35,
-    ink: 30,
-    skip: 25,
+    grab: 350,
+    ink: 150,
+    skip: 250,
   },
   grabDurationSeconds: 6,
   inkDurationSeconds: 30,

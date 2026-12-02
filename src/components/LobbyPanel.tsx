@@ -13,7 +13,6 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { getCosmeticById } from '../config/cosmetics';
 import {
   DEFAULT_GAME_CONFIG,
   QuestionPackId,
@@ -90,7 +89,9 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
 
   const localPlayer = players.find((p) => p.id === localPlayerId) ?? null;
   const isSpectator = roomSession.isSpectator || !localPlayer;
+  const waitingForNextMatch = !!localPlayer?.waitingForNextMatch;
   const isLocallyMuted = Boolean(localPlayer?.muted);
+  const chatDisabled = isSpectator || isLocallyMuted || waitingForNextMatch;
 
   useEffect(() => {
     const el = chatScrollRef.current;
@@ -153,14 +154,15 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
 
   const handleChatSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (isSpectator || isLocallyMuted) return;
+    if (chatDisabled) return;
     const trimmed = chatInput.trim();
     if (!trimmed) return;
     onSendChat(trimmed);
     setChatInput('');
   };
 
-  const canStart = roomSession.isHost && players.length >= DEFAULT_GAME_CONFIG.minPlayers;
+  const readyCount = players.filter((p) => p.connected !== false && !p.awaitingReplay && !p.waitingForNextMatch).length;
+  const canStart = roomSession.isHost && readyCount >= DEFAULT_GAME_CONFIG.minPlayers;
   const spectatorCount = roomSession.spectators?.length ?? 0;
   const canPromoteToPlayer =
     isSpectator &&
@@ -205,9 +207,6 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                 </span>
               )}
             </div>
-            <div className="text-xs font-bold text-[#756fa6]">
-              {roomSession.isHost ? 'Đang làm chủ phòng' : `Chủ phòng: ${roomSession.hostName}`}
-            </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -229,11 +228,10 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                     ? 'Mở Kho đồ Sakuga để đổi hiệu ứng Mực & Túm'
                     : 'Đăng nhập Discord để sử dụng Kho đồ Sakuga'
                 }
-                className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
-                  canOpenInventory
-                    ? 'border-[#1d1a4a] bg-[#f4f2fc] hover:bg-[#e8e3ff] text-[#1d1a4a] cursor-pointer'
-                    : 'border-[#c9c5eb] bg-[#f8f7fd] text-[#9b96c4] cursor-not-allowed'
-                }`}
+                className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${canOpenInventory
+                  ? 'border-[#1d1a4a] bg-[#f4f2fc] hover:bg-[#e8e3ff] text-[#1d1a4a] cursor-pointer'
+                  : 'border-[#c9c5eb] bg-[#f8f7fd] text-[#9b96c4] cursor-not-allowed'
+                  }`}
               >
                 <Backpack className="w-3.5 h-3.5 text-[#5a4fd8]" />
                 Kho đồ
@@ -276,12 +274,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
           <div className="sk-panel-soft p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-extrabold text-[#1d1a4a]">Sức chứa Phòng (Tối đa)</div>
-                <div className="text-xs font-semibold text-[#756fa6]">
-                  {roomSession.isHost
-                    ? 'Quyết định số đáp án qua tầng và thời gian tầng'
-                    : `Tối đa ${roomConfig.maxPlayers} người`}
-                </div>
+                <div className="text-sm font-extrabold text-[#1d1a4a]">Số lượng người chơi</div>
               </div>
               {roomSession.isHost ? (
                 <SakugaSlider
@@ -312,7 +305,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
 
               <SakugaToggle
                 checked={roomConfig.powerUpsEnabled}
-                label="Power Ups Enable"
+                label="Kỹ năng đặc biệt"
                 disabled={!roomSession.isHost}
                 onChange={(enabled) =>
                   onChangeConfig({ ...roomConfig, powerUpsEnabled: enabled })
@@ -345,22 +338,21 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                 const guestTag = p.isGuest ? ' · Khách' : '';
                 const roleLabel = isYou
                   ? roomSession.isHost
-                    ? `Bạn · Chủ phòng${guestTag}`
+                    ? `Chủ phòng${guestTag}`
                     : `Bạn${guestTag}`
                   : p.id === roomSession.hostId
-                  ? `Chủ phòng${guestTag}`
-                  : p.isGuest
-                  ? 'Khách'
-                  : 'Người leo';
+                    ? `Chủ phòng${guestTag}`
+                    : p.isGuest
+                      ? 'Khách'
+                      : 'Người leo';
                 const tier = !p.isGuest && typeof p.elo === 'number' ? getRankTier(p.elo) : null;
                 const canModerate = roomSession.isHost && p.id !== roomSession.hostId;
 
                 return (
                   <div
                     key={p.id}
-                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border-2 bg-white ${
-                      isYou ? 'border-[#ff5fa8]' : 'border-[#1d1a4a]'
-                    }`}
+                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border-2 bg-white ${isYou ? 'border-[#ff5fa8]' : 'border-[#1d1a4a]'
+                      }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
@@ -374,14 +366,9 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                           </span>
                           <span className="text-xs font-bold text-[#756fa6] whitespace-nowrap">
                             · {roleLabel}
+                            {p.connected === false ? ' · Mất kết nối' : p.awaitingReplay ? ' · Đang xem kết quả' : ''}
                           </span>
                         </div>
-                        {!p.isGuest && (p.equippedInkId || p.equippedGrabId) && (
-                          <div className="text-[10px] font-bold text-[#5a4fd8] truncate">
-                            Mực: {getCosmeticById(p.equippedInkId)?.shortLabel ?? 'Cổ Điển'} · Túm:{' '}
-                            {getCosmeticById(p.equippedGrabId)?.shortLabel ?? 'Cổ Điển'}
-                          </div>
-                        )}
                         {(p.muted || p.skinCensored) && (
                           <div className="text-[11px] font-bold text-[#c81e5a]">
                             {[
@@ -416,11 +403,10 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                             onClick={() => onToggleMutePlayer(p.id)}
                             aria-label={p.muted ? `Mở tiếng ${p.name}` : `Tắt tiếng ${p.name}`}
                             title={p.muted ? 'Mở tiếng chat' : 'Tắt tiếng chat'}
-                            className={`w-8 h-8 rounded-lg border-2 border-[#1d1a4a] flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
-                              p.muted
-                                ? 'bg-[#ffe4ef] text-[#c81e5a]'
-                                : 'bg-white hover:bg-[#f2f0fa] text-[#1d1a4a]'
-                            }`}
+                            className={`w-8 h-8 rounded-lg border-2 border-[#1d1a4a] flex items-center justify-center cursor-pointer transition-colors shrink-0 ${p.muted
+                              ? 'bg-[#ffe4ef] text-[#c81e5a]'
+                              : 'bg-white hover:bg-[#f2f0fa] text-[#1d1a4a]'
+                              }`}
                           >
                             {p.muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                           </button>
@@ -438,11 +424,10 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                                 ? 'Khôi phục skin gốc'
                                 : 'Ẩn skin (biến thành trắng suốt trận)'
                             }
-                            className={`w-8 h-8 rounded-lg border-2 border-[#1d1a4a] flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
-                              p.skinCensored
-                                ? 'bg-[#fef08a] text-[#451a03]'
-                                : 'bg-white hover:bg-[#f2f0fa] text-[#1d1a4a]'
-                            }`}
+                            className={`w-8 h-8 rounded-lg border-2 border-[#1d1a4a] flex items-center justify-center cursor-pointer transition-colors shrink-0 ${p.skinCensored
+                              ? 'bg-[#fef08a] text-[#451a03]'
+                              : 'bg-white hover:bg-[#f2f0fa] text-[#1d1a4a]'
+                              }`}
                           >
                             {p.skinCensored ? (
                               <EyeOff className="w-3.5 h-3.5" />
@@ -488,7 +473,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-sm font-extrabold text-[#1d1a4a]">
                 <MessageSquare className="w-4 h-4 text-[#5a4fd8]" />
-                <span>Chat Phòng Chờ</span>
+                <span>Phòng Chờ</span>
               </div>
               {isLocallyMuted && (
                 <span className="text-[11px] font-bold text-[#c81e5a]">
@@ -532,22 +517,22 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
               <input
                 type="text"
                 value={chatInput}
-                disabled={isSpectator || isLocallyMuted}
+                disabled={chatDisabled}
                 maxLength={180}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder={
-                  isSpectator
-                    ? 'Khán giả chỉ xem phòng chờ...'
+                  isSpectator || waitingForNextMatch
+                    ? 'Chỉ xem phòng chờ...'
                     : isLocallyMuted
-                    ? 'Bạn đang bị chủ phòng tắt tiếng...'
-                    : 'Nhắn tin trong phòng chờ...'
+                      ? 'Bạn đang bị chủ phòng tắt tiếng...'
+                      : 'Nhắn tin trong phòng chờ...'
                 }
                 aria-label="Tin nhắn phòng chờ"
                 className="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-white text-xs font-semibold text-[#1d1a4a] placeholder:text-[#8580b0] outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] disabled:bg-[#f2f0fa] disabled:opacity-70"
               />
               <button
                 type="submit"
-                disabled={isSpectator || isLocallyMuted || !chatInput.trim()}
+                disabled={chatDisabled || !chatInput.trim()}
                 aria-label="Gửi tin nhắn"
                 className="px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-[#8f8df7] hover:bg-[#7b78f2] text-white text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
@@ -573,11 +558,10 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                 return (
                   <div
                     key={pack.id}
-                    className={`p-3 rounded-xl border-2 transition-colors ${
-                      checked
-                        ? 'border-[#1d1a4a] bg-white'
-                        : 'border-[#d8d3f2] bg-[#f7f5fe]'
-                    }`}
+                    className={`p-3 rounded-xl border-2 transition-colors ${checked
+                      ? 'border-[#1d1a4a] bg-white'
+                      : 'border-[#d8d3f2] bg-[#f7f5fe]'
+                      }`}
                   >
                     <SakugaCheckbox
                       checked={checked}
@@ -600,13 +584,15 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
 
         <div className="px-6 py-4 border-t-2 border-[#e6e2fa] bg-[#faf9ff] flex items-center justify-between gap-4">
           <div className="text-xs font-bold text-[#756fa6]">
-            {isSpectator
-              ? `Đang xem phòng chờ · Chờ ${roomSession.hostName} bắt đầu trận đấu...`
-              : roomSession.isHost
-              ? players.length < DEFAULT_GAME_CONFIG.minPlayers
-                ? `Cần tối thiểu ${DEFAULT_GAME_CONFIG.minPlayers} người chơi thật`
-                : 'Sẵn sàng bắt đầu trận đấu!'
-              : `Đang chờ ${roomSession.hostName} bắt đầu...`}
+            {waitingForNextMatch
+              ? 'Ván mới đang diễn ra · Bạn sẽ tham gia từ ván kế tiếp.'
+              : isSpectator
+                ? `Đang xem phòng chờ · Chờ ${roomSession.hostName} bắt đầu trận đấu...`
+                : roomSession.isHost
+                  ? readyCount < DEFAULT_GAME_CONFIG.minPlayers
+                    ? `Cần tối thiểu ${DEFAULT_GAME_CONFIG.minPlayers} người chơi`
+                    : 'Sẵn sàng bắt đầu trận đấu!'
+                  : `Đang chờ ${roomSession.hostName} bắt đầu...`}
           </div>
           {roomSession.isHost && !isSpectator && (
             <SakugaPrimaryButton disabled={!canStart} onClick={onStartMatch}>

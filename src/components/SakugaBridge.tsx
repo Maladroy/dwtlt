@@ -254,12 +254,6 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
     const inkEffect = getInk2dEffect(inkStyleId);
     const useSakugaCensorCover = showInkOverlay && inkEffect.mode === 'censor' && Boolean(inkEffect.cover);
 
-    // the censor cover plays its own slam when it mounts; the classic splat uses the style's impact effect
-    const isFirstRender = useRef(true);
-    useEffect(() => {
-      isFirstRender.current = false;
-    }, []);
-
     const prevInkedRef = useRef(showInkOverlay);
     useEffect(() => {
       if (showInkOverlay && !prevInkedRef.current && !useSakugaCensorCover) {
@@ -287,7 +281,6 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
           ref={censorRef}
           value={value}
           cover={inkEffect.cover}
-          // slamOnMount={!isFirstRender.current}
           placeholder={placeholder}
           label={label || 'Đáp án'}
           maxLength={maxLength}

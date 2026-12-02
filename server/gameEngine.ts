@@ -1,7 +1,9 @@
 import {
-  DEFAULT_GRAB_ITEM_ID,
-  DEFAULT_INK_ITEM_ID,
+  getEquippedGrabStyle,
+  getEquippedInkStyle,
   sanitizeCosmeticForSlot,
+  sanitizeLoadout,
+  type GrabStyleId,
 } from '../src/config/cosmetics.ts';
 import type { ResolvedConfig } from '../src/config/gameConfig.ts';
 import type {
@@ -43,8 +45,8 @@ export function computeRequiredAnswers(
 ): number {
   const raw = Math.round(
     config.clearBaseAnswers +
-      (config.roomMaxPlayers - 2) * config.clearPerExtraPlayer +
-      (floor - 1) * config.clearPerFloor,
+    (config.roomMaxPlayers - 2) * config.clearPerExtraPlayer +
+    (floor - 1) * config.clearPerFloor,
   );
   return Math.min(availableAnswerCount, Math.max(config.minRequiredAnswers, raw));
 }
@@ -52,8 +54,8 @@ export function computeRequiredAnswers(
 export function computeFloorDuration(floor: number, config: ResolvedConfig): number {
   const raw = Math.round(
     config.floorTimerBaseSeconds +
-      (config.roomMaxPlayers - 2) * config.floorTimerPerExtraPlayerSeconds -
-      (floor - 1) * config.floorTimerReductionSeconds,
+    (config.roomMaxPlayers - 2) * config.floorTimerPerExtraPlayerSeconds -
+    (floor - 1) * config.floorTimerReductionSeconds,
   );
   return Math.max(config.minFloorTimerSeconds, raw);
 }
@@ -130,8 +132,7 @@ export function createInitialMatch(
     avatarDataUrl: s.skinCensored ? null : (s.avatarDataUrl ?? null),
     muted: Boolean(s.muted),
     skinCensored: Boolean(s.skinCensored),
-    equippedInkId: s.isGuest ? DEFAULT_INK_ITEM_ID : sanitizeCosmeticForSlot(s.equippedInkId, 'ink'),
-    equippedGrabId: s.isGuest ? DEFAULT_GRAB_ITEM_ID : sanitizeCosmeticForSlot(s.equippedGrabId, 'grab'),
+    ...sanitizeLoadout(s),
     health: config.startingHealth,
     alive: true,
     power: 0,
@@ -208,12 +209,7 @@ export function addLateJoinerAtFloorOne(
     avatarDataUrl: setup.skinCensored ? null : (setup.avatarDataUrl ?? null),
     muted: Boolean(setup.muted),
     skinCensored: Boolean(setup.skinCensored),
-    equippedInkId: setup.isGuest
-      ? DEFAULT_INK_ITEM_ID
-      : sanitizeCosmeticForSlot(setup.equippedInkId, 'ink'),
-    equippedGrabId: setup.isGuest
-      ? DEFAULT_GRAB_ITEM_ID
-      : sanitizeCosmeticForSlot(setup.equippedGrabId, 'grab'),
+    ...sanitizeLoadout(setup),
     health: config.startingHealth,
     alive: true,
     power: 0,
@@ -368,9 +364,7 @@ export function submitAnswerAction(
     ? players.find((pl) => pl.id === grabTargetId && pl.alive && pl.id !== p.id) ?? null
     : null;
 
-  const grabStyleId = p.isGuest
-    ? DEFAULT_GRAB_ITEM_ID
-    : sanitizeCosmeticForSlot(p.equippedGrabId, 'grab');
+  const grabStyleId = getEquippedGrabStyle(p);
 
   let effect: SceneEffectEvent = nextEffect('passPot', {
     actorId: p.id,
@@ -630,9 +624,9 @@ export function advanceToNextFloor(
   const players = state.players.map((p) =>
     p.alive
       ? {
-          ...p,
-          healedThisFloor: shouldResetHeal ? false : p.healedThisFloor,
-        }
+        ...p,
+        healedThisFloor: shouldResetHeal ? false : p.healedThisFloor,
+      }
       : { ...p },
   );
 
@@ -650,7 +644,7 @@ export function advanceToNextFloor(
   const turnDuration = computeTurnDuration(floorBaseTurnTimer, 0, false, config);
 
   if (shouldResetHeal) {
-    messages.push(`Đã lên tới Tầng ${nextFloor} — lượt hồi HP đã được làm mới!`);
+    messages.push(`Đã lên tới Tầng ${nextFloor}`);
   }
 
   return {
@@ -694,6 +688,7 @@ export function completeGrabBeatdown(
   actorId: string,
   targetId: string,
   config: ResolvedConfig,
+  startedStyleId?: GrabStyleId,
 ): ActionOutcome {
   if (state.phase === 'home' || state.phase === 'lobby' || state.phase === 'victory') {
     return { state, messages: [] };
@@ -709,9 +704,9 @@ export function completeGrabBeatdown(
     p.id === actor.id ? { ...p, grabsLanded: p.grabsLanded + 1 } : { ...p },
   );
 
-  const grabStyleId = actor.isGuest
-    ? DEFAULT_GRAB_ITEM_ID
-    : sanitizeCosmeticForSlot(actor.equippedGrabId, 'grab');
+  const grabStyleId = actor.isGuest || startedStyleId === undefined
+    ? getEquippedGrabStyle(actor)
+    : sanitizeCosmeticForSlot(startedStyleId, 'grab');
 
   const messages: string[] = [
     `${actor.name} dứt điểm Túm — ${target.name} rớt 1 bậc! (-1 HP)`,
@@ -788,9 +783,7 @@ export function useInkAbility(
     return { state, messages: ['Mục tiêu Ném Mực không hợp lệ!'] };
   }
 
-  const inkStyleId = actor.isGuest
-    ? DEFAULT_INK_ITEM_ID
-    : sanitizeCosmeticForSlot(actor.equippedInkId, 'ink');
+  const inkStyleId = getEquippedInkStyle(actor);
 
   const players = state.players.map((p) => {
     if (p.id === actor.id) {
@@ -858,9 +851,7 @@ export function activateGrabAbility(
     };
   }
 
-  const grabStyleId = actor.isGuest
-    ? DEFAULT_GRAB_ITEM_ID
-    : sanitizeCosmeticForSlot(actor.equippedGrabId, 'grab');
+  const grabStyleId = getEquippedGrabStyle(actor);
 
   const players = state.players.map((p) =>
     p.id === actor.id ? { ...p, power: p.power - config.abilityCosts.grab } : { ...p },

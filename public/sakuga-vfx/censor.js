@@ -6,7 +6,7 @@
 // This hides text on the screen only. The real text is still in the field, so use a password field for secrets.
 (() => {
 function component(fx) {
-const { Spring, rnd, clamp, at, esc, ticks, lines, puff, shards, burst, slash, kira, ring, wob, sfx, hollow, dotted, later, persist, squashy, P, TAU } = fx;
+const { Spring, rnd, clamp, at, ticks, lines, puff, shards, burst, slash, kira, ring, wob, sfx, hollow, dotted, later, persist, squashy, P, TAU } = fx;
 const COVERS = ['steam', 'bar', 'tone', 'mosaic'], TYPES = ['text', 'email', 'search', 'url', 'tel'];
 const M = 12, PADL = 16, PADR = 52, TILE = 8;   // M: the room the cover's canvas has around the box
 const back = (t) => 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2;
@@ -60,14 +60,19 @@ class SakugaCensor extends fx.Base {
   }
 
   render() {
-    const a = (n, d = '') => esc(this.getAttribute(n) ?? d), on = this.revealed;
-    this.baseType = TYPES.includes(this.getAttribute('type')) ? this.getAttribute('type') : 'text';
-    return `<div class="box"><input part="input" type="${this.baseType}" value="${a('value')}" placeholder="${a('placeholder')}" aria-label="${a('label', 'Secret')}" autocomplete="off" spellcheck="false"${this.disabled ? ' disabled' : ''}>`
+    const on = this.revealed;
+    return `<div class="box"><input part="input" autocomplete="off" spellcheck="false">`
       + `<button part="peek" class="peek" type="button" aria-pressed="${on}" aria-label="${on ? 'Hide text' : 'Show text'}"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="shut"><path d="M3 10c3.4 4.4 14.6 4.4 18 0"/><path d="M7 14.2l-1.6 2.6M12 15.6v3.2M17 14.2l1.6 2.6"/></g><g class="open"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></g></svg></button></div>`;
   }
 
   setup() {
     const inp = this.inp = this.$('input'), box = this.box = this.$('.box'), btn = this.btn = this.$('.peek');
+    const type = this.getAttribute('type');
+    this.baseType = inp.type = TYPES.includes(type) ? type : 'text';
+    inp.value = this.getAttribute('value') ?? '';
+    inp.placeholder = this.getAttribute('placeholder') ?? '';
+    inp.setAttribute('aria-label', this.getAttribute('label') || 'Secret');
+    inp.disabled = this.disabled;
     this.mctx = document.createElement('canvas').getContext('2d');
     this.rev = this.revealed;
     this.s = new Spring(1, 700, 16);                       // the box's little give

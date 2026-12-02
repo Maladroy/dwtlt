@@ -11,8 +11,8 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { getCosmeticById } from '../config/cosmetics';
 import { ResolvedConfig } from '../config/gameConfig';
+import { getEquippedGrabStyle } from '../config/cosmetics';
 import { getInkActor, getOffTurnGrabActor } from '../engine/gameLogic';
 import { MatchState } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
@@ -87,13 +87,12 @@ const PowerIconButton: React.FC<PowerIconButtonProps> = React.memo(({
           cancelTimer();
           onClick();
         }}
-        className={`w-10 h-10 rounded-xl border-[2.6px] flex items-center justify-center transition-all ${
-          disabled
+        className={`w-10 h-10 rounded-xl border-[2.6px] flex items-center justify-center transition-all ${disabled
             ? 'border-[#b9b4d4] bg-[#eceaf7] text-[#9b96b8] opacity-65 shadow-none cursor-not-allowed'
             : active
-            ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[3px_3px_0_#1d1a4a] cursor-pointer'
-            : 'border-[#1d1a4a] bg-white text-[#1d1a4a] shadow-[3px_3px_0_#b8b3ff] hover:bg-[#f6f4fe] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer'
-        }`}
+              ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[3px_3px_0_#1d1a4a] cursor-pointer'
+              : 'border-[#1d1a4a] bg-white text-[#1d1a4a] shadow-[3px_3px_0_#b8b3ff] hover:bg-[#f6f4fe] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer'
+          }`}
       >
         {icon}
       </button>
@@ -330,13 +329,14 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
     grabBeatActive && grabBeatdown
       ? matchState.players.find((p) => p.id === grabBeatdown.actorId) ?? null
       : grabTargeting && grabActorId
-      ? matchState.players.find((p) => p.id === grabActorId) ?? null
-      : offTurnGrabActor;
+        ? matchState.players.find((p) => p.id === grabActorId) ?? null
+        : offTurnGrabActor;
   const activeGrabTarget =
     grabBeatActive && grabBeatdown
       ? matchState.players.find((p) => p.id === grabBeatdown.targetId) ?? null
       : null;
-  const grab2dStyle = getGrab2dStyle(grabBeatdown?.styleId ?? activeGrabActor?.equippedGrabId);
+  const grabStyleId = grabBeatdown?.styleId ?? (activeGrabActor ? getEquippedGrabStyle(activeGrabActor) : undefined);
+  const grab2dStyle = getGrab2dStyle(grabStyleId);
 
   useEffect(() => {
     const key =
@@ -344,10 +344,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
         ? `${grabBeatdown.actorId}:${grabBeatdown.targetId}:${grabBeatdown.styleId ?? ''}`
         : null;
     if (key && key !== prevGrabBeatKeyRef.current) {
-      triggerGrab2dEffect(grabBeatdown?.styleId ?? activeGrabActor?.equippedGrabId, grabBannerRef.current);
+      triggerGrab2dEffect(grabStyleId, grabBannerRef.current);
     }
     prevGrabBeatKeyRef.current = key;
-  }, [grabBeatActive, grabBeatdown, activeGrabActor?.equippedGrabId]);
+  }, [grabBeatActive, grabBeatdown, grabStyleId]);
 
   // Grab allows selecting ANY alive climber except the Grab user — INCLUDING the active pot bearer
   const grabTargetPoolCount = useMemo(() => {
@@ -526,7 +526,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
           e.stopPropagation();
           const chosen =
             effectiveHighlightedTargetId &&
-            eligibleTargets.some((t) => t.id === effectiveHighlightedTargetId)
+              eligibleTargets.some((t) => t.id === effectiveHighlightedTargetId)
               ? effectiveHighlightedTargetId
               : eligibleTargets[0].id;
           if (grabTargeting) {
@@ -592,7 +592,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               <span className="tracking-wide uppercase text-[#5a4fd8]">
                 Tầng {matchState.floor} · {matchState.currentQuestion.category}
               </span>
-              {isSpectator ? (
+              {/* {isSpectator ? (
                 <span className="font-num text-[#5a4fd8] inline-flex items-center gap-1">
                   <Eye className="w-3.5 h-3.5" />
                   Khán giả{spectatorCount > 0 ? ` · ${spectatorCount} đang xem` : ''}
@@ -608,7 +608,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         }`}
                   </span>
                 )
-              )}
+              )} */}
             </div>
 
             <h2 className="font-display text-xl md:text-2xl font-black italic text-[#1d1a4a] leading-tight mt-1">
@@ -641,18 +641,17 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
       {floorEndVisible && (
         <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[6] pointer-events-none">
           <div
-            className={`sk-panel px-7 py-4 text-center ${
-              floorEndExiting ? 'sk-callout-exit' : 'sk-callout-enter'
-            }`}
+            className={`sk-panel px-7 py-4 text-center ${floorEndExiting ? 'sk-callout-exit' : 'sk-callout-enter'
+              }`}
           >
             <div className="font-display text-2xl font-black italic text-[#ff5fa8]">
               {floorEndSnapshotRef.current.rushedOverload
                 ? 'HẾT LƯỢT TĂNG TỐC! LÊN TẦNG!'
                 : floorEndSnapshotRef.current.lastFloorEndReason === 'Clear'
-                ? 'HOÀN THÀNH TẦNG!'
-                : floorEndSnapshotRef.current.lastFloorEndReason === 'Rushed'
-                ? 'QUA TẦNG TĂNG TỐC!'
-                : 'HẾT GIỜ!'}
+                  ? 'HOÀN THÀNH TẦNG!'
+                  : floorEndSnapshotRef.current.lastFloorEndReason === 'Rushed'
+                    ? 'QUA TẦNG TĂNG TỐC!'
+                    : 'HẾT GIỜ!'}
             </div>
             <div className="text-xs font-extrabold text-[#1d1a4a] mt-1">
               {floorEndSnapshotRef.current.rushedOverload
@@ -719,11 +718,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         type="button"
                         onMouseEnter={() => setHighlightedTarget(target.id)}
                         onClick={() => onCompleteGrab?.(target.id)}
-                        className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                          isFocused
+                        className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${isFocused
                             ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_2px_0_#1d1a4a]'
                             : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
-                        }`}
+                          }`}
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-full border border-[#1d1a4a] shrink-0"
@@ -746,8 +744,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-black text-[#1d1a4a]">
-                    {activeInkActor.name} · NÉM MỰC (
-                    {getCosmeticById(activeInkActor.equippedInkId)?.shortLabel ?? 'Cổ Điển'})
+                    {activeInkActor.name} · NÉM MỰC
                   </span>
                   <span className="text-xs font-bold text-[#0077b6]">
                     Nhấp chọn mục tiêu đang phát sáng đỏ ({config.inkDurationSeconds}s)!
@@ -775,11 +772,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         type="button"
                         onMouseEnter={() => setHighlightedTarget(target.id)}
                         onClick={() => onCompleteInk?.(target.id)}
-                        className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                          isFocused
+                        className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${isFocused
                             ? 'border-[#1d1a4a] bg-[#00b7ff] text-white shadow-[2px_2px_0_#1d1a4a]'
                             : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
-                        }`}
+                          }`}
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-full border border-[#1d1a4a] shrink-0"
@@ -809,8 +805,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                     {effectiveSpectateTargetId === 'overview'
                       ? 'Góc nhìn Toàn cảnh tháp'
                       : watchedPlayer
-                      ? `${effectiveSpectateTargetId === 'auto' ? 'Tự động theo dõi' : 'Đang xem'}: ${watchedPlayer.name}`
-                      : 'Đang theo dõi trận đấu'}
+                        ? `${effectiveSpectateTargetId === 'auto' ? 'Tự động theo dõi' : 'Đang xem'}: ${watchedPlayer.name}`
+                        : 'Đang theo dõi trận đấu'}
                   </span>
                   {watchedPlayer && effectiveSpectateTargetId !== 'overview' && (
                     <span className="font-num font-bold text-[#5a4fd8] whitespace-nowrap">
@@ -838,11 +834,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setSpectateTarget('auto')}
-                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors ${
-                    effectiveSpectateTargetId === 'auto'
+                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors ${effectiveSpectateTargetId === 'auto'
                       ? 'border-[#1d1a4a] bg-[#8f8df7] text-white shadow-[2px_3px_0_#1d1a4a]'
                       : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
-                  }`}
+                    }`}
                 >
                   Tự động
                 </button>
@@ -855,13 +850,12 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                       key={p.id}
                       type="button"
                       onClick={() => setSpectateTarget(p.id)}
-                      className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
-                        selected
+                      className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${selected
                           ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_3px_0_#1d1a4a]'
                           : !p.alive
-                          ? 'border-[#d3cff0] bg-[#f5f3fc] text-[#8580b0] hover:border-[#1d1a4a]'
-                          : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
-                      }`}
+                            ? 'border-[#d3cff0] bg-[#f5f3fc] text-[#8580b0] hover:border-[#1d1a4a]'
+                            : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                        }`}
                     >
                       <span
                         className="w-2.5 h-2.5 rounded-full border border-[#1d1a4a] shrink-0"
@@ -880,11 +874,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setSpectateTarget('overview')}
-                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${
-                    effectiveSpectateTargetId === 'overview'
+                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${effectiveSpectateTargetId === 'overview'
                       ? 'border-[#1d1a4a] bg-[#1d1a4a] text-white shadow-[2px_3px_0_#8f8df7]'
                       : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
-                  }`}
+                    }`}
                 >
                   <Globe className="w-3.5 h-3.5" />
                   Toàn cảnh
@@ -911,9 +904,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
             </div>
           ) : (
             <div
-              className={`w-full sk-panel px-5 py-3.5 transition-colors ${
-                matchState.phase === 'turn' ? 'sk-turn-panel-active' : ''
-              }`}
+              className={`w-full sk-panel px-5 py-3.5 transition-colors ${matchState.phase === 'turn' ? 'sk-turn-panel-active' : ''
+                }`}
               style={{ '--turn-color': activePlayer.color } as React.CSSProperties}
             >
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
@@ -956,10 +948,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                           grabBeatActive && grabBeatdown
                             ? `Đang đấm (${Math.ceil(grabBeatdown.remainingMs / 1000)}s)`
                             : grabTargeting
-                            ? `Chọn một người chơi đang phát sáng đỏ để đấm ${config.grabDurationSeconds}s!`
-                            : offTurnGrabActor
-                            ? `Túm (${config.abilityCosts.grab}): Chọn mục tiêu để lao tới đấm đá trong ${config.grabDurationSeconds}s`
-                            : `Túm (${config.abilityCosts.grab}): Cần ${config.abilityCosts.grab} năng lượng ngoài lượt`
+                              ? `Chọn một người chơi đang phát sáng đỏ để đấm ${config.grabDurationSeconds}s!`
+                              : offTurnGrabActor
+                                ? `Túm (${config.abilityCosts.grab}): Chọn mục tiêu để lao tới đấm đá trong ${config.grabDurationSeconds}s`
+                                : `Túm (${config.abilityCosts.grab}): Cần ${config.abilityCosts.grab} năng lượng ngoài lượt`
                         }
                         disabled={grabDisabled}
                         active={dragMode === 'grab' || grabBeatActive}
@@ -978,8 +970,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         inkTargeting
                           ? `Chọn một người chơi đang phát sáng đỏ để ném bóng mực che ô nhập (${config.inkDurationSeconds}s)!`
                           : eligibleInkActor
-                          ? `Mực (${config.abilityCosts.ink}): Ném bóng mực che ô nhập mục tiêu trong ${config.inkDurationSeconds}s`
-                          : `Mực (${config.abilityCosts.ink}): Cần ${config.abilityCosts.ink} điểm năng lượng`
+                            ? `Mực (${config.abilityCosts.ink}): Ném bóng mực che ô nhập mục tiêu trong ${config.inkDurationSeconds}s`
+                            : `Mực (${config.abilityCosts.ink}): Cần ${config.abilityCosts.ink} điểm năng lượng`
                       }
                       disabled={inkDisabled}
                       active={inkTargeting}
@@ -1007,15 +999,13 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
           role="dialog"
           aria-modal="true"
           aria-label="Menu Trận Đấu"
-          className={`fixed inset-0 z-30 sk-dialog-backdrop pointer-events-auto flex items-center justify-center p-4 ${
-            quitClosing ? 'sk-backdrop-exit' : 'sk-backdrop-enter'
-          }`}
+          className={`fixed inset-0 z-30 sk-dialog-backdrop pointer-events-auto flex items-center justify-center p-4 ${quitClosing ? 'sk-backdrop-exit' : 'sk-backdrop-enter'
+            }`}
           onClick={() => closeQuitDialog()}
         >
           <div
-            className={`sk-panel p-6 max-w-sm w-full text-center space-y-4 ${
-              quitClosing ? 'sk-hud-exit' : 'sk-hud-enter'
-            }`}
+            className={`sk-panel p-6 max-w-sm w-full text-center space-y-4 ${quitClosing ? 'sk-hud-exit' : 'sk-hud-enter'
+              }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div>
@@ -1027,8 +1017,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                 {isSpectator
                   ? 'Đang theo dõi trực tiếp'
                   : isHost
-                  ? 'Chủ phòng · Có thể quay về phòng chờ'
-                  : 'Đang leo tháp'}
+                    ? 'Chủ phòng · Có thể quay về phòng chờ'
+                    : 'Đang leo tháp'}
               </p>
             </div>
 

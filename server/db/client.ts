@@ -52,14 +52,16 @@ export function isPostgresConfigured(): boolean {
 
 async function runSchemaMigration(pool: pg.Pool): Promise<void> {
   await pool.query(`
+    SELECT pg_advisory_xact_lock(1639278405); -- serialize schema startup across workers
+
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
       discord_id TEXT NOT NULL UNIQUE,
       username TEXT NOT NULL,
       accent_color TEXT NOT NULL DEFAULT '#ff5fa8',
       avatar_data_url TEXT,
-      equipped_ink_id TEXT NOT NULL DEFAULT 'ink_classic',
-      equipped_grab_id TEXT NOT NULL DEFAULT 'grab_classic',
+      equipped_torso_id TEXT,
+      equipped_head_id TEXT,
       elo INTEGER NOT NULL DEFAULT 500,
       peak_elo INTEGER NOT NULL DEFAULT 500,
       ranked_games INTEGER NOT NULL DEFAULT 0,
@@ -68,15 +70,47 @@ async function runSchemaMigration(pool: pg.Pool): Promise<void> {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
-    ALTER TABLE users ADD COLUMN IF NOT EXISTS equipped_ink_id TEXT NOT NULL DEFAULT 'ink_classic';
-    ALTER TABLE users ADD COLUMN IF NOT EXISTS equipped_grab_id TEXT NOT NULL DEFAULT 'grab_classic';
-
     CREATE TABLE IF NOT EXISTS user_inventory (
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       item_id TEXT NOT NULL,
       acquired_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       PRIMARY KEY (user_id, item_id)
     );
+
+    CREATE TABLE IF NOT EXISTS user_achievement_progress (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      achievement_id TEXT NOT NULL,
+      progress INTEGER NOT NULL,
+      unlocked BOOLEAN NOT NULL DEFAULT FALSE,
+      PRIMARY KEY (user_id, achievement_id)
+    );
+
+    DO $$
+    BEGIN
+      IF NOT EXISTS (
+        SELECT 1 FROM pg_attribute WHERE attrelid = 'users'::regclass
+          AND attname = 'equipped_torso_id' AND NOT attisdropped
+      ) THEN
+        ALTER TABLE users ADD COLUMN equipped_torso_id TEXT, ADD COLUMN equipped_head_id TEXT;
+        WITH item_map(style_id, object_id) AS (VALUES
+          ('ink_classic', 'neon_ink_bottle'), ('ink_steam', 'steam_kettle'),
+          ('ink_bar', 'black_marker'), ('ink_tone', 'manga_sheet'), ('ink_mosaic', 'mosaic_tile'),
+          ('grab_classic', 'boxing_gloves'), ('grab_cyclone', 'wind_fan'),
+          ('grab_slam', 'shock_hammer'), ('grab_phantom', 'mirror_charm')
+        ), legacy AS (
+          DELETE FROM user_inventory AS i USING item_map AS m WHERE i.item_id = m.style_id
+          RETURNING i.user_id, i.item_id AS style_id, m.object_id, i.acquired_at
+        ), migrated AS (
+          INSERT INTO user_inventory (user_id, item_id, acquired_at)
+          SELECT user_id, object_id, acquired_at FROM legacy ON CONFLICT DO NOTHING
+        )
+        UPDATE users AS u SET
+          equipped_torso_id = (SELECT object_id FROM legacy WHERE user_id = u.id AND style_id = to_jsonb(u)->>'equipped_ink_id'),
+          equipped_head_id = (SELECT object_id FROM legacy WHERE user_id = u.id AND style_id = to_jsonb(u)->>'equipped_grab_id')
+        WHERE EXISTS (SELECT 1 FROM legacy WHERE user_id = u.id);
+      END IF;
+    END;
+    $$;
 
     CREATE TABLE IF NOT EXISTS ranked_matches (
       id TEXT PRIMARY KEY,

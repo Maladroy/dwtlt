@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { MatchState } from '../engine/gameTypes';
+import { MatchState, PlayerSetup } from '../engine/gameTypes';
 import { createPointerController } from './pointerController';
 import { PhysicsCallbacks } from './ragdollPhysics';
 import {
@@ -50,6 +50,8 @@ interface TowerSceneProps {
     color: string;
     avatarDataUrl?: string | null;
     skinCensored?: boolean;
+    equippedTorsoId?: PlayerSetup['equippedTorsoId'];
+    equippedHeadId?: PlayerSetup['equippedHeadId'];
   }[];
   homePreviewSide?: 'front' | 'back';
   typingByPlayer?: Record<string, string>;

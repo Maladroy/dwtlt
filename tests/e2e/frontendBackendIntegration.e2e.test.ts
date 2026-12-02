@@ -292,9 +292,7 @@ describe('Frontend <-> Backend Integration E2E (multiplayerService + React UI + 
         React.createElement(VictoryScreen, {
           matchState: victoryState,
           config: liveCfg,
-          isHost: true,
           onPlayAgain: () => {},
-          onBackToLobby: () => {},
           onBackHome: () => {},
         }),
       );

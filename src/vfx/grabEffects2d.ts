@@ -1,12 +1,11 @@
 import {
-  DEFAULT_GRAB_ITEM_ID,
-  GrabItemId,
+  GrabStyleId,
   sanitizeCosmeticForSlot,
 } from '../config/cosmetics';
 import { getSakugaFxRuntime, type SakugaFxRuntime } from './inkEffects2d';
 
 export interface Grab2dEffectDef {
-  id: GrabItemId;
+  id: GrabStyleId;
   label: string;
   activeBannerPrefix: string;
   activeActionText: string;
@@ -30,7 +29,7 @@ function withSakugaAnchor(
   cb(fx, pt);
 }
 
-export const GRAB_2D_EFFECTS: Record<GrabItemId, Grab2dEffectDef> = {
+export const GRAB_2D_EFFECTS: Record<GrabStyleId, Grab2dEffectDef> = {
   grab_classic: {
     id: 'grab_classic',
     label: 'Liên Hoàn Đấm Cổ Điển',
@@ -111,8 +110,7 @@ export const GRAB_2D_EFFECTS: Record<GrabItemId, Grab2dEffectDef> = {
 };
 
 export function getGrab2dStyle(styleId?: string | null): Grab2dEffectDef {
-  const safeId = sanitizeCosmeticForSlot(styleId ?? DEFAULT_GRAB_ITEM_ID, 'grab') as GrabItemId;
-  return GRAB_2D_EFFECTS[safeId] ?? GRAB_2D_EFFECTS.grab_classic;
+  return GRAB_2D_EFFECTS[sanitizeCosmeticForSlot(styleId, 'grab')];
 }
 
 export function triggerGrab2dEffect(styleId: string | null | undefined, anchorEl: Element | null): void {

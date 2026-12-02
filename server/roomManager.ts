@@ -1,11 +1,12 @@
 import crypto from 'node:crypto';
 import type { WebSocket } from 'ws';
 import {
-  DEFAULT_GRAB_ITEM_ID,
-  DEFAULT_INK_ITEM_ID,
-  sanitizeCosmeticForSlot,
-  type GrabItemId,
-  type InkItemId,
+  DEFAULT_INK_STYLE_ID,
+  DEFAULT_LOADOUT,
+  getEquippedGrabStyle,
+  sanitizeLoadout,
+  type CosmeticLoadout,
+  type GrabStyleId,
 } from '../src/config/cosmetics.ts';
 import {
   ALL_QUESTION_PACKS,
@@ -27,6 +28,8 @@ import type {
   PlayerSetup,
   SpectatorSetup,
 } from '../src/engine/gameTypes.ts';
+import { getRarityStyle } from '../src/engine/gameLogic.ts';
+import { AchievementBuffer, answerAchievementUpdates } from './achievements.ts';
 import {
   activateGrabAbility,
   addLateJoinerAtFloorOne,
@@ -65,6 +68,7 @@ export const PLAYER_COLORS = [
 ];
 
 export const MAX_SPECTATORS_PER_ROOM = 24;
+export const REPLAY_HOST_GRACE_MS = 12_000;
 
 export interface PublicRoomListing {
   code: string;
@@ -99,7 +103,7 @@ export interface ServerSoundCue {
   rarity?: number;
 }
 
-interface ServerRoomPlayer {
+interface ServerRoomPlayer extends CosmeticLoadout {
   id: string;
   name: string;
   color: string;
@@ -107,8 +111,6 @@ interface ServerRoomPlayer {
   avatarHash: string | null;
   muted: boolean;
   skinCensored: boolean;
-  equippedInkId: InkItemId;
-  equippedGrabId: GrabItemId;
   isGuest: boolean;
   elo?: number;
   rankedGames?: number;
@@ -136,7 +138,7 @@ interface ServerGrabBeatdown {
   actorId: string;
   targetId: string;
   expiresAt: number;
-  styleId: GrabItemId;
+  styleId: GrabStyleId;
 }
 
 interface ServerRoom {
@@ -154,6 +156,9 @@ interface ServerRoom {
   kickedPlayerIds: Set<string>;
   lobbyChat: LobbyChatMessage[];
   matchState: MatchState;
+  pendingResults: Map<string, MatchState>;
+  waitingForNextLobby: Set<string>;
+  hostReturnTimer: NodeJS.Timeout | null;
   grabTargetingActorId: string | null;
   grabTargetingExpiresAt: number | null;
   grabBeatdown: ServerGrabBeatdown | null;
@@ -288,8 +293,11 @@ function serializeRoomSession(room: ServerRoom, opts?: { slimAvatars?: boolean }
       avatarHash: p.skinCensored ? null : p.avatarHash,
       muted: p.muted,
       skinCensored: p.skinCensored,
-      equippedInkId: p.equippedInkId,
-      equippedGrabId: p.equippedGrabId,
+      connected: p.connected,
+      awaitingReplay: room.pendingResults.has(p.id),
+      waitingForNextMatch: room.waitingForNextLobby.has(p.id),
+      equippedTorsoId: p.equippedTorsoId,
+      equippedHeadId: p.equippedHeadId,
     });
   }
   const spectators: SpectatorSetup[] = [];
@@ -345,8 +353,8 @@ function serializePublicListing(room: ServerRoom): PublicRoomListing {
       avatarHash: p.skinCensored ? null : p.avatarHash,
       muted: p.muted,
       skinCensored: p.skinCensored,
-      equippedInkId: p.equippedInkId,
-      equippedGrabId: p.equippedGrabId,
+      equippedTorsoId: p.equippedTorsoId,
+      equippedHeadId: p.equippedHeadId,
     });
   }
   return {
@@ -396,7 +404,7 @@ export class RoomManager {
   private rooms = new Map<string, ServerRoom>();
   private socketIndex = new Map<WebSocket, { roomCode: string; playerId: string }>();
   private userEloStore = new Map<string, { elo: number; rankedGames: number }>();
-  private userCosmeticStore = new Map<string, { equippedInkId: InkItemId; equippedGrabId: GrabItemId }>();
+  private userCosmeticStore = new Map<string, CosmeticLoadout>();
   private rankedQueue = new Map<string, RankedQueueEntry>();
   private rankedMatchTimer: NodeJS.Timeout | null = null;
   private activeSimCodes = new Set<string>();
@@ -408,9 +416,11 @@ export class RoomManager {
   private onRoomUpsert?: (snapshot: RoomDirectorySnapshot) => void;
   private onRoomDelete?: (code: string) => void;
   private pendingPersistence = new Set<Promise<void>>();
+  private achievementBuffer: AchievementBuffer;
 
   constructor(deps?: RoomManagerDeps) {
     this.userRepository = deps?.userRepository ?? new InMemoryUserRepository();
+    this.achievementBuffer = new AchievementBuffer((updates) => this.userRepository.recordAchievementProgress(updates));
     this.redisStore = deps?.redisStore ?? createRedisStore();
     this.avatarStore = deps?.avatarStore ?? new AvatarStore({ redisStore: this.redisStore });
     const envMaxRooms = Number(process.env.MAX_ROOMS_PER_WORKER);
@@ -476,10 +486,7 @@ export class RoomManager {
   async preloadPlayerStats(playerId: string, isGuest: boolean): Promise<void> {
     if (isGuest) return;
     const authStats = await this.userRepository.getAuthoritativeStats(playerId);
-    this.userCosmeticStore.set(playerId, {
-      equippedInkId: authStats.equippedInkId,
-      equippedGrabId: authStats.equippedGrabId,
-    });
+    this.userCosmeticStore.set(playerId, sanitizeLoadout(authStats));
     const cached = await this.redisStore.getCachedElo(playerId);
     if (cached) {
       this.userEloStore.set(playerId, cached);
@@ -490,27 +497,17 @@ export class RoomManager {
     await this.redisStore.setCachedElo(playerId, eloStats);
   }
 
-  updatePlayerCosmetics(
-    playerId: string,
-    equippedInkId: InkItemId,
-    equippedGrabId: GrabItemId,
-  ): void {
-    const safeInk = sanitizeCosmeticForSlot(equippedInkId, 'ink') as InkItemId;
-    const safeGrab = sanitizeCosmeticForSlot(equippedGrabId, 'grab') as GrabItemId;
-    this.userCosmeticStore.set(playerId, {
-      equippedInkId: safeInk,
-      equippedGrabId: safeGrab,
-    });
+  // Only called with a repository result or from the private worker IPC channel.
+  updatePlayerCosmetics(playerId: string, loadout: Record<keyof CosmeticLoadout, unknown>): void {
+    const safeLoadout = sanitizeLoadout(loadout);
+    this.userCosmeticStore.set(playerId, safeLoadout);
     for (const room of this.rooms.values()) {
       const rp = room.players.get(playerId);
-      if (!rp) continue;
-      rp.equippedInkId = rp.isGuest ? DEFAULT_INK_ITEM_ID : safeInk;
-      rp.equippedGrabId = rp.isGuest ? DEFAULT_GRAB_ITEM_ID : safeGrab;
+      if (!rp || rp.isGuest) continue;
+      Object.assign(rp, safeLoadout);
       const live = room.matchState.players.find((p) => p.id === playerId);
-      if (live) {
-        live.equippedInkId = rp.equippedInkId;
-        live.equippedGrabId = rp.equippedGrabId;
-      }
+      if (live) Object.assign(live, safeLoadout);
+      this.notifyRoomDirectory(room);
       this.broadcastSync(room);
     }
   }
@@ -518,24 +515,12 @@ export class RoomManager {
   private resolveCosmetics(
     playerId: string,
     isGuest: boolean,
-  ): { equippedInkId: InkItemId; equippedGrabId: GrabItemId } {
-    if (isGuest) {
-      return {
-        equippedInkId: DEFAULT_INK_ITEM_ID,
-        equippedGrabId: DEFAULT_GRAB_ITEM_ID,
-      };
-    }
-    const cached = this.userCosmeticStore.get(playerId);
-    if (cached) return cached;
-    return {
-      equippedInkId: DEFAULT_INK_ITEM_ID,
-      equippedGrabId: DEFAULT_GRAB_ITEM_ID,
-    };
+  ): Readonly<CosmeticLoadout> {
+    return (isGuest ? undefined : this.userCosmeticStore.get(playerId)) ?? DEFAULT_LOADOUT;
   }
 
   async flushPendingPersistence(): Promise<void> {
-    if (this.pendingPersistence.size === 0) return;
-    await Promise.allSettled(Array.from(this.pendingPersistence));
+    await Promise.allSettled([...this.pendingPersistence, this.achievementBuffer.flush()]);
   }
 
   dispose(): void {
@@ -549,6 +534,7 @@ export class RoomManager {
     }
     this.activeSimCodes.clear();
     for (const room of this.rooms.values()) {
+      this.clearHostReturnTimer(room);
       if (room.emptyCleanupTimer) {
         clearTimeout(room.emptyCleanupTimer);
         room.emptyCleanupTimer = null;
@@ -640,8 +626,7 @@ export class RoomManager {
       avatarHash,
       muted: false,
       skinCensored: false,
-      equippedInkId: cosmetics.equippedInkId,
-      equippedGrabId: cosmetics.equippedGrabId,
+      ...cosmetics,
       isGuest,
       elo: rankedStats.elo,
       rankedGames: rankedStats.rankedGames,
@@ -673,6 +658,9 @@ export class RoomManager {
       kickedPlayerIds: new Set(),
       lobbyChat: [],
       matchState: createLobbyStageState(isRanked),
+      pendingResults: new Map(),
+      waitingForNextLobby: new Set(),
+      hostReturnTimer: null,
       grabTargetingActorId: null,
       grabTargetingExpiresAt: null,
       grabBeatdown: null,
@@ -712,8 +700,7 @@ export class RoomManager {
       avatarHash,
       muted: false,
       skinCensored: false,
-      equippedInkId: cosmetics.equippedInkId,
-      equippedGrabId: cosmetics.equippedGrabId,
+      ...cosmetics,
       isGuest,
       elo: rankedStats.elo,
       rankedGames: rankedStats.rankedGames,
@@ -1030,8 +1017,7 @@ export class RoomManager {
       avatarHash,
       muted: false,
       skinCensored: false,
-      equippedInkId: cosmetics.equippedInkId,
-      equippedGrabId: cosmetics.equippedGrabId,
+      ...cosmetics,
       isGuest: false,
       elo: entry.elo,
       rankedGames: entry.rankedGames,
@@ -1272,8 +1258,7 @@ export class RoomManager {
         avatarHash: cleanAvatarHash,
         muted: false,
         skinCensored: false,
-        equippedInkId: cosmetics.equippedInkId,
-        equippedGrabId: cosmetics.equippedGrabId,
+        ...cosmetics,
         isGuest,
         elo: rankedStats.elo,
         rankedGames: rankedStats.rankedGames,
@@ -1304,26 +1289,22 @@ export class RoomManager {
             avatarHash: player.skinCensored ? null : player.avatarHash,
             muted: player.muted,
             skinCensored: player.skinCensored,
-            equippedInkId: player.equippedInkId,
-            equippedGrabId: player.equippedGrabId,
+            equippedTorsoId: player.equippedTorsoId,
+            equippedHeadId: player.equippedHeadId,
           },
           resolved,
         );
       }
     } else {
       const wasPending = Boolean(player.pendingJoin);
+      if (wasPending && room.matchState.phase !== 'lobby' && !room.waitingForNextLobby.has(playerId) &&
+        !room.matchState.players.some((p) => p.id === playerId) && !canJoinFloor1) {
+        this.evictPlayer(room, playerId);
+        return { ok: false, error: `Phòng #${code} đang thi đấu.` };
+      }
       if (player.disconnectTimer) {
         clearTimeout(player.disconnectTimer);
         player.disconnectTimer = null;
-      }
-      if (
-        wasPending &&
-        room.matchState.phase !== 'lobby' &&
-        !room.matchState.players.some((p) => p.id === playerId) &&
-        !canJoinFloor1
-      ) {
-        room.players.delete(playerId);
-        return { ok: false, error: `Phòng #${code} đang thi đấu.` };
       }
       if (player.socket && player.socket !== ws) {
         try {
@@ -1336,8 +1317,7 @@ export class RoomManager {
       player.socket = ws;
       player.connected = true;
       player.pendingJoin = false;
-      player.equippedInkId = cosmetics.equippedInkId;
-      player.equippedGrabId = cosmetics.equippedGrabId;
+      Object.assign(player, cosmetics);
       if (wasPending) {
         isNewJoin = true;
       }
@@ -1355,6 +1335,7 @@ export class RoomManager {
       }
       if (wasPending && canJoinFloor1 && !room.matchState.players.some((p) => p.id === playerId)) {
         joinedFloor1Active = true;
+        room.waitingForNextLobby.delete(playerId);
         const resolved = resolveGameConfig(room.config);
         room.matchState = addLateJoinerAtFloorOne(
           room.matchState,
@@ -1369,8 +1350,8 @@ export class RoomManager {
             avatarHash: player.skinCensored ? null : player.avatarHash,
             muted: player.muted,
             skinCensored: player.skinCensored,
-            equippedInkId: player.equippedInkId,
-            equippedGrabId: player.equippedGrabId,
+            equippedTorsoId: player.equippedTorsoId,
+            equippedHeadId: player.equippedHeadId,
           },
           resolved,
         );
@@ -1378,8 +1359,7 @@ export class RoomManager {
       const liveP = room.matchState.players.find((p) => p.id === playerId);
       if (liveP) {
         liveP.connected = true;
-        liveP.equippedInkId = player.equippedInkId;
-        liveP.equippedGrabId = player.equippedGrabId;
+        Object.assign(liveP, cosmetics);
       }
     }
 
@@ -1415,15 +1395,12 @@ export class RoomManager {
       );
     }
 
+    const messages = joinedFloor1Active
+      ? [`${player.name} vừa nhảy vào Tầng 1!`]
+      : isNewJoin ? [`${player.name} đã vào phòng.`] : [];
+    this.ensureLobbyHost(room, messages);
     this.notifyRoomDirectory(room);
-    this.broadcastSync(
-      room,
-      joinedFloor1Active
-        ? [`${player.name} vừa nhảy vào Tầng 1!`]
-        : isNewJoin
-        ? [`${player.name} đã vào phòng.`]
-        : undefined,
-    );
+    this.broadcastSync(room, messages);
     return { ok: true, joinedAs: 'player' };
   }
 
@@ -1446,6 +1423,9 @@ export class RoomManager {
       const graceMs = room.matchState.phase === 'lobby' ? 4000 : 12000;
       if (player.disconnectTimer) clearTimeout(player.disconnectTimer);
       player.disconnectTimer = setTimeout(() => {
+        player.disconnectTimer = null;
+        // A replay lobby gives the old host its own full return window.
+        if (room.hostId === player.id && room.hostReturnTimer) return;
         this.evictPlayer(room, player.id);
       }, graceMs);
 
@@ -1522,8 +1502,7 @@ export class RoomManager {
           avatarHash: null,
           muted: false,
           skinCensored: false,
-          equippedInkId: cosmetics.equippedInkId,
-          equippedGrabId: cosmetics.equippedGrabId,
+          ...cosmetics,
           isGuest: spectator.isGuest,
           elo: rankedStats.elo,
           rankedGames: rankedStats.rankedGames,
@@ -1536,6 +1515,7 @@ export class RoomManager {
           lastChatAt: 0,
         };
         room.players.set(promoted.id, promoted);
+        this.ensureLobbyHost(room, []);
         this.appendLobbyChat(room, {
           senderId: 'system',
           senderName: 'Hệ thống',
@@ -1554,6 +1534,12 @@ export class RoomManager {
 
     const config = resolveGameConfig(room.config);
     const now = Date.now();
+
+    if (msg.type === 'match:play_again') {
+      this.returnAfterMatch(room, player);
+      return;
+    }
+    if ((room.pendingResults.has(player.id) || room.waitingForNextLobby.has(player.id)) && msg.type !== 'room:leave') return;
 
     switch (msg.type) {
       case 'room:leave': {
@@ -1804,8 +1790,9 @@ export class RoomManager {
 
       case 'match:start': {
         if (room.hostId !== player.id) return;
-        if (room.matchState.phase !== 'lobby' && room.matchState.phase !== 'victory') return;
-        if (room.players.size < DEFAULT_GAME_CONFIG.minPlayers) {
+        if (room.matchState.phase !== 'lobby') return;
+        const ready = [...room.players.values()].filter((p) => p.connected && !room.pendingResults.has(p.id));
+        if (ready.length < DEFAULT_GAME_CONFIG.minPlayers) {
           this.sendJson(ws, {
             type: 'toast',
             messages: [`Cần ít nhất ${DEFAULT_GAME_CONFIG.minPlayers} người chơi thật để bắt đầu.`],
@@ -1813,7 +1800,10 @@ export class RoomManager {
           return;
         }
 
-        const setups: PlayerSetup[] = Array.from(room.players.values()).map((p) => ({
+        for (const p of room.players.values()) {
+          if (!p.connected && !room.pendingResults.has(p.id)) room.waitingForNextLobby.add(p.id);
+        }
+        const setups: PlayerSetup[] = ready.map((p) => ({
           id: p.id,
           name: p.name,
           color: p.color,
@@ -1824,8 +1814,8 @@ export class RoomManager {
           avatarHash: p.skinCensored ? null : p.avatarHash,
           muted: p.muted,
           skinCensored: p.skinCensored,
-          equippedInkId: p.equippedInkId,
-          equippedGrabId: p.equippedGrabId,
+          equippedTorsoId: p.equippedTorsoId,
+          equippedHeadId: p.equippedHeadId,
         }));
         const resolved = resolveGameConfig(room.config);
         room.eloAppliedForMatch = false;
@@ -1843,14 +1833,12 @@ export class RoomManager {
       }
 
       case 'match:back_to_lobby': {
-        if (room.hostId !== player.id) return;
-        this.stopRoomSim(room);
-        room.eloAppliedForMatch = false;
-        room.disconnectedEarlyIds.clear();
-        room.matchState = createLobbyStageState(room.isRanked);
-        room.grabTargetingActorId = null;
-        room.grabTargetingExpiresAt = null;
-        room.grabBeatdown = null;
+        if (room.hostId !== player.id || room.matchState.phase === 'lobby') return;
+        if (room.matchState.phase === 'victory') {
+          this.returnAfterMatch(room, player);
+          return;
+        }
+        this.resetToLobby(room);
         this.notifyRoomDirectory(room);
         this.broadcastSync(room);
         break;
@@ -1902,6 +1890,16 @@ export class RoomManager {
         const sounds: ServerSoundCue[] = [];
         if (outcome.accepted) {
           sounds.push({ kind: 'correct', rarity: outcome.rarity ?? 1 });
+          if (!player.isGuest && prev.currentQuestion) {
+            const claim = outcome.state.claimedAnswers.at(-1);
+            if (claim) this.achievementBuffer.add(answerAchievementUpdates(player.id, {
+              questionId: prev.currentQuestion.id,
+              answerId: claim.answerId,
+              tier: getRarityStyle(claim.rarity).tier,
+              previousBestStreak: prev.players[prev.activePlayerIndex].bestStreak,
+              bestStreak: outcome.state.players[prev.activePlayerIndex].bestStreak,
+            }));
+          }
         } else if (outcome.accepted === false) {
           sounds.push({ kind: 'wrong' });
           if (outcome.state.phase === 'burn') {
@@ -1988,9 +1986,7 @@ export class RoomManager {
 
         room.grabTargetingActorId = null;
         room.grabTargetingExpiresAt = null;
-        const grabStyleId = (actor.isGuest
-          ? DEFAULT_GRAB_ITEM_ID
-          : sanitizeCosmeticForSlot(actor.equippedGrabId, 'grab')) as GrabItemId;
+        const grabStyleId = getEquippedGrabStyle(actor);
         room.grabBeatdown = {
           actorId: actor.id,
           targetId: target.id,
@@ -2052,15 +2048,94 @@ export class RoomManager {
     return msg;
   }
 
+  private resetToLobby(room: ServerRoom): void {
+    this.stopRoomSim(room);
+    room.eloAppliedForMatch = false;
+    room.disconnectedEarlyIds.clear();
+    room.matchState = createLobbyStageState(room.isRanked);
+    room.waitingForNextLobby.clear();
+    room.grabTargetingActorId = null;
+    room.grabTargetingExpiresAt = null;
+    room.grabBeatdown = null;
+  }
+
+  private clearHostReturnTimer(room: ServerRoom): void {
+    if (room.hostReturnTimer) clearTimeout(room.hostReturnTimer);
+    room.hostReturnTimer = null;
+  }
+
+  private returnAfterMatch(room: ServerRoom, player: ServerRoomPlayer): void {
+    const hasOlderResults = room.pendingResults.has(player.id);
+    if (room.matchState.phase === 'victory' && !hasOlderResults) {
+      const results = room.matchState;
+      if (!results.players.some((p) => p.id === player.id)) return;
+      for (const participant of results.players) {
+        if (room.players.has(participant.id) && !room.pendingResults.has(participant.id)) {
+          room.pendingResults.set(participant.id, results);
+        }
+      }
+      this.resetToLobby(room);
+      if (room.hostId !== player.id && room.pendingResults.has(room.hostId)) {
+        room.hostReturnTimer = setTimeout(() => {
+          room.hostReturnTimer = null;
+          const oldHost = room.players.get(room.hostId);
+          if (oldHost && !oldHost.connected) {
+            this.evictPlayer(room, oldHost.id);
+            return;
+          }
+          const messages: string[] = [];
+          this.ensureLobbyHost(room, messages);
+          this.notifyRoomDirectory(room);
+          this.broadcastSync(room, messages);
+        }, REPLAY_HOST_GRACE_MS);
+        room.hostReturnTimer.unref?.();
+      }
+    } else if (!hasOlderResults) {
+      return;
+    } else if (room.matchState.phase !== 'lobby') {
+      room.waitingForNextLobby.add(player.id);
+    }
+
+    room.pendingResults.delete(player.id);
+    if (room.hostId === player.id) this.clearHostReturnTimer(room);
+    const messages: string[] = [];
+    this.ensureLobbyHost(room, messages);
+    this.notifyRoomDirectory(room);
+    this.broadcastSync(room, messages);
+  }
+
+  private assignHost(room: ServerRoom, nextHost: ServerRoomPlayer, messages: string[]): void {
+    room.hostId = nextHost.id;
+    room.hostName = nextHost.name;
+    nextHost.muted = false;
+    const text = `${nextHost.name} trở thành chủ phòng.`;
+    messages.push(text);
+    if (room.matchState.phase === 'lobby') {
+      this.appendLobbyChat(room, {
+        senderId: 'system', senderName: 'Hệ thống', senderColor: '#5a4fd8', text, system: true,
+      });
+    }
+  }
+
+  private ensureLobbyHost(room: ServerRoom, messages: string[]): void {
+    if (room.matchState.phase !== 'lobby' || room.hostReturnTimer) return;
+    if (room.players.has(room.hostId) && !room.pendingResults.has(room.hostId)) return;
+    const ready = [...room.players.values()].find((p) => p.connected && !room.pendingResults.has(p.id));
+    if (ready) this.assignHost(room, ready, messages);
+  }
+
   private evictPlayer(room: ServerRoom, playerId: string, customLeaveMessage?: string): void {
     const player = room.players.get(playerId);
     if (!player) return;
     const wasPendingOnly = Boolean(player.pendingJoin);
+    const wasAwaitingReplay = room.pendingResults.has(playerId);
     if (player.disconnectTimer) {
       clearTimeout(player.disconnectTimer);
       player.disconnectTimer = null;
     }
     room.players.delete(playerId);
+    room.pendingResults.delete(playerId);
+    room.waitingForNextLobby.delete(playerId);
 
     const leaveMsg = customLeaveMessage || `${player.name} đã rời phòng.`;
     const messages: string[] = wasPendingOnly ? [] : [leaveMsg];
@@ -2074,22 +2149,10 @@ export class RoomManager {
       });
     }
     if (room.hostId === playerId) {
-      const nextHost = room.players.values().next().value as ServerRoomPlayer | undefined;
-      if (nextHost) {
-        room.hostId = nextHost.id;
-        room.hostName = nextHost.name;
-        nextHost.muted = false;
-        messages.push(`${nextHost.name} trở thành chủ phòng.`);
-        if (room.matchState.phase === 'lobby') {
-          this.appendLobbyChat(room, {
-            senderId: 'system',
-            senderName: 'Hệ thống',
-            senderColor: '#5a4fd8',
-            text: `${nextHost.name} trở thành chủ phòng.`,
-            system: true,
-          });
-        }
-      }
+      this.clearHostReturnTimer(room);
+      const eligible = [...room.players.values()].filter((p) => !room.pendingResults.has(p.id) && !room.waitingForNextLobby.has(p.id));
+      const nextHost = eligible.find((p) => p.connected) ?? (wasAwaitingReplay ? undefined : eligible[0]);
+      if (nextHost) this.assignHost(room, nextHost, messages);
     }
 
     if (room.players.size === 0) {
@@ -2113,7 +2176,8 @@ export class RoomManager {
     if (
       room.matchState.phase !== 'lobby' &&
       room.matchState.phase !== 'victory' &&
-      room.matchState.phase !== 'home'
+      room.matchState.phase !== 'home' &&
+      room.matchState.players.some((p) => p.id === playerId)
     ) {
       room.disconnectedEarlyIds.add(playerId);
       const config = resolveGameConfig(room.config);
@@ -2136,6 +2200,11 @@ export class RoomManager {
       }
     }
 
+    if (room.matchState.phase === 'victory' && !room.matchState.players.some((p) => room.players.has(p.id))) {
+      // Players waiting in the lobby must not get stranded when everyone in the last match leaves.
+      this.resetToLobby(room);
+    }
+    this.ensureLobbyHost(room, messages);
     if (messages.length > 0 || !wasPendingOnly) {
       this.notifyRoomDirectory(room);
       this.broadcastSync(room, messages);
@@ -2231,6 +2300,7 @@ export class RoomManager {
 
   private destroyRoom(room: ServerRoom): void {
     this.stopRoomSim(room);
+    this.clearHostReturnTimer(room);
     if (room.emptyCleanupTimer) {
       clearTimeout(room.emptyCleanupTimer);
       room.emptyCleanupTimer = null;
@@ -2324,7 +2394,7 @@ export class RoomManager {
         const finished = room.grabBeatdown;
         room.grabBeatdown = null;
         importantChange = true;
-        const grabOutcome = completeGrabBeatdown(next, finished.actorId, finished.targetId, config);
+        const grabOutcome = completeGrabBeatdown(next, finished.actorId, finished.targetId, config, finished.styleId);
         if (grabOutcome.state !== next) {
           next = grabOutcome.state;
           sounds.push({ kind: 'grabKnock' }, { kind: 'burn' });
@@ -2405,7 +2475,7 @@ export class RoomManager {
           return {
             ...p,
             inkRemaining: nextRemaining,
-            inkStyleId: nextRemaining > 0 ? p.inkStyleId ?? DEFAULT_INK_ITEM_ID : null,
+            inkStyleId: nextRemaining > 0 ? p.inkStyleId ?? DEFAULT_INK_STYLE_ID : null,
           };
         }),
       };
@@ -2429,7 +2499,7 @@ export class RoomManager {
       this.broadcastSync(room, queuedMessages, sounds);
     } else if (now - room.lastTickBroadcastAt >= 180) {
       room.lastTickBroadcastAt = now;
-      this.broadcastSync(room);
+      this.broadcastSync(room, undefined, undefined, true);
     }
   }
 
@@ -2437,9 +2507,10 @@ export class RoomManager {
     room: ServerRoom,
     messages?: string[],
     sounds?: ServerSoundCue[],
+    snapshot?: MatchState,
   ): string {
     const now = Date.now();
-    const slimMatch = sanitizeMatchStateForClient(room.matchState);
+    const slimMatch = sanitizeMatchStateForClient(snapshot ?? room.matchState);
     const slimMatchPlayers = slimMatch.players.map((p) => {
       const rp = room.players.get(p.id);
       const hash = p.skinCensored ? null : rp?.avatarHash ?? p.avatarHash ?? null;
@@ -2452,13 +2523,13 @@ export class RoomManager {
     return JSON.stringify({
       type: 'sync',
       room: serializeRoomSession(room, { slimAvatars: true }),
-      ...(room.matchState.phase === 'lobby' ? { lobbyChat: room.lobbyChat } : {}),
+      ...(slimMatch.phase === 'lobby' ? { lobbyChat: room.lobbyChat } : {}),
       matchState: {
         ...slimMatch,
         players: slimMatchPlayers,
       },
-      grabTargetingActorId: room.grabTargetingActorId,
-      grabBeatdown: room.grabBeatdown
+      grabTargetingActorId: snapshot ? null : room.grabTargetingActorId,
+      grabBeatdown: !snapshot && room.grabBeatdown
         ? {
             actorId: room.grabBeatdown.actorId,
             targetId: room.grabBeatdown.targetId,
@@ -2475,11 +2546,30 @@ export class RoomManager {
     room: ServerRoom,
     messages?: string[],
     sounds?: ServerSoundCue[],
+    tickOnly = false,
   ): void {
     const raw = this.buildSyncPayload(room, messages, sounds);
+    let resultsPayloads: Map<MatchState, string> | undefined;
+    let waitingPayload: string | undefined;
     for (const p of room.players.values()) {
       if (p.socket && p.socket.readyState === 1) {
-        p.socket.send(raw);
+        const results = room.pendingResults.get(p.id);
+        if (results) {
+          if (tickOnly) continue;
+          resultsPayloads ??= new Map();
+          let frozen = resultsPayloads.get(results);
+          if (frozen === undefined) {
+            frozen = this.buildSyncPayload(room, undefined, undefined, results);
+            resultsPayloads.set(results, frozen);
+          }
+          p.socket.send(frozen);
+        } else if (room.waitingForNextLobby.has(p.id)) {
+          if (tickOnly) continue;
+          waitingPayload ??= this.buildSyncPayload(room, undefined, undefined, createLobbyStageState(room.isRanked));
+          p.socket.send(waitingPayload);
+        } else {
+          p.socket.send(raw);
+        }
       }
     }
     for (const s of room.spectators.values()) {

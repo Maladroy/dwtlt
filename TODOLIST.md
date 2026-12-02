@@ -4,7 +4,7 @@
 - [x] Discord-authenticated Inventory persistence in PostgreSQL (`users` + `user_inventory`) and `InMemoryUserRepository`, exposed via `GET /api/inventory` and `POST /api/inventory/equip` (guests locked to defaults).
 - [x] `sakuga-censor` web component (`/sakuga-vfx/censor.js`) integrated into `SakugaCensorField` and `SakugaInput` (`peek="none"` during match ink targeting).
 - [x] Target-only Ink visual override (`inkStyleId` carried on victim `PlayerState` and `'ink'` `SceneEffectEvent`).
-- [x] Grab visual override (`equippedGrabId` carried on `PlayerState`, `GrabBeatdownInfo.styleId`, and `'grab'` / `'grabKnock'` `SceneEffectEvent.styleId`).
+- [x] Owned objects equip into Torso (Ink) or Head (Grab). Each object can also tint its mannequin part without changing gameplay; skill presets are derived from the equipped objects.
 - [x] Modularized 2D VFX registries (`/src/vfx/inkEffects2d.tsx`, `/src/vfx/grabEffects2d.ts`) and 3D animation registries (`/src/scene/animations/inkAnimations3d.ts`, `/src/scene/animations/grabAnimations3d.ts`).
 
 ---
@@ -12,7 +12,7 @@
 ## Pending Bespoke 3D Animations per Cosmetic Item
 
 ### Ink 3D Overrides (`/src/scene/animations/inkAnimations3d.ts`)
-Each item currently shares the modular balloon throw + impact tint pipeline with its `projectileHex` and `overlayTintHex`. Add custom 3D projectile/impact geometry inside `onImpact` / projectile factories:
+Each ink preset currently shares the modular balloon throw + impact tint pipeline with its `balloonHex` and `overlayTintHex`. Add custom 3D projectile/impact geometry inside `onImpact` / projectile factories:
 - [ ] **`ink_steam` (`ink-steam-cloud`)**: Replace balloon mesh with soft cel-shaded steam puff spheres billowing and orbiting around the victim's head/torso while `inkRemaining > 0`.
 - [ ] **`ink_bar` (`ink-censor-slam`)**: Spawn a sleek matte-black 3D censor bar slab that flips across the screen and slams horizontally in front of the victim's eyes/visor.
 - [ ] **`ink_tone` (`ink-manga-tone`)**: Add halftone manga screentone quad decals and angled electric spark arcs around the victim upon impact.
@@ -27,5 +27,5 @@ Each item currently routes through `Grab3dAnimationPreset` cadence, Sakuga FX (`
 ---
 
 ## Future Shop / Progression Extensions
-- [ ] Award cosmetic tokens or milestone unlocks after Ranked/Public matches instead of unlocking the full starter catalog immediately.
-- [x] Add equippable cosmetic sync verification badge and Inventory trigger inside `LobbyPanel` climber cards.
+- [x] New accounts start without items. Server-side achievements award inventory objects for Discord sign-ins, in-game streaks, rarity tier counts, and specific questions or answers.
+- [x] Inventory trigger in the lobby; equipment details stay in the inventory.

@@ -1,7 +1,7 @@
 import cluster, { type Worker } from 'node:cluster';
 import crypto from 'node:crypto';
 import os from 'node:os';
-import type { GrabItemId, InkItemId } from '../src/config/cosmetics.ts';
+import type { CosmeticLoadout } from '../src/config/cosmetics.ts';
 import type { RedisStore, RoomDirectoryRecord, WorkerRegistryRecord } from './redis.ts';
 import type { PublicRoomListing, RoomDirectorySnapshot } from './roomManager.ts';
 
@@ -231,8 +231,8 @@ export function runClusterPrimary(workerCount: number): void {
           target.worker.send({
             type: 'ipc:cosmetics_apply',
             playerId: msg.playerId,
-            equippedInkId: msg.equippedInkId,
-            equippedGrabId: msg.equippedGrabId,
+            equippedTorsoId: msg.equippedTorsoId,
+            equippedHeadId: msg.equippedHeadId,
           });
         }
         return;
@@ -310,11 +310,7 @@ export interface ClusterBridgeOptions {
   maxRoomsPerWorker: number;
   redisStore: RedisStore;
   getStats: () => { roomCount: number; wsCount: number };
-  onRemoteCosmeticsApply?: (
-    playerId: string,
-    equippedInkId: InkItemId,
-    equippedGrabId: GrabItemId,
-  ) => void;
+  onRemoteCosmeticsApply?: (playerId: string, loadout: Record<keyof CosmeticLoadout, unknown>) => void;
   onPrimaryShutdownRequested?: () => void;
 }
 
@@ -359,11 +355,10 @@ export class ClusterBridge {
           return;
         }
         if (msg.type === 'ipc:cosmetics_apply' && typeof msg.playerId === 'string') {
-          this.onRemoteCosmeticsApply?.(
-            msg.playerId,
-            msg.equippedInkId as InkItemId,
-            msg.equippedGrabId as GrabItemId,
-          );
+          this.onRemoteCosmeticsApply?.(msg.playerId, {
+            equippedTorsoId: msg.equippedTorsoId,
+            equippedHeadId: msg.equippedHeadId,
+          });
           return;
         }
         if (msg.type === 'ipc:shutdown') {
@@ -468,16 +463,12 @@ export class ClusterBridge {
     }
   }
 
-  broadcastCosmeticUpdate(
-    playerId: string,
-    equippedInkId: InkItemId,
-    equippedGrabId: GrabItemId,
-  ): void {
+  broadcastCosmeticUpdate(playerId: string, loadout: CosmeticLoadout): void {
     this.sendIpc({
       type: 'ipc:cosmetics_broadcast',
       playerId,
-      equippedInkId,
-      equippedGrabId,
+      equippedTorsoId: loadout.equippedTorsoId,
+      equippedHeadId: loadout.equippedHeadId,
     });
   }
 

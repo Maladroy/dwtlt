@@ -1,5 +1,5 @@
-import { RARITY_TIERS, RarityTierConfig, ResolvedConfig } from '../config/gameConfig';
-import { MatchState, PlayerState } from './gameTypes';
+import { RARITY_TIERS, type RarityTierConfig, type ResolvedConfig } from '../config/gameConfig.ts';
+import type { MatchState, PlayerState } from './gameTypes.ts';
 
 export type RarityStyle = RarityTierConfig;
 

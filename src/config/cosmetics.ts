@@ -1,199 +1,120 @@
-export type CosmeticSlot = 'ink' | 'grab';
-
+// Inventory IDs identify physical objects; renderer presets are not equip requests.
 export type SakugaCensorCover = 'steam' | 'bar' | 'tone' | 'mosaic';
+const INK_STYLES = ['ink_classic', 'ink_steam', 'ink_bar', 'ink_tone', 'ink_mosaic'] as const;
+const GRAB_STYLES = ['grab_classic', 'grab_cyclone', 'grab_slam', 'grab_phantom'] as const;
+export type InkStyleId = (typeof INK_STYLES)[number];
+export type GrabStyleId = (typeof GRAB_STYLES)[number];
+export const DEFAULT_INK_STYLE_ID = 'ink_classic';
+export const DEFAULT_GRAB_STYLE_ID = 'grab_classic';
 
-export type InkItemId =
-  | 'ink_classic'
-  | 'ink_steam'
-  | 'ink_bar'
-  | 'ink_tone'
-  | 'ink_mosaic';
+type SkillStyles = { ink: InkStyleId; grab: GrabStyleId };
+const STYLES_BY_SKILL: { [K in keyof SkillStyles]: readonly SkillStyles[K][] } = { ink: INK_STYLES, grab: GRAB_STYLES };
+const DEFAULT_STYLES: SkillStyles = { ink: DEFAULT_INK_STYLE_ID, grab: DEFAULT_GRAB_STYLE_ID };
 
-export type GrabItemId =
-  | 'grab_classic'
-  | 'grab_cyclone'
-  | 'grab_slam'
-  | 'grab_phantom';
-
-export type CosmeticItemId = InkItemId | GrabItemId;
-
-export interface CosmeticCatalogItem {
-  id: CosmeticItemId;
-  slot: CosmeticSlot;
-  name: string;
-  shortLabel: string;
-  description: string;
-  censorCover?: SakugaCensorCover;
-  accentColor: string;
-  badgeColor: string;
-  projectileHex: number;
-  overlayTintHex: number;
-  vfx2dPreset: string;
-  anim3dPreset: string;
-  isDefault?: boolean;
-  todo3dNote?: string;
+export function sanitizeCosmeticForSlot<S extends keyof SkillStyles>(raw: unknown, skill: S): SkillStyles[S] {
+  return STYLES_BY_SKILL[skill].find((style) => style === raw) ?? DEFAULT_STYLES[skill];
 }
 
-export const DEFAULT_INK_ITEM_ID: InkItemId = 'ink_classic';
-export const DEFAULT_GRAB_ITEM_ID: GrabItemId = 'grab_classic';
-
-export const COSMETIC_CATALOG: readonly CosmeticCatalogItem[] = [
-  {
-    id: 'ink_classic',
-    slot: 'ink',
-    name: 'Mực Neon Cổ Điển',
-    shortLabel: 'Mực Cổ Điển',
-    description: 'Bóng mực nhiều màu rực rỡ che phủ trực tiếp ô đáp án của mục tiêu.',
-    accentColor: '#ff2b8a',
-    badgeColor: '#ffe4f1',
-    projectileHex: 0xff2b8a,
-    overlayTintHex: 0xffffff,
-    vfx2dPreset: 'classic-splat',
-    anim3dPreset: 'ink-balloon-classic',
-    isDefault: true,
-  },
-  {
-    id: 'ink_steam',
-    slot: 'ink',
-    name: 'Mực Hơi Nước Che Mờ',
-    shortLabel: 'Hơi Nước',
-    description: 'Đám mây hơi nước sakuga cuộn tròn che kín chữ mục tiêu đang gõ.',
-    censorCover: 'steam',
-    accentColor: '#5a4fd8',
-    badgeColor: '#edeaff',
-    projectileHex: 0xb8b3ff,
-    overlayTintHex: 0xe9e6ff,
-    vfx2dPreset: 'censor-steam',
-    anim3dPreset: 'ink-steam-cloud',
-    todo3dNote: 'Thay bóng nước bằng đám mây hơi nước 3D bồng bềnh xoay quanh mục tiêu khi va chạm.',
-  },
-  {
-    id: 'ink_bar',
-    slot: 'ink',
-    name: 'Thanh Kiểm Duyệt Đen',
-    shortLabel: 'Thanh Đen',
-    description: 'Thanh bút dạ sắc lẹm dập xuống che toàn bộ câu trả lời của mục tiêu.',
-    censorCover: 'bar',
-    accentColor: '#1d1a4a',
-    badgeColor: '#e4e3f3',
-    projectileHex: 0x1d1a4a,
-    overlayTintHex: 0xc9c6e8,
-    vfx2dPreset: 'censor-bar',
-    anim3dPreset: 'ink-censor-slam',
-    todo3dNote: 'Tạo khối thanh kiểm duyệt 3D xoay lật đập thẳng vào đầu và ngực mục tiêu.',
-  },
-  {
-    id: 'ink_tone',
-    slot: 'ink',
-    name: 'Lưới Manga Screentone',
-    shortLabel: 'Screentone',
-    description: 'Họa tiết chấm manga cổ điển phủ kín chữ đối thủ với âm thanh kachi.',
-    censorCover: 'tone',
-    accentColor: '#7a67e8',
-    badgeColor: '#f1edff',
-    projectileHex: 0x8f8df7,
-    overlayTintHex: 0xd9d4ff,
-    vfx2dPreset: 'censor-tone',
-    anim3dPreset: 'ink-manga-tone',
-    todo3dNote: 'Tạo mặt phẳng shader chấm manga xoay vòng quanh mục tiêu kèm tia chớp 3D.',
-  },
-  {
-    id: 'ink_mosaic',
-    slot: 'ink',
-    name: 'Ô Mosaic Điểm Ảnh',
-    shortLabel: 'Mosaic',
-    description: 'Các ô gạch mosaic sakuga bật nảy che mờ từng ký tự mục tiêu đang nhập.',
-    censorCover: 'mosaic',
-    accentColor: '#ff5fa8',
-    badgeColor: '#ffe9f4',
-    projectileHex: 0xff5fa8,
-    overlayTintHex: 0xffd2e8,
-    vfx2dPreset: 'censor-mosaic',
-    anim3dPreset: 'ink-mosaic-cubes',
-    todo3dNote: 'Thay giọt bắn bằng các khối lập phương voxel 3D vỡ tung quanh mục tiêu.',
-  },
-  {
-    id: 'grab_classic',
-    slot: 'grab',
-    name: 'Liên Hoàn Đấm Cổ Điển',
-    shortLabel: 'Cổ Điển',
-    description: 'Lao tới tung chuỗi đấm trái phải, đá xoáy và móc hàm rồng kèm cần câu kéo về.',
-    accentColor: '#ff2b6b',
-    badgeColor: '#ffe3ee',
-    projectileHex: 0xff2b6b,
-    overlayTintHex: 0xffffff,
-    vfx2dPreset: 'grab-classic',
-    anim3dPreset: 'grab-classic-combo',
-    isDefault: true,
-  },
-  {
-    id: 'grab_cyclone',
-    slot: 'grab',
-    name: 'Cuồng Phong Xoáy Nốc Ao',
-    shortLabel: 'Xoáy Phong',
-    description: 'Hiệu ứng vệt chém gió xoáy và tung liên hoàn đòn tốc độ cao.',
-    accentColor: '#0ea5e9',
-    badgeColor: '#e0f2fe',
-    projectileHex: 0x0ea5e9,
-    overlayTintHex: 0xe0f2fe,
-    vfx2dPreset: 'grab-cyclone',
-    anim3dPreset: 'grab-cyclone-spin',
-    todo3dNote: 'Thêm động tác xoay 360° lốc xoáy và vệt ruy-băng gió quanh tay chân 3D.',
-  },
-  {
-    id: 'grab_slam',
-    slot: 'grab',
-    name: 'Búa Tạ Chấn Động',
-    shortLabel: 'Búa Tạ',
-    description: 'Dồn lực nhảy bật cao rồi giáng đòn chấn động kèm vòng sóng xung kích sakuga.',
-    accentColor: '#f59e0b',
-    badgeColor: '#fef3c7',
-    projectileHex: 0xf59e0b,
-    overlayTintHex: 0xfef3c7,
-    vfx2dPreset: 'grab-slam',
-    anim3dPreset: 'grab-meteor-slam',
-    todo3dNote: 'Thêm bước nhảy vọt lên không trung và cú nện hai tay đập thẳng xuống bậc thang 3D.',
-  },
-  {
-    id: 'grab_phantom',
-    slot: 'grab',
-    name: 'Ảnh Ảo Tốc Biến',
-    shortLabel: 'Tốc Biến',
-    description: 'Lướt nhanh kiểu anime với tia lấp lánh và vết chém sắc gọn lên mục tiêu.',
-    accentColor: '#9333ea',
-    badgeColor: '#f3e8ff',
-    projectileHex: 0x9333ea,
-    overlayTintHex: 0xf3e8ff,
-    vfx2dPreset: 'grab-phantom',
-    anim3dPreset: 'grab-phantom-dash',
-    todo3dNote: 'Thêm tàn ảnh nhân bản 3D dịch chuyển tức thời quanh mục tiêu trước mỗi cú đánh.',
-  },
-] as const;
-
-export const STARTER_COSMETIC_IDS: readonly CosmeticItemId[] = COSMETIC_CATALOG.map((item) => item.id);
-
-const CATALOG_MAP = new Map<string, CosmeticCatalogItem>(
-  COSMETIC_CATALOG.map((item) => [item.id, item]),
+interface VisualBenefit { readonly mannequinHex?: number }
+type CatalogEntry = {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly accentColor: string;
+} & (
+  | { readonly slot: 'torso'; readonly benefit: VisualBenefit & { readonly ink?: InkStyleId } }
+  | { readonly slot: 'head'; readonly benefit: VisualBenefit & { readonly grab?: GrabStyleId } }
 );
 
-export function isValidCosmeticId(raw: unknown): raw is CosmeticItemId {
-  return typeof raw === 'string' && CATALOG_MAP.has(raw);
+export const COSMETIC_CATALOG = [
+  { id: 'neon_ink_bottle', name: 'Lọ Mực Neon', accentColor: '#ff2b8a', slot: 'torso',
+    description: 'Bóng mực neon vỡ thành vệt màu che ô đáp án.', benefit: { ink: 'ink_classic' } },
+  { id: 'steam_kettle', name: 'Ấm Hơi Nước', accentColor: '#5a4fd8', slot: 'torso',
+    description: 'Hơi nước che ô đáp án; thân người mẫu có màu tím nhạt.', benefit: { ink: 'ink_steam', mannequinHex: 0xd8d4ff } },
+  { id: 'black_marker', name: 'Bút Dạ Đen', accentColor: '#1d1a4a', slot: 'torso',
+    description: 'Thanh đen dập xuống che ô đáp án.', benefit: { ink: 'ink_bar' } },
+  { id: 'manga_sheet', name: 'Tấm Lưới Manga', accentColor: '#7a67e8', slot: 'torso',
+    description: 'Họa tiết chấm manga phủ lên ô đáp án.', benefit: { ink: 'ink_tone' } },
+  { id: 'mosaic_tile', name: 'Viên Gạch Mosaic', accentColor: '#ff5fa8', slot: 'torso',
+    description: 'Các ô vuông bật nảy che ô đáp án.', benefit: { ink: 'ink_mosaic' } },
+  { id: 'boxing_gloves', name: 'Găng Đấm Bốc', accentColor: '#ff2b6b', slot: 'head',
+    description: 'Hoạt ảnh đấm đá cổ điển.', benefit: { grab: 'grab_classic' } },
+  { id: 'wind_fan', name: 'Quạt Cuồng Phong', accentColor: '#0ea5e9', slot: 'head',
+    description: 'Vệt gió xoáy khi túm; đầu người mẫu có màu xanh nhạt.', benefit: { grab: 'grab_cyclone', mannequinHex: 0xb8e7ff } },
+  { id: 'shock_hammer', name: 'Búa Tạ', accentColor: '#f59e0b', slot: 'head',
+    description: 'Đổi hoạt ảnh đòn đánh, kèm vòng sóng chấn động.', benefit: { grab: 'grab_slam' } },
+  { id: 'mirror_charm', name: 'Bùa Gương', accentColor: '#9333ea', slot: 'head',
+    description: 'Thêm vệt chém tím và tia sáng vào đòn đánh.', benefit: { grab: 'grab_phantom' } },
+  { id: 'jade_coat', name: 'Áo Ngọc', accentColor: '#66e3c4', slot: 'torso',
+    description: 'Nhuộm thân người mẫu 3D màu ngọc.', benefit: { mannequinHex: 0x66e3c4 } },
+  { id: 'amber_cap', name: 'Mũ Hổ Phách', accentColor: '#fbbf24', slot: 'head',
+    description: 'Nhuộm đầu người mẫu 3D màu hổ phách.', benefit: { mannequinHex: 0xfcd37a } },
+] as const satisfies readonly CatalogEntry[];
+
+export type CosmeticItemId = (typeof COSMETIC_CATALOG)[number]['id'];
+type CosmeticCatalogItem = CatalogEntry & { readonly id: CosmeticItemId };
+export type CosmeticSlot = CosmeticCatalogItem['slot'];
+export interface CosmeticLoadout {
+  equippedTorsoId: CosmeticItemId | null;
+  equippedHeadId: CosmeticItemId | null;
 }
+export const DEFAULT_LOADOUT: Readonly<CosmeticLoadout> = { equippedTorsoId: null, equippedHeadId: null };
+export const LOADOUT_KEY_BY_SLOT = { torso: 'equippedTorsoId', head: 'equippedHeadId' } as const;
+
+export interface InventoryItem { id: CosmeticItemId }
+export interface AchievementProgress {
+  id: string;
+  name: string;
+  description: string;
+  goal: number;
+  rewardItemId: CosmeticItemId;
+  progress: number;
+  unlocked: boolean;
+}
+export interface InventorySnapshot extends CosmeticLoadout {
+  items: InventoryItem[];
+  achievements?: AchievementProgress[];
+}
+
+const ITEMS_BY_ID = new Map<string, CosmeticCatalogItem>(COSMETIC_CATALOG.map((item) => [item.id, item]));
 
 export function getCosmeticById(raw: unknown): CosmeticCatalogItem | undefined {
-  return typeof raw === 'string' ? CATALOG_MAP.get(raw) : undefined;
+  return typeof raw === 'string' ? ITEMS_BY_ID.get(raw) : undefined;
 }
 
-export function getDefaultCosmeticForSlot(slot: CosmeticSlot): CosmeticItemId {
-  return slot === 'ink' ? DEFAULT_INK_ITEM_ID : DEFAULT_GRAB_ITEM_ID;
-}
-
-export function sanitizeCosmeticForSlot(raw: unknown, slot: CosmeticSlot): CosmeticItemId {
+function getSlotItem(raw: unknown, slot: CosmeticSlot): CosmeticCatalogItem | undefined {
   const item = getCosmeticById(raw);
-  if (item && item.slot === slot) return item.id;
-  return getDefaultCosmeticForSlot(slot);
+  return item?.slot === slot ? item : undefined;
 }
 
-export function getCosmeticsBySlot(slot: CosmeticSlot): CosmeticCatalogItem[] {
-  return COSMETIC_CATALOG.filter((item) => item.slot === slot);
+type LoadoutInput = Partial<Record<keyof CosmeticLoadout, unknown>> & { isGuest?: boolean };
+
+export function sanitizeLoadout(raw: LoadoutInput): CosmeticLoadout {
+  if (raw.isGuest) return { ...DEFAULT_LOADOUT };
+  return {
+    equippedTorsoId: getSlotItem(raw.equippedTorsoId, 'torso')?.id ?? null,
+    equippedHeadId: getSlotItem(raw.equippedHeadId, 'head')?.id ?? null,
+  };
+}
+
+export function resolveOwnedLoadout(raw: LoadoutInput, items: readonly InventoryItem[]): CosmeticLoadout {
+  const loadout = sanitizeLoadout(raw);
+  for (const key of Object.values(LOADOUT_KEY_BY_SLOT)) {
+    if (!items.some(({ id }) => id === loadout[key])) loadout[key] = null;
+  }
+  return loadout;
+}
+
+export function getEquippedInkStyle(loadout: LoadoutInput): InkStyleId {
+  const item = loadout.isGuest ? undefined : getSlotItem(loadout.equippedTorsoId, 'torso');
+  return (item?.slot === 'torso' && item.benefit.ink) || DEFAULT_INK_STYLE_ID;
+}
+
+export function getEquippedGrabStyle(loadout: LoadoutInput): GrabStyleId {
+  const item = loadout.isGuest ? undefined : getSlotItem(loadout.equippedHeadId, 'head');
+  return (item?.slot === 'head' && item.benefit.grab) || DEFAULT_GRAB_STYLE_ID;
+}
+
+export function getMannequinPartHex(raw: unknown, slot: CosmeticSlot, skinCensored = false): number {
+  return (skinCensored ? undefined : getSlotItem(raw, slot)?.benefit.mannequinHex) ?? 0xffffff;
 }

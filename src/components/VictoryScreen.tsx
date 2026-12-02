@@ -9,20 +9,16 @@ import { SakugaButton } from './SakugaBridge';
 interface VictoryScreenProps {
   matchState: MatchState;
   config: ResolvedConfig;
-  isHost?: boolean;
   isSpectator?: boolean;
   onPlayAgain: () => void;
-  onBackToLobby: () => void;
   onBackHome?: () => void;
 }
 
 export const VictoryScreen: React.FC<VictoryScreenProps> = ({
   matchState,
   config,
-  isHost = true,
   isSpectator = false,
   onPlayAgain,
-  onBackToLobby,
   onBackHome,
 }) => {
   const winner = matchState.players.find((p) => p.id === matchState.winnerId) || null;
@@ -151,18 +147,11 @@ export const VictoryScreen: React.FC<VictoryScreenProps> = ({
               Trang chủ
             </SakugaButton>
           )}
-          {isHost && !isSpectator ? (
-            <>
-              <SakugaButton variant="secondary" onClick={onBackToLobby}>
-                Phòng chờ
-              </SakugaButton>
-              <SakugaButton onClick={onPlayAgain}>Chơi Lại</SakugaButton>
-            </>
+          {!isSpectator ? (
+            <SakugaButton onClick={onPlayAgain}>Chơi Lại</SakugaButton>
           ) : (
             <span className="text-xs font-bold text-[#756fa6]">
-              {isSpectator
-                ? 'Đang xem kết quả · Chờ chủ phòng bắt đầu ván mới...'
-                : 'Đang chờ chủ phòng bắt đầu ván mới...'}
+              Đang xem kết quả · Chờ ván mới...
             </span>
           )}
         </div>

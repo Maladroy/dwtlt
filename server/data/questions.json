@@ -959,169 +959,168 @@
           "canonical": "Hydro",
           "aliases": [
             "hydrogen",
-            "h",
+            "hidro",
             "hi dro"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "el_1",
           "canonical": "Heli",
           "aliases": [
-            "helium",
-            "he"
+            "helium"
           ],
-          "rarity": 1
+          "rarity": 1.02
         },
         {
           "id": "el_2",
           "canonical": "Oxy",
           "aliases": [
             "oxygen",
-            "o",
-            "o xi",
-            "oxi"
+            "oxi",
+            "o xi"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "el_3",
           "canonical": "Cacbon",
           "aliases": [
             "carbon",
-            "c",
             "cac bon"
           ],
-          "rarity": 1
+          "rarity": 1.02
         },
         {
           "id": "el_4",
           "canonical": "Nitơ",
           "aliases": [
             "nitrogen",
-            "n",
             "ni to"
           ],
-          "rarity": 1.05
+          "rarity": 1.06
         },
         {
           "id": "el_5",
           "canonical": "Vàng",
           "aliases": [
             "gold",
-            "au"
+            "au",
+            "aurum"
           ],
-          "rarity": 1
+          "rarity": 1.04
         },
         {
           "id": "el_6",
           "canonical": "Bạc",
           "aliases": [
             "silver",
-            "ag"
+            "ag",
+            "argentum"
           ],
-          "rarity": 1.05
+          "rarity": 1.06
         },
         {
           "id": "el_7",
           "canonical": "Sắt",
           "aliases": [
             "iron",
-            "fe"
+            "fe",
+            "ferrum"
           ],
-          "rarity": 1.05
+          "rarity": 1.04
         },
         {
           "id": "el_8",
           "canonical": "Đồng",
           "aliases": [
             "copper",
-            "cu"
+            "cu",
+            "cuprum"
           ],
-          "rarity": 1.1
+          "rarity": 1.08
         },
         {
           "id": "el_9",
           "canonical": "Natri",
           "aliases": [
             "sodium",
-            "na"
+            "na",
+            "natrium"
           ],
-          "rarity": 1.15
+          "rarity": 1.1
         },
         {
           "id": "el_10",
           "canonical": "Clo",
           "aliases": [
             "chlorine",
-            "cl",
-            "clo rua"
+            "clor",
+            "khi clo"
           ],
-          "rarity": 1.2
+          "rarity": 1.16
         },
         {
           "id": "el_11",
           "canonical": "Canxi",
           "aliases": [
-            "calcium",
-            "ca"
+            "calcium"
           ],
-          "rarity": 1.15
+          "rarity": 1.14
         },
         {
           "id": "el_12",
           "canonical": "Kali",
           "aliases": [
             "potassium",
-            "k"
+            "k",
+            "kalium"
           ],
-          "rarity": 1.2
+          "rarity": 1.18
         },
         {
           "id": "el_13",
           "canonical": "Neon",
           "aliases": [
-            "ne"
+            "ne",
+            "nê ông"
           ],
-          "rarity": 1.15
+          "rarity": 1.2
         },
         {
           "id": "el_14",
           "canonical": "Liti",
           "aliases": [
             "lithium",
-            "li"
+            "lithi"
           ],
-          "rarity": 1.2
+          "rarity": 1.22
         },
         {
           "id": "el_15",
           "canonical": "Nhôm",
           "aliases": [
             "aluminum",
-            "aluminium",
-            "al"
+            "aluminium"
           ],
-          "rarity": 1.15
+          "rarity": 1.12
         },
         {
           "id": "el_16",
           "canonical": "Silic",
           "aliases": [
-            "silicon",
-            "si"
+            "silicon"
           ],
-          "rarity": 1.25
+          "rarity": 1.3
         },
         {
           "id": "el_17",
           "canonical": "Lưu huỳnh",
           "aliases": [
             "sulfur",
-            "sulphur",
-            "s"
+            "sulphur"
           ],
-          "rarity": 1.25
+          "rarity": 1.26
         },
         {
           "id": "el_18",
@@ -1129,18 +1128,19 @@
           "aliases": [
             "mercury",
             "hg",
-            "quicksilver"
+            "quicksilver",
+            "hydrargyrum"
           ],
-          "rarity": 1.25
+          "rarity": 1.26
         },
         {
           "id": "el_19",
           "canonical": "Chì",
           "aliases": [
             "lead",
-            "pb"
+            "plumbum"
           ],
-          "rarity": 1.2
+          "rarity": 1.24
         },
         {
           "id": "el_20",
@@ -1158,7 +1158,7 @@
             "nickel",
             "ni"
           ],
-          "rarity": 1.25
+          "rarity": 1.34
         },
         {
           "id": "el_22",
@@ -1167,229 +1167,808 @@
             "titanium",
             "ti"
           ],
-          "rarity": 1.3
+          "rarity": 1.36
         },
         {
           "id": "el_23",
           "canonical": "Bạch kim",
           "aliases": [
             "platinum",
-            "pt",
             "platin"
           ],
-          "rarity": 1.3
+          "rarity": 1.35
         },
         {
           "id": "el_24",
           "canonical": "Urani",
           "aliases": [
             "uranium",
-            "u"
+            "uran"
           ],
-          "rarity": 1.3
+          "rarity": 1.38
         },
         {
           "id": "el_25",
           "canonical": "Magie",
           "aliases": [
             "magnesium",
-            "mg"
+            "mác giê"
           ],
-          "rarity": 1.35
+          "rarity": 1.28
         },
         {
           "id": "el_26",
           "canonical": "Photpho",
           "aliases": [
             "phosphorus",
-            "p"
+            "phot pho"
           ],
-          "rarity": 1.4
+          "rarity": 1.32
         },
         {
           "id": "el_27",
           "canonical": "Argon",
           "aliases": [
-            "ar"
+            "agon"
           ],
-          "rarity": 1.45
+          "rarity": 1.5
         },
         {
           "id": "el_28",
           "canonical": "Flo",
           "aliases": [
             "fluorine",
-            "f"
+            "fluor"
           ],
-          "rarity": 1.45
+          "rarity": 1.44
         },
         {
           "id": "el_29",
           "canonical": "Bo",
           "aliases": [
             "boron",
-            "b"
+            "bor"
           ],
-          "rarity": 1.5
+          "rarity": 1.55
         },
         {
           "id": "el_30",
           "canonical": "Beri",
           "aliases": [
             "beryllium",
-            "be"
+            "berili",
+            "beryli"
           ],
-          "rarity": 1.65
+          "rarity": 1.58
         },
         {
           "id": "el_31",
           "canonical": "Coban",
           "aliases": [
-            "cobalt",
-            "co"
+            "cobalt"
           ],
-          "rarity": 1.55
+          "rarity": 1.6
         },
         {
           "id": "el_32",
           "canonical": "Crom",
           "aliases": [
-            "chromium",
-            "cr"
+            "chromium"
           ],
-          "rarity": 1.6
+          "rarity": 1.48
         },
         {
           "id": "el_33",
           "canonical": "Mangan",
           "aliases": [
-            "manganese",
-            "mn"
+            "manganese"
           ],
-          "rarity": 1.7
+          "rarity": 1.52
         },
         {
           "id": "el_34",
           "canonical": "Thiếc",
           "aliases": [
             "tin",
-            "sn"
+            "stannum"
           ],
-          "rarity": 1.45
+          "rarity": 1.46
         },
         {
           "id": "el_35",
           "canonical": "Iot",
           "aliases": [
             "iodine",
-            "i"
+            "i ot"
           ],
-          "rarity": 1.45
+          "rarity": 1.42
         },
         {
           "id": "el_36",
           "canonical": "Xenon",
           "aliases": [
-            "xe"
+            "xe non"
           ],
-          "rarity": 1.7
+          "rarity": 1.74
         },
         {
           "id": "el_37",
           "canonical": "Krypton",
           "aliases": [
-            "kr"
+            "kripton"
           ],
-          "rarity": 1.6
+          "rarity": 1.68
         },
         {
           "id": "el_38",
           "canonical": "Radon",
           "aliases": [
-            "rn"
+            "ra don"
           ],
-          "rarity": 1.75
+          "rarity": 1.72
         },
         {
           "id": "el_39",
           "canonical": "Vonfram",
           "aliases": [
             "tungsten",
-            "w",
             "wolfram"
           ],
-          "rarity": 1.85
+          "rarity": 1.78
         },
         {
           "id": "el_40",
           "canonical": "Bitmut",
           "aliases": [
-            "bismuth",
-            "bi"
+            "bismuth"
           ],
-          "rarity": 1.95
+          "rarity": 1.92
         },
         {
           "id": "el_41",
           "canonical": "Gali",
           "aliases": [
-            "gallium",
-            "ga"
+            "gallium"
           ],
-          "rarity": 2
+          "rarity": 1.94
         },
         {
           "id": "el_42",
           "canonical": "Stronti",
           "aliases": [
-            "strontium",
-            "sr"
+            "strontium"
           ],
-          "rarity": 2.2
+          "rarity": 1.86
         },
         {
           "id": "el_43",
           "canonical": "Molipden",
           "aliases": [
             "molybdenum",
-            "mo"
+            "molypden"
           ],
-          "rarity": 2.45
+          "rarity": 2.22
         },
         {
           "id": "el_44",
           "canonical": "Neodymi",
           "aliases": [
             "neodymium",
-            "nd"
+            "neodim"
           ],
-          "rarity": 2.3
+          "rarity": 2.2
         },
         {
           "id": "el_45",
           "canonical": "Ytecbi",
           "aliases": [
             "ytterbium",
-            "yb"
+            "yttebi"
           ],
-          "rarity": 2.8
+          "rarity": 2.76
         },
         {
           "id": "el_46",
           "canonical": "Praseodymi",
           "aliases": [
             "praseodymium",
-            "pr"
+            "praseodim"
           ],
-          "rarity": 2.9
+          "rarity": 2.92
         },
         {
           "id": "el_47",
           "canonical": "Oganesson",
           "aliases": [
-            "og"
+            "oganeson"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "el_48",
+          "canonical": "Scandi",
+          "aliases": [
+            "scandium"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "el_49",
+          "canonical": "Vanadi",
+          "aliases": [
+            "vanadium"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "el_50",
+          "canonical": "Gecmani",
+          "aliases": [
+            "germanium"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "el_51",
+          "canonical": "Asen",
+          "aliases": [
+            "arsenic",
+            "arsenicum",
+            "asenic"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "el_52",
+          "canonical": "Selen",
+          "aliases": [
+            "selenium",
+            "seleni"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "el_53",
+          "canonical": "Brom",
+          "aliases": [
+            "bromine"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "el_54",
+          "canonical": "Rubidi",
+          "aliases": [
+            "rubidium"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "el_55",
+          "canonical": "Ytri",
+          "aliases": [
+            "yttrium",
+            "yttri"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "el_56",
+          "canonical": "Zirconi",
+          "aliases": [
+            "zirconium",
+            "ziriconi"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "el_57",
+          "canonical": "Niobi",
+          "aliases": [
+            "niobium"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "el_58",
+          "canonical": "Techneti",
+          "aliases": [
+            "technetium",
+            "tecneti"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "el_59",
+          "canonical": "Rutheni",
+          "aliases": [
+            "ruthenium"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "el_60",
+          "canonical": "Rodi",
+          "aliases": [
+            "rhodium",
+            "rhodi"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "el_61",
+          "canonical": "Paladi",
+          "aliases": [
+            "palladium"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "el_62",
+          "canonical": "Cadimi",
+          "aliases": [
+            "cadmium",
+            "cadmini"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "el_63",
+          "canonical": "Indi",
+          "aliases": [
+            "indium"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "el_64",
+          "canonical": "Antimon",
+          "aliases": [
+            "antimony",
+            "stibium"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "el_65",
+          "canonical": "Telu",
+          "aliases": [
+            "tellurium",
+            "teluri"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "el_66",
+          "canonical": "Xesi",
+          "aliases": [
+            "cesium",
+            "caesium",
+            "cesi"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "el_67",
+          "canonical": "Bari",
+          "aliases": [
+            "barium"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "el_68",
+          "canonical": "Lantan",
+          "aliases": [
+            "lanthanum"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "el_69",
+          "canonical": "Xeri",
+          "aliases": [
+            "cerium",
+            "ceri"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "el_70",
+          "canonical": "Promethi",
+          "aliases": [
+            "promethium",
+            "prometi"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "el_71",
+          "canonical": "Samari",
+          "aliases": [
+            "samarium"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "el_72",
+          "canonical": "Europi",
+          "aliases": [
+            "europium"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "el_73",
+          "canonical": "Gadolini",
+          "aliases": [
+            "gadolinium"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "el_74",
+          "canonical": "Terbi",
+          "aliases": [
+            "terbium"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "el_75",
+          "canonical": "Dysprosi",
+          "aliases": [
+            "dysprosium"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "el_76",
+          "canonical": "Holmi",
+          "aliases": [
+            "holmium",
+            "honmi"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "el_77",
+          "canonical": "Erbi",
+          "aliases": [
+            "erbium",
+            "eribi"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "el_78",
+          "canonical": "Thuli",
+          "aliases": [
+            "thulium",
+            "tuli"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "el_79",
+          "canonical": "Luteti",
+          "aliases": [
+            "lutetium"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "el_80",
+          "canonical": "Hafni",
+          "aliases": [
+            "hafnium"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "el_81",
+          "canonical": "Tantal",
+          "aliases": [
+            "tantalum",
+            "tantan",
+            "tantali"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "el_82",
+          "canonical": "Reni",
+          "aliases": [
+            "rhenium",
+            "rheni"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "el_83",
+          "canonical": "Osmi",
+          "aliases": [
+            "osmium"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "el_84",
+          "canonical": "Iridi",
+          "aliases": [
+            "iridium"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "el_85",
+          "canonical": "Tali",
+          "aliases": [
+            "thallium",
+            "thali",
+            "talini"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "el_86",
+          "canonical": "Poloni",
+          "aliases": [
+            "polonium"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "el_87",
+          "canonical": "Atatin",
+          "aliases": [
+            "astatine",
+            "astatin"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "el_88",
+          "canonical": "Franxi",
+          "aliases": [
+            "francium"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "el_89",
+          "canonical": "Radi",
+          "aliases": [
+            "radium"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "el_90",
+          "canonical": "Actini",
+          "aliases": [
+            "actinium"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "el_91",
+          "canonical": "Thori",
+          "aliases": [
+            "thorium"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "el_92",
+          "canonical": "Protactini",
+          "aliases": [
+            "protactinium"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "el_93",
+          "canonical": "Neptuni",
+          "aliases": [
+            "neptunium"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "el_94",
+          "canonical": "Plutoni",
+          "aliases": [
+            "plutonium"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "el_95",
+          "canonical": "Americi",
+          "aliases": [
+            "americium"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "el_96",
+          "canonical": "Curi",
+          "aliases": [
+            "curium"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "el_97",
+          "canonical": "Berkeli",
+          "aliases": [
+            "berkelium",
+            "berkli"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "el_98",
+          "canonical": "Californi",
+          "aliases": [
+            "californium"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "el_99",
+          "canonical": "Einsteini",
+          "aliases": [
+            "einsteinium"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "el_100",
+          "canonical": "Fermi",
+          "aliases": [
+            "fermium"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "el_101",
+          "canonical": "Mendelevi",
+          "aliases": [
+            "mendelevium"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "el_102",
+          "canonical": "Nobeli",
+          "aliases": [
+            "nobelium"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "el_103",
+          "canonical": "Lawrenci",
+          "aliases": [
+            "lawrencium",
+            "lorenxi"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "el_104",
+          "canonical": "Rutherfordi",
+          "aliases": [
+            "rutherfordium"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "el_105",
+          "canonical": "Dubni",
+          "aliases": [
+            "dubnium"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "el_106",
+          "canonical": "Seaborgi",
+          "aliases": [
+            "seaborgium"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "el_107",
+          "canonical": "Bohri",
+          "aliases": [
+            "bohrium"
           ],
           "rarity": 2.65
+        },
+        {
+          "id": "el_108",
+          "canonical": "Hassi",
+          "aliases": [
+            "hassium"
+          ],
+          "rarity": 2.97
+        },
+        {
+          "id": "el_109",
+          "canonical": "Meitneri",
+          "aliases": [
+            "meitnerium"
+          ],
+          "rarity": 2.95
+        },
+        {
+          "id": "el_110",
+          "canonical": "Darmstadti",
+          "aliases": [
+            "darmstadtium"
+          ],
+          "rarity": 2.98
+        },
+        {
+          "id": "el_111",
+          "canonical": "Roentgeni",
+          "aliases": [
+            "roentgenium"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "el_112",
+          "canonical": "Copernici",
+          "aliases": [
+            "copernicium",
+            "copernixi"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "el_113",
+          "canonical": "Nihoni",
+          "aliases": [
+            "nihonium"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "el_114",
+          "canonical": "Flerovi",
+          "aliases": [
+            "flerovium"
+          ],
+          "rarity": 2.82
+        },
+        {
+          "id": "el_115",
+          "canonical": "Moscovi",
+          "aliases": [
+            "moscovium"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "el_116",
+          "canonical": "Livermori",
+          "aliases": [
+            "livermorium"
+          ],
+          "rarity": 3.0
+        },
+        {
+          "id": "el_117",
+          "canonical": "Tennessine",
+          "aliases": [
+            "tennessi"
+          ],
+          "rarity": 2.69
         }
       ]
     },
@@ -1398,7 +1977,7 @@
       "prompt": "Kể tên một Giống Chó",
       "category": "Khoa học & Tự nhiên",
       "pack": "science-nature",
-      "hint": "Từ Golden Retriever, Pug, Corgi cho đến Xoloitzcuintli hay Basenji đều hợp lệ.",
+      "hint": "Chấp nhận tên tiếng Việt, tiếng Anh hoặc biệt danh của chúng!",
       "answers": [
         {
           "id": "dog_0",
@@ -3567,379 +4146,1463 @@
       "prompt": "Kể tên một Sinh vật Biển",
       "category": "Khoa học & Tự nhiên",
       "pack": "science-nature",
-      "hint": "Cá, cá voi, bạch tuộc, giáp xác, san hô và sinh vật biển sâu đều hợp lệ.",
+      "hint": "Cá, cá voi, bạch tuộc, giáp xác, san hô, ốc biển, đẻn biển và sinh vật biển sâu đều hợp lệ—mỗi loài riêng biệt là một đáp án riêng.",
       "answers": [
         {
           "id": "ocn_0",
-          "canonical": "Cá mập",
+          "canonical": "Cá mập trắng lớn",
           "aliases": [
-            "shark",
             "great white shark",
-            "hammerhead shark",
-            "whale shark"
+            "shark",
+            "ca map",
+            "con ca map",
+            "ca map trang",
+            "ca map trang lon"
           ],
-          "rarity": 1
+          "rarity": 1.04
         },
         {
           "id": "ocn_1",
-          "canonical": "Cá heo",
+          "canonical": "Cá mập đầu búa",
           "aliases": [
-            "dolphin",
-            "bottlenose dolphin"
+            "hammerhead shark",
+            "ca map bua"
           ],
-          "rarity": 1
+          "rarity": 1.42
         },
         {
           "id": "ocn_2",
-          "canonical": "Cá voi",
+          "canonical": "Cá mập voi",
           "aliases": [
-            "whale",
-            "blue whale",
-            "humpback whale"
+            "whale shark",
+            "ca nham voi",
+            "ca map hoa"
           ],
-          "rarity": 1
+          "rarity": 1.66
         },
         {
           "id": "ocn_3",
-          "canonical": "Cá voi sát thủ",
+          "canonical": "Cá mập hổ",
           "aliases": [
-            "orca",
-            "killer whale"
+            "tiger shark"
           ],
-          "rarity": 1.1
+          "rarity": 1.56
         },
         {
           "id": "ocn_4",
-          "canonical": "Bạch tuộc",
+          "canonical": "Cá mập yêu tinh",
           "aliases": [
-            "octopus"
+            "goblin shark"
           ],
-          "rarity": 1.05
+          "rarity": 2.72
         },
         {
           "id": "ocn_5",
-          "canonical": "Mực",
+          "canonical": "Cá heo mũi chai",
           "aliases": [
-            "squid",
-            "giant squid"
+            "bottlenose dolphin",
+            "dolphin",
+            "ca heo",
+            "con ca heo"
           ],
-          "rarity": 1.15
+          "rarity": 1.04
         },
         {
           "id": "ocn_6",
-          "canonical": "Sứa",
+          "canonical": "Cá heo hồng",
           "aliases": [
-            "jellyfish",
-            "jelly",
-            "con sua"
+            "pink dolphin",
+            "indo-pacific humpback dolphin"
           ],
-          "rarity": 1.1
+          "rarity": 1.96
         },
         {
           "id": "ocn_7",
-          "canonical": "Rùa biển",
+          "canonical": "Cá voi xanh",
           "aliases": [
-            "sea turtle",
-            "turtle"
+            "blue whale",
+            "whale",
+            "ca voi",
+            "con ca voi"
           ],
-          "rarity": 1.1
+          "rarity": 1.0
         },
         {
           "id": "ocn_8",
-          "canonical": "Cua",
+          "canonical": "Cá voi lưng gù",
           "aliases": [
-            "crab",
-            "hermit crab",
-            "king crab"
+            "humpback whale"
           ],
-          "rarity": 1.05
+          "rarity": 1.38
         },
         {
           "id": "ocn_9",
-          "canonical": "Tôm hùm",
+          "canonical": "Cá nhà táng",
           "aliases": [
-            "lobster"
+            "sperm whale",
+            "ca voi nha tang"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "ocn_10",
+          "canonical": "Cá voi sát thủ",
+          "aliases": [
+            "orca",
+            "killer whale",
+            "ca ho kinh"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "ocn_11",
+          "canonical": "Cá voi trắng",
+          "aliases": [
+            "beluga",
+            "beluga whale",
+            "ca voi beluga"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "ocn_12",
+          "canonical": "Kỳ lân biển",
+          "aliases": [
+            "narwhal",
+            "ca voi ky lan"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "ocn_13",
+          "canonical": "Bạch tuộc",
+          "aliases": [
+            "octopus",
+            "con bach tuoc"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "ocn_14",
+          "canonical": "Bạch tuộc đốm xanh",
+          "aliases": [
+            "blue-ringed octopus",
+            "bach tuoc xanh",
+            "bach tuoc vong xanh"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "ocn_15",
+          "canonical": "Mực ống",
+          "aliases": [
+            "squid",
+            "con muc",
+            "muc"
           ],
           "rarity": 1.1
         },
         {
-          "id": "ocn_10",
-          "canonical": "Sao biển",
+          "id": "ocn_16",
+          "canonical": "Mực khổng lồ",
           "aliases": [
-            "starfish",
-            "sea star"
+            "giant squid",
+            "architeuthis"
           ],
-          "rarity": 1.15
+          "rarity": 1.96
         },
         {
-          "id": "ocn_11",
-          "canonical": "Cá ngựa",
+          "id": "ocn_17",
+          "canonical": "Mực nang",
           "aliases": [
-            "seahorse"
+            "cuttlefish",
+            "muc mai"
           ],
-          "rarity": 1.2
+          "rarity": 1.62
         },
         {
-          "id": "ocn_12",
-          "canonical": "Cá đuối",
+          "id": "ocn_18",
+          "canonical": "Mực ma cà rồng",
           "aliases": [
-            "stingray",
-            "manta ray",
-            "ray"
+            "vampire squid"
           ],
-          "rarity": 1.2
+          "rarity": 2.75
         },
         {
-          "id": "ocn_13",
-          "canonical": "Hải cẩu",
+          "id": "ocn_19",
+          "canonical": "Sứa",
           "aliases": [
-            "seal"
+            "jellyfish",
+            "con sua",
+            "sua bien"
           ],
-          "rarity": 1.15
+          "rarity": 1.1
         },
         {
-          "id": "ocn_14",
-          "canonical": "Sư tử biển",
+          "id": "ocn_20",
+          "canonical": "Sứa hộp",
           "aliases": [
-            "sea lion"
+            "box jellyfish",
+            "sua hop",
+            "sua bap cay"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "ocn_21",
+          "canonical": "Sứa lửa",
+          "aliases": [
+            "fire jellyfish"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "ocn_22",
+          "canonical": "Rùa biển",
+          "aliases": [
+            "sea turtle",
+            "turtle",
+            "rua bien",
+            "con rua bien",
+            "vich",
+            "con vich"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "ocn_23",
+          "canonical": "Rùa da",
+          "aliases": [
+            "leatherback sea turtle",
+            "leatherback turtle",
+            "rua da"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "ocn_24",
+          "canonical": "Đồi mồi",
+          "aliases": [
+            "hawksbill sea turtle",
+            "hawksbill turtle"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "ocn_25",
+          "canonical": "Cua",
+          "aliases": [
+            "crab",
+            "con cua",
+            "cua bien",
+            "cua be"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "ocn_26",
+          "canonical": "Ghẹ",
+          "aliases": [
+            "swimming crab",
+            "flower crab",
+            "blue swimming crab",
+            "blue swimmer crab",
+            "con ghe",
+            "ghe xanh"
           ],
           "rarity": 1.25
         },
         {
-          "id": "ocn_15",
-          "canonical": "Hải mã",
+          "id": "ocn_27",
+          "canonical": "Cua hoàng đế",
           "aliases": [
-            "walrus"
+            "king crab"
           ],
-          "rarity": 1.3
+          "rarity": 1.6
         },
         {
-          "id": "ocn_16",
-          "canonical": "Kỳ lân biển",
+          "id": "ocn_28",
+          "canonical": "Cua ẩn sĩ",
           "aliases": [
-            "narwhal"
+            "hermit crab",
+            "cua tu si",
+            "oc muon hon"
           ],
-          "rarity": 1.35
+          "rarity": 1.78
         },
         {
-          "id": "ocn_17",
-          "canonical": "Cá voi trắng",
+          "id": "ocn_29",
+          "canonical": "Sam biển",
           "aliases": [
-            "beluga",
-            "beluga whale"
+            "horseshoe crab",
+            "con sam"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "ocn_30",
+          "canonical": "So biển",
+          "aliases": [
+            "mangrove horseshoe crab",
+            "con so bien"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "ocn_31",
+          "canonical": "Tôm hùm",
+          "aliases": [
+            "lobster",
+            "con tom hum"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "ocn_32",
+          "canonical": "Tôm tít",
+          "aliases": [
+            "mantis shrimp",
+            "be be",
+            "tom tich",
+            "tom bua"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "ocn_33",
+          "canonical": "Tôm sú",
+          "aliases": [
+            "black tiger prawn",
+            "giant tiger prawn",
+            "black tiger shrimp",
+            "tom su"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "ocn_34",
+          "canonical": "Tôm biển",
+          "aliases": [
+            "shrimp",
+            "prawn",
+            "tom",
+            "con tom"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "ocn_35",
+          "canonical": "Sao biển",
+          "aliases": [
+            "starfish",
+            "sea star",
+            "con sao bien"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "ocn_36",
+          "canonical": "Sao biển gai",
+          "aliases": [
+            "crown-of-thorns starfish",
+            "acanthaster planci"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "ocn_37",
+          "canonical": "Cá ngựa",
+          "aliases": [
+            "seahorse",
+            "con ca ngua"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "ocn_38",
+          "canonical": "Cá đuối",
+          "aliases": [
+            "stingray",
+            "ray",
+            "con ca duoi",
+            "ca duoi gai doc"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "ocn_39",
+          "canonical": "Cá đuối manta",
+          "aliases": [
+            "manta ray",
+            "giant manta",
+            "ca duoi quy",
+            "ca duoi doi"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "ocn_40",
+          "canonical": "Hải cẩu",
+          "aliases": [
+            "seal",
+            "con hai cau"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "ocn_41",
+          "canonical": "Sư tử biển",
+          "aliases": [
+            "sea lion",
+            "con su tu bien"
           ],
           "rarity": 1.4
         },
         {
-          "id": "ocn_18",
+          "id": "ocn_42",
+          "canonical": "Hải mã",
+          "aliases": [
+            "walrus",
+            "con hai ma"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "ocn_43",
           "canonical": "Lợn biển",
           "aliases": [
             "manatee",
             "sea cow"
           ],
-          "rarity": 1.4
+          "rarity": 1.82
         },
         {
-          "id": "ocn_19",
+          "id": "ocn_44",
+          "canonical": "Bò biển",
+          "aliases": [
+            "dugong",
+            "ca cui",
+            "ca nang tien"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "ocn_45",
           "canonical": "Cá hề",
           "aliases": [
             "clownfish",
-            "nemo"
+            "anemonefish",
+            "nemo",
+            "ca hai quy"
           ],
-          "rarity": 1.2
+          "rarity": 1.28
         },
         {
-          "id": "ocn_20",
+          "id": "ocn_46",
           "canonical": "Cá hồi",
           "aliases": [
-            "salmon"
+            "salmon",
+            "atlantic salmon",
+            "ca hoi dai duong"
           ],
           "rarity": 1.2
         },
         {
-          "id": "ocn_21",
+          "id": "ocn_47",
           "canonical": "Cá ngừ",
           "aliases": [
-            "tuna"
+            "tuna",
+            "ca ngu dai duong"
           ],
           "rarity": 1.2
         },
         {
-          "id": "ocn_22",
+          "id": "ocn_48",
+          "canonical": "Cá thu",
+          "aliases": [
+            "mackerel",
+            "king mackerel",
+            "spanish mackerel"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "ocn_49",
+          "canonical": "Cá trích",
+          "aliases": [
+            "herring"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "ocn_50",
+          "canonical": "Cá cơm",
+          "aliases": [
+            "anchovy"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "ocn_51",
+          "canonical": "Cá tuyết",
+          "aliases": [
+            "cod"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "ocn_52",
+          "canonical": "Cá mú",
+          "aliases": [
+            "grouper",
+            "ca song",
+            "ca bong mu"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "ocn_53",
+          "canonical": "Cá chim",
+          "aliases": [
+            "pompano",
+            "butterfish",
+            "pomfret"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "ocn_54",
+          "canonical": "Cá hố",
+          "aliases": [
+            "cutlassfish",
+            "hairtail",
+            "ribbonfish"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "ocn_55",
+          "canonical": "Cá lưỡi bò",
+          "aliases": [
+            "tonguefish",
+            "tongue sole",
+            "ca luoi trau"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "ocn_56",
+          "canonical": "Cá bơn",
+          "aliases": [
+            "flounder",
+            "halibut",
+            "flatfish"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "ocn_57",
+          "canonical": "Cá nhồng",
+          "aliases": [
+            "barracuda"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "ocn_58",
           "canonical": "Cá kiếm",
           "aliases": [
             "swordfish"
           ],
-          "rarity": 1.3
+          "rarity": 1.34
         },
         {
-          "id": "ocn_23",
-          "canonical": "Lươn biển",
+          "id": "ocn_59",
+          "canonical": "Cá cờ",
           "aliases": [
-            "eel",
-            "moray eel",
-            "electric eel"
+            "marlin",
+            "sailfish"
           ],
-          "rarity": 1.25
+          "rarity": 1.86
         },
         {
-          "id": "ocn_24",
+          "id": "ocn_60",
           "canonical": "Cá nóc",
           "aliases": [
             "pufferfish",
             "blowfish"
           ],
-          "rarity": 1.3
+          "rarity": 1.35
         },
         {
-          "id": "ocn_25",
+          "id": "ocn_61",
           "canonical": "Cá lồng đèn",
           "aliases": [
-            "anglerfish"
+            "anglerfish",
+            "ca quy sau",
+            "ca can cau",
+            "ca den long"
           ],
-          "rarity": 1.45
+          "rarity": 1.62
         },
         {
-          "id": "ocn_26",
-          "canonical": "Tôm",
+          "id": "ocn_62",
+          "canonical": "Cá sư tử",
           "aliases": [
-            "shrimp",
-            "prawn"
+            "lionfish",
+            "ca mao tien",
+            "ca mu lan"
           ],
-          "rarity": 1.2
+          "rarity": 1.92
         },
         {
-          "id": "ocn_27",
-          "canonical": "Nghêu",
+          "id": "ocn_63",
+          "canonical": "Cá bướm",
           "aliases": [
-            "clam",
-            "ngao"
+            "butterflyfish"
           ],
-          "rarity": 1.3
+          "rarity": 2.02
         },
         {
-          "id": "ocn_28",
-          "canonical": "Hàu",
+          "id": "ocn_64",
+          "canonical": "Cá chiêm tinh",
           "aliases": [
-            "oyster"
+            "stargazer",
+            "stargazer fish",
+            "ca sao nhat",
+            "ca cung dinh"
           ],
-          "rarity": 1.35
+          "rarity": 2.64
         },
         {
-          "id": "ocn_29",
-          "canonical": "Vẹm",
+          "id": "ocn_65",
+          "canonical": "Cá răng nanh",
           "aliases": [
-            "mussel"
+            "fangtooth",
+            "fangtooth fish",
+            "anoplogaster"
           ],
-          "rarity": 1.5
+          "rarity": 2.62
         },
         {
-          "id": "ocn_30",
-          "canonical": "Sò điệp",
-          "aliases": [
-            "scallop"
-          ],
-          "rarity": 1.55
-        },
-        {
-          "id": "ocn_31",
-          "canonical": "Nhím biển",
-          "aliases": [
-            "sea urchin",
-            "urchin",
-            "cau gai"
-          ],
-          "rarity": 1.5
-        },
-        {
-          "id": "ocn_32",
-          "canonical": "Rái cá biển",
-          "aliases": [
-            "sea otter",
-            "otter"
-          ],
-          "rarity": 1.35
-        },
-        {
-          "id": "ocn_33",
-          "canonical": "San hô",
-          "aliases": [
-            "coral"
-          ],
-          "rarity": 1.4
-        },
-        {
-          "id": "ocn_34",
-          "canonical": "Mực nang",
-          "aliases": [
-            "cuttlefish"
-          ],
-          "rarity": 1.75
-        },
-        {
-          "id": "ocn_35",
-          "canonical": "Ốc anh vũ",
-          "aliases": [
-            "nautilus"
-          ],
-          "rarity": 1.9
-        },
-        {
-          "id": "ocn_36",
-          "canonical": "Nhuyễn thể",
-          "aliases": [
-            "krill"
-          ],
-          "rarity": 1.65
-        },
-        {
-          "id": "ocn_37",
-          "canonical": "Cá nhồng",
-          "aliases": [
-            "barracuda"
-          ],
-          "rarity": 1.6
-        },
-        {
-          "id": "ocn_38",
+          "id": "ocn_66",
           "canonical": "Cá mặt trăng",
           "aliases": [
+            "ocean sunfish",
             "sunfish",
             "mola mola"
           ],
-          "rarity": 1.95
+          "rarity": 2.08
         },
         {
-          "id": "ocn_39",
-          "canonical": "Bò biển",
-          "aliases": [
-            "dugong"
-          ],
-          "rarity": 2.2
-        },
-        {
-          "id": "ocn_40",
+          "id": "ocn_67",
           "canonical": "Cá vây tay",
           "aliases": [
             "coelacanth"
           ],
-          "rarity": 2.55
+          "rarity": 2.75
         },
         {
-          "id": "ocn_41",
-          "canonical": "Mực ma cà rồng",
+          "id": "ocn_68",
+          "canonical": "Cá tráp",
           "aliases": [
-            "vampire squid"
+            "sea bream",
+            "porgy",
+            "sparidae"
           ],
           "rarity": 2.45
         },
         {
-          "id": "ocn_42",
-          "canonical": "Cá mập yêu tinh",
+          "id": "ocn_69",
+          "canonical": "Cá rồng biển",
           "aliases": [
-            "goblin shark"
+            "leafy seadragon",
+            "weedy seadragon",
+            "seadragon"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "ocn_70",
+          "canonical": "Cá ốc",
+          "aliases": [
+            "snailfish",
+            "liparidae"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "ocn_71",
+          "canonical": "Rắn biển",
+          "aliases": [
+            "sea snake",
+            "den bien",
+            "con den bien"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "ocn_72",
+          "canonical": "Lươn biển",
+          "aliases": [
+            "moray eel",
+            "sea eel",
+            "ca lich",
+            "ca chinh moray"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "ocn_73",
+          "canonical": "Nghêu",
+          "aliases": [
+            "clam",
+            "ngao",
+            "con ngao",
+            "con ngheu"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "ocn_74",
+          "canonical": "Hàu",
+          "aliases": [
+            "oyster",
+            "con hau"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "ocn_75",
+          "canonical": "Vẹm",
+          "aliases": [
+            "mussel",
+            "con vem",
+            "vem xanh"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "ocn_76",
+          "canonical": "Sò điệp",
+          "aliases": [
+            "scallop",
+            "con so diep"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ocn_77",
+          "canonical": "Ốc cối",
+          "aliases": [
+            "cone snail",
+            "oc non",
+            "oc cu den"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "ocn_78",
+          "canonical": "Ốc anh vũ",
+          "aliases": [
+            "nautilus",
+            "oc anh vu"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "ocn_79",
+          "canonical": "Nhím biển",
+          "aliases": [
+            "sea urchin",
+            "cau gai",
+            "nhum bien",
+            "nhum"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "ocn_80",
+          "canonical": "Hải sâm",
+          "aliases": [
+            "sea cucumber",
+            "dia bien",
+            "don dot",
+            "dua chuot bien"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "ocn_81",
+          "canonical": "Rái cá biển",
+          "aliases": [
+            "sea otter"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "ocn_82",
+          "canonical": "San hô",
+          "aliases": [
+            "coral"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "ocn_83",
+          "canonical": "Hải quỳ",
+          "aliases": [
+            "sea anemone"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "ocn_84",
+          "canonical": "Tôm krill",
+          "aliases": [
+            "krill",
+            "euphausia",
+            "nhuyen the",
+            "nhuyen the nam cuc"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "ocn_85",
+          "canonical": "Bọ biển khổng lồ",
+          "aliases": [
+            "giant isopod",
+            "bathynomus"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "ocn_86",
+          "canonical": "Giun ống biển sâu",
+          "aliases": [
+            "giant tube worm",
+            "riftia pachyptila",
+            "giun ong"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "ocn_87",
+          "canonical": "Cá heo sát thủ giả",
+          "aliases": [
+            "false killer whale",
+            "pseudorca crassidens",
+            "ca gia ho kinh"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "ocn_88",
+          "canonical": "Cá heo đầu dưa",
+          "aliases": [
+            "melon-headed whale",
+            "peponocephala electra"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "ocn_89",
+          "canonical": "Cá voi minke",
+          "aliases": [
+            "minke whale",
+            "ca voi lun",
+            "ca voi mom nhon"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "ocn_90",
+          "canonical": "Cá voi vây",
+          "aliases": [
+            "fin whale",
+            "ca voi vay"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "ocn_91",
+          "canonical": "Cá voi đầu bò",
+          "aliases": [
+            "bowhead whale",
+            "ca voi dau bo"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "ocn_92",
+          "canonical": "Cá voi xám",
+          "aliases": [
+            "gray whale",
+            "grey whale"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "ocn_93",
+          "canonical": "Cá heo không vây",
+          "aliases": [
+            "finless porpoise",
+            "ca ong su",
+            "ca heo lung tron"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "ocn_94",
+          "canonical": "Cá mập báo",
+          "aliases": [
+            "leopard shark",
+            "zebra shark"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "ocn_95",
+          "canonical": "Cá mập y tá",
+          "aliases": [
+            "nurse shark"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "ocn_96",
+          "canonical": "Cá mập xanh",
+          "aliases": [
+            "blue shark"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "ocn_97",
+          "canonical": "Cá mập đuôi dài",
+          "aliases": [
+            "thresher shark",
+            "ca nham duoi dai",
+            "ca map cao",
+            "ca map thresher"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "ocn_98",
+          "canonical": "Cá mập mako",
+          "aliases": [
+            "mako shark",
+            "shortfin mako"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "ocn_99",
+          "canonical": "Cá mập đèn lồng",
+          "aliases": [
+            "lantern shark",
+            "etmopterus",
+            "ca nham den long"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "ocn_100",
+          "canonical": "Cá đuối điện",
+          "aliases": [
+            "electric ray",
+            "torpedo ray"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "ocn_101",
+          "canonical": "Cá đuối đại bàng",
+          "aliases": [
+            "eagle ray",
+            "spotted eagle ray",
+            "ca duoi o"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "ocn_102",
+          "canonical": "Cá đuối tròn",
+          "aliases": [
+            "stingaree",
+            "round stingray",
+            "urobatis"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "ocn_103",
+          "canonical": "Cá chình vườn",
+          "aliases": [
+            "garden eel",
+            "heteroconger"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "ocn_104",
+          "canonical": "Cá chình biển",
+          "aliases": [
+            "conger eel",
+            "ca lac",
+            "chinh bien"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "ocn_105",
+          "canonical": "Cá chình moray ruy băng",
+          "aliases": [
+            "ribbon eel",
+            "ribbon moray",
+            "rhinomuraena quaesita",
+            "ca chinh ruy bang"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "ocn_106",
+          "canonical": "Cá chình sói",
+          "aliases": [
+            "wolf eel",
+            "anarrhichthys ocellatus"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "ocn_107",
+          "canonical": "Cá nóc gai",
+          "aliases": [
+            "porcupinefish",
+            "burrfish",
+            "ca noc nhim"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "ocn_108",
+          "canonical": "Cá nóc hộp",
+          "aliases": [
+            "boxfish",
+            "trunkfish",
+            "ostraciidae",
+            "ca noc hom",
+            "ca bo hom"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "ocn_109",
+          "canonical": "Cá nóc sừng",
+          "aliases": [
+            "cowfish",
+            "longhorn cowfish",
+            "lactoria cornuta",
+            "ca bo sung"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "ocn_110",
+          "canonical": "Cá khoang cổ",
+          "aliases": [
+            "clark's anemonefish",
+            "amphiprion clarkii",
+            "ca he clarkii",
+            "ca he mat den"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "ocn_111",
+          "canonical": "Cá hoàng đế",
+          "aliases": [
+            "emperor angelfish",
+            "pomacanthus imperator",
+            "ca than tien hoang de"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "ocn_112",
+          "canonical": "Cá dìa",
+          "aliases": [
+            "rabbitfish",
+            "siganus"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "ocn_113",
+          "canonical": "Cá chẽm",
+          "aliases": [
+            "barramundi",
+            "asian sea bass",
+            "ca vuoc"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "ocn_114",
+          "canonical": "Cá nục",
+          "aliases": [
+            "scad",
+            "round scad"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "ocn_115",
+          "canonical": "Cá mối",
+          "aliases": [
+            "lizardfish",
+            "synodontidae"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "ocn_116",
+          "canonical": "Cá đù",
+          "aliases": [
+            "croaker",
+            "drum fish"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "ocn_117",
+          "canonical": "Cá kìm",
+          "aliases": [
+            "halfbeak",
+            "hemiramphidae",
+            "ca kim bien"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "ocn_118",
+          "canonical": "Cá nhám",
+          "aliases": [
+            "dogfish",
+            "spiny dogfish",
+            "ca nham gai"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "ocn_119",
+          "canonical": "Cá đối",
+          "aliases": [
+            "mullet",
+            "grey mullet",
+            "flathead grey mullet",
+            "ca doi muc"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "ocn_120",
+          "canonical": "Cá phèn",
+          "aliases": [
+            "goatfish",
+            "red mullet"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "ocn_121",
+          "canonical": "Cá bạc má",
+          "aliases": [
+            "indian mackerel"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "ocn_122",
+          "canonical": "Cá chuồn",
+          "aliases": [
+            "flying fish",
+            "exocoetidae"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "ocn_123",
+          "canonical": "Cá mao ếch",
+          "aliases": [
+            "frogfish",
+            "toadfish",
+            "antennariidae",
+            "ca ech"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "ocn_124",
+          "canonical": "Cá mặt quỷ",
+          "aliases": [
+            "stonefish",
+            "synanceia",
+            "ca da"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "ocn_125",
+          "canonical": "Cá mú nghệ",
+          "aliases": [
+            "giant grouper",
+            "epinephelus lanceolatus",
+            "ca mu khong lo"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "ocn_126",
+          "canonical": "Cá ngừ vằn",
+          "aliases": [
+            "skipjack tuna",
+            "katsuwonus pelamis",
+            "ca ngu soc dua"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "ocn_127",
+          "canonical": "Cá ngừ vây xanh",
+          "aliases": [
+            "bluefin tuna"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "ocn_128",
+          "canonical": "Cá hồi đỏ",
+          "aliases": [
+            "sockeye salmon",
+            "red salmon"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "ocn_129",
+          "canonical": "Cá hồng",
+          "aliases": [
+            "red snapper",
+            "snapper",
+            "lutjanidae"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "ocn_130",
+          "canonical": "Bào ngư",
+          "aliases": [
+            "abalone",
+            "oc bao ngu",
+            "haliotis"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "ocn_131",
+          "canonical": "Cua nhện Nhật Bản",
+          "aliases": [
+            "japanese spider crab",
+            "macrocheira kaempferi",
+            "cua nhen"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "ocn_132",
+          "canonical": "Cua xanh",
+          "aliases": [
+            "blue crab",
+            "atlantic blue crab",
+            "callinectes sapidus"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "ocn_133",
+          "canonical": "Tôm hùm gai",
+          "aliases": [
+            "spiny lobster",
+            "rock lobster",
+            "palinuridae"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "ocn_134",
+          "canonical": "Tôm hùm xanh",
+          "aliases": [
+            "scalloped spiny lobster",
+            "panulirus homarus",
+            "tom hum da",
+            "blue lobster"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "ocn_135",
+          "canonical": "Tôm tít ngũ sắc",
+          "aliases": [
+            "peacock mantis shrimp",
+            "odontodactylus scyllarus",
+            "tom tit cong"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "ocn_136",
+          "canonical": "Tôm hùm bông",
+          "aliases": [
+            "ornate spiny lobster",
+            "panulirus ornatus",
+            "tom hum sao",
+            "tom rong"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "ocn_137",
+          "canonical": "Ốc hương",
+          "aliases": [
+            "babylon snail",
+            "babylonia areolata"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "ocn_138",
+          "canonical": "Ốc xà cừ",
+          "aliases": [
+            "turbo snail",
+            "turban snail",
+            "oc xa cu"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "ocn_139",
+          "canonical": "Ốc nhảy",
+          "aliases": [
+            "conch",
+            "strombus",
+            "oc nhay"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "ocn_140",
+          "canonical": "Ốc mặt trăng",
+          "aliases": [
+            "moon snail",
+            "naticidae"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "ocn_141",
+          "canonical": "Sứa lược",
+          "aliases": [
+            "comb jelly",
+            "ctenophore"
+          ],
+          "rarity": 2.82
+        },
+        {
+          "id": "ocn_142",
+          "canonical": "Sứa bờm sư tử",
+          "aliases": [
+            "lion's mane jellyfish",
+            "cyanea capillata"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "ocn_143",
+          "canonical": "Sứa mặt trăng",
+          "aliases": [
+            "moon jellyfish",
+            "aurelia aurita"
           ],
           "rarity": 2.3
+        },
+        {
+          "id": "ocn_144",
+          "canonical": "San hô não",
+          "aliases": [
+            "brain coral",
+            "diploria"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "ocn_145",
+          "canonical": "San hô sừng hươu",
+          "aliases": [
+            "staghorn coral",
+            "acropora"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "ocn_146",
+          "canonical": "Hải miên",
+          "aliases": [
+            "sea sponge",
+            "bot bien",
+            "porifera"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "ocn_147",
+          "canonical": "Sên biển",
+          "aliases": [
+            "nudibranch",
+            "sea slug",
+            "sen tran",
+            "tho bien"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "ocn_148",
+          "canonical": "Sao biển giòn",
+          "aliases": [
+            "brittle star",
+            "ophiuroid",
+            "sao bien duoi ran"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "ocn_149",
+          "canonical": "Huệ biển",
+          "aliases": [
+            "sea lily",
+            "crinoid"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "ocn_150",
+          "canonical": "Giun Pompeii",
+          "aliases": [
+            "pompeii worm",
+            "alvinella pompejana"
+          ],
+          "rarity": 3.0
         }
       ]
     },
@@ -4418,7 +6081,7 @@
             "fsharp",
             "f sharp"
           ],
-          "rarity": 1.85
+          "rarity": 2.1
         },
         {
           "id": "pl_23",
@@ -5521,7 +7184,7 @@
       "prompt": "Kể tên một Tiểu bang của Hoa Kỳ (Mỹ)",
       "category": "Địa lý Thế giới",
       "pack": "world-geo",
-      "hint": "Toàn bộ 50 tiểu bang đều hợp lệ—gõ tên đầy đủ bằng tiếng Anh hoặc tiếng Việt!",
+      "hint": "Không tính tên các thành phố, thủ đô hoặc lãnh thổ.",
       "answers": [
         {
           "id": "us_0",
@@ -6157,14 +7820,16 @@
       "prompt": "Kể tên một Họa sĩ Nổi tiếng Thế giới",
       "category": "Nghệ thuật & Văn hóa",
       "pack": "culture",
-      "hint": "Gõ họ hoặc tên đầy đủ (ví dụ: Monet, Picasso, Van Gogh, Tô Ngọc Vân) đều hợp lệ!",
+      "hint": "Gõ họ hoặc tên đầy đủ (ví dụ: Monet, Picasso, Van Gogh, Tô Ngọc Vân, Bùi Xuân Phái) đều hợp lệ — có dấu hay không dấu đều được!",
       "answers": [
         {
           "id": "art_0",
           "canonical": "Leonardo da Vinci",
           "aliases": [
             "da vinci",
-            "leonardo"
+            "davinci",
+            "leonardo",
+            "leonardo davinci"
           ],
           "rarity": 1
         },
@@ -6172,7 +7837,11 @@
           "id": "art_1",
           "canonical": "Vincent van Gogh",
           "aliases": [
-            "van gogh"
+            "van gogh",
+            "vangogh",
+            "van go",
+            "van goc",
+            "vincent"
           ],
           "rarity": 1
         },
@@ -6180,7 +7849,9 @@
           "id": "art_2",
           "canonical": "Pablo Picasso",
           "aliases": [
-            "picasso"
+            "picasso",
+            "pi ca xo",
+            "pi cat xo"
           ],
           "rarity": 1
         },
@@ -6188,21 +7859,27 @@
           "id": "art_3",
           "canonical": "Claude Monet",
           "aliases": [
-            "monet"
+            "monet",
+            "mo ne"
           ],
           "rarity": 1.05
         },
         {
           "id": "art_4",
           "canonical": "Michelangelo",
-          "aliases": [],
+          "aliases": [
+            "michelangelo buonarroti",
+            "buonarroti",
+            "michael angelo"
+          ],
           "rarity": 1.05
         },
         {
           "id": "art_5",
           "canonical": "Salvador Dali",
           "aliases": [
-            "dali"
+            "dali",
+            "salvador"
           ],
           "rarity": 1.1
         },
@@ -6210,9 +7887,10 @@
           "id": "art_6",
           "canonical": "Frida Kahlo",
           "aliases": [
-            "kahlo"
+            "kahlo",
+            "frida"
           ],
-          "rarity": 1.1
+          "rarity": 1.25
         },
         {
           "id": "art_7",
@@ -6220,13 +7898,14 @@
           "aliases": [
             "warhol"
           ],
-          "rarity": 1.15
+          "rarity": 1.3
         },
         {
           "id": "art_8",
           "canonical": "Rembrandt",
           "aliases": [
-            "rembrandt van rijn"
+            "rembrandt van rijn",
+            "rembrandt harmenszoon van rijn"
           ],
           "rarity": 1.15
         },
@@ -6234,21 +7913,22 @@
           "id": "art_9",
           "canonical": "Johannes Vermeer",
           "aliases": [
-            "vermeer"
+            "vermeer",
+            "jan vermeer"
           ],
-          "rarity": 1.25
+          "rarity": 1.4
         },
         {
           "id": "art_10",
           "canonical": "Bob Ross",
           "aliases": [],
-          "rarity": 1.15
+          "rarity": 1.6
         },
         {
           "id": "art_11",
           "canonical": "Banksy",
           "aliases": [],
-          "rarity": 1.2
+          "rarity": 1.5
         },
         {
           "id": "art_12",
@@ -6256,7 +7936,7 @@
           "aliases": [
             "munch"
           ],
-          "rarity": 1.3
+          "rarity": 1.35
         },
         {
           "id": "art_13",
@@ -6264,7 +7944,7 @@
           "aliases": [
             "klimt"
           ],
-          "rarity": 1.35
+          "rarity": 1.4
         },
         {
           "id": "art_14",
@@ -6272,16 +7952,19 @@
           "aliases": [
             "matisse"
           ],
-          "rarity": 1.35
+          "rarity": 1.45
         },
         {
           "id": "art_15",
           "canonical": "Georgia O'Keeffe",
           "aliases": [
             "okeeffe",
-            "georgia okeeffe"
+            "georgia okeeffe",
+            "georgia o keeffe",
+            "o keeffe",
+            "o'keeffe"
           ],
-          "rarity": 1.35
+          "rarity": 2
         },
         {
           "id": "art_16",
@@ -6289,13 +7972,16 @@
           "aliases": [
             "pollock"
           ],
-          "rarity": 1.35
+          "rarity": 1.7
         },
         {
           "id": "art_17",
           "canonical": "Raphael",
           "aliases": [
-            "raffaello"
+            "raffaello",
+            "raffaello sanzio",
+            "raphael sanzio",
+            "rafael"
           ],
           "rarity": 1.3
         },
@@ -6305,15 +7991,17 @@
           "aliases": [
             "botticelli"
           ],
-          "rarity": 1.4
+          "rarity": 1.45
         },
         {
           "id": "art_19",
           "canonical": "Pierre-Auguste Renoir",
           "aliases": [
-            "renoir"
+            "renoir",
+            "pierre auguste renoir",
+            "auguste renoir"
           ],
-          "rarity": 1.4
+          "rarity": 1.45
         },
         {
           "id": "art_20",
@@ -6321,7 +8009,7 @@
           "aliases": [
             "degas"
           ],
-          "rarity": 1.4
+          "rarity": 1.55
         },
         {
           "id": "art_21",
@@ -6329,15 +8017,16 @@
           "aliases": [
             "cezanne"
           ],
-          "rarity": 1.5
+          "rarity": 1.65
         },
         {
           "id": "art_22",
           "canonical": "Jean-Michel Basquiat",
           "aliases": [
-            "basquiat"
+            "basquiat",
+            "jean michel basquiat"
           ],
-          "rarity": 1.45
+          "rarity": 1.8
         },
         {
           "id": "art_23",
@@ -6345,7 +8034,7 @@
           "aliases": [
             "haring"
           ],
-          "rarity": 1.5
+          "rarity": 1.8
         },
         {
           "id": "art_24",
@@ -6353,7 +8042,7 @@
           "aliases": [
             "hokusai"
           ],
-          "rarity": 1.5
+          "rarity": 1.45
         },
         {
           "id": "art_25",
@@ -6361,7 +8050,7 @@
           "aliases": [
             "kusama"
           ],
-          "rarity": 1.5
+          "rarity": 1.55
         },
         {
           "id": "art_26",
@@ -6369,19 +8058,23 @@
           "aliases": [
             "rivera"
           ],
-          "rarity": 1.55
+          "rarity": 1.8
         },
         {
           "id": "art_27",
           "canonical": "Caravaggio",
-          "aliases": [],
-          "rarity": 1.55
+          "aliases": [
+            "michelangelo merisi da caravaggio",
+            "merisi"
+          ],
+          "rarity": 1.65
         },
         {
           "id": "art_28",
           "canonical": "Francisco Goya",
           "aliases": [
-            "goya"
+            "goya",
+            "francisco de goya"
           ],
           "rarity": 1.6
         },
@@ -6391,15 +8084,17 @@
           "aliases": [
             "velazquez"
           ],
-          "rarity": 1.7
+          "rarity": 1.85
         },
         {
           "id": "art_30",
           "canonical": "Wassily Kandinsky",
           "aliases": [
-            "kandinsky"
+            "kandinsky",
+            "vasily kandinsky",
+            "vassily kandinsky"
           ],
-          "rarity": 1.65
+          "rarity": 1.75
         },
         {
           "id": "art_31",
@@ -6407,7 +8102,7 @@
           "aliases": [
             "mondrian"
           ],
-          "rarity": 1.6
+          "rarity": 1.7
         },
         {
           "id": "art_32",
@@ -6415,7 +8110,7 @@
           "aliases": [
             "hopper"
           ],
-          "rarity": 1.6
+          "rarity": 1.8
         },
         {
           "id": "art_33",
@@ -6423,7 +8118,7 @@
           "aliases": [
             "rockwell"
           ],
-          "rarity": 1.55
+          "rarity": 2.1
         },
         {
           "id": "art_34",
@@ -6431,23 +8126,25 @@
           "aliases": [
             "magritte"
           ],
-          "rarity": 1.65
+          "rarity": 1.8
         },
         {
           "id": "art_35",
           "canonical": "Hieronymus Bosch",
           "aliases": [
-            "bosch"
+            "bosch",
+            "jheronimus bosch"
           ],
-          "rarity": 1.85
+          "rarity": 2
         },
         {
           "id": "art_36",
           "canonical": "Artemisia Gentileschi",
           "aliases": [
-            "gentileschi"
+            "gentileschi",
+            "artemisia"
           ],
-          "rarity": 2.7
+          "rarity": 2.75
         },
         {
           "id": "art_37",
@@ -6455,7 +8152,7 @@
           "aliases": [
             "miro"
           ],
-          "rarity": 1.9
+          "rarity": 2
         },
         {
           "id": "art_38",
@@ -6463,7 +8160,584 @@
           "aliases": [
             "schiele"
           ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_39",
+          "canonical": "Tô Ngọc Vân",
+          "aliases": [
+            "ngoc van"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "art_40",
+          "canonical": "Bùi Xuân Phái",
+          "aliases": [
+            "xuan phai"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_41",
+          "canonical": "Nguyễn Phan Chánh",
+          "aliases": [
+            "phan chanh"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_42",
+          "canonical": "Nguyễn Gia Trí",
+          "aliases": [
+            "gia tri"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_43",
+          "canonical": "Trần Văn Cẩn",
+          "aliases": [
+            "van can"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "art_44",
+          "canonical": "Nguyễn Sáng",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_45",
+          "canonical": "Nguyễn Tư Nghiêm",
+          "aliases": [
+            "tu nghiem"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_46",
+          "canonical": "Dương Bích Liên",
+          "aliases": [
+            "bich lien"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_47",
+          "canonical": "Lê Phổ",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_48",
+          "canonical": "Mai Trung Thứ",
+          "aliases": [
+            "mai thu"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_49",
+          "canonical": "Vũ Cao Đàm",
+          "aliases": [
+            "cao dam"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_50",
+          "canonical": "Lê Thị Lựu",
+          "aliases": [
+            "thi luu"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_51",
+          "canonical": "Nguyễn Tường Lân",
+          "aliases": [
+            "tuong lan"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_52",
+          "canonical": "Nguyễn Đỗ Cung",
+          "aliases": [
+            "do cung"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_53",
+          "canonical": "Thành Chương",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_54",
+          "canonical": "Victor Tardieu",
+          "aliases": [
+            "tardieu"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_55",
+          "canonical": "Edouard Manet",
+          "aliases": [
+            "manet"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "art_56",
+          "canonical": "Paul Gauguin",
+          "aliases": [
+            "gauguin"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "art_57",
+          "canonical": "Henri de Toulouse-Lautrec",
+          "aliases": [
+            "toulouse lautrec",
+            "henri de toulouse lautrec",
+            "henri toulouse lautrec",
+            "lautrec"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_58",
+          "canonical": "Georges Seurat",
+          "aliases": [
+            "seurat"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_59",
+          "canonical": "Camille Pissarro",
+          "aliases": [
+            "pissarro"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_60",
+          "canonical": "Henri Rousseau",
+          "aliases": [
+            "le douanier rousseau",
+            "douanier rousseau",
+            "rousseau"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_61",
+          "canonical": "Mary Cassatt",
+          "aliases": [
+            "cassatt"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_62",
+          "canonical": "Berthe Morisot",
+          "aliases": [
+            "morisot"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_63",
+          "canonical": "Alfred Sisley",
+          "aliases": [
+            "sisley"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_64",
+          "canonical": "Gustave Courbet",
+          "aliases": [
+            "courbet"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_65",
+          "canonical": "Eugene Delacroix",
+          "aliases": [
+            "delacroix"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_66",
+          "canonical": "Jacques-Louis David",
+          "aliases": [
+            "jacques louis david",
+            "louis david"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_67",
+          "canonical": "Jean-Auguste-Dominique Ingres",
+          "aliases": [
+            "ingres",
+            "jean auguste dominique ingres"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_68",
+          "canonical": "Theodore Gericault",
+          "aliases": [
+            "gericault"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_69",
+          "canonical": "Jean-Francois Millet",
+          "aliases": [
+            "jean francois millet",
+            "millet"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_70",
+          "canonical": "Peter Paul Rubens",
+          "aliases": [
+            "rubens"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_71",
+          "canonical": "Albrecht Durer",
+          "aliases": [
+            "durer"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_72",
+          "canonical": "Titian",
+          "aliases": [
+            "tiziano",
+            "tiziano vecellio"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_73",
+          "canonical": "El Greco",
+          "aliases": [
+            "greco",
+            "domenikos theotokopoulos"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_74",
+          "canonical": "Jan van Eyck",
+          "aliases": [
+            "van eyck",
+            "eyck"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_75",
+          "canonical": "Pieter Bruegel the Elder",
+          "aliases": [
+            "bruegel",
+            "brueghel",
+            "pieter bruegel",
+            "pieter brueghel",
+            "peter bruegel"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_76",
+          "canonical": "Giotto",
+          "aliases": [
+            "giotto di bondone"
+          ],
           "rarity": 2.55
+        },
+        {
+          "id": "art_77",
+          "canonical": "Marc Chagall",
+          "aliases": [
+            "chagall"
+          ],
+          "rarity": 2
+        },
+        {
+          "id": "art_78",
+          "canonical": "Amedeo Modigliani",
+          "aliases": [
+            "modigliani"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "art_79",
+          "canonical": "Georges Braque",
+          "aliases": [
+            "braque"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_80",
+          "canonical": "Paul Klee",
+          "aliases": [
+            "klee"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_81",
+          "canonical": "Max Ernst",
+          "aliases": [
+            "ernst"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_82",
+          "canonical": "Giorgio de Chirico",
+          "aliases": [
+            "de chirico",
+            "chirico"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_83",
+          "canonical": "Kazimir Malevich",
+          "aliases": [
+            "malevich",
+            "malevitch"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_84",
+          "canonical": "Alphonse Mucha",
+          "aliases": [
+            "mucha"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "art_85",
+          "canonical": "Roy Lichtenstein",
+          "aliases": [
+            "lichtenstein"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "art_86",
+          "canonical": "Mark Rothko",
+          "aliases": [
+            "rothko"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_87",
+          "canonical": "Francis Bacon",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_88",
+          "canonical": "Lucian Freud",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_89",
+          "canonical": "David Hockney",
+          "aliases": [
+            "hockney"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_90",
+          "canonical": "Jeff Koons",
+          "aliases": [
+            "koons"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_91",
+          "canonical": "Takashi Murakami",
+          "aliases": [
+            "murakami"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "art_92",
+          "canonical": "Fernando Botero",
+          "aliases": [
+            "botero"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "art_93",
+          "canonical": "Ivan Aivazovsky",
+          "aliases": [
+            "aivazovsky",
+            "aivazovski",
+            "ayvazovsky"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_94",
+          "canonical": "Ilya Repin",
+          "aliases": [
+            "repin",
+            "ilia repin"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_95",
+          "canonical": "Caspar David Friedrich",
+          "aliases": [
+            "friedrich",
+            "caspar friedrich"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_96",
+          "canonical": "J.M.W. Turner",
+          "aliases": [
+            "jmw turner",
+            "j m w turner",
+            "joseph mallord william turner",
+            "william turner",
+            "turner"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "art_97",
+          "canonical": "John Constable",
+          "aliases": [
+            "constable"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "art_98",
+          "canonical": "Thomas Gainsborough",
+          "aliases": [
+            "gainsborough"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_99",
+          "canonical": "Utagawa Hiroshige",
+          "aliases": [
+            "hiroshige",
+            "ando hiroshige"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_100",
+          "canonical": "Qi Baishi",
+          "aliases": [
+            "qi bai shi",
+            "te bach thach"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "art_101",
+          "canonical": "James McNeill Whistler",
+          "aliases": [
+            "whistler",
+            "james whistler"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "art_102",
+          "canonical": "John Singer Sargent",
+          "aliases": [
+            "sargent",
+            "john sargent"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "art_103",
+          "canonical": "Winslow Homer",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "art_104",
+          "canonical": "Grant Wood",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "art_105",
+          "canonical": "Hilma af Klint",
+          "aliases": [
+            "af klint",
+            "hilma"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "art_106",
+          "canonical": "Zdzislaw Beksinski",
+          "aliases": [
+            "beksinski",
+            "zdzisław beksiński"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "art_107",
+          "canonical": "Tamara de Lempicka",
+          "aliases": [
+            "lempicka"
+          ],
+          "rarity": 2.7
+        },
+        {
+          "id": "art_108",
+          "canonical": "Ilya Kuvshinov",
+          "aliases": [
+            "kuvshinov"
+          ],
+          "rarity": 2.1
         }
       ]
     },

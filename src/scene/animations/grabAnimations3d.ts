@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import {
-  COSMETIC_CATALOG,
-  DEFAULT_GRAB_ITEM_ID,
-  GrabItemId,
+  DEFAULT_GRAB_STYLE_ID,
+  GrabStyleId,
   sanitizeCosmeticForSlot,
 } from '../../config/cosmetics';
 import { GamePhase } from '../../engine/gameTypes';
@@ -26,7 +25,7 @@ const _qScratch = new THREE.Quaternion();
 export type GrabStrikeKind = 'punchL' | 'punchR' | 'kickL' | 'kickR' | 'uppercut';
 
 export interface Grab3dAnimPreset {
-  id: GrabItemId;
+  id: GrabStyleId;
   presetKey: string;
   comboSequence: readonly GrabStrikeKind[];
   sakugaLightHit: SakugaEffectType;
@@ -42,14 +41,10 @@ export interface Grab3dAnimPreset {
   }) => void;
 }
 
-function catalogGrabItem(id: GrabItemId) {
-  return COSMETIC_CATALOG.find((item) => item.id === id);
-}
-
-export const GRAB_3D_ANIMATIONS: Record<GrabItemId, Grab3dAnimPreset> = {
+export const GRAB_3D_ANIMATIONS: Record<GrabStyleId, Grab3dAnimPreset> = {
   grab_classic: {
     id: 'grab_classic',
-    presetKey: catalogGrabItem('grab_classic')?.anim3dPreset ?? 'grab-classic-combo',
+    presetKey: 'grab-classic-combo',
     comboSequence: ['punchR', 'punchL', 'kickR', 'punchL', 'kickL', 'uppercut'],
     sakugaLightHit: 'punch',
     sakugaHeavyHit: 'heavyHit',
@@ -58,7 +53,7 @@ export const GRAB_3D_ANIMATIONS: Record<GrabItemId, Grab3dAnimPreset> = {
   },
   grab_cyclone: {
     id: 'grab_cyclone',
-    presetKey: catalogGrabItem('grab_cyclone')?.anim3dPreset ?? 'grab-cyclone-spin',
+    presetKey: 'grab-cyclone-spin',
     comboSequence: ['kickR', 'kickL', 'punchR', 'kickL', 'kickR', 'uppercut'],
     sakugaLightHit: 'punch',
     sakugaHeavyHit: 'heavyHit',
@@ -67,7 +62,7 @@ export const GRAB_3D_ANIMATIONS: Record<GrabItemId, Grab3dAnimPreset> = {
   },
   grab_slam: {
     id: 'grab_slam',
-    presetKey: catalogGrabItem('grab_slam')?.anim3dPreset ?? 'grab-meteor-slam',
+    presetKey: 'grab-meteor-slam',
     comboSequence: ['punchR', 'uppercut', 'punchL', 'uppercut'],
     sakugaLightHit: 'punch',
     sakugaHeavyHit: 'heavyHit',
@@ -76,7 +71,7 @@ export const GRAB_3D_ANIMATIONS: Record<GrabItemId, Grab3dAnimPreset> = {
   },
   grab_phantom: {
     id: 'grab_phantom',
-    presetKey: catalogGrabItem('grab_phantom')?.anim3dPreset ?? 'grab-phantom-dash',
+    presetKey: 'grab-phantom-dash',
     comboSequence: ['punchL', 'punchR', 'kickL', 'punchR', 'uppercut'],
     sakugaLightHit: 'punch',
     sakugaHeavyHit: 'heavyHit',
@@ -86,8 +81,7 @@ export const GRAB_3D_ANIMATIONS: Record<GrabItemId, Grab3dAnimPreset> = {
 };
 
 export function getGrab3dPreset(styleId?: string | null): Grab3dAnimPreset {
-  const safeId = sanitizeCosmeticForSlot(styleId ?? DEFAULT_GRAB_ITEM_ID, 'grab') as GrabItemId;
-  return GRAB_3D_ANIMATIONS[safeId] ?? GRAB_3D_ANIMATIONS.grab_classic;
+  return GRAB_3D_ANIMATIONS[sanitizeCosmeticForSlot(styleId, 'grab')];
 }
 
 export interface GrabAnimationControllerDeps {
@@ -106,7 +100,7 @@ export function createGrabAnimationController3d(deps: GrabAnimationControllerDep
     active: false,
     actorId: '',
     targetId: '',
-    styleId: DEFAULT_GRAB_ITEM_ID as string,
+    styleId: DEFAULT_GRAB_STYLE_ID as string,
     phase: 'approach' as 'approach' | 'strike' | 'reel',
     strikeCooldown: 0.05,
     strikeImpacted: false,
@@ -187,7 +181,7 @@ export function createGrabAnimationController3d(deps: GrabAnimationControllerDep
       state.active = true;
       state.actorId = grabBeatdown.actorId;
       state.targetId = grabBeatdown.targetId;
-      state.styleId = grabBeatdown.styleId ?? DEFAULT_GRAB_ITEM_ID;
+      state.styleId = grabBeatdown.styleId ?? DEFAULT_GRAB_STYLE_ID;
       state.phase = 'approach';
       state.strikeCooldown = 0.04;
       state.strikeImpacted = false;

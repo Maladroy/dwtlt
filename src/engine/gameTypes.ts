@@ -1,3 +1,4 @@
+import type { CosmeticLoadout } from '../config/cosmetics.ts';
 import type { QuestionPackId } from '../config/gameConfig.ts';
 import type { EloChangeResult } from './elo.ts';
 
@@ -18,7 +19,7 @@ export interface QuestionEntry {
   answerCount?: number;
 }
 
-export interface PlayerIdentity {
+export interface PlayerIdentity extends Partial<CosmeticLoadout> {
   id: string;
   name: string;
   color: string;
@@ -29,8 +30,9 @@ export interface PlayerIdentity {
   avatarHash?: string | null;
   muted?: boolean;
   skinCensored?: boolean;
-  equippedInkId?: string;
-  equippedGrabId?: string;
+  connected?: boolean;
+  awaitingReplay?: boolean;
+  waitingForNextMatch?: boolean;
 }
 
 export interface LobbyChatMessage {
