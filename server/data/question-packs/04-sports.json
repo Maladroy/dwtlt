@@ -442,24 +442,26 @@
           "canonical": "Karate",
           "aliases": [
             "karatedo",
-            "ka ra te"
+            "karate-do",
+            "ka ra tê",
+            "ca ra tê"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "ma_1",
           "canonical": "Taekwondo",
           "aliases": [
-            "thai cuc dao",
+            "thái cực đạo",
             "tae kwon do"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "ma_2",
           "canonical": "Judo",
           "aliases": [
-            "nhu dao"
+            "nhu đạo"
           ],
           "rarity": 1.05
         },
@@ -467,54 +469,56 @@
           "id": "ma_3",
           "canonical": "Vovinam",
           "aliases": [
-            "viet vo dao"
+            "việt võ đạo"
           ],
-          "rarity": 1.1
+          "rarity": 1.06
         },
         {
           "id": "ma_4",
           "canonical": "Boxing",
           "aliases": [
-            "quyen anh",
-            "dam boc"
+            "quyền anh",
+            "đấm bốc"
           ],
-          "rarity": 1
+          "rarity": 1.02
         },
         {
           "id": "ma_5",
           "canonical": "Muay Thái",
           "aliases": [
-            "muay thai",
-            "thai boxing"
+            "thai boxing",
+            "quyền thái"
           ],
-          "rarity": 1.1
+          "rarity": 1.08
         },
         {
           "id": "ma_6",
           "canonical": "Kung Fu",
           "aliases": [
             "wushu",
-            "vo thuat trung quoc",
-            "cong phu"
+            "võ thuật trung quốc",
+            "công phu",
+            "võ trung quốc"
           ],
-          "rarity": 1.05
+          "rarity": 1.04
         },
         {
           "id": "ma_7",
           "canonical": "MMA",
           "aliases": [
             "mixed martial arts",
-            "vo tong hop"
+            "võ tổng hợp",
+            "võ tự do"
           ],
-          "rarity": 1.1
+          "rarity": 1.12
         },
         {
           "id": "ma_8",
           "canonical": "Aikido",
           "aliases": [
-            "hiep khi dao"
+            "hiệp khí đạo"
           ],
-          "rarity": 1.25
+          "rarity": 1.22
         },
         {
           "id": "ma_9",
@@ -522,7 +526,10 @@
           "aliases": [
             "bjj",
             "jiu jitsu",
-            "nhu thuat"
+            "jiu-jitsu",
+            "jujutsu",
+            "nhu thuật",
+            "nhu thuật brazil"
           ],
           "rarity": 1.3
         },
@@ -531,7 +538,10 @@
           "canonical": "Vật",
           "aliases": [
             "wrestling",
-            "dau vat"
+            "đấu vật",
+            "vật tự do",
+            "vật cổ điển",
+            "vật dân tộc"
           ],
           "rarity": 1.15
         },
@@ -539,51 +549,58 @@
           "id": "ma_11",
           "canonical": "Võ cổ truyền",
           "aliases": [
-            "vo co truyen viet nam"
+            "võ cổ truyền việt nam",
+            "võ bình định",
+            "võ ta"
           ],
-          "rarity": 1.25
+          "rarity": 1.2
         },
         {
           "id": "ma_12",
           "canonical": "Kickboxing",
           "aliases": [
-            "kick boxing"
+            "kick boxing",
+            "kick-boxing"
           ],
-          "rarity": 1.2
+          "rarity": 1.24
         },
         {
           "id": "ma_13",
           "canonical": "Thái cực quyền",
           "aliases": [
             "tai chi",
-            "taiji"
+            "taiji",
+            "tai chi chuan",
+            "thái cực"
           ],
-          "rarity": 1.25
+          "rarity": 1.26
         },
         {
           "id": "ma_14",
           "canonical": "Vịnh Xuân quyền",
           "aliases": [
             "wing chun",
-            "vinh xuan"
+            "vịnh xuân"
           ],
-          "rarity": 1.35
+          "rarity": 1.28
         },
         {
           "id": "ma_15",
           "canonical": "Sumo",
           "aliases": [
-            "su mo"
+            "vật sumo",
+            "đấu vật sumo"
           ],
-          "rarity": 1.2
+          "rarity": 1.18
         },
         {
           "id": "ma_16",
           "canonical": "Kendo",
           "aliases": [
-            "kiem dao"
+            "kiếm đạo",
+            "kiếm đạo nhật bản"
           ],
-          "rarity": 1.4
+          "rarity": 1.42
         },
         {
           "id": "ma_17",
@@ -591,7 +608,7 @@
           "aliases": [
             "silat"
           ],
-          "rarity": 1.5
+          "rarity": 1.38
         },
         {
           "id": "ma_18",
@@ -604,13 +621,19 @@
         {
           "id": "ma_19",
           "canonical": "Krav Maga",
-          "aliases": [],
-          "rarity": 1.7
+          "aliases": [
+            "cận chiến israel",
+            "võ israel"
+          ],
+          "rarity": 1.75
         },
         {
           "id": "ma_20",
           "canonical": "Sambo",
-          "aliases": [],
+          "aliases": [
+            "combat sambo",
+            "sambo nga"
+          ],
           "rarity": 1.85
         },
         {
@@ -618,30 +641,1352 @@
           "canonical": "Thiếu Lâm",
           "aliases": [
             "shaolin",
-            "thieu lam tu"
+            "thiếu lâm tự",
+            "thiếu lâm quyền",
+            "shaolin kung fu",
+            "võ thiếu lâm"
           ],
-          "rarity": 1.3
+          "rarity": 1.22
         },
         {
           "id": "ma_22",
           "canonical": "Hapkido",
-          "aliases": [],
-          "rarity": 1.9
+          "aliases": [
+            "hợp khí đạo"
+          ],
+          "rarity": 1.88
         },
         {
           "id": "ma_23",
           "canonical": "Savate",
-          "aliases": [],
-          "rarity": 2.5
+          "aliases": [
+            "quyền cước pháp",
+            "kickboxing pháp"
+          ],
+          "rarity": 2.42
         },
         {
           "id": "ma_24",
           "canonical": "Escrima",
           "aliases": [
             "kali",
-            "arnis"
+            "arnis",
+            "võ gậy arnis",
+            "võ gậy philippines"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "ma_25",
+          "canonical": "Triệt Quyền Đạo",
+          "aliases": [
+            "jeet kune do",
+            "jkd"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "ma_26",
+          "canonical": "Nhẫn thuật",
+          "aliases": [
+            "ninjutsu",
+            "nhẫn giả thuật",
+            "võ ninja"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "ma_27",
+          "canonical": "Túy quyền",
+          "aliases": [
+            "drunken fist",
+            "zui quan",
+            "túy bát tiên quyền",
+            "võ say"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "ma_28",
+          "canonical": "Đấu kiếm",
+          "aliases": [
+            "fencing",
+            "kiếm thuật phương tây"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "ma_29",
+          "canonical": "Tán thủ",
+          "aliases": [
+            "sanda",
+            "sanshou",
+            "wushu sanda"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "ma_30",
+          "canonical": "Võ Đang quyền",
+          "aliases": [
+            "wudang",
+            "võ đang",
+            "võ đang phái"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "ma_31",
+          "canonical": "Hầu quyền",
+          "aliases": [
+            "monkey kung fu",
+            "hou quan",
+            "võ khỉ"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "ma_32",
+          "canonical": "Hồng Gia quyền",
+          "aliases": [
+            "hung gar",
+            "hồng quyền"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "ma_33",
+          "canonical": "Kun Khmer",
+          "aliases": [
+            "pradal serey",
+            "quyền khmer",
+            "muay campuchia"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "ma_34",
+          "canonical": "Đường Lang quyền",
+          "aliases": [
+            "praying mantis kung fu",
+            "tanglangquan",
+            "võ bọ ngựa"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "ma_35",
+          "canonical": "Kurash",
+          "aliases": [
+            "vật kurash"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "ma_36",
+          "canonical": "Muay Boran",
+          "aliases": [
+            "muay cổ",
+            "muay cổ truyền"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "ma_37",
+          "canonical": "Bát Quái chưởng",
+          "aliases": [
+            "baguazhang",
+            "bagua"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "ma_38",
+          "canonical": "Bạch Hạc quyền",
+          "aliases": [
+            "white crane kung fu",
+            "baihequan",
+            "hạc quyền"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "ma_39",
+          "canonical": "Lethwei",
+          "aliases": [
+            "quyền anh miến điện",
+            "quyền myanmar"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "ma_40",
+          "canonical": "Systema",
+          "aliases": [
+            "võ đặc nhiệm nga"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "ma_41",
+          "canonical": "Iaido",
+          "aliases": [
+            "cư hợp đạo",
+            "bạt kiếm đạo"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "ma_42",
+          "canonical": "Kyudo",
+          "aliases": [
+            "cung đạo",
+            "cung đạo nhật bản"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "ma_43",
+          "canonical": "Bát Cực quyền",
+          "aliases": [
+            "bajiquan",
+            "baji"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "ma_44",
+          "canonical": "Hình Ý quyền",
+          "aliases": [
+            "xingyiquan",
+            "xingyi"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "ma_45",
+          "canonical": "Bokator",
+          "aliases": [
+            "kun bokator"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "ma_46",
+          "canonical": "Bökh",
+          "aliases": [
+            "vật mông cổ",
+            "mongolian wrestling"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "ma_47",
+          "canonical": "Kenjutsu",
+          "aliases": [
+            "kiếm thuật nhật bản"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "ma_48",
+          "canonical": "HEMA",
+          "aliases": [
+            "historical european martial arts",
+            "võ thuật lịch sử châu âu"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "ma_49",
+          "canonical": "Pankration",
+          "aliases": [
+            "võ tổng hợp hy lạp cổ đại",
+            "võ tổng hợp hy lạp",
+            "võ hy lạp cổ đại"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "ma_50",
+          "canonical": "Muay Lào",
+          "aliases": [
+            "quyền lào"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "ma_51",
+          "canonical": "Kalaripayattu",
+          "aliases": [
+            "kalari",
+            "võ cổ truyền ấn độ"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "ma_52",
+          "canonical": "Thái Lý Phật",
+          "aliases": [
+            "choy li fut",
+            "choy lay fut"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "ma_53",
+          "canonical": "Vale Tudo",
+          "aliases": [
+            "valetudo"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "ma_54",
+          "canonical": "La Hán quyền",
+          "aliases": [
+            "luohanquan",
+            "arhat fist"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "ma_55",
+          "canonical": "Ssireum",
+          "aliases": [
+            "vật hàn quốc"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "ma_56",
+          "canonical": "Tang Soo Do",
+          "aliases": [
+            "đường thủ đạo"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "ma_57",
+          "canonical": "Kenpo",
+          "aliases": [
+            "american kenpo",
+            "kempo"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "ma_58",
+          "canonical": "Naginatajutsu",
+          "aliases": [
+            "naginata",
+            "trường đao naginata"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "ma_59",
+          "canonical": "Kobudo",
+          "aliases": [
+            "okinawa kobudo",
+            "cổ vũ đạo"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "ma_60",
+          "canonical": "Bojutsu",
+          "aliases": [
+            "bổng thuật nhật bản"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "ma_61",
+          "canonical": "Taekkyon",
+          "aliases": [
+            "thái căn",
+            "taekkyeon"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "ma_62",
+          "canonical": "Catch Wrestling",
+          "aliases": [
+            "catch-as-catch-can",
+            "vật catch"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "ma_63",
+          "canonical": "Nhất Nam",
+          "aliases": [
+            "võ nhất nam"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "ma_64",
+          "canonical": "Luta Livre",
+          "aliases": [
+            "luta livre brasileira"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "ma_65",
+          "canonical": "Sojutsu",
+          "aliases": [
+            "thương thuật nhật bản"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "ma_66",
+          "canonical": "Yağlı Güreş",
+          "aliases": [
+            "yagli gures",
+            "vật dầu thổ nhĩ kỳ",
+            "turkish oil wrestling"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "ma_67",
+          "canonical": "Shorinji Kempo",
+          "aliases": [
+            "thiếu lâm tự quyền pháp"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "ma_68",
+          "canonical": "Jodo",
+          "aliases": [
+            "trượng đạo"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "ma_69",
+          "canonical": "Dambe",
+          "aliases": [
+            "quyền anh châu phi",
+            "quyền anh hausa"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "ma_70",
+          "canonical": "Kudo",
+          "aliases": [
+            "daido juku"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "ma_71",
+          "canonical": "Maculelê",
+          "aliases": [
+            "múa gậy maculelê"
           ],
           "rarity": 2.65
+        },
+        {
+          "id": "ma_72",
+          "canonical": "Nam Hồng Sơn",
+          "aliases": [
+            "võ nam hồng sơn"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "ma_73",
+          "canonical": "Bartitsu",
+          "aliases": [
+            "võ sherlock holmes"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "ma_74",
+          "canonical": "Glima",
+          "aliases": [
+            "vật viking",
+            "vật iceland"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "ma_75",
+          "canonical": "Keysi",
+          "aliases": [
+            "keysi fighting method"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "ma_76",
+          "canonical": "Gatka",
+          "aliases": [
+            "võ sikh"
+          ],
+          "rarity": 2.82
+        },
+        {
+          "id": "ma_77",
+          "canonical": "Silambam",
+          "aliases": [
+            "võ gậy tamil"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "ma_78",
+          "canonical": "Canne de combat",
+          "aliases": [
+            "đánh gậy pháp"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "ma_79",
+          "canonical": "Varzesh-e Bastani",
+          "aliases": [
+            "zurkhaneh",
+            "pahlavani",
+            "vật ba tư cổ đại"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "ma_80",
+          "canonical": "Engolo",
+          "aliases": [
+            "võ angola"
+          ],
+          "rarity": 2.96
+        }
+      ]
+    },
+    {
+      "id": "sports_tournaments",
+      "prompt": "Kể tên một Giải đấu Thể thao Nổi tiếng trên Thế giới",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Không tính Esports.",
+      "answers": [
+        {
+          "id": "st_0",
+          "canonical": "World Cup",
+          "aliases": [
+            "fifa world cup",
+            "cúp bóng đá thế giới",
+            "giải vô địch bóng đá thế giới"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "st_1",
+          "canonical": "Olympics",
+          "aliases": [
+            "olympic",
+            "thế vận hội",
+            "olympic games",
+            "thế vận hội mùa hè",
+            "thế vận hội mùa đông"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "st_2",
+          "canonical": "SEA Games",
+          "aliases": [
+            "đại hội thể thao đông nam á",
+            "xi games"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "st_3",
+          "canonical": "UEFA Champions League",
+          "aliases": [
+            "champions league",
+            "cúp c1",
+            "ucl",
+            "c1 châu âu"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "st_4",
+          "canonical": "Ngoại hạng Anh",
+          "aliases": [
+            "premier league",
+            "epl",
+            "english premier league",
+            "giải ngoại hạng anh"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "st_5",
+          "canonical": "UEFA Euro",
+          "aliases": [
+            "euro",
+            "giải vô địch bóng đá châu âu"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "st_6",
+          "canonical": "AFF Cup",
+          "aliases": [
+            "asean cup",
+            "asean championship",
+            "tiger cup",
+            "giải vô địch bóng đá đông nam á"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "st_7",
+          "canonical": "V-League",
+          "aliases": [
+            "v league",
+            "giải bóng đá vô địch quốc gia việt nam"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "st_8",
+          "canonical": "NBA",
+          "aliases": [
+            "national basketball association",
+            "giải bóng rổ nhà nghề mỹ"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "st_9",
+          "canonical": "La Liga",
+          "aliases": [
+            "giải vô địch quốc gia tây ban nha",
+            "laliga"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "st_10",
+          "canonical": "ASIAD",
+          "aliases": [
+            "asian games",
+            "á vận hội",
+            "đại hội thể thao châu á"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "st_11",
+          "canonical": "Serie A",
+          "aliases": [
+            "giải vô địch quốc gia ý"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "st_12",
+          "canonical": "Bundesliga",
+          "aliases": [
+            "giải vô địch quốc gia đức"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "st_13",
+          "canonical": "Formula 1",
+          "aliases": [
+            "f1",
+            "formula one",
+            "công thức 1",
+            "đua xe công thức 1"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "st_14",
+          "canonical": "Copa America",
+          "aliases": [
+            "cúp bóng đá nam mỹ"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "st_15",
+          "canonical": "UFC",
+          "aliases": [
+            "ultimate fighting championship"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "st_16",
+          "canonical": "Ligue 1",
+          "aliases": [
+            "giải vô địch quốc gia pháp"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "st_17",
+          "canonical": "AFC Asian Cup",
+          "aliases": [
+            "asian cup",
+            "cúp bóng đá châu á"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "st_18",
+          "canonical": "UEFA Europa League",
+          "aliases": [
+            "europa league",
+            "cúp c2",
+            "uel"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "st_19",
+          "canonical": "Wimbledon",
+          "aliases": [
+            "giải quần vợt wimbledon"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "st_20",
+          "canonical": "Paralympics",
+          "aliases": [
+            "paralympic",
+            "thế vận hội người khuyết tật"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "st_21",
+          "canonical": "Tour de France",
+          "aliases": [
+            "giải đua xe đạp vòng quanh nước pháp"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "st_22",
+          "canonical": "FA Cup",
+          "aliases": [
+            "cúp fa"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "st_23",
+          "canonical": "FIFA Club World Cup",
+          "aliases": [
+            "club world cup"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "st_24",
+          "canonical": "MotoGP",
+          "aliases": [
+            "moto gp"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "st_25",
+          "canonical": "FIFA Women's World Cup",
+          "aliases": [
+            "world cup nữ",
+            "giải vô địch bóng đá nữ thế giới"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "st_26",
+          "canonical": "Roland Garros",
+          "aliases": [
+            "french open",
+            "pháp mở rộng"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "st_27",
+          "canonical": "US Open",
+          "aliases": [
+            "mỹ mở rộng",
+            "giải quần vợt mỹ mở rộng"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "st_28",
+          "canonical": "Australian Open",
+          "aliases": [
+            "úc mở rộng"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "st_29",
+          "canonical": "VBA",
+          "aliases": [
+            "vietnam basketball association",
+            "giải bóng rổ chuyên nghiệp việt nam"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "st_30",
+          "canonical": "AFCON",
+          "aliases": [
+            "africa cup of nations",
+            "cúp bóng đá châu phi",
+            "can"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "st_31",
+          "canonical": "Carabao Cup",
+          "aliases": [
+            "efl cup",
+            "cúp liên đoàn anh"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "st_32",
+          "canonical": "Cúp Quốc gia Việt Nam",
+          "aliases": [
+            "cúp quốc gia"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "st_33",
+          "canonical": "NFL",
+          "aliases": [
+            "national football league",
+            "giải bóng bầu dục mỹ"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "st_34",
+          "canonical": "AFC Champions League",
+          "aliases": [
+            "cúp c1 châu á",
+            "afc champions league elite"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "st_35",
+          "canonical": "UEFA Conference League",
+          "aliases": [
+            "conference league",
+            "cúp c3",
+            "uecl"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "st_36",
+          "canonical": "UEFA Nations League",
+          "aliases": [
+            "nations league"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "st_37",
+          "canonical": "Copa del Rey",
+          "aliases": [
+            "cúp nhà vua tây ban nha"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "st_38",
+          "canonical": "BWF World Championships",
+          "aliases": [
+            "giải cầu lông vô địch thế giới"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "st_39",
+          "canonical": "ONE Championship",
+          "aliases": [
+            "one fc"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "st_40",
+          "canonical": "All England Open",
+          "aliases": [
+            "giải cầu lông toàn anh"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "st_41",
+          "canonical": "MLB",
+          "aliases": [
+            "major league baseball",
+            "giải bóng chày nhà nghề mỹ"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "st_42",
+          "canonical": "VTV Cup",
+          "aliases": [
+            "giải bóng chuyền nữ quốc tế vtv cup"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "st_43",
+          "canonical": "Copa Libertadores",
+          "aliases": [
+            "cúp c1 nam mỹ"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "st_44",
+          "canonical": "MLS",
+          "aliases": [
+            "major league soccer",
+            "giải bóng đá nhà nghề mỹ"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "st_45",
+          "canonical": "Saudi Pro League",
+          "aliases": [
+            "giải vô địch quốc gia ả rập xê út",
+            "spl"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "st_46",
+          "canonical": "J1 League",
+          "aliases": [
+            "j league",
+            "giải vô địch quốc gia nhật bản"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "st_47",
+          "canonical": "K League",
+          "aliases": [
+            "k league 1",
+            "giải vô địch quốc gia hàn quốc"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "st_48",
+          "canonical": "Thai League",
+          "aliases": [
+            "thai league 1",
+            "giải vô địch quốc gia thái lan"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "st_49",
+          "canonical": "Coppa Italia",
+          "aliases": [
+            "cúp quốc gia ý"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "st_50",
+          "canonical": "DFB-Pokal",
+          "aliases": [
+            "cúp quốc gia đức"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "st_51",
+          "canonical": "Thomas Cup",
+          "aliases": [
+            "giải cầu lông đồng đội nam thế giới"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "st_52",
+          "canonical": "Uber Cup",
+          "aliases": [
+            "giải cầu lông đồng đội nữ thế giới"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "st_53",
+          "canonical": "ATP Finals",
+          "aliases": [
+            "atp world tour finals"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "st_54",
+          "canonical": "Davis Cup",
+          "aliases": [
+            "cúp davis"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "st_55",
+          "canonical": "NHL",
+          "aliases": [
+            "national hockey league",
+            "giải khúc côn cầu trên băng bắc mỹ"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "st_56",
+          "canonical": "Eredivisie",
+          "aliases": [
+            "giải vô địch quốc gia hà lan"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "st_57",
+          "canonical": "Liga Portugal",
+          "aliases": [
+            "primeira liga",
+            "giải vô địch quốc gia bồ đào nha"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "st_58",
+          "canonical": "Volleyball Nations League",
+          "aliases": [
+            "vnl",
+            "fivb volleyball nations league"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "st_59",
+          "canonical": "EuroLeague",
+          "aliases": [
+            "giải bóng rổ vô địch châu âu"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "st_60",
+          "canonical": "The Masters",
+          "aliases": [
+            "masters tournament",
+            "giải golf masters"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "st_61",
+          "canonical": "24 Hours of Le Mans",
+          "aliases": [
+            "le mans 24h",
+            "đua xe 24 giờ le mans"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "st_62",
+          "canonical": "WNBA",
+          "aliases": [
+            "women's national basketball association",
+            "giải bóng rổ nữ nhà nghề mỹ"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "st_63",
+          "canonical": "Giro d'Italia",
+          "aliases": [
+            "vòng quanh nước ý"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "st_64",
+          "canonical": "Vuelta a España",
+          "aliases": [
+            "vòng quanh tây ban nha"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "st_65",
+          "canonical": "Sudirman Cup",
+          "aliases": [
+            "giải cầu lông đồng đội hỗn hợp thế giới"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "st_66",
+          "canonical": "Ryder Cup",
+          "aliases": [
+            "cúp ryder"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "st_67",
+          "canonical": "NCAA March Madness",
+          "aliases": [
+            "march madness",
+            "giải bóng rổ đại học mỹ"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "st_68",
+          "canonical": "FIBA Basketball World Cup",
+          "aliases": [
+            "fiba world cup",
+            "giải bóng rổ vô địch thế giới"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "st_69",
+          "canonical": "WRC",
+          "aliases": [
+            "world rally championship",
+            "giải đua xe rally thế giới"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "st_70",
+          "canonical": "Dakar Rally",
+          "aliases": [
+            "paris dakar",
+            "giải đua dakar"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "st_71",
+          "canonical": "Indianapolis 500",
+          "aliases": [
+            "indy 500",
+            "indy500"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "st_72",
+          "canonical": "CONCACAF Gold Cup",
+          "aliases": [
+            "cúp vàng concacaf"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "st_73",
+          "canonical": "X Games",
+          "aliases": [
+            "đại hội thể thao mạo hiểm x games"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "st_74",
+          "canonical": "Diamond League",
+          "aliases": [
+            "wanda diamond league",
+            "giải điền kinh diamond league"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "st_75",
+          "canonical": "Kings League",
+          "aliases": [
+            "giải bóng đá kings league"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "st_76",
+          "canonical": "Rugby World Cup",
+          "aliases": [
+            "giải bóng bầu dục rugby vô địch thế giới"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "st_77",
+          "canonical": "IPL",
+          "aliases": [
+            "indian premier league",
+            "giải cricket ấn độ"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "st_78",
+          "canonical": "ICC Cricket World Cup",
+          "aliases": [
+            "cricket world cup",
+            "giải cricket vô địch thế giới"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "st_79",
+          "canonical": "Boston Marathon",
+          "aliases": [
+            "giải chạy boston marathon"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "st_80",
+          "canonical": "Ironman World Championship",
+          "aliases": [
+            "ironman kona",
+            "giải ba môn phối hợp ironman"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "st_81",
+          "canonical": "Six Nations Championship",
+          "aliases": [
+            "six nations"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "st_82",
+          "canonical": "America's Cup",
+          "aliases": [
+            "americas cup",
+            "cúp đua thuyền buồm america"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "st_83",
+          "canonical": "EFL Championship",
+          "aliases": [
+            "giải hạng nhất anh",
+            "hạng nhất anh"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "st_84",
+          "canonical": "NASCAR Cup Series",
+          "aliases": [
+            "nascar",
+            "đua xe nascar"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "st_85",
+          "canonical": "Isle of Man TT",
+          "aliases": [
+            "isle of man tourist trophy",
+            "đua xe đảo man"
+          ],
+          "rarity": 2.72
+        },
+        {
+          "id": "st_86",
+          "canonical": "The Ashes",
+          "aliases": [
+            "ashes series"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "st_87",
+          "canonical": "Barkley Marathons",
+          "aliases": [
+            "giải chạy barkley"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "st_88",
+          "canonical": "Red Bull Rampage",
+          "aliases": [
+            "giải đua xe đạp địa hình red bull rampage"
+          ],
+          "rarity": 2.83
+        },
+        {
+          "id": "st_89",
+          "canonical": "World Chase Tag",
+          "aliases": [
+            "giải đuổi bắt thế giới"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "st_90",
+          "canonical": "Vendée Globe",
+          "aliases": [
+            "giải đua thuyền vòng quanh thế giới vendée globe"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "st_91",
+          "canonical": "Iditarod",
+          "aliases": [
+            "iditarod trail sled dog race",
+            "đua xe chó kéo alaska"
+          ],
+          "rarity": 2.94
+        },
+        {
+          "id": "st_92",
+          "canonical": "Calcio Storico Fiorentino",
+          "aliases": [
+            "calcio storico",
+            "bóng đá cổ điển florence"
+          ],
+          "rarity": 2.98
         }
       ]
     }

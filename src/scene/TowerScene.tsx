@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MatchState, PlayerSetup } from '../engine/gameTypes';
+import { trackCameraGestures } from './cameraGestures';
 import { createPointerController } from './pointerController';
 import { PhysicsCallbacks } from './ragdollPhysics';
 import {
@@ -22,6 +23,8 @@ import {
   DragState,
   GrabBeatdownInfo,
   HOME_SUMMIT_Y,
+  MATCH_CAMERA_POSITION,
+  MATCH_CAMERA_TARGET,
   PlayerRig,
   SceneDragMode,
   STEP_OUTER_R,
@@ -57,6 +60,7 @@ interface TowerSceneProps {
   typingByPlayer?: Record<string, string>;
   highlightedTargetId?: string | null;
   spectateTargetId?: string | null;
+  onMatchCameraInteraction?: () => void;
 }
 
 export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
@@ -76,6 +80,7 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
   typingByPlayer,
   highlightedTargetId = null,
   spectateTargetId = null,
+  onMatchCameraInteraction,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const propsRef = useRef({
@@ -95,6 +100,7 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
     typingByPlayer,
     highlightedTargetId,
     spectateTargetId,
+    onMatchCameraInteraction,
   });
   propsRef.current = {
     matchState,
@@ -113,6 +119,7 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
     typingByPlayer,
     highlightedTargetId,
     spectateTargetId,
+    onMatchCameraInteraction,
   };
 
   useEffect(() => {
@@ -129,11 +136,14 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
     const height = container.clientHeight || window.innerHeight;
 
     const startsAtHome = propsRef.current.matchState.phase === 'home';
+    const startsInLobby = propsRef.current.matchState.phase === 'lobby';
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
     if (startsAtHome) {
       camera.position.set(0.35, HOME_SUMMIT_Y + 3.25, 9.8);
-    } else {
+    } else if (startsInLobby) {
       camera.position.set(0, 5.2, 13.5);
+    } else {
+      camera.position.set(...MATCH_CAMERA_POSITION);
     }
 
     const renderer = new THREE.WebGLRenderer({
@@ -201,9 +211,12 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
     controls.maxPolarAngle = Math.PI * 0.48;
     if (startsAtHome) {
       controls.target.set(2.15, HOME_SUMMIT_Y + 0.85, 0);
-    } else {
+    } else if (startsInLobby) {
       controls.target.set(0, 2.2, 0);
+    } else {
+      controls.target.set(...MATCH_CAMERA_TARGET);
     }
+    controls.update();
 
     // Shared cel-shading assets
     const toonGrad = createToonGradientTexture();
@@ -329,9 +342,13 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
 
     let cameraShakeStrength = 0;
     let hitstopRemaining = 0;
-    let userOrbitedVictory = false;
-    controls.addEventListener('start', () => {
-      userOrbitedVictory = true;
+    let matchCameraHintDismissed = false;
+    const cameraGestures = trackCameraGestures(controls, () => {
+      const { matchState: { phase }, onMatchCameraInteraction } = propsRef.current;
+      if (!matchCameraHintDismissed && phase !== 'home' && phase !== 'lobby' && phase !== 'victory') {
+        matchCameraHintDismissed = true;
+        onMatchCameraInteraction?.();
+      }
     });
 
     const dragState: DragState = {
@@ -404,10 +421,8 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
       fillEligibleDragIds: pointerCtrl.fillEligibleDragIds,
       getHoveredPlayerId: pointerCtrl.getHoveredPlayerId,
       clearHover: pointerCtrl.clearHover,
-      getUserOrbitedVictory: () => userOrbitedVictory,
-      resetUserOrbitedVictory: () => {
-        userOrbitedVictory = false;
-      },
+      hasManualCamera: cameraGestures.hasManualCamera,
+      resetManualCamera: cameraGestures.resetManualCamera,
       onInkImpact: () => propsRef.current.onInkImpact?.(),
       getProps: () => propsRef.current,
     });
@@ -469,7 +484,7 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
       simElapsed += simDt;
 
       syncSceneWithMatch(simDt, simElapsed);
-      controls.update();
+      cameraGestures.updateFrame();
 
       _preShakeCam.copy(camera.position);
       if (cameraShakeStrength > 0.001) {
@@ -497,6 +512,7 @@ export const TowerScene: React.FC<TowerSceneProps> = React.memo(({
       window.removeEventListener('resize', handleResize);
       pointerCtrl.dispose();
       canvas.removeEventListener('webglcontextlost', onContextLost);
+      cameraGestures.dispose();
       controls.dispose();
 
       for (const rig of playerRigs.values()) {

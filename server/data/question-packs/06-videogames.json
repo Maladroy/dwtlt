@@ -1,0 +1,1789 @@
+{
+    "pack": {
+        "id": "videogame",
+        "label": "Trò chơi điện tử",
+        "description": "Những câu hỏi về các trò chơi điện tử nổi tiếng, từ các tựa game kinh điển cho tới các trò chơi hiện đại."
+    },
+    "questions": [
+        {
+            "id": "gen1_pokemon",
+            "prompt": "Kể tên một Pokémon thuộc Thế hệ 1 (Kanto #001–#151)",
+            "category": "Thể thao & Trò chơi",
+            "hint": "151 Pokémon gốc từ Bulbasaur (#001) đến Mew (#151) trong game Pokémon Red/Blue & Pokémon GO.",
+            "answers": [
+                {
+                    "id": "pk_0",
+                    "canonical": "Bulbasaur",
+                    "aliases": [
+                        "fushigidane"
+                    ],
+                    "rarity": 1.04
+                },
+                {
+                    "id": "pk_1",
+                    "canonical": "Ivysaur",
+                    "aliases": [
+                        "fushigisou"
+                    ],
+                    "rarity": 1.33
+                },
+                {
+                    "id": "pk_2",
+                    "canonical": "Venusaur",
+                    "aliases": [
+                        "fushigibana"
+                    ],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "pk_3",
+                    "canonical": "Charmander",
+                    "aliases": [
+                        "hitokage"
+                    ],
+                    "rarity": 1.03
+                },
+                {
+                    "id": "pk_4",
+                    "canonical": "Charmeleon",
+                    "aliases": [
+                        "lizardo"
+                    ],
+                    "rarity": 1.31
+                },
+                {
+                    "id": "pk_5",
+                    "canonical": "Charizard",
+                    "aliases": [
+                        "lizardon"
+                    ],
+                    "rarity": 1.02
+                },
+                {
+                    "id": "pk_6",
+                    "canonical": "Squirtle",
+                    "aliases": [
+                        "zenigame"
+                    ],
+                    "rarity": 1.05
+                },
+                {
+                    "id": "pk_7",
+                    "canonical": "Wartortle",
+                    "aliases": [
+                        "kameil"
+                    ],
+                    "rarity": 1.34
+                },
+                {
+                    "id": "pk_8",
+                    "canonical": "Blastoise",
+                    "aliases": [
+                        "kamex"
+                    ],
+                    "rarity": 1.14
+                },
+                {
+                    "id": "pk_9",
+                    "canonical": "Caterpie",
+                    "aliases": [],
+                    "rarity": 1.24
+                },
+                {
+                    "id": "pk_10",
+                    "canonical": "Metapod",
+                    "aliases": [],
+                    "rarity": 1.36
+                },
+                {
+                    "id": "pk_11",
+                    "canonical": "Butterfree",
+                    "aliases": [],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "pk_12",
+                    "canonical": "Weedle",
+                    "aliases": [],
+                    "rarity": 1.38
+                },
+                {
+                    "id": "pk_13",
+                    "canonical": "Kakuna",
+                    "aliases": [],
+                    "rarity": 1.62
+                },
+                {
+                    "id": "pk_14",
+                    "canonical": "Beedrill",
+                    "aliases": [],
+                    "rarity": 1.44
+                },
+                {
+                    "id": "pk_15",
+                    "canonical": "Pidgey",
+                    "aliases": [],
+                    "rarity": 1.2
+                },
+                {
+                    "id": "pk_16",
+                    "canonical": "Pidgeotto",
+                    "aliases": [],
+                    "rarity": 1.46
+                },
+                {
+                    "id": "pk_17",
+                    "canonical": "Pidgeot",
+                    "aliases": [],
+                    "rarity": 1.42
+                },
+                {
+                    "id": "pk_18",
+                    "canonical": "Rattata",
+                    "aliases": [],
+                    "rarity": 1.21
+                },
+                {
+                    "id": "pk_19",
+                    "canonical": "Raticate",
+                    "aliases": [],
+                    "rarity": 1.64
+                },
+                {
+                    "id": "pk_20",
+                    "canonical": "Spearow",
+                    "aliases": [],
+                    "rarity": 1.72
+                },
+                {
+                    "id": "pk_21",
+                    "canonical": "Fearow",
+                    "aliases": [],
+                    "rarity": 2.26
+                },
+                {
+                    "id": "pk_22",
+                    "canonical": "Ekans",
+                    "aliases": [],
+                    "rarity": 1.35
+                },
+                {
+                    "id": "pk_23",
+                    "canonical": "Arbok",
+                    "aliases": [],
+                    "rarity": 1.48
+                },
+                {
+                    "id": "pk_24",
+                    "canonical": "Pikachu",
+                    "aliases": [],
+                    "rarity": 1.0
+                },
+                {
+                    "id": "pk_25",
+                    "canonical": "Raichu",
+                    "aliases": [],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "pk_26",
+                    "canonical": "Sandshrew",
+                    "aliases": [],
+                    "rarity": 1.66
+                },
+                {
+                    "id": "pk_27",
+                    "canonical": "Sandslash",
+                    "aliases": [],
+                    "rarity": 1.98
+                },
+                {
+                    "id": "pk_28",
+                    "canonical": "Nidoran♀",
+                    "aliases": [
+                        "nidoran female",
+                        "nidoran f",
+                        "nidoran cái"
+                    ],
+                    "rarity": 1.82
+                },
+                {
+                    "id": "pk_29",
+                    "canonical": "Nidorina",
+                    "aliases": [],
+                    "rarity": 2.76
+                },
+                {
+                    "id": "pk_30",
+                    "canonical": "Nidoqueen",
+                    "aliases": [],
+                    "rarity": 1.56
+                },
+                {
+                    "id": "pk_31",
+                    "canonical": "Nidoran♂",
+                    "aliases": [
+                        "nidoran male",
+                        "nidoran m",
+                        "nidoran đực"
+                    ],
+                    "rarity": 1.8
+                },
+                {
+                    "id": "pk_32",
+                    "canonical": "Nidorino",
+                    "aliases": [],
+                    "rarity": 2.48
+                },
+                {
+                    "id": "pk_33",
+                    "canonical": "Nidoking",
+                    "aliases": [],
+                    "rarity": 1.52
+                },
+                {
+                    "id": "pk_34",
+                    "canonical": "Clefairy",
+                    "aliases": [
+                        "pippi"
+                    ],
+                    "rarity": 1.32
+                },
+                {
+                    "id": "pk_35",
+                    "canonical": "Clefable",
+                    "aliases": [],
+                    "rarity": 1.94
+                },
+                {
+                    "id": "pk_36",
+                    "canonical": "Vulpix",
+                    "aliases": [
+                        "rokon"
+                    ],
+                    "rarity": 1.29
+                },
+                {
+                    "id": "pk_37",
+                    "canonical": "Ninetales",
+                    "aliases": [],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "pk_38",
+                    "canonical": "Jigglypuff",
+                    "aliases": [
+                        "purin"
+                    ],
+                    "rarity": 1.11
+                },
+                {
+                    "id": "pk_39",
+                    "canonical": "Wigglytuff",
+                    "aliases": [],
+                    "rarity": 2.02
+                },
+                {
+                    "id": "pk_40",
+                    "canonical": "Zubat",
+                    "aliases": [],
+                    "rarity": 1.22
+                },
+                {
+                    "id": "pk_41",
+                    "canonical": "Golbat",
+                    "aliases": [],
+                    "rarity": 1.78
+                },
+                {
+                    "id": "pk_42",
+                    "canonical": "Oddish",
+                    "aliases": [],
+                    "rarity": 1.5
+                },
+                {
+                    "id": "pk_43",
+                    "canonical": "Gloom",
+                    "aliases": [],
+                    "rarity": 2.66
+                },
+                {
+                    "id": "pk_44",
+                    "canonical": "Vileplume",
+                    "aliases": [],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "pk_45",
+                    "canonical": "Paras",
+                    "aliases": [],
+                    "rarity": 2.34
+                },
+                {
+                    "id": "pk_46",
+                    "canonical": "Parasect",
+                    "aliases": [],
+                    "rarity": 2.82
+                },
+                {
+                    "id": "pk_47",
+                    "canonical": "Venonat",
+                    "aliases": [],
+                    "rarity": 2.38
+                },
+                {
+                    "id": "pk_48",
+                    "canonical": "Venomoth",
+                    "aliases": [],
+                    "rarity": 2.86
+                },
+                {
+                    "id": "pk_49",
+                    "canonical": "Diglett",
+                    "aliases": [],
+                    "rarity": 1.26
+                },
+                {
+                    "id": "pk_50",
+                    "canonical": "Dugtrio",
+                    "aliases": [],
+                    "rarity": 1.43
+                },
+                {
+                    "id": "pk_51",
+                    "canonical": "Meowth",
+                    "aliases": [
+                        "nyasu"
+                    ],
+                    "rarity": 1.1
+                },
+                {
+                    "id": "pk_52",
+                    "canonical": "Persian",
+                    "aliases": [],
+                    "rarity": 1.74
+                },
+                {
+                    "id": "pk_53",
+                    "canonical": "Psyduck",
+                    "aliases": [
+                        "koduck"
+                    ],
+                    "rarity": 1.09
+                },
+                {
+                    "id": "pk_54",
+                    "canonical": "Golduck",
+                    "aliases": [],
+                    "rarity": 2.12
+                },
+                {
+                    "id": "pk_55",
+                    "canonical": "Mankey",
+                    "aliases": [],
+                    "rarity": 1.68
+                },
+                {
+                    "id": "pk_56",
+                    "canonical": "Primeape",
+                    "aliases": [],
+                    "rarity": 1.84
+                },
+                {
+                    "id": "pk_57",
+                    "canonical": "Growlithe",
+                    "aliases": [],
+                    "rarity": 1.41
+                },
+                {
+                    "id": "pk_58",
+                    "canonical": "Arcanine",
+                    "aliases": [],
+                    "rarity": 1.27
+                },
+                {
+                    "id": "pk_59",
+                    "canonical": "Poliwag",
+                    "aliases": [],
+                    "rarity": 1.53
+                },
+                {
+                    "id": "pk_60",
+                    "canonical": "Poliwhirl",
+                    "aliases": [],
+                    "rarity": 1.76
+                },
+                {
+                    "id": "pk_61",
+                    "canonical": "Poliwrath",
+                    "aliases": [],
+                    "rarity": 1.88
+                },
+                {
+                    "id": "pk_62",
+                    "canonical": "Abra",
+                    "aliases": [],
+                    "rarity": 1.37
+                },
+                {
+                    "id": "pk_63",
+                    "canonical": "Kadabra",
+                    "aliases": [],
+                    "rarity": 1.49
+                },
+                {
+                    "id": "pk_64",
+                    "canonical": "Alakazam",
+                    "aliases": [],
+                    "rarity": 1.28
+                },
+                {
+                    "id": "pk_65",
+                    "canonical": "Machop",
+                    "aliases": [],
+                    "rarity": 1.54
+                },
+                {
+                    "id": "pk_66",
+                    "canonical": "Machoke",
+                    "aliases": [],
+                    "rarity": 2.06
+                },
+                {
+                    "id": "pk_67",
+                    "canonical": "Machamp",
+                    "aliases": [],
+                    "rarity": 1.3
+                },
+                {
+                    "id": "pk_68",
+                    "canonical": "Bellsprout",
+                    "aliases": [],
+                    "rarity": 1.58
+                },
+                {
+                    "id": "pk_69",
+                    "canonical": "Weepinbell",
+                    "aliases": [],
+                    "rarity": 2.78
+                },
+                {
+                    "id": "pk_70",
+                    "canonical": "Victreebel",
+                    "aliases": [],
+                    "rarity": 1.92
+                },
+                {
+                    "id": "pk_71",
+                    "canonical": "Tentacool",
+                    "aliases": [],
+                    "rarity": 1.85
+                },
+                {
+                    "id": "pk_72",
+                    "canonical": "Tentacruel",
+                    "aliases": [],
+                    "rarity": 2.28
+                },
+                {
+                    "id": "pk_73",
+                    "canonical": "Geodude",
+                    "aliases": [],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "pk_74",
+                    "canonical": "Graveler",
+                    "aliases": [],
+                    "rarity": 2.04
+                },
+                {
+                    "id": "pk_75",
+                    "canonical": "Golem",
+                    "aliases": [],
+                    "rarity": 1.6
+                },
+                {
+                    "id": "pk_76",
+                    "canonical": "Ponyta",
+                    "aliases": [],
+                    "rarity": 1.7
+                },
+                {
+                    "id": "pk_77",
+                    "canonical": "Rapidash",
+                    "aliases": [],
+                    "rarity": 1.65
+                },
+                {
+                    "id": "pk_78",
+                    "canonical": "Slowpoke",
+                    "aliases": [],
+                    "rarity": 1.23
+                },
+                {
+                    "id": "pk_79",
+                    "canonical": "Slowbro",
+                    "aliases": [],
+                    "rarity": 1.47
+                },
+                {
+                    "id": "pk_80",
+                    "canonical": "Magnemite",
+                    "aliases": [],
+                    "rarity": 1.55
+                },
+                {
+                    "id": "pk_81",
+                    "canonical": "Magneton",
+                    "aliases": [],
+                    "rarity": 2.14
+                },
+                {
+                    "id": "pk_82",
+                    "canonical": "Farfetch'd",
+                    "aliases": [
+                        "farfetchd",
+                        "kamonegi"
+                    ],
+                    "rarity": 1.67
+                },
+                {
+                    "id": "pk_83",
+                    "canonical": "Doduo",
+                    "aliases": [],
+                    "rarity": 2.2
+                },
+                {
+                    "id": "pk_84",
+                    "canonical": "Dodrio",
+                    "aliases": [],
+                    "rarity": 2.84
+                },
+                {
+                    "id": "pk_85",
+                    "canonical": "Seel",
+                    "aliases": [],
+                    "rarity": 2.58
+                },
+                {
+                    "id": "pk_86",
+                    "canonical": "Dewgong",
+                    "aliases": [],
+                    "rarity": 2.88
+                },
+                {
+                    "id": "pk_87",
+                    "canonical": "Grimer",
+                    "aliases": [],
+                    "rarity": 1.86
+                },
+                {
+                    "id": "pk_88",
+                    "canonical": "Muk",
+                    "aliases": [],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "pk_89",
+                    "canonical": "Shellder",
+                    "aliases": [],
+                    "rarity": 2.3
+                },
+                {
+                    "id": "pk_90",
+                    "canonical": "Cloyster",
+                    "aliases": [],
+                    "rarity": 2.18
+                },
+                {
+                    "id": "pk_91",
+                    "canonical": "Gastly",
+                    "aliases": [],
+                    "rarity": 1.39
+                },
+                {
+                    "id": "pk_92",
+                    "canonical": "Haunter",
+                    "aliases": [],
+                    "rarity": 1.35
+                },
+                {
+                    "id": "pk_93",
+                    "canonical": "Gengar",
+                    "aliases": [],
+                    "rarity": 1.08
+                },
+                {
+                    "id": "pk_94",
+                    "canonical": "Onix",
+                    "aliases": [
+                        "iwark"
+                    ],
+                    "rarity": 1.17
+                },
+                {
+                    "id": "pk_95",
+                    "canonical": "Drowzee",
+                    "aliases": [],
+                    "rarity": 2.08
+                },
+                {
+                    "id": "pk_96",
+                    "canonical": "Hypno",
+                    "aliases": [],
+                    "rarity": 2.24
+                },
+                {
+                    "id": "pk_97",
+                    "canonical": "Krabby",
+                    "aliases": [],
+                    "rarity": 2.0
+                },
+                {
+                    "id": "pk_98",
+                    "canonical": "Kingler",
+                    "aliases": [],
+                    "rarity": 2.52
+                },
+                {
+                    "id": "pk_99",
+                    "canonical": "Voltorb",
+                    "aliases": [],
+                    "rarity": 1.51
+                },
+                {
+                    "id": "pk_100",
+                    "canonical": "Electrode",
+                    "aliases": [],
+                    "rarity": 1.79
+                },
+                {
+                    "id": "pk_101",
+                    "canonical": "Exeggcute",
+                    "aliases": [],
+                    "rarity": 2.36
+                },
+                {
+                    "id": "pk_102",
+                    "canonical": "Exeggutor",
+                    "aliases": [],
+                    "rarity": 1.57
+                },
+                {
+                    "id": "pk_103",
+                    "canonical": "Cubone",
+                    "aliases": [
+                        "karakara"
+                    ],
+                    "rarity": 1.28
+                },
+                {
+                    "id": "pk_104",
+                    "canonical": "Marowak",
+                    "aliases": [],
+                    "rarity": 1.9
+                },
+                {
+                    "id": "pk_105",
+                    "canonical": "Hitmonlee",
+                    "aliases": [],
+                    "rarity": 1.61
+                },
+                {
+                    "id": "pk_106",
+                    "canonical": "Hitmonchan",
+                    "aliases": [],
+                    "rarity": 1.63
+                },
+                {
+                    "id": "pk_107",
+                    "canonical": "Lickitung",
+                    "aliases": [],
+                    "rarity": 1.69
+                },
+                {
+                    "id": "pk_108",
+                    "canonical": "Koffing",
+                    "aliases": [],
+                    "rarity": 1.4
+                },
+                {
+                    "id": "pk_109",
+                    "canonical": "Weezing",
+                    "aliases": [],
+                    "rarity": 1.48
+                },
+                {
+                    "id": "pk_110",
+                    "canonical": "Rhyhorn",
+                    "aliases": [],
+                    "rarity": 2.16
+                },
+                {
+                    "id": "pk_111",
+                    "canonical": "Rhydon",
+                    "aliases": [],
+                    "rarity": 1.77
+                },
+                {
+                    "id": "pk_112",
+                    "canonical": "Chansey",
+                    "aliases": [
+                        "lucky"
+                    ],
+                    "rarity": 1.42
+                },
+                {
+                    "id": "pk_113",
+                    "canonical": "Tangela",
+                    "aliases": [],
+                    "rarity": 2.72
+                },
+                {
+                    "id": "pk_114",
+                    "canonical": "Kangaskhan",
+                    "aliases": [],
+                    "rarity": 1.83
+                },
+                {
+                    "id": "pk_115",
+                    "canonical": "Horsea",
+                    "aliases": [],
+                    "rarity": 2.22
+                },
+                {
+                    "id": "pk_116",
+                    "canonical": "Seadra",
+                    "aliases": [],
+                    "rarity": 2.92
+                },
+                {
+                    "id": "pk_117",
+                    "canonical": "Goldeen",
+                    "aliases": [],
+                    "rarity": 2.68
+                },
+                {
+                    "id": "pk_118",
+                    "canonical": "Seaking",
+                    "aliases": [],
+                    "rarity": 2.98
+                },
+                {
+                    "id": "pk_119",
+                    "canonical": "Staryu",
+                    "aliases": [],
+                    "rarity": 1.59
+                },
+                {
+                    "id": "pk_120",
+                    "canonical": "Starmie",
+                    "aliases": [],
+                    "rarity": 1.54
+                },
+                {
+                    "id": "pk_121",
+                    "canonical": "Mr. Mime",
+                    "aliases": [
+                        "mr mime",
+                        "barrierd"
+                    ],
+                    "rarity": 1.36
+                },
+                {
+                    "id": "pk_122",
+                    "canonical": "Scyther",
+                    "aliases": [],
+                    "rarity": 1.41
+                },
+                {
+                    "id": "pk_123",
+                    "canonical": "Jynx",
+                    "aliases": [],
+                    "rarity": 1.71
+                },
+                {
+                    "id": "pk_124",
+                    "canonical": "Electabuzz",
+                    "aliases": [],
+                    "rarity": 1.73
+                },
+                {
+                    "id": "pk_125",
+                    "canonical": "Magmar",
+                    "aliases": [],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "pk_126",
+                    "canonical": "Pinsir",
+                    "aliases": [],
+                    "rarity": 1.87
+                },
+                {
+                    "id": "pk_127",
+                    "canonical": "Tauros",
+                    "aliases": [],
+                    "rarity": 1.81
+                },
+                {
+                    "id": "pk_128",
+                    "canonical": "Magikarp",
+                    "aliases": [
+                        "koiking"
+                    ],
+                    "rarity": 1.12
+                },
+                {
+                    "id": "pk_129",
+                    "canonical": "Gyarados",
+                    "aliases": [],
+                    "rarity": 1.13
+                },
+                {
+                    "id": "pk_130",
+                    "canonical": "Lapras",
+                    "aliases": [],
+                    "rarity": 1.17
+                },
+                {
+                    "id": "pk_131",
+                    "canonical": "Ditto",
+                    "aliases": [
+                        "metamon"
+                    ],
+                    "rarity": 1.16
+                },
+                {
+                    "id": "pk_132",
+                    "canonical": "Eevee",
+                    "aliases": [
+                        "eievui"
+                    ],
+                    "rarity": 1.06
+                },
+                {
+                    "id": "pk_133",
+                    "canonical": "Vaporeon",
+                    "aliases": [],
+                    "rarity": 1.21
+                },
+                {
+                    "id": "pk_134",
+                    "canonical": "Jolteon",
+                    "aliases": [],
+                    "rarity": 1.22
+                },
+                {
+                    "id": "pk_135",
+                    "canonical": "Flareon",
+                    "aliases": [],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "pk_136",
+                    "canonical": "Porygon",
+                    "aliases": [],
+                    "rarity": 1.53
+                },
+                {
+                    "id": "pk_137",
+                    "canonical": "Omanyte",
+                    "aliases": [],
+                    "rarity": 1.95
+                },
+                {
+                    "id": "pk_138",
+                    "canonical": "Omastar",
+                    "aliases": [],
+                    "rarity": 2.42
+                },
+                {
+                    "id": "pk_139",
+                    "canonical": "Kabuto",
+                    "aliases": [],
+                    "rarity": 2.44
+                },
+                {
+                    "id": "pk_140",
+                    "canonical": "Kabutops",
+                    "aliases": [],
+                    "rarity": 1.99
+                },
+                {
+                    "id": "pk_141",
+                    "canonical": "Aerodactyl",
+                    "aliases": [],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "pk_142",
+                    "canonical": "Snorlax",
+                    "aliases": [
+                        "kabigon"
+                    ],
+                    "rarity": 1.07
+                },
+                {
+                    "id": "pk_143",
+                    "canonical": "Articuno",
+                    "aliases": [],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "pk_144",
+                    "canonical": "Zapdos",
+                    "aliases": [],
+                    "rarity": 1.19
+                },
+                {
+                    "id": "pk_145",
+                    "canonical": "Moltres",
+                    "aliases": [],
+                    "rarity": 1.19
+                },
+                {
+                    "id": "pk_146",
+                    "canonical": "Dratini",
+                    "aliases": [],
+                    "rarity": 1.47
+                },
+                {
+                    "id": "pk_147",
+                    "canonical": "Dragonair",
+                    "aliases": [],
+                    "rarity": 1.89
+                },
+                {
+                    "id": "pk_148",
+                    "canonical": "Dragonite",
+                    "aliases": [
+                        "kairyu"
+                    ],
+                    "rarity": 1.16
+                },
+                {
+                    "id": "pk_149",
+                    "canonical": "Mewtwo",
+                    "aliases": [],
+                    "rarity": 1.01
+                },
+                {
+                    "id": "pk_150",
+                    "canonical": "Mew",
+                    "aliases": [],
+                    "rarity": 1.14
+                }
+            ]
+        },
+        {
+            "id": "tga_indie_mobile_games",
+            "prompt": "Kể tên một Tựa game từng được đề cử Best Independent Game hoặc Best Mobile Game tại The Game Awards (2014–2025)",
+            "category": "Thể thao & Trò chơi",
+            "hint": "Gồm cả game thắng giải lẫn đề cử qua 12 mùa TGA (2014–2025), tính cả hạng mục tiền thân Best Mobile/Handheld Game (2014–2016).",
+            "answers": [
+                {
+                    "id": "tgaim_0",
+                    "canonical": "Genshin Impact",
+                    "aliases": [
+                        "genshin",
+                        "nguyên thần"
+                    ],
+                    "rarity": 1.0
+                },
+                {
+                    "id": "tgaim_1",
+                    "canonical": "PUBG Mobile",
+                    "aliases": [
+                        "pubg",
+                        "pubgm"
+                    ],
+                    "rarity": 1.02
+                },
+                {
+                    "id": "tgaim_2",
+                    "canonical": "Among Us",
+                    "aliases": [],
+                    "rarity": 1.04
+                },
+                {
+                    "id": "tgaim_3",
+                    "canonical": "Pokémon GO",
+                    "aliases": [],
+                    "rarity": 1.06
+                },
+                {
+                    "id": "tgaim_4",
+                    "canonical": "Fortnite",
+                    "aliases": [],
+                    "rarity": 1.08
+                },
+                {
+                    "id": "tgaim_5",
+                    "canonical": "League of Legends: Wild Rift",
+                    "aliases": [
+                        "wild rift",
+                        "tốc chiến",
+                        "liên minh tốc chiến",
+                        "lol wild rift",
+                        "league of legends wild rift"
+                    ],
+                    "rarity": 1.1
+                },
+                {
+                    "id": "tgaim_6",
+                    "canonical": "Honkai: Star Rail",
+                    "aliases": [
+                        "star rail",
+                        "hsr",
+                        "honkai star rail"
+                    ],
+                    "rarity": 1.12
+                },
+                {
+                    "id": "tgaim_7",
+                    "canonical": "Call of Duty: Mobile",
+                    "aliases": [
+                        "cod mobile",
+                        "codm",
+                        "call of duty mobile"
+                    ],
+                    "rarity": 1.14
+                },
+                {
+                    "id": "tgaim_8",
+                    "canonical": "Stardew Valley",
+                    "aliases": [
+                        "stardew"
+                    ],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "tgaim_9",
+                    "canonical": "Undertale",
+                    "aliases": [],
+                    "rarity": 1.16
+                },
+                {
+                    "id": "tgaim_10",
+                    "canonical": "Hollow Knight: Silksong",
+                    "aliases": [
+                        "silksong",
+                        "hollow knight silksong"
+                    ],
+                    "rarity": 1.17
+                },
+                {
+                    "id": "tgaim_11",
+                    "canonical": "Clair Obscur: Expedition 33",
+                    "aliases": [
+                        "expedition 33",
+                        "clair obscur",
+                        "clair obscur expedition 33"
+                    ],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "tgaim_12",
+                    "canonical": "Wuthering Waves",
+                    "aliases": [
+                        "wuwa"
+                    ],
+                    "rarity": 1.19
+                },
+                {
+                    "id": "tgaim_13",
+                    "canonical": "Clash Royale",
+                    "aliases": [],
+                    "rarity": 1.2
+                },
+                {
+                    "id": "tgaim_14",
+                    "canonical": "Hades",
+                    "aliases": [],
+                    "rarity": 1.22
+                },
+                {
+                    "id": "tgaim_15",
+                    "canonical": "Balatro",
+                    "aliases": [],
+                    "rarity": 1.24
+                },
+                {
+                    "id": "tgaim_16",
+                    "canonical": "Zenless Zone Zero",
+                    "aliases": [
+                        "zzz"
+                    ],
+                    "rarity": 1.26
+                },
+                {
+                    "id": "tgaim_17",
+                    "canonical": "Fall Guys: Ultimate Knockout",
+                    "aliases": [
+                        "fall guys",
+                        "fall guys ultimate knockout"
+                    ],
+                    "rarity": 1.28
+                },
+                {
+                    "id": "tgaim_18",
+                    "canonical": "Hearthstone",
+                    "aliases": [
+                        "hearthstone heroes of warcraft"
+                    ],
+                    "rarity": 1.3
+                },
+                {
+                    "id": "tgaim_19",
+                    "canonical": "Rocket League",
+                    "aliases": [],
+                    "rarity": 1.32
+                },
+                {
+                    "id": "tgaim_20",
+                    "canonical": "Cuphead",
+                    "aliases": [],
+                    "rarity": 1.34
+                },
+                {
+                    "id": "tgaim_21",
+                    "canonical": "Hades II",
+                    "aliases": [
+                        "hades 2"
+                    ],
+                    "rarity": 1.35
+                },
+                {
+                    "id": "tgaim_22",
+                    "canonical": "Stray",
+                    "aliases": [],
+                    "rarity": 1.36
+                },
+                {
+                    "id": "tgaim_23",
+                    "canonical": "Pokémon Trading Card Game Pocket",
+                    "aliases": [
+                        "pokemon tcg pocket",
+                        "tcg pocket"
+                    ],
+                    "rarity": 1.38
+                },
+                {
+                    "id": "tgaim_24",
+                    "canonical": "Dead Cells",
+                    "aliases": [],
+                    "rarity": 1.4
+                },
+                {
+                    "id": "tgaim_25",
+                    "canonical": "Celeste",
+                    "aliases": [],
+                    "rarity": 1.42
+                },
+                {
+                    "id": "tgaim_26",
+                    "canonical": "Pokémon Unite",
+                    "aliases": [],
+                    "rarity": 1.44
+                },
+                {
+                    "id": "tgaim_27",
+                    "canonical": "Monument Valley",
+                    "aliases": [],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "tgaim_28",
+                    "canonical": "Untitled Goose Game",
+                    "aliases": [
+                        "game con ngỗng"
+                    ],
+                    "rarity": 1.46
+                },
+                {
+                    "id": "tgaim_29",
+                    "canonical": "Sifu",
+                    "aliases": [],
+                    "rarity": 1.48
+                },
+                {
+                    "id": "tgaim_30",
+                    "canonical": "Diablo Immortal",
+                    "aliases": [],
+                    "rarity": 1.49
+                },
+                {
+                    "id": "tgaim_31",
+                    "canonical": "Ori and the Blind Forest",
+                    "aliases": [],
+                    "rarity": 1.52
+                },
+                {
+                    "id": "tgaim_32",
+                    "canonical": "Inside",
+                    "aliases": [],
+                    "rarity": 1.54
+                },
+                {
+                    "id": "tgaim_33",
+                    "canonical": "Disco Elysium",
+                    "aliases": [],
+                    "rarity": 1.56
+                },
+                {
+                    "id": "tgaim_34",
+                    "canonical": "Umamusume: Pretty Derby",
+                    "aliases": [
+                        "umamusume",
+                        "uma musume",
+                        "uma musume pretty derby",
+                        "umamusume pretty derby"
+                    ],
+                    "rarity": 1.58
+                },
+                {
+                    "id": "tgaim_35",
+                    "canonical": "Cult of the Lamb",
+                    "aliases": [],
+                    "rarity": 1.6
+                },
+                {
+                    "id": "tgaim_36",
+                    "canonical": "Dave the Diver",
+                    "aliases": [],
+                    "rarity": 1.62
+                },
+                {
+                    "id": "tgaim_37",
+                    "canonical": "Sky: Children of the Light",
+                    "aliases": [
+                        "sky children of the light",
+                        "sky cotl"
+                    ],
+                    "rarity": 1.64
+                },
+                {
+                    "id": "tgaim_38",
+                    "canonical": "Legends of Runeterra",
+                    "aliases": [
+                        "lor"
+                    ],
+                    "rarity": 1.66
+                },
+                {
+                    "id": "tgaim_39",
+                    "canonical": "Fallout Shelter",
+                    "aliases": [],
+                    "rarity": 1.68
+                },
+                {
+                    "id": "tgaim_40",
+                    "canonical": "Apex Legends Mobile",
+                    "aliases": [],
+                    "rarity": 1.7
+                },
+                {
+                    "id": "tgaim_41",
+                    "canonical": "Marvel Snap",
+                    "aliases": [],
+                    "rarity": 1.72
+                },
+                {
+                    "id": "tgaim_42",
+                    "canonical": "Super Mario Run",
+                    "aliases": [],
+                    "rarity": 1.74
+                },
+                {
+                    "id": "tgaim_43",
+                    "canonical": "Shovel Knight",
+                    "aliases": [],
+                    "rarity": 1.76
+                },
+                {
+                    "id": "tgaim_44",
+                    "canonical": "Outer Wilds",
+                    "aliases": [
+                        "the outer wilds"
+                    ],
+                    "rarity": 1.78
+                },
+                {
+                    "id": "tgaim_45",
+                    "canonical": "AFK Journey",
+                    "aliases": [],
+                    "rarity": 1.8
+                },
+                {
+                    "id": "tgaim_46",
+                    "canonical": "Firewatch",
+                    "aliases": [],
+                    "rarity": 1.82
+                },
+                {
+                    "id": "tgaim_47",
+                    "canonical": "Super Smash Bros. for Nintendo 3DS",
+                    "aliases": [
+                        "super smash bros 3ds",
+                        "smash 3ds",
+                        "smash bros 3ds",
+                        "super smash bros for nintendo 3ds"
+                    ],
+                    "rarity": 1.84
+                },
+                {
+                    "id": "tgaim_48",
+                    "canonical": "Persona 5: The Phantom X",
+                    "aliases": [
+                        "p5x",
+                        "persona 5 phantom x",
+                        "persona 5 the phantom x"
+                    ],
+                    "rarity": 1.86
+                },
+                {
+                    "id": "tgaim_49",
+                    "canonical": "Tower of Fantasy",
+                    "aliases": [
+                        "tof"
+                    ],
+                    "rarity": 1.88
+                },
+                {
+                    "id": "tgaim_50",
+                    "canonical": "Monster Hunter Now",
+                    "aliases": [
+                        "mh now"
+                    ],
+                    "rarity": 1.9
+                },
+                {
+                    "id": "tgaim_51",
+                    "canonical": "Inscryption",
+                    "aliases": [],
+                    "rarity": 1.92
+                },
+                {
+                    "id": "tgaim_52",
+                    "canonical": "Sea of Stars",
+                    "aliases": [],
+                    "rarity": 1.94
+                },
+                {
+                    "id": "tgaim_53",
+                    "canonical": "Hellblade: Senua's Sacrifice",
+                    "aliases": [
+                        "hellblade",
+                        "senuas sacrifice",
+                        "hellblade senuas sacrifice"
+                    ],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "tgaim_54",
+                    "canonical": "Katana Zero",
+                    "aliases": [],
+                    "rarity": 1.98
+                },
+                {
+                    "id": "tgaim_55",
+                    "canonical": "Dredge",
+                    "aliases": [],
+                    "rarity": 2.0
+                },
+                {
+                    "id": "tgaim_56",
+                    "canonical": "Kena: Bridge of Spirits",
+                    "aliases": [
+                        "kena",
+                        "kena bridge of spirits"
+                    ],
+                    "rarity": 2.02
+                },
+                {
+                    "id": "tgaim_57",
+                    "canonical": "Monument Valley 2",
+                    "aliases": [],
+                    "rarity": 2.04
+                },
+                {
+                    "id": "tgaim_58",
+                    "canonical": "What Remains of Edith Finch",
+                    "aliases": [
+                        "edith finch"
+                    ],
+                    "rarity": 2.06
+                },
+                {
+                    "id": "tgaim_59",
+                    "canonical": "Fire Emblem Heroes",
+                    "aliases": [
+                        "feh"
+                    ],
+                    "rarity": 2.08
+                },
+                {
+                    "id": "tgaim_60",
+                    "canonical": "Tunic",
+                    "aliases": [],
+                    "rarity": 2.1
+                },
+                {
+                    "id": "tgaim_61",
+                    "canonical": "Animal Well",
+                    "aliases": [],
+                    "rarity": 2.12
+                },
+                {
+                    "id": "tgaim_62",
+                    "canonical": "Blue Prince",
+                    "aliases": [],
+                    "rarity": 2.14
+                },
+                {
+                    "id": "tgaim_63",
+                    "canonical": "Death's Door",
+                    "aliases": [
+                        "deaths door"
+                    ],
+                    "rarity": 2.16
+                },
+                {
+                    "id": "tgaim_64",
+                    "canonical": "Spiritfarer",
+                    "aliases": [],
+                    "rarity": 2.18
+                },
+                {
+                    "id": "tgaim_65",
+                    "canonical": "Baba Is You",
+                    "aliases": [],
+                    "rarity": 2.2
+                },
+                {
+                    "id": "tgaim_66",
+                    "canonical": "Final Fantasy VII: Ever Crisis",
+                    "aliases": [
+                        "ff7 ever crisis",
+                        "final fantasy 7 ever crisis",
+                        "final fantasy vii ever crisis"
+                    ],
+                    "rarity": 2.22
+                },
+                {
+                    "id": "tgaim_67",
+                    "canonical": "Hello Kitty Island Adventure",
+                    "aliases": [],
+                    "rarity": 2.24
+                },
+                {
+                    "id": "tgaim_68",
+                    "canonical": "Loop Hero",
+                    "aliases": [],
+                    "rarity": 2.26
+                },
+                {
+                    "id": "tgaim_69",
+                    "canonical": "Spelunky 2",
+                    "aliases": [],
+                    "rarity": 2.28
+                },
+                {
+                    "id": "tgaim_70",
+                    "canonical": "Twelve Minutes",
+                    "aliases": [
+                        "12 minutes"
+                    ],
+                    "rarity": 2.3
+                },
+                {
+                    "id": "tgaim_71",
+                    "canonical": "The Witness",
+                    "aliases": [],
+                    "rarity": 2.32
+                },
+                {
+                    "id": "tgaim_72",
+                    "canonical": "Return of the Obra Dinn",
+                    "aliases": [
+                        "obra dinn"
+                    ],
+                    "rarity": 2.34
+                },
+                {
+                    "id": "tgaim_73",
+                    "canonical": "Neon White",
+                    "aliases": [],
+                    "rarity": 2.36
+                },
+                {
+                    "id": "tgaim_74",
+                    "canonical": "Hyper Light Drifter",
+                    "aliases": [],
+                    "rarity": 2.38
+                },
+                {
+                    "id": "tgaim_75",
+                    "canonical": "Carrion",
+                    "aliases": [],
+                    "rarity": 2.4
+                },
+                {
+                    "id": "tgaim_76",
+                    "canonical": "Transistor",
+                    "aliases": [],
+                    "rarity": 2.42
+                },
+                {
+                    "id": "tgaim_77",
+                    "canonical": "Night in the Woods",
+                    "aliases": [],
+                    "rarity": 2.44
+                },
+                {
+                    "id": "tgaim_78",
+                    "canonical": "Cocoon",
+                    "aliases": [],
+                    "rarity": 2.46
+                },
+                {
+                    "id": "tgaim_79",
+                    "canonical": "Viewfinder",
+                    "aliases": [],
+                    "rarity": 2.48
+                },
+                {
+                    "id": "tgaim_80",
+                    "canonical": "Neva",
+                    "aliases": [],
+                    "rarity": 2.5
+                },
+                {
+                    "id": "tgaim_81",
+                    "canonical": "UFO 50",
+                    "aliases": [],
+                    "rarity": 2.52
+                },
+                {
+                    "id": "tgaim_82",
+                    "canonical": "Florence",
+                    "aliases": [],
+                    "rarity": 2.53
+                },
+                {
+                    "id": "tgaim_83",
+                    "canonical": "Donut County",
+                    "aliases": [],
+                    "rarity": 2.54
+                },
+                {
+                    "id": "tgaim_84",
+                    "canonical": "Lara Croft Go",
+                    "aliases": [],
+                    "rarity": 2.55
+                },
+                {
+                    "id": "tgaim_85",
+                    "canonical": "Pac-Man 256",
+                    "aliases": [
+                        "pacman 256"
+                    ],
+                    "rarity": 2.56
+                },
+                {
+                    "id": "tgaim_86",
+                    "canonical": "Destiny: Rising",
+                    "aliases": [
+                        "destiny rising"
+                    ],
+                    "rarity": 2.57
+                },
+                {
+                    "id": "tgaim_87",
+                    "canonical": "Sonic Rumble",
+                    "aliases": [],
+                    "rarity": 2.58
+                },
+                {
+                    "id": "tgaim_88",
+                    "canonical": "Fire Emblem Fates",
+                    "aliases": [],
+                    "rarity": 2.59
+                },
+                {
+                    "id": "tgaim_89",
+                    "canonical": "Monster Hunter Generations",
+                    "aliases": [],
+                    "rarity": 2.6
+                },
+                {
+                    "id": "tgaim_90",
+                    "canonical": "Monster Hunter 4 Ultimate",
+                    "aliases": [
+                        "mh4u"
+                    ],
+                    "rarity": 2.61
+                },
+                {
+                    "id": "tgaim_91",
+                    "canonical": "Bravely Default",
+                    "aliases": [],
+                    "rarity": 2.62
+                },
+                {
+                    "id": "tgaim_92",
+                    "canonical": "Pokémon Café Mix",
+                    "aliases": [
+                        "pokemon cafe remix"
+                    ],
+                    "rarity": 2.63
+                },
+                {
+                    "id": "tgaim_93",
+                    "canonical": "Downwell",
+                    "aliases": [],
+                    "rarity": 2.64
+                },
+                {
+                    "id": "tgaim_94",
+                    "canonical": "Threes",
+                    "aliases": [
+                        "threes!"
+                    ],
+                    "rarity": 2.65
+                },
+                {
+                    "id": "tgaim_95",
+                    "canonical": "Axiom Verge",
+                    "aliases": [],
+                    "rarity": 2.66
+                },
+                {
+                    "id": "tgaim_96",
+                    "canonical": "Her Story",
+                    "aliases": [],
+                    "rarity": 2.66
+                },
+                {
+                    "id": "tgaim_97",
+                    "canonical": "Into the Breach",
+                    "aliases": [],
+                    "rarity": 2.67
+                },
+                {
+                    "id": "tgaim_98",
+                    "canonical": "The Messenger",
+                    "aliases": [],
+                    "rarity": 2.67
+                },
+                {
+                    "id": "tgaim_99",
+                    "canonical": "Pyre",
+                    "aliases": [],
+                    "rarity": 2.68
+                },
+                {
+                    "id": "tgaim_100",
+                    "canonical": "Sayonara Wild Hearts",
+                    "aliases": [],
+                    "rarity": 2.68
+                },
+                {
+                    "id": "tgaim_101",
+                    "canonical": "Terra Nil",
+                    "aliases": [],
+                    "rarity": 2.69
+                },
+                {
+                    "id": "tgaim_102",
+                    "canonical": "Fantasian",
+                    "aliases": [],
+                    "rarity": 2.69
+                },
+                {
+                    "id": "tgaim_103",
+                    "canonical": "Marvel Future Revolution",
+                    "aliases": [],
+                    "rarity": 2.69
+                },
+                {
+                    "id": "tgaim_104",
+                    "canonical": "Broken Age",
+                    "aliases": [
+                        "broken age act i",
+                        "broken age act 1"
+                    ],
+                    "rarity": 2.72
+                },
+                {
+                    "id": "tgaim_105",
+                    "canonical": "The Vanishing of Ethan Carter",
+                    "aliases": [],
+                    "rarity": 2.75
+                },
+                {
+                    "id": "tgaim_106",
+                    "canonical": "Lorelei and the Laser Eyes",
+                    "aliases": [],
+                    "rarity": 2.78
+                },
+                {
+                    "id": "tgaim_107",
+                    "canonical": "What the Golf?",
+                    "aliases": [
+                        "what the golf"
+                    ],
+                    "rarity": 2.81
+                },
+                {
+                    "id": "tgaim_108",
+                    "canonical": "Ball x Pit",
+                    "aliases": [],
+                    "rarity": 2.84
+                },
+                {
+                    "id": "tgaim_109",
+                    "canonical": "Absolum",
+                    "aliases": [],
+                    "rarity": 2.87
+                },
+                {
+                    "id": "tgaim_110",
+                    "canonical": "Reigns: Game of Thrones",
+                    "aliases": [
+                        "reigns game of thrones"
+                    ],
+                    "rarity": 2.9
+                },
+                {
+                    "id": "tgaim_111",
+                    "canonical": "Grindstone",
+                    "aliases": [],
+                    "rarity": 2.93
+                },
+                {
+                    "id": "tgaim_112",
+                    "canonical": "Hidden Folks",
+                    "aliases": [],
+                    "rarity": 2.95
+                },
+                {
+                    "id": "tgaim_113",
+                    "canonical": "Old Man's Journey",
+                    "aliases": [
+                        "old mans journey"
+                    ],
+                    "rarity": 2.97
+                },
+                {
+                    "id": "tgaim_114",
+                    "canonical": "Severed",
+                    "aliases": [],
+                    "rarity": 2.99
+                }
+            ]
+        }
+    ]
+}

@@ -25,6 +25,12 @@ To add a pack, put a `.json` file in `server/data/question-packs/`. Each file co
 
 Files load in filename order (the existing files use numeric prefixes to set the lobby order). Restart the local server to pick up additions, edits, and removals. New packs are enabled by default in new rooms and appear in the lobby without a code change. `npm run dev` loads the JSON directly. Run `npm run build:questions` to validate the packs and generate `server/data/questions.pb`. Docker builds this file automatically and ships it instead of the source JSON. The `/api/question-packs` catalog exposes only pack IDs, labels, and descriptions, not the answers.
 
+## Public bot rooms
+
+- Bot-hosted rooms are public and unranked, with varied Vietnamese room names. A room opens with one automated player and adds another every four seconds, up to three. When all but one seat is ready (or the room is full), including at least one connected human player, a 12-second countdown starts. It resets if the room drops below that threshold; spectators and unconnected reservations do not count. Unclaimed rooms expire after about a minute. Claimed rooms close when the last human player leaves or their reconnect window ends.
+- `BOT_ROOM_LIMIT` controls the number of practice rooms per server cluster (default `2`, max `3`, `0` disables them). Waiting rooms use one shared maintenance timer; bots only play on the existing match tick while a human player is connected.
+- Bots combine typing, guessing, and ability behaviors. Preppers can begin typing during the pot pass with at least three connected, living players, taking the existing early-typing timer cap (15 seconds becomes 10 at the default opening-floor settings, before any answer reductions).
+
 ## Replay and cosmetics
 
 - Finished matches are hidden from the public list. **Chơi Lại** returns each player to the same room lobby, which is listed again if public. The original host has 12 seconds from the first return to keep hosting; otherwise a connected player in the lobby takes over. Only connected players who have returned count toward starting the next match.

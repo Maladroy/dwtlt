@@ -9,10 +9,12 @@ import {
   sanitizeRoomCode,
   sanitizeUsername,
   type RoomManagerDeps,
+  type RoomSessionState,
 } from '../../server/roomManager.ts';
 import { SERVER_QUESTION_PACK_IDS, SERVER_QUESTIONS } from '../../server/questionBank.ts';
+import { computeTurnDuration } from '../../server/gameEngine.ts';
 import { FIXTURES } from '../../server/lib/avatar.fixtures.ts';
-import { DEFAULT_GAME_CONFIG } from '../../src/config/gameConfig.ts';
+import { DEFAULT_GAME_CONFIG, MAX_ROOM_NAME_LENGTH, resolveGameConfig } from '../../src/config/gameConfig.ts';
 import type { AnswerChoicePrompt, MatchState, PlayerSetup } from '../../src/engine/gameTypes.ts';
 
 class MockSocket {
@@ -119,6 +121,88 @@ describe('server/roomManager.ts', () => {
   });
 
   describe('Answer choice and match lifecycle', () => {
+    it('applies pretyping to the typing player’s next turn, not the current holder', () => {
+      const rm = createManager();
+      const { code } = rm.createRoom('host', { name: 'Host' });
+      const sockets = new Map([
+        ['host', attachPlayer(rm, code, 'host')],
+        ['peer', attachPlayer(rm, code, 'peer')],
+        ['third', attachPlayer(rm, code, 'third')],
+      ]);
+      const send = (id: string, payload: Record<string, unknown>) =>
+        rm.handleSocketMessage(sockets.get(id)! as unknown as WebSocket, JSON.stringify(payload));
+      send('host', { type: 'match:start' });
+      const internal = rm as unknown as {
+        rooms: Map<string, { matchState: MatchState }>;
+        stepRoomSimulation: (room: unknown) => void;
+      };
+      const room = internal.rooms.get(code)!;
+      const start = room.matchState;
+      const ids = [0, 1, 2].map((offset) => start.players[(start.activePlayerIndex + offset) % 3].id);
+      const [holder, next, afterNext] = ids;
+      const config = resolveGameConfig();
+      const report = (id: string) => send(id, { type: 'match:early_type_penalty' });
+      const finishPass = () => {
+        assert.equal(room.matchState.phase, 'passing');
+        room.matchState.phaseDelayRemainingMs = 0;
+        internal.stepRoomSimulation(room);
+        assert.equal(room.matchState.phase, 'turn');
+      };
+      const pass = (id: string) => {
+        room.matchState.players[room.matchState.activePlayerIndex].power = config.abilityCosts.skip;
+        send(id, { type: 'match:skip_turn' });
+      };
+
+      report(holder); // Already on turn: no penalty.
+      report(afterNext); // Not the next recipient either.
+      assert.equal(room.matchState.earlyTypePenalized, false);
+      pass(holder);
+      report(next); // Typing during the pass also counts.
+      finishPass();
+      assert.equal(room.matchState.players[room.matchState.activePlayerIndex].id, next);
+      assert.equal(room.matchState.earlyTypePenalized, true);
+      assert.equal(room.matchState.turnDuration, computeTurnDuration(start.floorBaseTurnTimer, 0, true, config));
+      pass(next);
+      finishPass();
+      assert.equal(room.matchState.players[room.matchState.activePlayerIndex].id, afterNext);
+      assert.equal(room.matchState.earlyTypePenalized, true);
+      pass(afterNext);
+      finishPass();
+      assert.equal(room.matchState.earlyTypePenalized, false);
+      pass(holder);
+      finishPass();
+      assert.equal(room.matchState.earlyTypePenalized, false, 'the penalty is consumed after one turn');
+    });
+
+    it('shares sanitized live chat with players and spectators and restores history on reconnect', () => {
+      const rm = createManager();
+      const { code } = rm.createRoom('host', { name: 'Host' });
+      const host = attachPlayer(rm, code, 'host');
+      const peer = attachPlayer(rm, code, 'peer');
+      const viewer = new MockSocket();
+      assert.equal(rm.attachPlayerSocket(viewer as unknown as WebSocket, code, 'viewer', {}, true, { spectate: true }).ok, true);
+      const send = (socket: MockSocket, payload: Record<string, unknown>) =>
+        rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify(payload));
+      const chat = (socket: MockSocket, text: string) => send(socket, { type: 'lobby:chat', text });
+      send(host, { type: 'match:start' });
+      chat(peer, '  Xin \u202e chào!  ');
+      for (const socket of [host, peer, viewer]) {
+        const message = socket.sent.filter((m) => m.type === 'lobby:chat').at(-1)?.message as { senderId: string; text: string };
+        assert.equal(message.senderId, 'peer');
+        assert.equal(message.text, 'Xin chào!');
+      }
+      send(host, { type: 'room:toggle_mute', targetId: 'peer', muted: true });
+      const before = host.sent.filter((msg) => msg.type === 'lobby:chat').length;
+      chat(peer, 'Muted');
+      chat(viewer, 'Spectator');
+      assert.equal(host.sent.filter((msg) => msg.type === 'lobby:chat').length, before);
+      assert.equal(peer.sent.at(-1)?.type, 'toast');
+
+      const reconnected = attachPlayer(rm, code, 'peer');
+      const history = reconnected.sent.find((m) => m.type === 'room:chat_history')?.messages as Array<{ text: string }>;
+      assert.ok(history.some((message) => message.text === 'Xin chào!'));
+    });
+
     it('offers a private score-free prompt, then scores only a valid choice from the active player', () => {
       const rm = createManager();
       const { code } = rm.createRoom('host', { name: 'Host' });
@@ -192,10 +276,22 @@ describe('server/roomManager.ts', () => {
       assert.equal(priv.isPublic, false);
       assert.equal(ranked.isPublic, false); // Ranked forces non-public
       assert.equal(ranked.isRanked, true);
+      assert.equal(pub.name, 'Phòng của HostPub');
+      assert.equal(priv.name, 'Phòng của HostPriv');
+      assert.equal(ranked.name, `Xếp Hạng #${ranked.code}`);
 
       const list = rm.listPublicRooms();
       assert.equal(list.length, 1);
       assert.equal(list[0].code, pub.code);
+      assert.equal(list[0].name, pub.name);
+    });
+
+    it('cleans explicit room names at creation and uses the host name when no usable title is provided', () => {
+      const rm = createManager();
+      const named = rm.createRoom('host1', { name: 'Hà' }, { name: '  Phòng \u202e vui  ' });
+      const unnamed = rm.createRoom('host2', { name: '  An  ' }, { name: ' \u200b ' });
+      assert.equal(named.name, 'Phòng vui');
+      assert.equal(unnamed.name, 'Phòng của An');
     });
 
     it('lets guests & authed players join public waiting or Floor-1 active rooms via random matchmaking, but blocks Floor >= 2', () => {
@@ -264,6 +360,49 @@ describe('server/roomManager.ts', () => {
   });
 
   describe('Host controls, lobby chat, mute, censor skin & kick', () => {
+    it('lets only the host rename an unranked room in the lobby and syncs the clean title', () => {
+      const snapshots: Array<ReturnType<RoomManager['listRoomSnapshots']>[number]> = [];
+      const rm = createManager({ onRoomUpsert: (snapshot) => snapshots.push(snapshot) });
+      const room = rm.createRoom('host', { name: 'Host' }, { isGuest: true });
+      const host = attachPlayer(rm, room.code, 'host', { name: 'Host', isGuest: true });
+      const peer = attachPlayer(rm, room.code, 'peer');
+      const spectator = new MockSocket();
+      assert.deepEqual(rm.attachPlayerSocket(spectator as unknown as WebSocket, room.code, 'viewer',
+        { name: 'Viewer' }, true, { spectate: true }), { ok: true, joinedAs: 'spectator' });
+
+      const rename = (socket: MockSocket, name: unknown) =>
+        rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify({ type: 'room:rename', name }));
+      const readName = (socket: MockSocket) => (socket.lastSync()?.room as RoomSessionState | undefined)?.name;
+
+      rename(peer, 'Tên của người chơi');
+      rename(spectator, 'Tên của khán giả');
+      rename(host, ' \u202e ');
+      rename(host, 42);
+      assert.equal(readName(host), room.name);
+      assert.equal(rm.listPublicRooms()[0]?.name, room.name);
+      assert.equal(host.sent.at(-1)?.type, 'toast');
+
+      const title = `Phòng ${'🎮'.repeat(MAX_ROOM_NAME_LENGTH - 6)}`;
+      rename(host, `  Pho\u0300ng \u202e ${'🎮'.repeat(MAX_ROOM_NAME_LENGTH)}  `);
+      for (const socket of [host, peer, spectator]) {
+        assert.equal(readName(socket), title);
+      }
+      assert.equal(rm.listPublicRooms()[0]?.name, title);
+      assert.equal(snapshots.at(-1)?.listing?.name, title);
+      assert.equal(snapshots.at(-1)?.code, room.code);
+
+      rm.handleSocketMessage(host as unknown as WebSocket, JSON.stringify({ type: 'match:start' }));
+      assert.equal(rm.listPublicRooms()[0]?.status, 'in_progress');
+      rename(host, 'Tên khi đang chơi');
+      assert.equal(readName(host), title);
+      assert.equal(rm.listPublicRooms()[0]?.name, title);
+
+      const ranked = rm.createRoom('ranked', { name: 'Ranked' }, { isRanked: true });
+      const rankedHost = attachPlayer(rm, ranked.code, 'ranked');
+      rename(rankedHost, 'Tên xếp hạng mới');
+      assert.equal(readName(rankedHost), ranked.name);
+    });
+
     it('defaults to discovered packs and only accepts IDs from that catalog', () => {
       const rm = createManager();
       const room = rm.createRoom('host', { name: 'Host' });

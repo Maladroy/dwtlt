@@ -315,7 +315,6 @@ interface SakugaCensorFieldProps {
   prematureLock?: boolean;
   onChange: (value: string) => void;
   onSubmit?: () => void;
-  onPrematureKey?: (key: string) => void;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -336,7 +335,6 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
       prematureLock = false,
       onChange,
       onSubmit,
-      onPrematureKey,
       className,
       style,
     },
@@ -350,9 +348,8 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
       prematureLock,
       onChange,
       onSubmit,
-      onPrematureKey,
     });
-    propsRef.current = { maxLength, prematureLock, onChange, onSubmit, onPrematureKey };
+    propsRef.current = { maxLength, prematureLock, onChange, onSubmit };
 
     useImperativeHandle(ref, () => ({
       focus: () => {
@@ -408,35 +405,20 @@ export const SakugaCensorField = React.forwardRef<SakugaCensorFieldHandle, Sakug
         if (nextVal !== raw) {
           el.value = nextVal;
         }
-        if (propsRef.current.prematureLock) {
-          propsRef.current.onPrematureKey?.('input');
-        }
         propsRef.current.onChange(nextVal);
       };
 
       const handleKeyDown = (evt: KeyboardEvent) => {
-        if (propsRef.current.prematureLock) {
-          if (evt.key === 'Enter') {
-            evt.preventDefault();
-            return;
-          }
-          if (evt.key.length === 1 && !evt.ctrlKey && !evt.metaKey && !evt.altKey) {
-            propsRef.current.onPrematureKey?.(evt.key);
-          }
-          return;
-        }
-        if (evt.key === 'Enter') {
+        if (evt.key === 'Enter' && !evt.isComposing && evt.keyCode !== 229) {
           evt.preventDefault();
-          propsRef.current.onSubmit?.();
+          if (!propsRef.current.prematureLock) propsRef.current.onSubmit?.();
         }
       };
 
       el.addEventListener('input', handleInput);
-      el.addEventListener('change', handleInput);
       el.addEventListener('keydown', handleKeyDown as EventListener);
       return () => {
         el.removeEventListener('input', handleInput);
-        el.removeEventListener('change', handleInput);
         el.removeEventListener('keydown', handleKeyDown as EventListener);
       };
     }, []);

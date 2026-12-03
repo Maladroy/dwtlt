@@ -52,7 +52,7 @@ test('answer events combine highest streak and cumulative rarity, and use exact 
   await buffer.flush();
   const next = await repo.getInventory(id);
   assert.deepEqual(next?.items.map(({ id }) => id).sort(), ['black_marker', 'manga_sheet', 'mosaic_tile', 'shock_hammer', 'soap_romano']);
-  await repo.recordAchievementProgress([{ userId: id, achievementId: 'tech_apple', value: 1 }]);
+  await repo.recordAchievementProgress([{ userId: id, achievementId: 'elemental_nerd', value: 1 }]);
   assert.deepEqual(await repo.getInventory(id), next);
 });
 

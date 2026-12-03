@@ -100,7 +100,7 @@ async function runSchemaMigration(pool: pg.Pool): Promise<void> {
       ) THEN
         ALTER TABLE users ADD COLUMN equipped_torso_id TEXT, ADD COLUMN equipped_head_id TEXT;
         WITH item_map(style_id, object_id) AS (VALUES
-          ('ink_classic', 'neon_ink_bottle'), ('ink_steam', 'steam_kettle'),
+          ('ink_classic', 'neon_ink_bottle'), ('ink_steam', 'soap_romano'),
           ('ink_bar', 'black_marker'), ('ink_tone', 'manga_sheet'), ('ink_mosaic', 'mosaic_tile'),
           ('grab_classic', 'boxing_gloves'), ('grab_cyclone', 'wind_fan'),
           ('grab_slam', 'shock_hammer'), ('grab_phantom', 'mirror_charm')

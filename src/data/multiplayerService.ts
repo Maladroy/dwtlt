@@ -48,6 +48,8 @@ export interface RoomSession {
   isPublic: boolean;
   isRanked: boolean;
   isSpectator: boolean;
+  autoStarts?: boolean;
+  autoStartInMs?: number;
   players: PlayerSetup[];
   spectators: SpectatorSetup[];
   config: RoomConfigOverrides;
@@ -237,6 +239,8 @@ interface RawServerRoomSession {
   hostName: string;
   isPublic: boolean;
   isRanked?: boolean;
+  autoStarts?: boolean;
+  autoStartInMs?: number;
   players: PlayerSetup[];
   spectators?: SpectatorSetup[];
   config: RoomConfigOverrides;
@@ -255,6 +259,8 @@ export function toClientRoomSession(raw: RawServerRoomSession, localPlayerId: st
     isPublic: raw.isPublic,
     isRanked: Boolean(raw.isRanked),
     isSpectator,
+    autoStarts: raw.autoStarts,
+    autoStartInMs: raw.autoStartInMs,
     players: raw.players,
     spectators,
     config: raw.config,
@@ -516,6 +522,7 @@ export interface RoomSyncPayload {
 export interface RoomSocketCallbacks {
   onSync: (payload: RoomSyncPayload, localPlayerId: string) => void;
   onLobbyChat?: (message: LobbyChatMessage) => void;
+  onChatHistory?: (messages: LobbyChatMessage[]) => void;
   onTyping: (playerId: string, text: string) => void;
   onToasts: (messages: string[]) => void;
   onError: (message: string) => void;
@@ -661,6 +668,8 @@ export class RoomSocketClient {
             this.replayOnReconnect = false;
             if (payload.matchState.phase === 'victory') this.playAgain();
           }
+        } else if (msg.type === 'room:chat_history' && Array.isArray(msg.messages)) {
+          this.callbacks.onChatHistory?.(msg.messages as LobbyChatMessage[]);
         } else if (msg.type === 'lobby:chat') {
           if (msg.message && typeof msg.message === 'object') {
             this.callbacks.onLobbyChat?.(msg.message as LobbyChatMessage);
@@ -714,6 +723,10 @@ export class RoomSocketClient {
         patch.avatarDataUrl !== undefined ? patch.avatarDataUrl : this.profile.avatarDataUrl,
     };
     this.send({ type: 'room:update_profile', ...patch });
+  }
+
+  renameRoom(name: string): void {
+    this.send({ type: 'room:rename', name });
   }
 
   updateConfig(

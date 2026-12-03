@@ -26,8 +26,12 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     goal: 10, rewardItemId: 'jade_coat', condition: { kind: 'login_count' }
   },
   {
-    id: 'login_streak_7',
-    goal: 7, rewardItemId: 'ruby_coat', condition: { kind: 'login_streak' }
+    id: 'login_25',
+    goal: 25, rewardItemId: 'bamboo_hat', condition: { kind: 'login_count' }
+  },
+  {
+    id: 'login_50',
+    goal: 50, rewardItemId: 'obsidian_coat', condition: { kind: 'login_count' }
   },
   {
     id: 'streak_4',
@@ -36,6 +40,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   {
     id: 'streak_7',
     goal: 7, rewardItemId: 'wind_fan', condition: { kind: 'answer_streak' }
+  },
+  {
+    id: 'streak_5',
+    goal: 5, rewardItemId: 'ink_brush', condition: { kind: 'answer_streak' }
+  },
+  {
+    id: 'streak_10',
+    goal: 10, rewardItemId: 'lotus_pin', condition: { kind: 'answer_streak' }
   },
   {
     id: 'tier6_1',
@@ -50,11 +62,19 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     goal: 15, rewardItemId: 'mirror_charm', condition: { kind: 'rarity_count', tier: 6 }
   },
   {
+    id: 'tier6_30',
+    goal: 30, rewardItemId: 'dragon_horns', condition: { kind: 'rarity_count', tier: 6 }
+  },
+  {
+    id: 'tier6_50',
+    goal: 50, rewardItemId: 'fox_mask', condition: { kind: 'rarity_count', tier: 6 }
+  },
+  {
     id: 'operating_system_answer',
     goal: 1, rewardItemId: 'manga_sheet', condition: { kind: 'answer_match', questionId: 'operating_systems' }
   },
   {
-    id: 'nerd',
+    id: 'elemental_nerd',
     goal: 1, rewardItemId: 'black_marker', condition: { kind: 'answer_match', questionId: 'periodic_elements', answerId: 'el_39' }
   },
 ];
@@ -65,6 +85,9 @@ function isDailyLoginRule(rule: AchievementDefinition): boolean {
 
 export const DAILY_LOGIN_RULES: readonly AchievementDefinition[] = ACHIEVEMENTS.filter(isDailyLoginRule);
 const answerRulesById = new Map(ACHIEVEMENTS.filter((rule) => !isDailyLoginRule(rule)).map((rule) => [rule.id, rule]));
+
+// const byId = new Map(ACHIEVEMENTS.map((rule) => [rule.id, rule]));
+// const loginRules = ACHIEVEMENTS.filter((rule) => rule.condition.kind === 'login_count');
 const streakRules = ACHIEVEMENTS.filter((rule) => rule.condition.kind === 'answer_streak');
 const byTier = new Map<RarityTier, AchievementDefinition[]>();
 const byQuestion = new Map<string, AchievementDefinition[]>();

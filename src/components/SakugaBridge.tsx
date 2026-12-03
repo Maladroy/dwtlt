@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import {
   ClassicInkSplatOverlay,
   getInk2dEffect,
@@ -224,7 +224,6 @@ interface SakugaInputProps {
   showTimer?: boolean;
   onChange: (value: string) => void;
   onSubmit?: () => void;
-  onPrematureKey?: (key: string) => void;
   prematureLock?: boolean;
   className?: string;
   style?: React.CSSProperties;
@@ -242,7 +241,6 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
       inkStyleId = null,
       onChange,
       onSubmit,
-      onPrematureKey,
       prematureLock = false,
       className,
       style,
@@ -252,10 +250,22 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
     const inpRef = useRef<HTMLInputElement>(null);
     const censorRef = useRef<SakugaCensorFieldHandle>(null);
     const wrapRef = useRef<HTMLDivElement>(null);
+    const wasFocusedRef = useRef(false);
 
     const showInkOverlay = inkedRemaining > 0;
     const inkEffect = getInk2dEffect(inkStyleId);
     const useSakugaCensorCover = showInkOverlay && inkEffect.mode === 'censor' && Boolean(inkEffect.cover);
+
+    const focus = () => {
+      if (useSakugaCensorCover) censorRef.current?.focus();
+      else inpRef.current?.focus();
+    };
+
+    // Ink styles may swap the native field for a shadow-DOM field. Restore focus
+    // only when the field had it, not when a player is using another control.
+    useLayoutEffect(() => {
+      if (wasFocusedRef.current && !disabled && document.activeElement === document.body) focus();
+    }, [useSakugaCensorCover, disabled]);
 
     const prevInkedRef = useRef(showInkOverlay);
     useEffect(() => {
@@ -266,80 +276,61 @@ export const SakugaInput = React.forwardRef<SakugaInputHandle, SakugaInputProps>
     }, [showInkOverlay, useSakugaCensorCover, inkEffect]);
 
     useImperativeHandle(ref, () => ({
-      focus: () => {
-        if (useSakugaCensorCover) {
-          censorRef.current?.focus();
-        } else {
-          inpRef.current?.focus();
-        }
-      },
+      focus,
       clear: () => {
         onChange('');
       },
     }), [useSakugaCensorCover, onChange]);
 
-    if (useSakugaCensorCover && inkEffect.cover) {
-      return (
-        <SakugaCensorField
-          ref={censorRef}
-          value={value}
-          cover={inkEffect.cover}
-          placeholder={placeholder}
-          label={label || 'Đáp án'}
-          maxLength={maxLength}
-          disabled={disabled}
-          badgeBg={inkEffect.badgeBg}
-          badgeText={inkEffect.badgeText}
-          prematureLock={prematureLock}
-          onChange={onChange}
-          onSubmit={onSubmit}
-          onPrematureKey={onPrematureKey}
-          className={className}
-          style={style}
-        />
-      );
-    }
-
     return (
-      <div ref={wrapRef} className="relative w-[var(--sk-input-width,230px)] max-w-full" style={style}>
-        <input
-          ref={inpRef}
-          type="text"
-          value={value}
-          placeholder={placeholder}
-          aria-label={label || 'Text'}
-          maxLength={maxLength}
-          autoComplete="off"
-          disabled={disabled}
-          onChange={(e) => {
-            if (prematureLock) {
-              onPrematureKey?.('input');
-            }
-            onChange(e.target.value);
-          }}
-          onKeyDown={(e) => {
-            if (prematureLock) {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                return;
-              }
-              if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-                onPrematureKey?.(e.key);
-              }
-              return;
-            }
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              onSubmit?.();
-            }
-          }}
-          className={`w-full px-4 py-[11px] border-[3.2px] border-[#1d1a4a] rounded-[15px] bg-white shadow-[6px_7px_0_#b8b3ff] font-semibold text-base outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 ${showInkOverlay
-            ? 'text-transparent caret-transparent placeholder:text-transparent select-none [-webkit-text-security:disc]'
-            : 'text-[#1d1a4a] placeholder:text-[#8580b0] caret-[#1d1a4a]'
-            } ${className ?? ''}`}
-        />
-
-        {showInkOverlay && <ClassicInkSplatOverlay inkedRemaining={inkedRemaining} />}
+      <div ref={wrapRef} className="relative w-[var(--sk-input-width,230px)] max-w-full" style={style}
+        onFocusCapture={() => { wasFocusedRef.current = true; }}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) wasFocusedRef.current = false;
+        }}>
+        {useSakugaCensorCover && inkEffect.cover ? (
+          <SakugaCensorField
+            ref={censorRef}
+            value={value}
+            cover={inkEffect.cover}
+            placeholder={placeholder}
+            label={label || 'Đáp án'}
+            maxLength={maxLength}
+            disabled={disabled}
+            badgeBg={inkEffect.badgeBg}
+            badgeText={inkEffect.badgeText}
+            prematureLock={prematureLock}
+            onChange={onChange}
+            onSubmit={onSubmit}
+            className={className}
+            style={{ '--sk-input-width': '100%' } as React.CSSProperties}
+          />
+        ) : (
+          <>
+            <input
+              ref={inpRef}
+              type="text"
+              value={value}
+              placeholder={placeholder}
+              aria-label={label || 'Text'}
+              maxLength={maxLength}
+              autoComplete="off"
+              disabled={disabled}
+              onChange={(e) => onChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+                  e.preventDefault();
+                  if (!prematureLock) onSubmit?.();
+                }
+              }}
+              className={`w-full px-4 py-[11px] border-[3.2px] border-[#1d1a4a] rounded-[15px] bg-white shadow-[6px_7px_0_#b8b3ff] font-semibold text-base outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] focus-visible:outline-offset-[3px] disabled:opacity-50 ${showInkOverlay
+                ? 'text-transparent caret-transparent placeholder:text-transparent select-none [-webkit-text-security:disc]'
+                : 'text-[#1d1a4a] placeholder:text-[#8580b0] caret-[#1d1a4a]'
+                } ${className ?? ''}`}
+            />
+            {showInkOverlay && <ClassicInkSplatOverlay inkedRemaining={inkedRemaining} />}
+          </>
+        )}
       </div>
     );
   },

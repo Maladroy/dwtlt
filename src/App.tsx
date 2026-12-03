@@ -174,6 +174,7 @@ export default function App() {
   const [avatarPreviewSide, setAvatarPreviewSide] = useState<AvatarSide>('front');
   const [typingByPlayer, setTypingByPlayer] = useState<Record<string, string>>({});
   const [lobbyMessages, setLobbyMessages] = useState<LobbyChatMessage[]>([]);
+  const [cameraHintDismissed, setCameraHintDismissed] = useState(false);
 
   type HudStage = 'home' | 'lobby' | 'game' | 'victory' | 'none';
   const [renderedStage, setRenderedStage] = useState<HudStage>('home');
@@ -496,6 +497,7 @@ export default function App() {
               ? payload.matchId
               : undefined;
             if (liveMatchId !== savedMatchId) {
+              setAnswerInput('');
               savedMatchId = liveMatchId;
               saveActiveMatchResume(liveMatchId ? { code: nextSession.code, playerId: localId, matchId: liveMatchId } : null);
             }
@@ -531,6 +533,7 @@ export default function App() {
               playServerSounds(payload.sounds);
             }
           },
+          onChatHistory: setLobbyMessages,
           onLobbyChat: (message) => {
             setLobbyMessages((prev) => {
               if (prev.some((m) => m.id === message.id)) return prev;
@@ -733,6 +736,10 @@ export default function App() {
     socketRef.current?.updateConfig({ isPublic });
   }, []);
 
+  const handleRenameRoom = useCallback((name: string) => {
+    socketRef.current?.renameRoom(name);
+  }, []);
+
   const handleToggleMute = useCallback(() => {
     const next = !muted;
     soundFx.setMuted(next);
@@ -743,9 +750,11 @@ export default function App() {
     socketRef.current?.startMatch();
   }, []);
 
-  const handleSendLobbyChat = useCallback((text: string) => {
+  const handleSendChat = useCallback((text: string) => {
     socketRef.current?.sendLobbyChat(text);
   }, []);
+
+  const handleCameraInteraction = useCallback(() => setCameraHintDismissed(true), []);
 
   const handleToggleMutePlayer = useCallback((targetId: string) => {
     socketRef.current?.toggleMutePlayer(targetId);
@@ -811,30 +820,15 @@ export default function App() {
     Boolean(inkActorPlayer?.alive) &&
     (inkActorPlayer?.power ?? 0) >= config.abilityCosts.ink;
 
-  const prevPhaseRef = useRef(matchState.phase);
   useEffect(() => {
-    const prevPhase = prevPhaseRef.current;
-    prevPhaseRef.current = matchState.phase;
-
     if (inkActorId && !inkTargetingValid) {
       setInkActorId(null);
       setDragMode((prev) => (prev === 'ink' ? 'none' : prev));
     }
+  }, [inkActorId, inkTargetingValid]);
 
-    if (
-      (prevPhase === 'passing' && matchState.phase === 'turn') ||
-      (prevPhase === 'turn' && matchState.phase === 'passing')
-    ) {
-      return;
-    }
-    setAnswerInput('');
-  }, [
-    matchState.phase,
-    matchState.activePlayerIndex,
-    matchState.floor,
-    inkActorId,
-    inkTargetingValid,
-  ]);
+  // A new question invalidates the draft; pot passes, burns and ability changes do not.
+  useEffect(() => setAnswerInput(''), [matchState.floor, matchState.currentQuestion?.id]);
 
   useEffect(() => {
     if (matchState.phase !== 'victory') {
@@ -887,7 +881,7 @@ export default function App() {
   const localIsActiveTurn =
     !roomSession?.isSpectator &&
     matchState.phase === 'turn' &&
-    activeHolderId === userProfile.id;
+    activeHolderId === userProfile.id && activePlayer?.alive === true;
   const musicTrack = matchState.phase === 'victory' ? 'victory' : isMatchLive ? 'game' : null;
   const turnWarningActive = localIsActiveTurn && activePlayer?.alive === true &&
     matchState.turnTimeRemaining > 0 && matchState.turnTimeRemaining <= TURN_WARNING_SECONDS;
@@ -930,7 +924,7 @@ export default function App() {
     const prev = matchStateRef.current;
     if (prev.phase !== 'turn') return;
     const actor = prev.players[prev.activePlayerIndex];
-    if (!actor || actor.id !== userProfileRef.current.id) return;
+    if (!actor?.alive || actor.id !== userProfileRef.current.id) return;
 
     setPlayerTyping(actor.id, '');
     setAnswerInput('');
@@ -1145,6 +1139,7 @@ export default function App() {
         typingByPlayer={typingByPlayer}
         highlightedTargetId={highlightedTargetId}
         spectateTargetId={roomSession?.isSpectator ? spectateTargetId : null}
+        onMatchCameraInteraction={handleCameraInteraction}
       />
 
       {recoveringMatch && <div role="status" className="sk-panel fixed left-1/2 top-5 z-10 -translate-x-1/2 px-4 py-2 text-sm font-bold">Đang trở lại trận đấu…</div>}
@@ -1192,7 +1187,8 @@ export default function App() {
               lobbyMessages={activeLobbyData.lobbyMessages}
               onChangeConfig={handleChangeConfig}
               onChangePrivacy={handleChangeRoomPrivacy}
-              onSendChat={handleSendLobbyChat}
+              onRenameRoom={handleRenameRoom}
+              onSendChat={handleSendChat}
               onToggleMutePlayer={handleToggleMutePlayer}
               onToggleCensorSkin={handleToggleCensorSkin}
               onKickPlayer={handleKickPlayer}
@@ -1223,6 +1219,10 @@ export default function App() {
               answerChoice={answerChoice}
               onChooseAnswer={handleChooseAnswer}
               onEarlyTypePenalty={handleEarlyTypePenalty}
+              chatMessages={lobbyMessages}
+              onSendChat={handleSendChat}
+              chatDisabled={!isMatchLive}
+              cameraHintDismissed={cameraHintDismissed}
               dragMode={dragMode}
               grabActorId={grabActorId}
               inkActorId={inkActorId}

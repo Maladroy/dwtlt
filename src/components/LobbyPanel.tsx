@@ -6,8 +6,6 @@ import {
   Copy,
   Eye,
   EyeOff,
-  MessageSquare,
-  Send,
   Trophy,
   UserX,
   Volume2,
@@ -15,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   DEFAULT_GAME_CONFIG,
+  MAX_ROOM_NAME_LENGTH,
   QuestionPackId,
   type QuestionPackOption,
   RoomConfigOverrides,
@@ -23,6 +22,7 @@ import { RoomSession } from '../data/multiplayerService';
 import { getRankTier } from '../engine/elo';
 import { LobbyChatMessage, PlayerSetup } from '../engine/gameTypes';
 import { inferToastVariant } from '../lib/toastVariant';
+import { RoomChat } from './RoomChat';
 import {
   SakugaButton,
   SakugaCheckbox,
@@ -44,6 +44,7 @@ interface LobbyPanelProps {
   lobbyMessages: LobbyChatMessage[];
   onChangeConfig: (cfg: RoomConfigOverrides) => void;
   onChangePrivacy: (isPublic: boolean) => void;
+  onRenameRoom: (name: string) => void;
   onSendChat: (text: string) => void;
   onToggleMutePlayer: (targetId: string) => void;
   onToggleCensorSkin: (targetId: string) => void;
@@ -59,6 +60,18 @@ interface LobbyPanelProps {
   toastQueue?: { id: number; text: string; variant?: SakugaToastVariant }[];
 }
 
+function AutoStartCountdown({ remainingMs }: { remainingMs: number }) {
+  const [seconds, setSeconds] = useState(() => Math.ceil(remainingMs / 1000));
+  useEffect(() => {
+    const deadline = performance.now() + remainingMs;
+    const update = () => setSeconds(Math.max(0, Math.ceil((deadline - performance.now()) / 1000)));
+    update();
+    const timer = window.setInterval(update, 250);
+    return () => window.clearInterval(timer);
+  }, [remainingMs]);
+  return <span role="timer">Tự động bắt đầu sau {seconds} giây</span>;
+}
+
 export const LobbyPanel: React.FC<LobbyPanelProps> = ({
   roomSession,
   localPlayerId,
@@ -68,6 +81,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
   lobbyMessages,
   onChangeConfig,
   onChangePrivacy,
+  onRenameRoom,
   onSendChat,
   onToggleMutePlayer,
   onToggleCensorSkin,
@@ -83,9 +97,8 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
   toastQueue = [],
 }) => {
   const [copiedCode, setCopiedCode] = useState(false);
-  const [chatInput, setChatInput] = useState('');
+  const [roomNameDraft, setRoomNameDraft] = useState<string | null>(null);
   const [showLobbyMenu, setShowLobbyMenu] = useState(false);
-  const chatScrollRef = useRef<HTMLDivElement>(null);
   const toastRef = useRef<SakugaToastHandle>(null);
   const lastToastIdRef = useRef(0);
 
@@ -93,13 +106,10 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
   const isSpectator = roomSession.isSpectator || !localPlayer;
   const waitingForNextMatch = !!localPlayer?.waitingForNextMatch;
   const isLocallyMuted = Boolean(localPlayer?.muted);
-  const chatDisabled = isSpectator || isLocallyMuted || waitingForNextMatch;
-
-  useEffect(() => {
-    const el = chatScrollRef.current;
-    if (!el) return;
-    el.scrollTop = el.scrollHeight;
-  }, [lobbyMessages.length]);
+  const canRenameRoom = roomSession.isHost && !roomSession.isRanked && !isSpectator && !waitingForNextMatch;
+  const roomNameInput = roomNameDraft ?? roomSession.name;
+  const nextRoomName = roomNameInput.trim();
+  const canSaveRoomName = canRenameRoom && nextRoomName !== '' && nextRoomName !== roomSession.name;
 
   useEffect(() => {
     if (shortcutsDisabled) return;
@@ -154,13 +164,11 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
     }
   };
 
-  const handleChatSubmit = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (chatDisabled) return;
-    const trimmed = chatInput.trim();
-    if (!trimmed) return;
-    onSendChat(trimmed);
-    setChatInput('');
+  const handleRoomNameSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!canSaveRoomName) return;
+    onRenameRoom(nextRoomName);
+    setRoomNameDraft(null);
   };
 
   const readyCount = players.filter((p) => p.connected !== false && !p.awaitingReplay && !p.waitingForNextMatch).length;
@@ -201,7 +209,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="font-display text-xl font-black italic text-[#1d1a4a] truncate">
-                {roomSession.isHost ? 'Thiết Lập Phòng' : roomSession.name}
+                {roomSession.name}
               </h2>
               {roomSession.isRanked && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border-2 border-[#d97706] bg-[#fef08a] text-[#451a03] text-[11px] font-black">
@@ -275,6 +283,27 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
 
           {/* Room Settings: Capacity & Simple Toggles */}
           <div className="sk-panel-soft p-4 space-y-4">
+            {canRenameRoom && (
+              <form onSubmit={handleRoomNameSubmit} className="flex items-end gap-2 pb-3 border-b border-[#ddd8f5]">
+                <label className="flex-1 min-w-0 space-y-1">
+                  <span className="block text-sm font-extrabold text-[#1d1a4a]">Tên phòng</span>
+                  <input
+                    type="text"
+                    value={roomNameInput}
+                    maxLength={MAX_ROOM_NAME_LENGTH}
+                    onChange={(e) => setRoomNameDraft(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-white text-xs font-semibold text-[#1d1a4a] outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8]"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  disabled={!canSaveRoomName}
+                  className="px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-[#8f8df7] hover:bg-[#7b78f2] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                >
+                  Lưu tên
+                </button>
+              </form>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-extrabold text-[#1d1a4a]">Số lượng người chơi</div>
@@ -472,78 +501,8 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
           </div>
 
           {/* Lobby Chat */}
-          <div className="sk-panel-soft p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-sm font-extrabold text-[#1d1a4a]">
-                <MessageSquare className="w-4 h-4 text-[#5a4fd8]" />
-                <span>Phòng Chờ</span>
-              </div>
-              {isLocallyMuted && (
-                <span className="text-[11px] font-bold text-[#c81e5a]">
-                  Đang bị tắt tiếng
-                </span>
-              )}
-            </div>
-
-            <div
-              ref={chatScrollRef}
-              className="h-36 overflow-y-auto sk-scroll rounded-xl border-2 border-[#1d1a4a] bg-white px-3 py-2 space-y-1.5"
-            >
-              {lobbyMessages.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-xs font-semibold text-[#8580b0]">
-                  Chưa có tin nhắn. Chào mọi người trước khi leo tháp!
-                </div>
-              ) : (
-                lobbyMessages.map((m) =>
-                  m.system ? (
-                    <div
-                      key={m.id}
-                      className="text-[11px] font-bold italic text-[#756fa6] leading-snug"
-                    >
-                      {m.text}
-                    </div>
-                  ) : (
-                    <div key={m.id} className="text-xs leading-snug break-words">
-                      <span
-                        className="inline-block w-2 h-2 rounded-full border border-[#1d1a4a] mr-1.5 align-middle"
-                        style={{ backgroundColor: m.senderColor }}
-                      />
-                      <span className="font-black text-[#1d1a4a] mr-1.5">{m.senderName}:</span>
-                      <span className="font-semibold text-[#312b6b]">{m.text}</span>
-                    </div>
-                  ),
-                )
-              )}
-            </div>
-
-            <form onSubmit={handleChatSubmit} className="flex items-center gap-2">
-              <input
-                type="text"
-                value={chatInput}
-                disabled={chatDisabled}
-                maxLength={180}
-                onChange={(e) => setChatInput(e.target.value)}
-                placeholder={
-                  isSpectator || waitingForNextMatch
-                    ? 'Chỉ xem phòng chờ...'
-                    : isLocallyMuted
-                      ? 'Bạn đang bị chủ phòng tắt tiếng...'
-                      : 'Nhắn tin trong phòng chờ...'
-                }
-                aria-label="Tin nhắn phòng chờ"
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-white text-xs font-semibold text-[#1d1a4a] placeholder:text-[#8580b0] outline-none focus-visible:outline-[2.5px] focus-visible:outline-[#ff5fa8] disabled:bg-[#f2f0fa] disabled:opacity-70"
-              />
-              <button
-                type="submit"
-                disabled={chatDisabled || !chatInput.trim()}
-                aria-label="Gửi tin nhắn"
-                className="px-3 py-2 rounded-xl border-2 border-[#1d1a4a] bg-[#8f8df7] hover:bg-[#7b78f2] text-white text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-              >
-                <Send className="w-3.5 h-3.5" />
-                Gửi
-              </button>
-            </form>
-          </div>
+          <RoomChat messages={lobbyMessages} onSend={onSendChat}
+            disabledReason={isSpectator || waitingForNextMatch ? 'Chỉ xem phòng chờ…' : isLocallyMuted ? 'Bạn đang bị tắt tiếng' : undefined} />
 
           {/* Question Packs */}
           <div className="sk-panel-soft p-4 space-y-3">
@@ -594,13 +553,17 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
           <div className="text-xs font-bold text-[#756fa6]">
             {waitingForNextMatch
               ? 'Ván mới đang diễn ra · Bạn sẽ tham gia từ ván kế tiếp.'
-              : isSpectator
-                ? `Đang xem phòng chờ · Chờ ${roomSession.hostName} bắt đầu trận đấu...`
-                : roomSession.isHost
-                  ? readyCount < DEFAULT_GAME_CONFIG.minPlayers
-                    ? `Cần tối thiểu ${DEFAULT_GAME_CONFIG.minPlayers} người chơi`
-                    : 'Sẵn sàng bắt đầu trận đấu!'
-                  : `Đang chờ ${roomSession.hostName} bắt đầu...`}
+              : roomSession.autoStarts
+                ? roomSession.autoStartInMs !== undefined
+                  ? <AutoStartCountdown remainingMs={roomSession.autoStartInMs} />
+                  : 'Trận đấu sẽ tự bắt đầu khi phòng gần đầy.'
+                : isSpectator
+                  ? `Đang xem phòng chờ · Chờ ${roomSession.hostName} bắt đầu trận đấu...`
+                  : roomSession.isHost
+                    ? readyCount < DEFAULT_GAME_CONFIG.minPlayers
+                      ? `Cần tối thiểu ${DEFAULT_GAME_CONFIG.minPlayers} người chơi`
+                      : 'Sẵn sàng bắt đầu trận đấu!'
+                    : `Đang chờ ${roomSession.hostName} bắt đầu...`}
           </div>
           {roomSession.isHost && !isSpectator && (
             <SakugaPrimaryButton stageTransition disabled={!canStart} onClick={onStartMatch}>

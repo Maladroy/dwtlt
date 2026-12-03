@@ -25,6 +25,8 @@ import {
   GrabBeatdownInfo,
   HOME_SUMMIT_STEP,
   HOME_SUMMIT_Y,
+  MATCH_CAMERA_POSITION,
+  MATCH_CAMERA_TARGET,
   MannequinGeos,
   PlayerRig,
   SceneDragMode,
@@ -126,8 +128,8 @@ export interface SceneSyncDeps {
   fillEligibleDragIds: () => string[];
   getHoveredPlayerId: () => string | null;
   clearHover: () => void;
-  getUserOrbitedVictory: () => boolean;
-  resetUserOrbitedVictory: () => void;
+  hasManualCamera: () => boolean;
+  resetManualCamera: () => void;
   onInkImpact?: () => void;
   getProps: () => {
     matchState: MatchState;
@@ -182,8 +184,8 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
     fillEligibleDragIds,
     getHoveredPlayerId,
     clearHover,
-    getUserOrbitedVictory,
-    resetUserOrbitedVictory,
+    hasManualCamera,
+    resetManualCamera,
     onInkImpact,
     getProps,
   } = deps;
@@ -318,13 +320,13 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       (prevSyncMode === 'home' && syncMode === 'lobby') ||
       (prevSyncMode === 'lobby' && syncMode === 'home');
     if (prevSyncMode !== null && prevSyncMode !== syncMode) {
-      resetUserOrbitedVictory();
+      resetManualCamera();
     }
     const normalizedSpectateTargetId = spectateTargetId ?? null;
     if (normalizedSpectateTargetId !== lastSpectateTargetId) {
       lastSpectateTargetId = normalizedSpectateTargetId;
       if (!isLobby) {
-        resetUserOrbitedVictory();
+        resetManualCamera();
       }
     }
     prevSyncMode = syncMode;
@@ -1497,7 +1499,6 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
         wasVictoryPhase = true;
         victoryTimer = 0;
         victoryBurstStage = 0;
-        resetUserOrbitedVictory();
         potVictoryPop.active = true;
         potVictoryPop.t = 0;
         potVictoryPop.start.copy(potPos);
@@ -1539,7 +1540,7 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
         vfx.spawnPaintExplosion(_v1, 14, 0.95);
       }
 
-      if (!getUserOrbitedVictory()) {
+      if (!hasManualCamera()) {
         winnerRig.root.getWorldPosition(_v2);
         controls.target.x = THREE.MathUtils.damp(controls.target.x, _v2.x + 1.3, 3.2, dt);
         controls.target.y = THREE.MathUtils.damp(controls.target.y, _v2.y + 0.95, 3.2, dt);
@@ -1555,7 +1556,7 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
       victoryCrown.visible = false;
       victoryHalo.visible = false;
       potVictoryPop.active = false;
-      if (!getUserOrbitedVictory()) {
+      if (!hasManualCamera()) {
         const resolvedFocusPlayerId =
           !isLobby && normalizedSpectateTargetId && normalizedSpectateTargetId !== 'overview'
             ? normalizedSpectateTargetId === 'auto'
@@ -1581,22 +1582,28 @@ export function createSceneSynchronizer(deps: SceneSyncDeps) {
           camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredCamZ, 3.6, dt);
         } else {
           const extraNorm = Math.max(0, Math.min(1, (playerCount - 3) / 5));
-          const targetX = isHome ? 2.15 : ms.phase === 'lobby' ? 1.35 : 0;
-          const targetY = isHome ? HOME_SUMMIT_Y + 0.85 : 2.2 - extraNorm * 0.35;
+          const targetX = isHome ? 2.15 : isLobby ? 1.35 : MATCH_CAMERA_TARGET[0];
+          const targetY = isHome ? HOME_SUMMIT_Y + 0.85 : isLobby ? 2.2 - extraNorm * 0.35 : MATCH_CAMERA_TARGET[1];
+          const targetZ = isLobby ? 0 : MATCH_CAMERA_TARGET[2];
           controls.target.x = THREE.MathUtils.damp(controls.target.x, targetX, 3.5, dt);
           controls.target.y = THREE.MathUtils.damp(controls.target.y, targetY, 3.5, dt);
-          controls.target.z = THREE.MathUtils.damp(controls.target.z, 0, 3.5, dt);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, targetZ, 3.5, dt);
 
           if (isHome) {
             camera.position.x = THREE.MathUtils.damp(camera.position.x, 0.35, 3.4, dt);
             camera.position.y = THREE.MathUtils.damp(camera.position.y, HOME_SUMMIT_Y + 3.25, 3.4, dt);
             camera.position.z = THREE.MathUtils.damp(camera.position.z, 9.8, 3.4, dt);
-          } else {
+          } else if (isLobby) {
             const desiredCamY = 5.2 - extraNorm * 0.85;
             const desiredCamZ = 13.5 - extraNorm * 2.3;
             camera.position.x = THREE.MathUtils.damp(camera.position.x, 0, 3.6, dt);
             camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredCamY, 3.6, dt);
             camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredCamZ, 3.6, dt);
+          } else {
+            const zoomOut = THREE.MathUtils.clamp(1 / camera.aspect, 1, 1.65);
+            camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX + (MATCH_CAMERA_POSITION[0] - targetX) * zoomOut, 3.6, dt);
+            camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY + (MATCH_CAMERA_POSITION[1] - targetY) * zoomOut, 3.6, dt);
+            camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ + (MATCH_CAMERA_POSITION[2] - targetZ) * zoomOut, 3.6, dt);
           }
         }
       }

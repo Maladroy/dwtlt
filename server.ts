@@ -55,6 +55,8 @@ const MAX_WS_CONNECTIONS = positiveInt(process.env.MAX_WS_CONNECTIONS, 2000);
 const WS_RATE_PER_SEC = positiveInt(process.env.WS_RATE_PER_SEC, 60);
 const WS_BURST = positiveInt(process.env.WS_BURST, 120);
 const MAX_ROOMS_PER_WORKER = positiveInt(process.env.MAX_ROOMS_PER_WORKER, 500);
+const requestedBotRooms = Number(process.env.BOT_ROOM_LIMIT ?? 2);
+const BOT_ROOM_LIMIT = Number.isInteger(requestedBotRooms) ? Math.max(0, Math.min(3, requestedBotRooms)) : 2;
 const CLUSTER_WORKER_COUNT = resolveClusterWorkerCount();
 const INTERNAL_CLUSTER_SECRET =
   process.env.INTERNAL_CLUSTER_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
@@ -984,7 +986,7 @@ async function startServer() {
         rankedGames: body.rankedGames,
       }),
       {
-        name: cleanDisplayName(body.roomName, 40),
+        name: body.roomName,
         isPublic: typeof body.isPublic === 'boolean' ? body.isPublic : true,
         isRanked: body.isRanked === true,
         isGuest: !caller.isAuthenticated,
@@ -1577,7 +1579,7 @@ async function startServer() {
           rankedGames: body.rankedGames,
         }),
         {
-          name: cleanDisplayName(body.roomName, 40),
+          name: body.roomName,
           isPublic: typeof body.isPublic === 'boolean' ? body.isPublic : true,
           isRanked: body.isRanked === true,
           isGuest: !isAuth,
@@ -1823,6 +1825,8 @@ async function startServer() {
 
     const port = Number(process.env.PORT) || 3000;
     await fastify.listen({ port, host: '0.0.0.0' });
+    // Seed on one worker only; the shared room directory exposes the rooms to every worker.
+    if (!cluster.isWorker || process.env.CLUSTER_WORKER_INDEX === '0') roomManager.startBotRooms(BOT_ROOM_LIMIT);
     console.log(
       `Worker ${workerId} listening on http://0.0.0.0:${port} (internal 127.0.0.1:${internalPort}, maxRooms=${MAX_ROOMS_PER_WORKER})`,
     );
@@ -1855,6 +1859,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT) || 3000;
   await fastify.listen({ port, host: '0.0.0.0' });
+  roomManager.startBotRooms(BOT_ROOM_LIMIT);
   console.log(`Server listening on http://0.0.0.0:${port}`);
 
   let shuttingDown = false;

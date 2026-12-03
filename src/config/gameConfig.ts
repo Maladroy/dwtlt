@@ -218,6 +218,8 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   questionPacks: [],
 };
 
+export const MAX_ROOM_NAME_LENGTH = 40;
+
 export interface RoomConfigOverrides {
   maxPlayers: number;
   maxHealth: number;

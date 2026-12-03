@@ -80,6 +80,7 @@ const mounts: VisualMounts = {
     anchors[spec.anchor].add(model.object);
     return {
       replacesVictoryCrown: spec.anchor === 'headTop' || spec.anchor === 'face',
+      update: model.update,
       dispose: () => {
         model.object.removeFromParent();
         model.dispose();

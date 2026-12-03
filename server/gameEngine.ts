@@ -128,6 +128,7 @@ export function createInitialMatch(
     color: s.color,
     slotIndex: idx,
     isGuest: s.isGuest,
+    isBot: s.isBot,
     elo: s.elo,
     rankedGames: s.rankedGames,
     connected: true,
@@ -358,7 +359,7 @@ export function submitAnswerAction(
     state.requiredAnswers,
     config,
   );
-  recordAnswerPick(state.currentQuestion.id, result.answer.id);
+  if (!actor.isBot) recordAnswerPick(state.currentQuestion.id, result.answer.id);
 
   const wasRushedArmedBeforeAnswer = state.rushedArmed;
   const players = state.players.map((p) => ({ ...p }));
@@ -957,5 +958,11 @@ export function sanitizeMatchStateForClient(state: MatchState): MatchState {
   return {
     ...state,
     currentQuestion: sanitizeQuestionForClient(state.currentQuestion),
+    players: state.players.some((p) => p.isBot)
+      ? state.players.map((p) => {
+          const { isBot: _isBot, ...player } = p;
+          return player;
+        })
+      : state.players,
   };
 }

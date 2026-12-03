@@ -5,6 +5,8 @@ export type SceneDragMode = 'none' | 'grab' | 'ink';
 
 // Shared constants for staircase geometry
 export const TOWER_RADIUS = 2.45;
+export const MATCH_CAMERA_POSITION = [-4.4, 7.8, 12.7] as const;
+export const MATCH_CAMERA_TARGET = [-0.8, 3.1, 0.8] as const;
 export const STEP_INNER_R = 2.55;
 export const STEP_OUTER_R = 6.15;
 export const STEP_RISE = 1.1;

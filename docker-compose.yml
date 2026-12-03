@@ -67,6 +67,7 @@ services:
       REDIS_URL: "${REDIS_URL:-redis://redis:6379}"
       CLUSTER_WORKERS: "${CLUSTER_WORKERS:-auto}"
       MAX_ROOMS_PER_WORKER: "${MAX_ROOMS_PER_WORKER:-500}"
+      BOT_ROOM_LIMIT: "${BOT_ROOM_LIMIT:-2}"
     # --- container hardening ---------------------------------------------
     init: true # reaps zombies and forwards signals (clean shutdown on `docker stop`)
     read_only: true # the app writes nothing, so the filesystem is immutable at runtime

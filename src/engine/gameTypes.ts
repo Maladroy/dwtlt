@@ -29,6 +29,7 @@ export interface PlayerIdentity extends Partial<CosmeticLoadout> {
   name: string;
   color: string;
   isGuest?: boolean;
+  isBot?: boolean;
   elo?: number;
   rankedGames?: number;
   avatarDataUrl?: string | null;
@@ -79,7 +80,7 @@ export interface PlayerState extends PlayerIdentity {
 export type GamePhase =
   | 'home'
   | 'lobby'
-  | 'passing'     // Pot flying to next holder; early typing triggers 10s penalty
+  | 'passing'     // Pot flying to next holder; the upcoming turn has not started
   | 'turn'        // Active player answering or using abilities
   | 'burn'        // Timeout burn / splash / knock animation playing
   | 'floorEnd'    // Tower rotating, lowest step crumbling, advancing to next floor/question

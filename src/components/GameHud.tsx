@@ -7,6 +7,7 @@ import {
   Globe,
   Grab,
   LogOut,
+  Mouse,
   SkipForward,
   Volume2,
   VolumeX,
@@ -14,10 +15,11 @@ import {
 import { ResolvedConfig } from '../config/gameConfig';
 import { getEquippedGrabStyle } from '../config/cosmetics';
 import { getInkActor, getOffTurnGrabActor, isValidGrabTarget } from '../engine/gameLogic';
-import { AnswerChoicePrompt, MatchState } from '../engine/gameTypes';
+import { AnswerChoicePrompt, LobbyChatMessage, MatchState } from '../engine/gameTypes';
 import { GrabBeatdownInfo } from '../scene/sceneConstants';
 import { getGrab2dStyle, triggerGrab2dEffect } from '../vfx/grabEffects2d';
 import { inferToastVariant } from '../lib/toastVariant';
+import { RoomChat } from './RoomChat';
 import {
   SakugaButton,
   SakugaButtonHandle,
@@ -123,6 +125,10 @@ interface GameHudProps {
   answerChoice?: AnswerChoicePrompt | null;
   onChooseAnswer?: (promptId: string, option: number) => void;
   onEarlyTypePenalty: () => void;
+  chatMessages: LobbyChatMessage[];
+  onSendChat: (text: string) => void;
+  chatDisabled: boolean;
+  cameraHintDismissed: boolean;
   dragMode: DragAbilityMode;
   grabActorId: string | null;
   inkActorId: string | null;
@@ -157,6 +163,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   answerChoice,
   onChooseAnswer,
   onEarlyTypePenalty,
+  chatMessages,
+  onSendChat,
+  chatDisabled,
+  cameraHintDismissed,
   dragMode,
   grabActorId,
   inkActorId,
@@ -268,12 +278,11 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   const isMyTurn =
     !isSpectator &&
     matchState.phase === 'turn' &&
-    Boolean(activePlayer && activePlayer.id === localPlayerId);
-  const isPassing = matchState.phase === 'passing';
+    Boolean(activePlayer?.alive && activePlayer.id === localPlayerId);
   const choicePrompt = isMyTurn && !showQuitDialog ? answerChoice : null;
   const choicePromptId = choicePrompt?.id;
   useEffect(() => {
-    if (choicePromptId) firstAnswerChoiceRef.current?.focus();
+    if (choicePromptId && !document.activeElement?.closest('[data-room-chat]')) firstAnswerChoiceRef.current?.focus();
   }, [choicePromptId]);
 
   const localPlayer = useMemo(
@@ -313,19 +322,12 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   const grabTargeting = dragMode === 'grab' && Boolean(grabActorId);
   const grabBeatActive = grabBeatdown !== null && grabBeatdown.remainingMs > 0;
 
-  const hasActivePlayer = Boolean(activePlayer);
+  const canTypeAnswer = Boolean(localPlayer?.alive);
   useEffect(() => {
-    if (
-      !isSpectator &&
-      (matchState.phase === 'turn' || matchState.phase === 'passing') &&
-      hasActivePlayer &&
-      !showQuitDialog &&
-      !choicePromptId &&
-      dragMode === 'none'
-    ) {
+    if (canTypeAnswer && !showQuitDialog && !choicePromptId && document.activeElement === document.body) {
       inputRef.current?.focus();
     }
-  }, [isSpectator, matchState.phase, matchState.activePlayerIndex, hasActivePlayer, showQuitDialog, choicePromptId, dragMode, grabBeatActive]);
+  }, [canTypeAnswer, isMyTurn, showQuitDialog, choicePromptId]);
 
   const prevClaimCountRef = useRef(matchState.claimedAnswers.length);
   useEffect(() => {
@@ -472,6 +474,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if (e.isComposing || e.keyCode === 229) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if ((e.target as HTMLElement | null)?.closest?.('[data-room-chat]')) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -665,7 +668,14 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
 
       {/* BOTTOM TURN CONSOLE DOCK */}
       {activePlayer && matchState.phase !== 'victory' && (
-        <div className="pointer-events-auto mx-auto w-full max-w-4xl flex flex-col items-center gap-2">
+        <div className="pointer-events-none mx-auto w-full max-w-4xl flex flex-col items-center gap-2 [&>*]:pointer-events-auto">
+          <div className="!pointer-events-none flex w-full items-end justify-between gap-2">
+            <RoomChat inMatch messages={chatMessages} onSend={onSendChat}
+              disabledReason={isSpectator || !localPlayer || chatDisabled ? 'Chỉ xem tin nhắn…' : localPlayer.muted ? 'Bạn đang bị tắt tiếng' : undefined} />
+            <p aria-hidden={cameraHintDismissed} className={`flex max-w-[48%] items-center gap-1.5 sk-panel-sm px-2.5 py-1.5 text-[11px] font-bold text-[#1d1a4a] transition-opacity duration-500 motion-reduce:transition-none ${cameraHintDismissed ? 'opacity-0' : 'opacity-100'}`}>
+              <Mouse aria-hidden="true" className="w-4 h-4 shrink-0" /> Kéo chuột để xoay · Cuộn để thu phóng
+            </p>
+          </div>
           {config.powerUpsEnabled &&
             grabBeatActive &&
             activeGrabActor &&
@@ -933,15 +943,17 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                       placeholder={
                         isMyTurn
                           ? 'Nhập đáp án (Enter)...'
-                          : `${activePlayer.name} đang suy nghĩ...`
+                          : config.earlyTypePenaltyEnabled ? 'Gõ sớm sẽ giảm thời gian lượt sau…' : 'Có thể gõ trước đáp án…'
                       }
                       label="Đáp án"
-                      disabled={matchState.phase === 'burn' || matchState.phase === 'floorEnd'}
+                      disabled={!canTypeAnswer}
                       inkedRemaining={inkedRemaining}
                       inkStyleId={localPlayer?.inkStyleId}
-                      prematureLock={isPassing || !isMyTurn}
-                      onPrematureKey={onEarlyTypePenalty}
-                      onChange={onAnswerInputChange}
+                      prematureLock={!isMyTurn}
+                      onChange={(value) => {
+                        if (!isMyTurn && config.earlyTypePenaltyEnabled && value.trim() && value !== answerInput) onEarlyTypePenalty();
+                        onAnswerInputChange(value);
+                      }}
                       onSubmit={onSubmitAnswer}
                       style={{ '--sk-input-width': '100%' } as React.CSSProperties}
                     />

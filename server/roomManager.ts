@@ -11,8 +11,10 @@ import {
 import {
   DEFAULT_GAME_CONFIG,
   DEFAULT_ROOM_OVERRIDES,
+  MAX_ROOM_NAME_LENGTH,
   resolveGameConfig,
   type QuestionPackId,
+  type ResolvedConfig,
   type RoomConfigOverrides,
 } from '../src/config/gameConfig.ts';
 import {
@@ -32,11 +34,13 @@ import type {
 } from '../src/engine/gameTypes.ts';
 import { getRarityStyle, isValidGrabTarget } from '../src/engine/gameLogic.ts';
 import { AchievementBuffer, answerAchievementUpdates } from './achievements.ts';
+import { BOT_PROFILES, BotMatchController, type BotAction, type BotProfile } from './bots.ts';
 import {
   activateGrabAbility,
   addLateJoinerAtFloorOne,
   advanceToNextFloor,
   completeGrabBeatdown,
+  computeTurnDuration,
   createInitialMatch,
   eliminateDisconnectedPlayer,
   enterFloorEnd,
@@ -72,6 +76,101 @@ export const PLAYER_COLORS = [
 
 export const MAX_SPECTATORS_PER_ROOM = 24;
 export const REPLAY_HOST_GRACE_MS = 12_000;
+const BOT_LOBBY_TICK_MS = 4_000;
+const BOT_LOBBY_LIFETIME_MS = 60_000;
+const BOT_AUTO_START_MS = 12_000;
+
+const POOL = {
+  vnFirst: ['minh', 'nam', 'huy', 'linh', 'vy', 'khanh', 'dat', 'long', 'nhi', 'duy', 'tuan', 'trinh', 'phuc', 'an'],
+  vnLast: ['nguyen', 'tran', 'le', 'pham', 'hoang', 'vu', 'dang', 'bui', 'do'],
+  enNames: ['alex', 'leo', 'lucas', 'mia', 'chloe', 'ryan', 'kevin', 'ethan', 'jenny', 'sam', 'david', 'luna'],
+  gamerTags: ['shadow', 'rex', 'ace', 'kuro', 'zero', 'nova', 'fox', 'ghost', 'zen', 'kai', 'milo', 'sky'],
+  prefixes: ['it_', 'im', 'not', 'real_', 'just', 'mr', 'dz_', 'be_'],
+  suffixes: ['98', '99', '2k', '2k2', '2k4', '2k5', '_vn', 'dz', 'cute', 'pro', '_01', 'ne', 'x'],
+  separators: ['', '', '_', '.'], // weighted toward no separator
+
+  roomIntents: [
+    'vào lẹ ae', '1 ván nghỉ', 'solo vui vẻ', 'ai chơi ko', 'vào đi thiếu 1',
+    'test game tí', 'người mới tập chơi', 'nhanh gọn lẹ', 'chơi giải trí',
+    'làm vài ván', 'rảnh vào chơi', 'ai rảnh ko', 'vào luôn khỏi chờ',
+    'chơi tới sáng', 'giải trí cuối ngày', 'vào giao lưu', 'ai solo ko',
+    'thiếu người nè', '1 slot cuối', 'vào lẹ kẻo full', 'tìm đối thủ',
+    'chơi nhẹ nhàng', 'vui là chính', 'ai onl vào lẹ', 'tập sự thôi nha',
+    'mới tải game', 'thử sức tí', 'vào chiến đi ae', 'còn slot nè',
+    'đang rảnh', 'kiếm kèo thơm', 'giao hữu nhẹ', '1 trận thôi',
+
+    'kéo rank', 'try hard', 'cấm afk', 'biết chơi hãy vào', 'leo tháp tốc độ',
+    'win streak', 'cao thủ vào đây', 'ko nhận gà', 'đánh nhanh thắng nhanh',
+    'full tốc lực', 'gặp là chiến', 'ai tự tin vào',
+
+    'join fast', '1v1 chill', 'anyone?', 'quick match', 'newbie here',
+    'for fun', 'fast game', 'ez game', 'noobs welcome', 'just chilling',
+    'come play', 'need 1 more', 'lets go', 'practice room', 'speedrun',
+    'casual play', 'tryhard only', 'chill vibe', 'go go go', 'test room'
+  ],
+  roomPrefixes: ['', '', '', '[VN] ', 'chill - ', '24/7 ', 'auto start '],
+  roomSuffixes: ['', '', '', '!!', ' :))', ' pls', ' (no afk)', ' nhe']
+};
+
+const pick = (arr: typeof POOL[keyof typeof POOL]) => arr[Math.floor(Math.random() * arr.length)];
+const chance = (prob: number) => Math.random() < prob;
+const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+
+function generateBotName() {
+  const style = Math.random();
+  const sep = pick(POOL.separators);
+  let name = '';
+
+  if (style < 0.40) {
+    // 1. Vietnamese casual (e.g., "minhanh99", "Hoàng Nam", "tuan_le")
+    const first = pick(POOL.vnFirst);
+    const second = chance(0.5) ? pick(POOL.vnFirst) : pick(POOL.vnLast);
+
+    if (chance(0.35)) {
+      // Looks like a real display name: "Hoàng Nam"
+      return `${capitalize(second)} ${capitalize(first)}`;
+    }
+    name = `${first}${sep}${second}`;
+  } else if (style < 0.70) {
+    // 2. Pure English or Gamer Tag (e.g., "alex_01", "Kuro", "justmia")
+    const base = chance(0.6) ? pick(POOL.enNames) : pick(POOL.gamerTags);
+    name = chance(0.25) ? `${pick(POOL.prefixes)}${base}` : base;
+  } else {
+    // 3. Mixed VN + EN (very common in VN gaming, e.g., "kevin.nguyen", "Minh Leo")
+    const en = pick(POOL.enNames);
+    const vn = chance(0.5) ? pick(POOL.vnLast) : pick(POOL.vnFirst);
+
+    if (chance(0.3)) {
+      return `${capitalize(en)} ${capitalize(vn)}`;
+    }
+    name = chance(0.5) ? `${en}${sep}${vn}` : `${vn}${sep}${en}`;
+  }
+
+  // Add realistic suffix (birth year, _vn, etc.) 55% of the time
+  if (chance(0.55)) {
+    name += pick(POOL.suffixes);
+  }
+
+  // Randomize casing to mimic lazy mobile typing vs proper capitalization
+  if (chance(0.35)) name = capitalize(name);
+
+  return name;
+}
+
+function generateRoomName(hostName = '') {
+  // 20% chance to use default "Phòng của [Host]" pattern
+  if (hostName && chance(0.20)) {
+    const templates = [`Phòng của ${hostName}`, `${hostName}'s room`, `team ${hostName}`];
+    return pick(templates);
+  }
+
+  const core = pick(POOL.roomIntents);
+  const prefix = pick(POOL.roomPrefixes);
+  const suffix = pick(POOL.roomSuffixes);
+
+  let room = `${prefix}${core}${suffix}`;
+  return chance(0.25) ? capitalize(room) : room;
+}
 
 export interface PublicRoomListing {
   code: string;
@@ -96,6 +195,8 @@ export interface RoomSessionState {
   hostName: string;
   isPublic: boolean;
   isRanked: boolean;
+  autoStarts?: boolean;
+  autoStartInMs?: number;
   players: PlayerSetup[];
   spectators: SpectatorSetup[];
   config: RoomConfigOverrides;
@@ -115,6 +216,7 @@ interface ServerRoomPlayer extends CosmeticLoadout {
   muted: boolean;
   skinCensored: boolean;
   isGuest: boolean;
+  botProfile?: BotProfile;
   elo?: number;
   rankedGames?: number;
   connected: boolean;
@@ -155,6 +257,14 @@ interface PendingAnswerChoice {
 
 const answerLabelOrder = new Intl.Collator('vi');
 
+interface BotRoomState {
+  controller: BotMatchController;
+  expiresAt: number | null;
+  nextProfile: number;
+  startAt: number | null;
+  startTimer: NodeJS.Timeout | null;
+}
+
 interface ServerRoom {
   code: string;
   name: string;
@@ -169,6 +279,7 @@ interface ServerRoom {
   spectators: Map<string, ServerRoomSpectator>;
   kickedPlayerIds: Set<string>;
   lobbyChat: LobbyChatMessage[];
+  earlyTypingPlayers: Set<string>;
   matchId: string | null;
   matchState: MatchState;
   pendingAnswerChoice: PendingAnswerChoice | null;
@@ -181,6 +292,7 @@ interface ServerRoom {
   lastSimAt: number;
   lastTickBroadcastAt: number;
   emptyCleanupTimer: NodeJS.Timeout | null;
+  bots?: BotRoomState;
 }
 
 interface RankedQueueEntry {
@@ -196,19 +308,19 @@ interface RankedQueueEntry {
 
 export type RankedQueuePollResult =
   | {
-      status: 'waiting';
-      waitedSeconds: number;
-      currentTolerance: number | null;
-      queueSize: number;
-      openRankedRooms: number;
-    }
+    status: 'waiting';
+    waitedSeconds: number;
+    currentTolerance: number | null;
+    queueSize: number;
+    openRankedRooms: number;
+  }
   | {
-      status: 'matched';
-      room: RoomSessionState;
-    }
+    status: 'matched';
+    room: RoomSessionState;
+  }
   | {
-      status: 'idle';
-    };
+    status: 'idle';
+  };
 
 export function sanitizeUsername(raw: unknown): string {
   return cleanDisplayName(raw, 24) ?? 'Người leo';
@@ -304,8 +416,8 @@ function serializeRoomSession(room: ServerRoom, opts?: { slimAvatars?: boolean }
       avatarDataUrl: p.skinCensored
         ? null
         : opts?.slimAvatars
-        ? slimAvatarUrl
-        : p.avatarDataUrl,
+          ? slimAvatarUrl
+          : p.avatarDataUrl,
       avatarHash: p.skinCensored ? null : p.avatarHash,
       muted: p.muted,
       skinCensored: p.skinCensored,
@@ -331,6 +443,10 @@ function serializeRoomSession(room: ServerRoom, opts?: { slimAvatars?: boolean }
     hostName: room.hostName,
     isPublic: room.isPublic,
     isRanked: room.isRanked,
+    ...(room.bots ? { autoStarts: true } : {}),
+    ...(room.matchState.phase === 'lobby' && room.bots?.startAt != null
+      ? { autoStartInMs: Math.max(0, room.bots.startAt - Date.now()) }
+      : {}),
     players,
     spectators,
     config: {
@@ -343,6 +459,13 @@ function serializeRoomSession(room: ServerRoom, opts?: { slimAvatars?: boolean }
 
 function isLiveMatch({ phase }: MatchState): boolean {
   return phase !== 'home' && phase !== 'lobby' && phase !== 'victory';
+}
+
+function hasHumanPlayer(room: ServerRoom, connectedOnly = false): boolean {
+  for (const player of room.players.values()) {
+    if (!player.botProfile && (!connectedOnly || player.connected)) return true;
+  }
+  return false;
 }
 
 function isPubliclyListed(room: ServerRoom): boolean {
@@ -433,6 +556,8 @@ export class RoomManager {
   private rankedMatchTimer: NodeJS.Timeout | null = null;
   private activeSimCodes = new Set<string>();
   private simTickTimer: NodeJS.Timeout | null = null;
+  private botLobbyTimer: NodeJS.Timeout | null = null;
+  private botRooms = new Set<ServerRoom>();
   private userRepository: UserRepository;
   private redisStore: RedisStore;
   readonly avatarStore: AvatarStore;
@@ -452,8 +577,8 @@ export class RoomManager {
       typeof deps?.maxRooms === 'number' && deps.maxRooms > 0
         ? deps.maxRooms
         : Number.isInteger(envMaxRooms) && envMaxRooms > 0
-        ? envMaxRooms
-        : 500;
+          ? envMaxRooms
+          : 500;
     this.onRoomUpsert = deps?.onRoomUpsert;
     this.onRoomDelete = deps?.onRoomDelete;
     this.rankedMatchTimer = setInterval(() => {
@@ -548,6 +673,10 @@ export class RoomManager {
   }
 
   dispose(): void {
+    if (this.botLobbyTimer) {
+      clearInterval(this.botLobbyTimer);
+      this.botLobbyTimer = null;
+    }
     if (this.rankedMatchTimer) {
       clearInterval(this.rankedMatchTimer);
       this.rankedMatchTimer = null;
@@ -558,6 +687,7 @@ export class RoomManager {
     }
     this.activeSimCodes.clear();
     for (const room of this.rooms.values()) {
+      this.clearBotAutoStart(room);
       this.clearHostReturnTimer(room);
       if (room.emptyCleanupTimer) {
         clearTimeout(room.emptyCleanupTimer);
@@ -621,6 +751,24 @@ export class RoomManager {
     profile: { name?: unknown; avatarDataUrl?: unknown; elo?: unknown; rankedGames?: unknown },
     opts?: { name?: unknown; isPublic?: unknown; isRanked?: unknown; isGuest?: boolean },
   ): RoomSessionState {
+    const room = this.buildRoom(hostId, profile, opts);
+    // Expire unjoined rooms after 45s if host never opens WebSocket.
+    room.emptyCleanupTimer = setTimeout(() => {
+      if (this.rooms.get(room.code) === room && this.countConnected(room) === 0) {
+        this.destroyRoom(room);
+      }
+    }, 45000);
+    room.emptyCleanupTimer.unref?.();
+    this.rooms.set(room.code, room);
+    this.notifyRoomDirectory(room);
+    return serializeRoomSession(room);
+  }
+
+  private buildRoom(
+    hostId: string,
+    profile: { name?: unknown; avatarDataUrl?: unknown },
+    opts?: { name?: unknown; isPublic?: unknown; isRanked?: unknown; isGuest?: boolean },
+  ): ServerRoom {
     if (this.rooms.size >= this.maxRooms) {
       throw new Error(`Worker room capacity reached (${this.maxRooms}).`);
     }
@@ -631,11 +779,8 @@ export class RoomManager {
     const hostColor = PLAYER_COLORS[code.charCodeAt(0) % PLAYER_COLORS.length];
     const { avatarDataUrl, avatarHash } = this.registerPlayerAvatar(profile.avatarDataUrl);
     const roomName =
-      typeof opts?.name === 'string' && opts.name.trim()
-        ? opts.name.trim().slice(0, 40)
-        : isRanked
-        ? `Xếp Hạng #${code}`
-        : `Tháp của ${hostName}`;
+      cleanDisplayName(opts?.name, MAX_ROOM_NAME_LENGTH) ??
+      (isRanked ? `Xếp Hạng #${code}` : `Phòng của ${hostName}`);
 
     const rankedStats = this.resolveRankedStats(hostId, isGuest);
     const cosmetics = this.resolveCosmetics(hostId, isGuest);
@@ -662,7 +807,7 @@ export class RoomManager {
       lastChatAt: 0,
     });
 
-    const room: ServerRoom = {
+    return {
       code,
       name: roomName,
       hostId,
@@ -680,6 +825,7 @@ export class RoomManager {
       spectators: new Map(),
       kickedPlayerIds: new Set(),
       lobbyChat: [],
+      earlyTypingPlayers: new Set(),
       matchId: null,
       matchState: createLobbyStageState(isRanked),
       pendingAnswerChoice: null,
@@ -693,18 +839,160 @@ export class RoomManager {
       lastTickBroadcastAt: 0,
       emptyCleanupTimer: null,
     };
+  }
 
-    // Expire unjoined rooms after 45s if host never opens WebSocket
-    room.emptyCleanupTimer = setTimeout(() => {
-      if (this.rooms.get(code) === room && this.countConnected(room) === 0) {
-        this.destroyRoom(room);
+  startBotRooms(limit: number): void {
+    if (!Number.isInteger(limit) || limit <= 0 || this.botLobbyTimer) return;
+    this.maintainBotRooms(limit);
+    this.botLobbyTimer = setInterval(() => this.maintainBotRooms(limit), BOT_LOBBY_TICK_MS);
+    this.botLobbyTimer.unref?.();
+  }
+
+  private maintainBotRooms(limit: number, now = Date.now()): void {
+    for (const room of this.botRooms) {
+      const bots = room.bots!;
+      // An HTTP seat reservation gets a short window to open its WebSocket, but cannot keep a room alive indefinitely.
+      if (bots.expiresAt !== null && now >= bots.expiresAt &&
+        (now >= bots.expiresAt + 15_000 || !hasHumanPlayer(room))) {
+        this.destroyRoom(room, `Phòng #${room.code} đã hết thời gian chờ.`);
+        continue;
       }
-    }, 45000);
-    room.emptyCleanupTimer.unref?.();
+      // Leave one seat open for a human until someone claims the room.
+      const seats = room.config.maxPlayers - (bots.expiresAt === null ? 0 : 1);
+      if (bots.nextProfile < BOT_PROFILES.length && room.matchState.phase === 'lobby' && room.players.size < seats) {
+        this.addBot(room);
+        this.updateBotAutoStart(room);
+        this.notifyRoomDirectory(room);
+        this.broadcastSync(room);
+      }
+    }
 
-    this.rooms.set(code, room);
+    // Create at most one per pass and keep room capacity available for regular rooms.
+    if (this.botRooms.size >= limit || this.rooms.size >= this.maxRooms - 1) return;
+
+    const hostId = `bot_${crypto.randomUUID()}`;
+    const hostName = this.pickUniqueBotName();
+    const roomName = this.pickUniqueRoomName(hostName);
+
+    const room = this.buildRoom(hostId, { name: hostName }, { name: roomName, isGuest: true });
+    const host = room.players.get(hostId)!;
+    host.connected = true;
+    host.botProfile = BOT_PROFILES[0];
+
+    room.bots = {
+      controller: new BotMatchController(),
+      expiresAt: now + BOT_LOBBY_LIFETIME_MS,
+      nextProfile: 1,
+      startAt: null,
+      startTimer: null,
+    };
+
+    this.rooms.set(room.code, room);
+    this.botRooms.add(room);
     this.notifyRoomDirectory(room);
-    return serializeRoomSession(room);
+  }
+
+  private addBot(room: ServerRoom): void {
+    const bots = room.bots!;
+    const index = bots.nextProfile++;
+    const id = `bot_${crypto.randomUUID()}`;
+
+    const player: ServerRoomPlayer = {
+      ...DEFAULT_LOADOUT,
+      id,
+      name: this.pickUniqueBotName(room),
+      color: pickUnusedColor(room.players, room.players.size),
+      avatarDataUrl: null,
+      avatarHash: null,
+      muted: false,
+      skinCensored: false,
+      isGuest: true,
+      botProfile: BOT_PROFILES[index],
+      connected: true,
+      socket: null,
+      disconnectTimer: null,
+      lastTypingAt: 0,
+      lastAnswerAt: 0,
+      lastChatAt: 0,
+    };
+    room.players.set(id, player);
+  }
+
+  /** Ensures no duplicate bot names exist in the same room (or across active bot rooms). */
+  private pickUniqueBotName(room?: ServerRoom): string {
+    const usedNames = new Set<string>();
+    if (room) {
+      for (const p of room.players.values()) usedNames.add(p.name.toLowerCase());
+    } else {
+      for (const r of this.botRooms) {
+        for (const p of r.players.values()) usedNames.add(p.name.toLowerCase());
+      }
+    }
+
+    let name = generateBotName();
+    let attempts = 0;
+    while (usedNames.has(name.toLowerCase()) && attempts < 15) {
+      name = generateBotName();
+      attempts++;
+    }
+    return name;
+  }
+
+  /** Prevents two active bot rooms from displaying the exact same title in the lobby list. */
+  private pickUniqueRoomName(hostName: string): string {
+    const activeTitles = new Set<string>();
+    for (const r of this.botRooms) {
+      activeTitles.add(r.name.toLowerCase());
+    }
+
+    for (let attempt = 0; attempt < 16; attempt++) {
+      const roomName = cleanDisplayName(generateRoomName(hostName), MAX_ROOM_NAME_LENGTH);
+      if (roomName && !activeTitles.has(roomName.toLowerCase())) return roomName;
+    }
+
+    const defaultName = `Phòng của ${hostName}`;
+    let roomName = defaultName;
+    for (let suffix = 2; activeTitles.has(roomName.toLowerCase()); suffix++) {
+      roomName = `${defaultName} (${suffix})`;
+    }
+    return roomName;
+  }
+
+  private getReadyPlayers(room: ServerRoom): ServerRoomPlayer[] {
+    return [...room.players.values()].filter((p) => p.connected && !room.pendingResults.has(p.id) && !room.waitingForNextLobby.has(p.id));
+  }
+
+  private getAutoStartPlayers(room: ServerRoom): ServerRoomPlayer[] | null {
+    if (room.matchState.phase !== 'lobby') return null;
+    const ready = this.getReadyPlayers(room);
+    const minimum = Math.max(DEFAULT_GAME_CONFIG.minPlayers, room.config.maxPlayers - 1);
+    return ready.length >= minimum && ready.some((p) => !p.botProfile) ? ready : null;
+  }
+
+  private clearBotAutoStart(room: ServerRoom): void {
+    if (!room.bots) return;
+    if (room.bots.startTimer) clearTimeout(room.bots.startTimer);
+    room.bots.startTimer = null;
+    room.bots.startAt = null;
+  }
+
+  private updateBotAutoStart(room: ServerRoom): void {
+    const bots = room.bots;
+    if (!bots) return;
+    if (!this.getAutoStartPlayers(room)) {
+      this.clearBotAutoStart(room);
+      return;
+    }
+    if (bots.startTimer) return;
+
+    bots.startAt = Date.now() + BOT_AUTO_START_MS;
+    bots.startTimer = setTimeout(() => {
+      this.clearBotAutoStart(room);
+      const ready = this.getAutoStartPlayers(room);
+      if (ready) this.startMatch(room, ready);
+      else this.broadcastSync(room);
+    }, BOT_AUTO_START_MS);
+    bots.startTimer.unref?.();
   }
 
   private reservePendingSlot(
@@ -1086,6 +1374,9 @@ export class RoomManager {
     if (room.kickedPlayerIds.has(playerId)) {
       return { ok: false, status: 403, error: `Bạn đã bị chủ phòng mời ra khỏi phòng #${code}.` };
     }
+    if (room.players.get(playerId)?.botProfile) {
+      return { ok: false, status: 403, error: 'Không thể vào vị trí của bot.' };
+    }
     if (room.isRanked && isGuest) {
       return {
         ok: false,
@@ -1159,6 +1450,9 @@ export class RoomManager {
     }
     if (room.kickedPlayerIds.has(playerId)) {
       return { ok: false, error: `Bạn đã bị chủ phòng mời ra khỏi phòng #${code}.` };
+    }
+    if (room.players.get(playerId)?.botProfile) {
+      return { ok: false, error: 'Không thể vào vị trí của bot.' };
     }
     if (room.isRanked && isGuest) {
       return { ok: false, error: 'Tài khoản khách không thể vào phòng Đấu Xếp Hạng.' };
@@ -1234,6 +1528,7 @@ export class RoomManager {
       }
 
       this.socketIndex.set(ws, { roomCode: code, playerId });
+      if (isLiveMatch(room.matchState)) this.sendJson(ws, { type: 'room:chat_history', messages: room.lobbyChat });
       this.rankedQueue.delete(playerId);
       void this.redisStore.removeRankedQueueEntry(playerId).catch(() => undefined);
 
@@ -1396,6 +1691,7 @@ export class RoomManager {
     }
 
     this.socketIndex.set(ws, { roomCode: code, playerId });
+    if (isLiveMatch(room.matchState)) this.sendJson(ws, { type: 'room:chat_history', messages: room.lobbyChat });
     this.rankedQueue.delete(playerId);
     void this.redisStore.removeRankedQueueEntry(playerId).catch(() => undefined);
 
@@ -1430,6 +1726,7 @@ export class RoomManager {
     const messages = joinedFloor1Active
       ? [`${player.name} vừa nhảy vào Tầng 1!`]
       : isNewJoin ? [`${player.name} đã vào phòng.`] : [];
+    this.onHumanPlayerConnected(room);
     this.ensureLobbyHost(room, messages);
     this.notifyRoomDirectory(room);
     this.broadcastSync(room, messages);
@@ -1451,6 +1748,8 @@ export class RoomManager {
       if (liveP) {
         liveP.connected = false;
       }
+      if (room.bots && !hasHumanPlayer(room, true)) this.stopRoomSim(room);
+      this.updateBotAutoStart(room);
 
       const graceMs = room.matchState.phase === 'lobby' ? 4000 : 12000;
       if (player.disconnectTimer) clearTimeout(player.disconnectTimer);
@@ -1547,6 +1846,7 @@ export class RoomManager {
           lastChatAt: 0,
         };
         room.players.set(promoted.id, promoted);
+        this.onHumanPlayerConnected(room);
         this.ensureLobbyHost(room, []);
         this.appendLobbyChat(room, {
           senderId: 'system',
@@ -1604,6 +1904,20 @@ export class RoomManager {
         break;
       }
 
+      case 'room:rename': {
+        if (room.hostId !== player.id || room.matchState.phase !== 'lobby' || room.isRanked) return;
+        const name = cleanDisplayName(msg.name, MAX_ROOM_NAME_LENGTH);
+        if (!name) {
+          this.sendJson(ws, { type: 'toast', messages: ['Tên phòng không được để trống.'] });
+          return;
+        }
+        if (name === room.name) return;
+        room.name = name;
+        this.notifyRoomDirectory(room);
+        this.broadcastSync(room);
+        break;
+      }
+
       case 'room:update_config': {
         if (room.hostId !== player.id) return;
         if (room.matchState.phase !== 'lobby') return;
@@ -1625,23 +1939,23 @@ export class RoomManager {
         const nextMaxHealth =
           typeof msg.maxHealth === 'number' && Number.isFinite(msg.maxHealth)
             ? Math.max(
-                DEFAULT_GAME_CONFIG.minMaxHealth,
-                Math.min(DEFAULT_GAME_CONFIG.maxMaxHealthLimit, Math.round(msg.maxHealth)),
-              )
+              DEFAULT_GAME_CONFIG.minMaxHealth,
+              Math.min(DEFAULT_GAME_CONFIG.maxMaxHealthLimit, Math.round(msg.maxHealth)),
+            )
             : room.config.maxHealth;
         const nextBaseTurnTimerSeconds =
           typeof msg.baseTurnTimerSeconds === 'number' && Number.isFinite(msg.baseTurnTimerSeconds)
             ? Math.max(
-                DEFAULT_GAME_CONFIG.minFloorBaseTurnTimerSeconds,
-                Math.min(30, Math.round(msg.baseTurnTimerSeconds * 2) / 2),
-              )
+              DEFAULT_GAME_CONFIG.minFloorBaseTurnTimerSeconds,
+              Math.min(30, Math.round(msg.baseTurnTimerSeconds * 2) / 2),
+            )
             : room.config.baseTurnTimerSeconds;
         const nextFloorTimerBaseSeconds =
           typeof msg.floorTimerBaseSeconds === 'number' && Number.isFinite(msg.floorTimerBaseSeconds)
             ? Math.max(
-                DEFAULT_GAME_CONFIG.minFloorTimerSeconds,
-                Math.min(120, Math.round(msg.floorTimerBaseSeconds)),
-              )
+              DEFAULT_GAME_CONFIG.minFloorTimerSeconds,
+              Math.min(120, Math.round(msg.floorTimerBaseSeconds)),
+            )
             : room.config.floorTimerBaseSeconds;
         const nextEarlyTypePenaltyEnabled =
           typeof msg.earlyTypePenaltyEnabled === 'boolean'
@@ -1653,7 +1967,7 @@ export class RoomManager {
             : room.config.autocorrectEnabled;
         const nextMatchConfidenceThreshold =
           typeof msg.matchConfidenceThreshold === 'number' &&
-          Number.isFinite(msg.matchConfidenceThreshold)
+            Number.isFinite(msg.matchConfidenceThreshold)
             ? Math.max(0.5, Math.min(0.95, Number(msg.matchConfidenceThreshold.toFixed(2))))
             : room.config.matchConfidenceThreshold;
 
@@ -1690,11 +2004,11 @@ export class RoomManager {
       }
 
       case 'lobby:chat': {
-        if (room.matchState.phase !== 'lobby') return;
+        if (room.matchState.phase !== 'lobby' && !isLiveMatch(room.matchState)) return;
         if (player.muted) {
           this.sendJson(ws, {
             type: 'toast',
-            messages: ['Bạn đang bị chủ phòng tắt tiếng trong phòng chờ.'],
+            messages: ['Bạn đang bị chủ phòng tắt tiếng.'],
           });
           return;
         }
@@ -1823,45 +2137,17 @@ export class RoomManager {
       case 'match:start': {
         if (room.hostId !== player.id) return;
         if (room.matchState.phase !== 'lobby') return;
-        const ready = [...room.players.values()].filter((p) => p.connected && !room.pendingResults.has(p.id));
+        if (player.botProfile || !player.connected) return;
+        const ready = this.getReadyPlayers(room);
         if (ready.length < DEFAULT_GAME_CONFIG.minPlayers) {
           this.sendJson(ws, {
             type: 'toast',
-            messages: [`Cần ít nhất ${DEFAULT_GAME_CONFIG.minPlayers} người chơi thật để bắt đầu.`],
+            messages: [`Cần ít nhất ${DEFAULT_GAME_CONFIG.minPlayers} người chơi để bắt đầu.`],
           });
           return;
         }
 
-        for (const p of room.players.values()) {
-          if (!p.connected && !room.pendingResults.has(p.id)) room.waitingForNextLobby.add(p.id);
-        }
-        const setups: PlayerSetup[] = ready.map((p) => ({
-          id: p.id,
-          name: p.name,
-          color: p.color,
-          isGuest: p.isGuest,
-          elo: p.elo,
-          rankedGames: p.rankedGames,
-          avatarDataUrl: p.skinCensored ? null : p.avatarDataUrl,
-          avatarHash: p.skinCensored ? null : p.avatarHash,
-          muted: p.muted,
-          skinCensored: p.skinCensored,
-          equippedTorsoId: p.equippedTorsoId,
-          equippedHeadId: p.equippedHeadId,
-        }));
-        const resolved = resolveGameConfig(room.config);
-        room.eloAppliedForMatch = false;
-        room.disconnectedEarlyIds.clear();
-        room.matchId = crypto.randomUUID();
-        room.matchState = createInitialMatch(setups, resolved, undefined, {
-          isRanked: room.isRanked,
-        });
-        room.grabTargetingActorId = null;
-        room.grabTargetingExpiresAt = null;
-        room.grabBeatdown = null;
-        this.startRoomSim(room);
-        this.notifyRoomDirectory(room);
-        this.broadcastSync(room, ['Trận đấu bắt đầu!'], [{ kind: 'floor' }]);
+        this.startMatch(room, ready);
         break;
       }
 
@@ -1877,9 +2163,58 @@ export class RoomManager {
         break;
       }
 
+      default:
+        this.handleMatchAction(room, player, msg, config, now);
+        break;
+    }
+  }
+
+  private startMatch(room: ServerRoom, ready: ServerRoomPlayer[]): void {
+    this.clearBotAutoStart(room);
+    room.earlyTypingPlayers.clear();
+    for (const p of room.players.values()) {
+      if (!p.connected && !room.pendingResults.has(p.id)) room.waitingForNextLobby.add(p.id);
+    }
+    const setups: PlayerSetup[] = ready.map((p) => ({
+      id: p.id,
+      name: p.name,
+      color: p.color,
+      isGuest: p.isGuest,
+      isBot: p.botProfile ? true : undefined,
+      elo: p.elo,
+      rankedGames: p.rankedGames,
+      avatarDataUrl: p.skinCensored ? null : p.avatarDataUrl,
+      avatarHash: p.skinCensored ? null : p.avatarHash,
+      muted: p.muted,
+      skinCensored: p.skinCensored,
+      equippedTorsoId: p.equippedTorsoId,
+      equippedHeadId: p.equippedHeadId,
+    }));
+    const config = resolveGameConfig(room.config);
+    room.eloAppliedForMatch = false;
+    room.disconnectedEarlyIds.clear();
+    room.matchId = crypto.randomUUID();
+    room.matchState = createInitialMatch(setups, config, undefined, { isRanked: room.isRanked });
+    room.grabTargetingActorId = null;
+    room.grabTargetingExpiresAt = null;
+    room.grabBeatdown = null;
+    this.startRoomSim(room);
+    this.notifyRoomDirectory(room);
+    this.broadcastSync(room, ['Trận đấu bắt đầu!'], [{ kind: 'floor' }]);
+  }
+
+  private handleMatchAction(
+    room: ServerRoom,
+    player: ServerRoomPlayer,
+    msg: Record<string, unknown>,
+    config: ResolvedConfig,
+    now: number,
+  ): void {
+    switch (msg.type) {
       case 'match:typing': {
         if (player.muted) return;
-        if (room.matchState.phase !== 'turn') return;
+        const { phase, earlyTypePenalized } = room.matchState;
+        if (phase !== 'turn' && !(player.botProfile && phase === 'passing' && earlyTypePenalized)) return;
         const active = room.matchState.players[room.matchState.activePlayerIndex];
         if (!active || active.id !== player.id || !active.alive) return;
         if (now - player.lastTypingAt < 40) return;
@@ -1892,13 +2227,17 @@ export class RoomManager {
       }
 
       case 'match:early_type_penalty': {
-        if (!config.earlyTypePenaltyEnabled) return;
         const ms = room.matchState;
+        if (!config.earlyTypePenaltyEnabled || !isLiveMatch(ms)) return;
         const active = ms.players[ms.activePlayerIndex];
-        if (ms.phase !== 'passing' || ms.earlyTypePenalized) return;
-        if (!active || active.id !== player.id || !active.alive) return;
-        room.matchState = { ...ms, earlyTypePenalized: true };
-        this.broadcastSync(room);
+        if (ms.phase === 'turn' && active?.id === player.id) return;
+        if (!ms.players.some((p) => p.id === player.id && p.alive)) return;
+        room.earlyTypingPlayers.add(player.id);
+        // During a pass, expose the penalty for the incoming holder immediately.
+        if (ms.phase === 'passing' && active?.id === player.id && !ms.earlyTypePenalized) {
+          room.matchState = { ...ms, earlyTypePenalized: true };
+          this.broadcastSync(room);
+        }
         break;
       }
 
@@ -1927,8 +2266,8 @@ export class RoomManager {
 
         const grabTargetId =
           room.grabBeatdown &&
-          room.grabBeatdown.actorId === player.id &&
-          room.grabBeatdown.expiresAt > now
+            room.grabBeatdown.actorId === player.id &&
+            room.grabBeatdown.expiresAt > now
             ? room.grabBeatdown.targetId
             : null;
 
@@ -1952,7 +2291,7 @@ export class RoomManager {
         const sounds: ServerSoundCue[] = [];
         if (outcome.accepted) {
           sounds.push({ kind: 'correct', rarity: outcome.rarity ?? 1 });
-          if (!player.isGuest && prev.currentQuestion) {
+          if (!player.isGuest && !player.botProfile) {
             const claim = outcome.state.claimedAnswers.at(-1);
             if (claim) this.achievementBuffer.add(answerAchievementUpdates(player.id, {
               questionId: prev.currentQuestion.id,
@@ -2080,6 +2419,13 @@ export class RoomManager {
     return n;
   }
 
+  private onHumanPlayerConnected(room: ServerRoom): void {
+    if (!room.bots) return;
+    room.bots.expiresAt = null;
+    this.updateBotAutoStart(room);
+    if (isLiveMatch(room.matchState) && !this.activeSimCodes.has(room.code)) this.startRoomSim(room);
+  }
+
   private evictSpectator(room: ServerRoom, spectatorId: string): void {
     const spectator = room.spectators.get(spectatorId);
     if (!spectator) return;
@@ -2112,6 +2458,8 @@ export class RoomManager {
   }
 
   private resetToLobby(room: ServerRoom): void {
+    this.clearBotAutoStart(room);
+    room.earlyTypingPlayers.clear();
     this.stopRoomSim(room);
     room.eloAppliedForMatch = false;
     room.disconnectedEarlyIds.clear();
@@ -2135,7 +2483,8 @@ export class RoomManager {
       const results = room.matchState;
       if (!results.players.some((p) => p.id === player.id)) return;
       for (const participant of results.players) {
-        if (room.players.has(participant.id) && !room.pendingResults.has(participant.id)) {
+        const member = room.players.get(participant.id);
+        if (member && !member.botProfile && !room.pendingResults.has(participant.id)) {
           room.pendingResults.set(participant.id, results);
         }
       }
@@ -2165,6 +2514,7 @@ export class RoomManager {
     if (room.hostId === player.id) this.clearHostReturnTimer(room);
     const messages: string[] = [];
     this.ensureLobbyHost(room, messages);
+    this.updateBotAutoStart(room);
     this.notifyRoomDirectory(room);
     this.broadcastSync(room, messages);
   }
@@ -2184,8 +2534,9 @@ export class RoomManager {
 
   private ensureLobbyHost(room: ServerRoom, messages: string[]): void {
     if (room.matchState.phase !== 'lobby' || room.hostReturnTimer) return;
-    if (room.players.has(room.hostId) && !room.pendingResults.has(room.hostId)) return;
-    const ready = [...room.players.values()].find((p) => p.connected && !room.pendingResults.has(p.id));
+    const host = room.players.get(room.hostId);
+    if (host && !room.pendingResults.has(room.hostId)) return;
+    const ready = [...room.players.values()].find((p) => !p.botProfile && p.connected && !room.pendingResults.has(p.id));
     if (ready) this.assignHost(room, ready, messages);
   }
 
@@ -2199,6 +2550,7 @@ export class RoomManager {
       player.disconnectTimer = null;
     }
     room.players.delete(playerId);
+    room.earlyTypingPlayers.delete(playerId);
     room.pendingResults.delete(playerId);
     room.waitingForNextLobby.delete(playerId);
 
@@ -2215,28 +2567,16 @@ export class RoomManager {
     }
     if (room.hostId === playerId) {
       this.clearHostReturnTimer(room);
-      const eligible = [...room.players.values()].filter((p) => !room.pendingResults.has(p.id) && !room.waitingForNextLobby.has(p.id));
+      const eligible = [...room.players.values()].filter((p) => !p.botProfile && !room.pendingResults.has(p.id) && !room.waitingForNextLobby.has(p.id));
       const nextHost = eligible.find((p) => p.connected) ?? (wasAwaitingReplay ? undefined : eligible[0]);
       if (nextHost) this.assignHost(room, nextHost, messages);
     }
 
-    if (room.players.size === 0) {
-      for (const s of room.spectators.values()) {
-        if (s.socket && s.socket.readyState === 1) {
-          this.sendJson(s.socket, {
-            type: 'error',
-            error: `Phòng #${room.code} đã đóng vì không còn người chơi.`,
-          });
-          try {
-            s.socket.close(1000, 'Room closed');
-          } catch {
-            // ignore
-          }
-        }
-      }
-      this.destroyRoom(room);
+    if (room.players.size === 0 || (room.bots?.expiresAt === null && !hasHumanPlayer(room))) {
+      this.destroyRoom(room, `Phòng #${room.code} đã đóng vì không còn người chơi.`);
       return;
     }
+    if (room.bots && !hasHumanPlayer(room, true)) this.stopRoomSim(room);
 
     if (
       room.matchState.phase !== 'lobby' &&
@@ -2265,14 +2605,18 @@ export class RoomManager {
       }
     }
 
-    if (room.matchState.phase === 'victory' && !room.matchState.players.some((p) => room.players.has(p.id))) {
+    if (room.matchState.phase === 'victory' && !room.matchState.players.some((p) => !p.isBot && room.players.has(p.id))) {
       // Players waiting in the lobby must not get stranded when everyone in the last match leaves.
       this.resetToLobby(room);
     }
     this.ensureLobbyHost(room, messages);
+    this.updateBotAutoStart(room);
     if (messages.length > 0 || !wasPendingOnly) {
       this.notifyRoomDirectory(room);
       this.broadcastSync(room, messages);
+    } else if (room.bots) {
+      // Reopen the public seat when an HTTP-only join never connects.
+      this.notifyRoomDirectory(room);
     }
   }
 
@@ -2363,8 +2707,10 @@ export class RoomManager {
     this.pendingPersistence.add(job);
   }
 
-  private destroyRoom(room: ServerRoom): void {
+  private destroyRoom(room: ServerRoom, spectatorNotice?: string): void {
+    this.clearBotAutoStart(room);
     this.stopRoomSim(room);
+    this.botRooms.delete(room);
     this.clearHostReturnTimer(room);
     if (room.emptyCleanupTimer) {
       clearTimeout(room.emptyCleanupTimer);
@@ -2380,6 +2726,14 @@ export class RoomManager {
       if (s.disconnectTimer) clearTimeout(s.disconnectTimer);
       if (s.socket) {
         this.socketIndex.delete(s.socket);
+        if (spectatorNotice && s.socket.readyState === 1) {
+          this.sendJson(s.socket, { type: 'error', error: spectatorNotice });
+          try {
+            s.socket.close(1000, 'Room closed');
+          } catch {
+            // ignore close errors
+          }
+        }
       }
     }
     room.players.clear();
@@ -2414,6 +2768,7 @@ export class RoomManager {
 
   private stopRoomSim(room: ServerRoom): void {
     this.activeSimCodes.delete(room.code);
+    room.bots?.controller.reset((id) => this.clearBotTyping(room, id));
     if (this.activeSimCodes.size === 0 && this.simTickTimer) {
       clearInterval(this.simTickTimer);
       this.simTickTimer = null;
@@ -2524,6 +2879,14 @@ export class RoomManager {
       }
     }
 
+    if (next.phase === 'turn' && prev.phase !== 'turn') {
+      const holder = next.players[next.activePlayerIndex];
+      if (holder && room.earlyTypingPlayers.delete(holder.id) && !next.earlyTypePenalized) {
+        const turnDuration = computeTurnDuration(next.floorBaseTurnTimer, next.accumulatedTurnReduction, true, config);
+        next = { ...next, earlyTypePenalized: true, turnDuration, turnTimeRemaining: turnDuration };
+      }
+    }
+
     if (next.phase === 'floorEnd' && room.grabTargetingActorId) {
       room.grabTargetingActorId = null;
       room.grabTargetingExpiresAt = null;
@@ -2565,6 +2928,28 @@ export class RoomManager {
     } else if (now - room.lastTickBroadcastAt >= 180) {
       room.lastTickBroadcastAt = now;
       this.broadcastSync(room, undefined, undefined, true);
+    }
+
+    if (!room.bots || !isLiveMatch(next)) return;
+    room.bots.controller.step(next, config, now, (id) => room.players.get(id)?.botProfile,
+      Boolean(room.grabBeatdown || room.grabTargetingActorId),
+      (id, action) => this.handleBotAction(room, id, action, config, now));
+  }
+
+  private clearBotTyping(room: ServerRoom, id: string): void {
+    this.broadcastJson(room, { type: 'typing', playerId: id, text: '' });
+  }
+
+  private handleBotAction(room: ServerRoom, id: string, action: BotAction, config: ResolvedConfig, now: number): void {
+    const bot = room.players.get(id);
+    if (!bot?.botProfile) return;
+    if (action.type === 'match:typing' && !action.text) {
+      this.clearBotTyping(room, id);
+    } else if (action.type === 'bot:grab') {
+      this.handleMatchAction(room, bot, { type: 'match:activate_grab' }, config, now);
+      this.handleMatchAction(room, bot, { type: 'match:select_grab_target', targetId: action.targetId }, config, now);
+    } else {
+      this.handleMatchAction(room, bot, action, config, now);
     }
   }
 
@@ -2612,11 +2997,11 @@ export class RoomManager {
       grabTargetingActorId: snapshot ? null : room.grabTargetingActorId,
       grabBeatdown: !snapshot && room.grabBeatdown
         ? {
-            actorId: room.grabBeatdown.actorId,
-            targetId: room.grabBeatdown.targetId,
-            remainingMs: Math.max(0, room.grabBeatdown.expiresAt - now),
-            styleId: room.grabBeatdown.styleId,
-          }
+          actorId: room.grabBeatdown.actorId,
+          targetId: room.grabBeatdown.targetId,
+          remainingMs: Math.max(0, room.grabBeatdown.expiresAt - now),
+          styleId: room.grabBeatdown.styleId,
+        }
         : null,
       ...(messages && messages.length > 0 ? { messages } : {}),
       ...(sounds && sounds.length > 0 ? { sounds } : {}),
