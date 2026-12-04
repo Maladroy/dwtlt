@@ -217,7 +217,7 @@ function renderOAuthPopupHtml(
   const ok = payload.type === 'DISCORD_OAUTH_SUCCESS';
   const heading = ok ? 'Đăng nhập Discord thành công' : 'Đăng nhập Discord thất bại';
   const sub = ok
-    ? 'Đang quay lại Tháp Lạng Sơn...'
+    ? 'Đang quay lại Tháp...'
     : 'Vui lòng đóng cửa sổ này và thử lại.';
 
   return `<!doctype html>

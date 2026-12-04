@@ -116,7 +116,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="pointer-events-auto sk-panel px-5 py-3 flex items-center gap-3">
           <h1 className="font-display text-2xl font-black italic tracking-tight text-[#1d1a4a] leading-none">
-            Tháp Lạng Sơn
+            Dumb Way to Leo Tháp
           </h1>
           <SakugaTooltip
             text="Tùy chỉnh nhân vật rồi tạo phòng, vào ngẫu nhiên, hoặc leo hạng ELO bằng tài khoản Discord."

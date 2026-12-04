@@ -194,7 +194,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
           Trang chủ
         </button>
         <h1 className="font-display text-xl font-black italic tracking-tight text-[#1d1a4a] leading-none">
-          Tháp Lạng Sơn
+          Dumb Way to Leo Tháp
         </h1>
         <SakugaTooltip
           text="Chuyền nồi nước sôi bằng đáp án đúng! Hết giờ hoặc bị Túm rớt bậc sẽ mất 1 HP. Người sống sót cuối cùng chiến thắng."
