@@ -2573,7 +2573,7 @@ export class RoomManager {
     }
 
     if (room.players.size === 0 || (room.bots?.expiresAt === null && !hasHumanPlayer(room))) {
-      this.destroyRoom(room, `Phòng #${room.code} đã đóng vì không còn người chơi.`);
+      this.destroyRoom(room, `Phòng #${room.code} đã bắt đầu.`);
       return;
     }
     if (room.bots && !hasHumanPlayer(room, true)) this.stopRoomSim(room);

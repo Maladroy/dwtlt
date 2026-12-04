@@ -887,9 +887,10 @@ export default function App() {
     matchState.turnTimeRemaining > 0 && matchState.turnTimeRemaining <= TURN_WARNING_SECONDS;
   const floorTransition = matchState.phase === 'floorEnd';
 
-  useEffect(() => {
-    soundFx.samples.setMusic(musicTrack, matchState.floor);
-  }, [musicTrack, matchState.floor]);
+  // No music for now just sound effects
+  // useEffect(() => {
+  //   soundFx.samples.setMusic(musicTrack, matchState.floor);
+  // }, [musicTrack, matchState.floor]);
 
   useEffect(() => {
     soundFx.samples.setTurnWarning(turnWarningActive);
@@ -899,10 +900,10 @@ export default function App() {
     if (floorTransition) soundFx.samples.playUi('transition');
   }, [floorTransition]);
 
-  useEffect(() => () => {
-    soundFx.samples.setMusic(null);
-    soundFx.samples.setTurnWarning(false);
-  }, []);
+  // useEffect(() => () => {
+  //   soundFx.samples.setMusic(null);
+  //   soundFx.samples.setTurnWarning(false);
+  // }, []);
 
   useEffect(() => {
     if (localIsActiveTurn) {
