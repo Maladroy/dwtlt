@@ -1989,6 +1989,2749 @@
           "rarity": 2.98
         }
       ]
+    },
+    {
+      "id": "ball_sports",
+      "prompt": "Kể tên một Môn Thể thao Dùng Bóng",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Các môn dùng bóng/bi làm dụng cụ thi đấu chính (như bóng đá, bóng rổ, tennis, bi-a, golf...); không tính cầu lông hay khúc côn cầu trên băng.",
+      "answers": [
+        {
+          "id": "bs_0",
+          "canonical": "Bóng đá",
+          "aliases": [
+            "football",
+            "soccer",
+            "túc cầu"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "bs_1",
+          "canonical": "Bóng rổ",
+          "aliases": [
+            "basketball"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "bs_2",
+          "canonical": "Bóng chuyền",
+          "aliases": [
+            "volleyball"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "bs_3",
+          "canonical": "Quần vợt",
+          "aliases": [
+            "tennis"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "bs_4",
+          "canonical": "Bóng bàn",
+          "aliases": [
+            "table tennis",
+            "ping pong"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "bs_5",
+          "canonical": "Bi-a",
+          "aliases": [
+            "billiards",
+            "bida",
+            "pool",
+            "bi da",
+            "carom"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bs_6",
+          "canonical": "Golf",
+          "aliases": [
+            "đánh gôn",
+            "gôn"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "bs_7",
+          "canonical": "Bóng chày",
+          "aliases": [
+            "baseball"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "bs_8",
+          "canonical": "Pickleball",
+          "aliases": [],
+          "rarity": 1.16
+        },
+        {
+          "id": "bs_9",
+          "canonical": "Bowling",
+          "aliases": [],
+          "rarity": 1.18
+        },
+        {
+          "id": "bs_10",
+          "canonical": "Bóng đá trong nhà",
+          "aliases": [
+            "futsal"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "bs_11",
+          "canonical": "Bóng chuyền bãi biển",
+          "aliases": [
+            "beach volleyball"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "bs_12",
+          "canonical": "Bóng bầu dục Mỹ",
+          "aliases": [
+            "american football",
+            "bóng bầu dục"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bs_13",
+          "canonical": "Bóng ném",
+          "aliases": [
+            "handball"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "bs_14",
+          "canonical": "Bóng nước",
+          "aliases": [
+            "water polo"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "bs_15",
+          "canonical": "Bóng đá bãi biển",
+          "aliases": [
+            "beach soccer",
+            "beach football"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "bs_16",
+          "canonical": "Rugby",
+          "aliases": [
+            "bóng bầu dục rugby",
+            "rugby union",
+            "rugby league",
+            "rugby sevens"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bs_17",
+          "canonical": "Bi sắt",
+          "aliases": [
+            "pétanque"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "bs_18",
+          "canonical": "Bóng mềm",
+          "aliases": [
+            "softball"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "bs_19",
+          "canonical": "Snooker",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "bs_20",
+          "canonical": "Bóng rổ 3x3",
+          "aliases": [
+            "3x3 basketball",
+            "3x3"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "bs_21",
+          "canonical": "Cầu mây",
+          "aliases": [
+            "sepak takraw"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "bs_22",
+          "canonical": "Bóng né",
+          "aliases": [
+            "dodgeball"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bs_23",
+          "canonical": "Bóng gỗ",
+          "aliases": [
+            "woodball"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "bs_24",
+          "canonical": "Khúc côn cầu trên cỏ",
+          "aliases": [
+            "field hockey"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "bs_25",
+          "canonical": "Cricket",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "bs_26",
+          "canonical": "Bóng quần",
+          "aliases": [
+            "squash"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "bs_27",
+          "canonical": "Bóng vợt",
+          "aliases": [
+            "lacrosse"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "bs_28",
+          "canonical": "Padel",
+          "aliases": [
+            "padel tennis"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "bs_29",
+          "canonical": "Mã cầu",
+          "aliases": [
+            "polo"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "bs_30",
+          "canonical": "Bóng lưới",
+          "aliases": [
+            "netball"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "bs_31",
+          "canonical": "Bóng đá bàn",
+          "aliases": [
+            "foosball",
+            "table football",
+            "bi lắc"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "bs_32",
+          "canonical": "Bocce",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "bs_33",
+          "canonical": "Boccia",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "bs_34",
+          "canonical": "Teqball",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "bs_35",
+          "canonical": "Racquetball",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "bs_36",
+          "canonical": "Baseball5",
+          "aliases": [
+            "bóng chày 5 người"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "bs_37",
+          "canonical": "Bóng ném bãi biển",
+          "aliases": [
+            "beach handball"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "bs_38",
+          "canonical": "Bóng đá Úc",
+          "aliases": [
+            "australian rules football",
+            "afl",
+            "aussie rules"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bs_39",
+          "canonical": "Bóng đá Gaelic",
+          "aliases": [
+            "gaelic football"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "bs_40",
+          "canonical": "Hurling",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "bs_41",
+          "canonical": "Khúc côn cầu trên sân trượt",
+          "aliases": [
+            "roller hockey"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "bs_42",
+          "canonical": "Bóng chuyền ngồi",
+          "aliases": [
+            "sitting volleyball"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "bs_43",
+          "canonical": "Goalball",
+          "aliases": [
+            "bóng lăn chuông"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "bs_44",
+          "canonical": "Floorball",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "bs_45",
+          "canonical": "Bandy",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "bs_46",
+          "canonical": "Roundnet",
+          "aliases": [
+            "spikeball"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "bs_47",
+          "canonical": "Jai Alai",
+          "aliases": [
+            "pelota vasca"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "bs_48",
+          "canonical": "Bossaball",
+          "aliases": [],
+          "rarity": 2.74
+        },
+        {
+          "id": "bs_49",
+          "canonical": "Fistball",
+          "aliases": [
+            "faustball"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "bs_50",
+          "canonical": "Tchoukball",
+          "aliases": [],
+          "rarity": 2.86
+        },
+        {
+          "id": "bs_51",
+          "canonical": "Bóng đá xe đạp",
+          "aliases": [
+            "cycle-ball",
+            "radball"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "bs_52",
+          "canonical": "Korfball",
+          "aliases": [],
+          "rarity": 2.98
+        }
+      ]
+    },
+    {
+      "id": "non_football_athletes",
+      "prompt": "Kể tên một Vận động viên Thể thao Nổi tiếng (KHÔNG tính Bóng đá)",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Ngôi sao bóng rổ, quần vợt, cầu lông, bơi lội, điền kinh, đua xe F1, võ thuật, cờ vua... (không tính cầu thủ bóng đá và tuyển thủ Esports).",
+      "answers": [
+        {
+          "id": "nfa_0",
+          "canonical": "LeBron James",
+          "aliases": [
+            "lebron"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "nfa_1",
+          "canonical": "Michael Jordan",
+          "aliases": [
+            "mj"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "nfa_2",
+          "canonical": "Kobe Bryant",
+          "aliases": [
+            "kobe"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "nfa_3",
+          "canonical": "Stephen Curry",
+          "aliases": [
+            "steph curry",
+            "curry"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "nfa_4",
+          "canonical": "Usain Bolt",
+          "aliases": [
+            "bolt"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "nfa_5",
+          "canonical": "Michael Phelps",
+          "aliases": [
+            "phelps"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "nfa_6",
+          "canonical": "Novak Djokovic",
+          "aliases": [
+            "djokovic"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "nfa_7",
+          "canonical": "Rafael Nadal",
+          "aliases": [
+            "nadal"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "nfa_8",
+          "canonical": "Roger Federer",
+          "aliases": [
+            "federer"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "nfa_9",
+          "canonical": "Nguyễn Thị Ánh Viên",
+          "aliases": [
+            "ánh viên"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "nfa_10",
+          "canonical": "Nguyễn Tiến Minh",
+          "aliases": [
+            "tiến minh"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "nfa_11",
+          "canonical": "Nguyễn Thùy Linh",
+          "aliases": [
+            "thùy linh"
+          ],
+          "rarity": 1.19
+        },
+        {
+          "id": "nfa_12",
+          "canonical": "Serena Williams",
+          "aliases": [
+            "serena"
+          ],
+          "rarity": 1.21
+        },
+        {
+          "id": "nfa_13",
+          "canonical": "Tiger Woods",
+          "aliases": [],
+          "rarity": 1.23
+        },
+        {
+          "id": "nfa_14",
+          "canonical": "Max Verstappen",
+          "aliases": [
+            "verstappen"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "nfa_15",
+          "canonical": "Lewis Hamilton",
+          "aliases": [
+            "hamilton"
+          ],
+          "rarity": 1.27
+        },
+        {
+          "id": "nfa_16",
+          "canonical": "Conor McGregor",
+          "aliases": [
+            "mcgregor"
+          ],
+          "rarity": 1.29
+        },
+        {
+          "id": "nfa_17",
+          "canonical": "Khabib Nurmagomedov",
+          "aliases": [
+            "khabib"
+          ],
+          "rarity": 1.31
+        },
+        {
+          "id": "nfa_18",
+          "canonical": "Mike Tyson",
+          "aliases": [
+            "tyson"
+          ],
+          "rarity": 1.33
+        },
+        {
+          "id": "nfa_19",
+          "canonical": "Muhammad Ali",
+          "aliases": [
+            "ali"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "nfa_20",
+          "canonical": "Shaquille O'Neal",
+          "aliases": [
+            "shaq",
+            "shaquille oneal"
+          ],
+          "rarity": 1.37
+        },
+        {
+          "id": "nfa_21",
+          "canonical": "Kevin Durant",
+          "aliases": [
+            "kd",
+            "durant"
+          ],
+          "rarity": 1.39
+        },
+        {
+          "id": "nfa_22",
+          "canonical": "Hoàng Xuân Vinh",
+          "aliases": [
+            "xuân vinh"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "nfa_23",
+          "canonical": "Nguyễn Thị Oanh",
+          "aliases": [],
+          "rarity": 1.41
+        },
+        {
+          "id": "nfa_24",
+          "canonical": "Trần Quyết Chiến",
+          "aliases": [
+            "quyết chiến"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "nfa_25",
+          "canonical": "Lê Quang Liêm",
+          "aliases": [
+            "quang liêm"
+          ],
+          "rarity": 1.43
+        },
+        {
+          "id": "nfa_26",
+          "canonical": "Lý Hoàng Nam",
+          "aliases": [
+            "hoàng nam"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "nfa_27",
+          "canonical": "Shohei Ohtani",
+          "aliases": [
+            "ohtani"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "nfa_28",
+          "canonical": "Simone Biles",
+          "aliases": [
+            "biles"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "nfa_29",
+          "canonical": "Lee Chong Wei",
+          "aliases": [],
+          "rarity": 1.47
+        },
+        {
+          "id": "nfa_30",
+          "canonical": "Lin Dan",
+          "aliases": [],
+          "rarity": 1.49
+        },
+        {
+          "id": "nfa_31",
+          "canonical": "Giannis Antetokounmpo",
+          "aliases": [
+            "giannis"
+          ],
+          "rarity": 1.51
+        },
+        {
+          "id": "nfa_32",
+          "canonical": "Nikola Jokić",
+          "aliases": [
+            "jokic"
+          ],
+          "rarity": 1.53
+        },
+        {
+          "id": "nfa_33",
+          "canonical": "Luka Dončić",
+          "aliases": [
+            "luka doncic",
+            "doncic"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "nfa_34",
+          "canonical": "Victor Wembanyama",
+          "aliases": [
+            "wemby",
+            "wembanyama"
+          ],
+          "rarity": 1.57
+        },
+        {
+          "id": "nfa_35",
+          "canonical": "Carlos Alcaraz",
+          "aliases": [
+            "alcaraz"
+          ],
+          "rarity": 1.59
+        },
+        {
+          "id": "nfa_36",
+          "canonical": "Jannik Sinner",
+          "aliases": [
+            "sinner"
+          ],
+          "rarity": 1.61
+        },
+        {
+          "id": "nfa_37",
+          "canonical": "Maria Sharapova",
+          "aliases": [
+            "sharapova"
+          ],
+          "rarity": 1.63
+        },
+        {
+          "id": "nfa_38",
+          "canonical": "Viktor Axelsen",
+          "aliases": [
+            "axelsen"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "nfa_39",
+          "canonical": "Kento Momota",
+          "aliases": [
+            "momota"
+          ],
+          "rarity": 1.67
+        },
+        {
+          "id": "nfa_40",
+          "canonical": "Taufik Hidayat",
+          "aliases": [],
+          "rarity": 1.69
+        },
+        {
+          "id": "nfa_41",
+          "canonical": "An Se-young",
+          "aliases": [
+            "an se young"
+          ],
+          "rarity": 1.71
+        },
+        {
+          "id": "nfa_42",
+          "canonical": "Manny Pacquiao",
+          "aliases": [
+            "pacquiao"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "nfa_43",
+          "canonical": "Floyd Mayweather",
+          "aliases": [
+            "mayweather"
+          ],
+          "rarity": 1.73
+        },
+        {
+          "id": "nfa_44",
+          "canonical": "Islam Makhachev",
+          "aliases": [
+            "makhachev"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "nfa_45",
+          "canonical": "Jon Jones",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "nfa_46",
+          "canonical": "Charles Leclerc",
+          "aliases": [
+            "leclerc"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "nfa_47",
+          "canonical": "Lando Norris",
+          "aliases": [
+            "norris"
+          ],
+          "rarity": 1.77
+        },
+        {
+          "id": "nfa_48",
+          "canonical": "Kimi Antonelli",
+          "aliases": [
+            "andrea kimi antonelli",
+            "antonelli"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "nfa_49",
+          "canonical": "Ayrton Senna",
+          "aliases": [
+            "senna"
+          ],
+          "rarity": 1.79
+        },
+        {
+          "id": "nfa_50",
+          "canonical": "Michael Schumacher",
+          "aliases": [
+            "schumacher"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "nfa_51",
+          "canonical": "Tom Brady",
+          "aliases": [
+            "brady"
+          ],
+          "rarity": 1.81
+        },
+        {
+          "id": "nfa_52",
+          "canonical": "Trần Thị Thanh Thúy",
+          "aliases": [
+            "thanh thúy",
+            "4t"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "nfa_53",
+          "canonical": "Nguyễn Huy Hoàng",
+          "aliases": [
+            "huy hoàng"
+          ],
+          "rarity": 1.83
+        },
+        {
+          "id": "nfa_54",
+          "canonical": "Lê Tú Chinh",
+          "aliases": [
+            "tú chinh"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "nfa_55",
+          "canonical": "Yuzuru Hanyu",
+          "aliases": [
+            "hanyu"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "nfa_56",
+          "canonical": "Kim Yuna",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "nfa_57",
+          "canonical": "Armand Duplantis",
+          "aliases": [
+            "mondo duplantis",
+            "duplantis"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "nfa_58",
+          "canonical": "Léon Marchand",
+          "aliases": [
+            "marchand"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "nfa_59",
+          "canonical": "Katie Ledecky",
+          "aliases": [
+            "ledecky"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "nfa_60",
+          "canonical": "Caeleb Dressel",
+          "aliases": [
+            "dressel"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "nfa_61",
+          "canonical": "Yusuf Dikeç",
+          "aliases": [
+            "yusuf dikec",
+            "dikec"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "nfa_62",
+          "canonical": "Kim Ye-ji",
+          "aliases": [
+            "kim ye ji",
+            "kim yeji"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "nfa_63",
+          "canonical": "Iga Świątek",
+          "aliases": [
+            "iga swiatek",
+            "swiatek"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "nfa_64",
+          "canonical": "Coco Gauff",
+          "aliases": [
+            "gauff"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "nfa_65",
+          "canonical": "Naomi Osaka",
+          "aliases": [
+            "osaka"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "nfa_66",
+          "canonical": "Andy Murray",
+          "aliases": [
+            "murray"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "nfa_67",
+          "canonical": "Fernando Alonso",
+          "aliases": [
+            "alonso"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "nfa_68",
+          "canonical": "Sebastian Vettel",
+          "aliases": [
+            "vettel"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "nfa_69",
+          "canonical": "Valentino Rossi",
+          "aliases": [
+            "rossi"
+          ],
+          "rarity": 2.11
+        },
+        {
+          "id": "nfa_70",
+          "canonical": "Marc Márquez",
+          "aliases": [
+            "marquez"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "nfa_71",
+          "canonical": "Caitlin Clark",
+          "aliases": [],
+          "rarity": 2.13
+        },
+        {
+          "id": "nfa_72",
+          "canonical": "Anthony Edwards",
+          "aliases": [
+            "ant man"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "nfa_73",
+          "canonical": "Shai Gilgeous-Alexander",
+          "aliases": [
+            "sga",
+            "shai"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "nfa_74",
+          "canonical": "Kawhi Leonard",
+          "aliases": [
+            "kawhi"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "nfa_75",
+          "canonical": "James Harden",
+          "aliases": [
+            "harden"
+          ],
+          "rarity": 2.17
+        },
+        {
+          "id": "nfa_76",
+          "canonical": "Kyrie Irving",
+          "aliases": [
+            "kyrie"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "nfa_77",
+          "canonical": "Derrick Rose",
+          "aliases": [
+            "d-rose",
+            "d rose"
+          ],
+          "rarity": 2.19
+        },
+        {
+          "id": "nfa_78",
+          "canonical": "Châu Tuyết Vân",
+          "aliases": [
+            "tuyết vân"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "nfa_79",
+          "canonical": "Nguyễn Trần Duy Nhất",
+          "aliases": [
+            "duy nhất"
+          ],
+          "rarity": 2.21
+        },
+        {
+          "id": "nfa_80",
+          "canonical": "Trương Thảo My",
+          "aliases": [
+            "kaylynne truong",
+            "thảo my"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "nfa_81",
+          "canonical": "Lại Lý Huynh",
+          "aliases": [
+            "lý huynh"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "nfa_82",
+          "canonical": "Kareem Abdul-Jabbar",
+          "aliases": [
+            "kareem"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "nfa_83",
+          "canonical": "Larry Bird",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "nfa_84",
+          "canonical": "Magic Johnson",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "nfa_85",
+          "canonical": "Tim Duncan",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "nfa_86",
+          "canonical": "Dirk Nowitzki",
+          "aliases": [
+            "nowitzki"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "nfa_87",
+          "canonical": "Allen Iverson",
+          "aliases": [
+            "iverson"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "nfa_88",
+          "canonical": "Wayne Gretzky",
+          "aliases": [
+            "gretzky"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "nfa_89",
+          "canonical": "Babe Ruth",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "nfa_90",
+          "canonical": "Jackie Robinson",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "nfa_91",
+          "canonical": "Aaron Judge",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "nfa_92",
+          "canonical": "Nadia Comăneci",
+          "aliases": [
+            "nadia comaneci",
+            "comaneci"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "nfa_93",
+          "canonical": "Carl Lewis",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "nfa_94",
+          "canonical": "Eliud Kipchoge",
+          "aliases": [
+            "kipchoge"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "nfa_95",
+          "canonical": "Noah Lyles",
+          "aliases": [
+            "lyles"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "nfa_96",
+          "canonical": "Shelly-Ann Fraser-Pryce",
+          "aliases": [
+            "fraser-pryce"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "nfa_97",
+          "canonical": "Tai Tzu-ying",
+          "aliases": [
+            "tai tzu ying",
+            "đới tư dĩnh"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "nfa_98",
+          "canonical": "Carolina Marín",
+          "aliases": [],
+          "rarity": 2.57
+        },
+        {
+          "id": "nfa_99",
+          "canonical": "Alex Honnold",
+          "aliases": [
+            "honnold"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "nfa_100",
+          "canonical": "Tony Hawk",
+          "aliases": [],
+          "rarity": 2.59
+        },
+        {
+          "id": "nfa_101",
+          "canonical": "Shaun White",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "nfa_102",
+          "canonical": "Magnus Carlsen",
+          "aliases": [
+            "carlsen"
+          ],
+          "rarity": 2.61
+        },
+        {
+          "id": "nfa_103",
+          "canonical": "Hikaru Nakamura",
+          "aliases": [
+            "hikaru"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "nfa_104",
+          "canonical": "Garry Kasparov",
+          "aliases": [
+            "kasparov"
+          ],
+          "rarity": 2.63
+        },
+        {
+          "id": "nfa_105",
+          "canonical": "Viswanathan Anand",
+          "aliases": [
+            "anand"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "nfa_106",
+          "canonical": "Anderson Silva",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "nfa_107",
+          "canonical": "Georges St-Pierre",
+          "aliases": [
+            "gsp"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "nfa_108",
+          "canonical": "Alex Pereira",
+          "aliases": [
+            "poatan"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "nfa_109",
+          "canonical": "Ilia Topuria",
+          "aliases": [
+            "topuria"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "nfa_110",
+          "canonical": "Rory McIlroy",
+          "aliases": [
+            "mcilroy"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "nfa_111",
+          "canonical": "Jim Thorpe",
+          "aliases": [],
+          "rarity": 2.72
+        },
+        {
+          "id": "nfa_112",
+          "canonical": "Jesse Owens",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "nfa_113",
+          "canonical": "Fanny Blankers-Koen",
+          "aliases": [],
+          "rarity": 2.78
+        },
+        {
+          "id": "nfa_114",
+          "canonical": "Aleksandr Karelin",
+          "aliases": [
+            "karelin"
+          ],
+          "rarity": 2.81
+        },
+        {
+          "id": "nfa_115",
+          "canonical": "Dick Fosbury",
+          "aliases": [
+            "fosbury"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "nfa_116",
+          "canonical": "Don Bradman",
+          "aliases": [
+            "donald bradman",
+            "sir donald bradman"
+          ],
+          "rarity": 2.87
+        },
+        {
+          "id": "nfa_117",
+          "canonical": "Eddy Merckx",
+          "aliases": [
+            "merckx"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "nfa_118",
+          "canonical": "Jahangir Khan",
+          "aliases": [],
+          "rarity": 2.93
+        },
+        {
+          "id": "nfa_119",
+          "canonical": "Esther Vergeer",
+          "aliases": [],
+          "rarity": 2.96
+        },
+        {
+          "id": "nfa_120",
+          "canonical": "Hakuho Sho",
+          "aliases": [
+            "hakuhō shō",
+            "hakuho"
+          ],
+          "rarity": 2.99
+        }
+      ]
+    },
+    {
+      "id": "premier_league_clubs",
+      "prompt": "Kể tên một Câu lạc bộ từng thi đấu tại Giải Ngoại hạng Anh (Premier League, 1992–nay)",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Bao gồm đầy đủ 51 CLB từng góp mặt tại Premier League từ mùa 1992–93 đến mùa 2026–27.",
+      "answers": [
+        {
+          "id": "epl_0",
+          "canonical": "Manchester United",
+          "aliases": [
+            "mu",
+            "man utd",
+            "man united",
+            "manchester utd"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "epl_1",
+          "canonical": "Arsenal",
+          "aliases": [],
+          "rarity": 1.03
+        },
+        {
+          "id": "epl_2",
+          "canonical": "Chelsea",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "epl_3",
+          "canonical": "Liverpool",
+          "aliases": [],
+          "rarity": 1.07
+        },
+        {
+          "id": "epl_4",
+          "canonical": "Manchester City",
+          "aliases": [
+            "man city"
+          ],
+          "rarity": 1.09
+        },
+        {
+          "id": "epl_5",
+          "canonical": "Tottenham Hotspur",
+          "aliases": [
+            "tottenham",
+            "spurs"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "epl_6",
+          "canonical": "Newcastle United",
+          "aliases": [
+            "newcastle",
+            "newcastle utd"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "epl_7",
+          "canonical": "Aston Villa",
+          "aliases": [
+            "villa"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "epl_8",
+          "canonical": "Everton",
+          "aliases": [],
+          "rarity": 1.19
+        },
+        {
+          "id": "epl_9",
+          "canonical": "West Ham United",
+          "aliases": [
+            "west ham",
+            "west ham utd"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "epl_10",
+          "canonical": "Leicester City",
+          "aliases": [
+            "leicester"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "epl_11",
+          "canonical": "Brighton & Hove Albion",
+          "aliases": [
+            "brighton",
+            "brighton and hove albion"
+          ],
+          "rarity": 1.27
+        },
+        {
+          "id": "epl_12",
+          "canonical": "Crystal Palace",
+          "aliases": [
+            "palace"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "epl_13",
+          "canonical": "Fulham",
+          "aliases": [],
+          "rarity": 1.33
+        },
+        {
+          "id": "epl_14",
+          "canonical": "Wolverhampton Wanderers",
+          "aliases": [
+            "wolves",
+            "wolverhampton"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "epl_15",
+          "canonical": "Brentford",
+          "aliases": [],
+          "rarity": 1.39
+        },
+        {
+          "id": "epl_16",
+          "canonical": "Bournemouth",
+          "aliases": [
+            "afc bournemouth"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "epl_17",
+          "canonical": "Nottingham Forest",
+          "aliases": [
+            "nottingham"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "epl_18",
+          "canonical": "Leeds United",
+          "aliases": [
+            "leeds",
+            "leeds utd"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "epl_19",
+          "canonical": "Southampton",
+          "aliases": [],
+          "rarity": 1.52
+        },
+        {
+          "id": "epl_20",
+          "canonical": "Sunderland",
+          "aliases": [],
+          "rarity": 1.56
+        },
+        {
+          "id": "epl_21",
+          "canonical": "Ipswich Town",
+          "aliases": [
+            "ipswich"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "epl_22",
+          "canonical": "Burnley",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "epl_23",
+          "canonical": "Hull City",
+          "aliases": [
+            "hull"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "epl_24",
+          "canonical": "Coventry City",
+          "aliases": [
+            "coventry"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "epl_25",
+          "canonical": "Watford",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "epl_26",
+          "canonical": "Norwich City",
+          "aliases": [
+            "norwich"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "epl_27",
+          "canonical": "West Bromwich Albion",
+          "aliases": [
+            "west brom",
+            "wba"
+          ],
+          "rarity": 1.83
+        },
+        {
+          "id": "epl_28",
+          "canonical": "Blackburn Rovers",
+          "aliases": [
+            "blackburn"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "epl_29",
+          "canonical": "Stoke City",
+          "aliases": [
+            "stoke"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "epl_30",
+          "canonical": "Sheffield United",
+          "aliases": [
+            "sheffield utd"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "epl_31",
+          "canonical": "Luton Town",
+          "aliases": [
+            "luton"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "epl_32",
+          "canonical": "Swansea City",
+          "aliases": [
+            "swansea"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "epl_33",
+          "canonical": "Middlesbrough",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "epl_34",
+          "canonical": "Queens Park Rangers",
+          "aliases": [
+            "qpr"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "epl_35",
+          "canonical": "Bolton Wanderers",
+          "aliases": [
+            "bolton"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "epl_36",
+          "canonical": "Portsmouth",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "epl_37",
+          "canonical": "Wigan Athletic",
+          "aliases": [
+            "wigan"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "epl_38",
+          "canonical": "Birmingham City",
+          "aliases": [
+            "birmingham"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "epl_39",
+          "canonical": "Cardiff City",
+          "aliases": [
+            "cardiff"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "epl_40",
+          "canonical": "Derby County",
+          "aliases": [
+            "derby"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "epl_41",
+          "canonical": "Reading",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "epl_42",
+          "canonical": "Huddersfield Town",
+          "aliases": [
+            "huddersfield"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "epl_43",
+          "canonical": "Charlton Athletic",
+          "aliases": [
+            "charlton"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "epl_44",
+          "canonical": "Sheffield Wednesday",
+          "aliases": [
+            "sheffield wed"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "epl_45",
+          "canonical": "Blackpool",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "epl_46",
+          "canonical": "Wimbledon",
+          "aliases": [
+            "wimbledon fc"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "epl_47",
+          "canonical": "Bradford City",
+          "aliases": [
+            "bradford"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "epl_48",
+          "canonical": "Barnsley",
+          "aliases": [],
+          "rarity": 2.86
+        },
+        {
+          "id": "epl_49",
+          "canonical": "Oldham Athletic",
+          "aliases": [
+            "oldham"
+          ],
+          "rarity": 2.92
+        },
+        {
+          "id": "epl_50",
+          "canonical": "Swindon Town",
+          "aliases": [
+            "swindon"
+          ],
+          "rarity": 2.98
+        }
+      ]
+    },
+    {
+      "id": "f1_world_champions",
+      "prompt": "Kể tên một Tay đua từng Vô địch Thế giới F1 (F1, 1950–2026)",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Bao gồm toàn bộ 36 nhà vô địch thế giới F1 từ mùa giải đầu tiên 1950 đến Kimi Antonelli năm 2026.",
+      "answers": [
+        {
+          "id": "f1c_0",
+          "canonical": "Lewis Hamilton",
+          "aliases": [
+            "hamilton"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "f1c_1",
+          "canonical": "Max Verstappen",
+          "aliases": [
+            "verstappen"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "f1c_2",
+          "canonical": "Michael Schumacher",
+          "aliases": [
+            "schumacher"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "f1c_3",
+          "canonical": "Lando Norris",
+          "aliases": [
+            "norris"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "f1c_4",
+          "canonical": "Sebastian Vettel",
+          "aliases": [
+            "vettel"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "f1c_5",
+          "canonical": "Ayrton Senna",
+          "aliases": [
+            "senna"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "f1c_6",
+          "canonical": "Fernando Alonso",
+          "aliases": [
+            "alonso"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "f1c_7",
+          "canonical": "Kimi Antonelli",
+          "aliases": [
+            "andrea kimi antonelli",
+            "antonelli"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "f1c_8",
+          "canonical": "Niki Lauda",
+          "aliases": [
+            "lauda"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "f1c_9",
+          "canonical": "Kimi Räikkönen",
+          "aliases": [
+            "kimi raikkonen",
+            "raikkonen"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "f1c_10",
+          "canonical": "Alain Prost",
+          "aliases": [
+            "prost"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "f1c_11",
+          "canonical": "Nico Rosberg",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "f1c_12",
+          "canonical": "Jenson Button",
+          "aliases": [
+            "button"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "f1c_13",
+          "canonical": "Juan Manuel Fangio",
+          "aliases": [
+            "fangio"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "f1c_14",
+          "canonical": "James Hunt",
+          "aliases": [
+            "hunt"
+          ],
+          "rarity": 1.83
+        },
+        {
+          "id": "f1c_15",
+          "canonical": "Mika Häkkinen",
+          "aliases": [
+            "mika hakkinen",
+            "hakkinen"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "f1c_16",
+          "canonical": "Nigel Mansell",
+          "aliases": [
+            "mansell"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "f1c_17",
+          "canonical": "Damon Hill",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "f1c_18",
+          "canonical": "Jackie Stewart",
+          "aliases": [
+            "stewart"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "f1c_19",
+          "canonical": "Nelson Piquet",
+          "aliases": [
+            "piquet"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "f1c_20",
+          "canonical": "Jacques Villeneuve",
+          "aliases": [
+            "villeneuve"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "f1c_21",
+          "canonical": "Emerson Fittipaldi",
+          "aliases": [
+            "fittipaldi"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "f1c_22",
+          "canonical": "Mario Andretti",
+          "aliases": [
+            "andretti"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "f1c_23",
+          "canonical": "Jim Clark",
+          "aliases": [
+            "clark"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "f1c_24",
+          "canonical": "Graham Hill",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "f1c_25",
+          "canonical": "Alberto Ascari",
+          "aliases": [
+            "ascari"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "f1c_26",
+          "canonical": "Jack Brabham",
+          "aliases": [
+            "brabham"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "f1c_27",
+          "canonical": "Giuseppe Farina",
+          "aliases": [
+            "nino farina",
+            "farina"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "f1c_28",
+          "canonical": "Jochen Rindt",
+          "aliases": [
+            "rindt"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "f1c_29",
+          "canonical": "John Surtees",
+          "aliases": [
+            "surtees"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "f1c_30",
+          "canonical": "Keke Rosberg",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "f1c_31",
+          "canonical": "Jody Scheckter",
+          "aliases": [
+            "scheckter"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "f1c_32",
+          "canonical": "Alan Jones",
+          "aliases": [],
+          "rarity": 2.68
+        },
+        {
+          "id": "f1c_33",
+          "canonical": "Phil Hill",
+          "aliases": [],
+          "rarity": 2.76
+        },
+        {
+          "id": "f1c_34",
+          "canonical": "Denny Hulme",
+          "aliases": [
+            "hulme"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "f1c_35",
+          "canonical": "Mike Hawthorn",
+          "aliases": [
+            "hawthorn"
+          ],
+          "rarity": 2.94
+        }
+      ]
+    },
+    {
+      "id": "sports_brands",
+      "prompt": "Kể tên một Thương hiệu Đồ & Giày Thể thao Nổi tiếng",
+      "category": "Thể thao & Trò chơi",
+      "hint": "Thương hiệu sản xuất giày, trang phục và dụng cụ thể thao (như Nike, Adidas, Yonex, Li-Ning, Puma...).",
+      "answers": [
+        {
+          "id": "sb_0",
+          "canonical": "Nike",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "sb_1",
+          "canonical": "Adidas",
+          "aliases": [],
+          "rarity": 1.02
+        },
+        {
+          "id": "sb_2",
+          "canonical": "Puma",
+          "aliases": [],
+          "rarity": 1.04
+        },
+        {
+          "id": "sb_3",
+          "canonical": "New Balance",
+          "aliases": [
+            "nb"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "sb_4",
+          "canonical": "Converse",
+          "aliases": [],
+          "rarity": 1.08
+        },
+        {
+          "id": "sb_5",
+          "canonical": "Vans",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "sb_6",
+          "canonical": "Jordan",
+          "aliases": [
+            "air jordan",
+            "jordan brand"
+          ],
+          "rarity": 1.11
+        },
+        {
+          "id": "sb_7",
+          "canonical": "Yonex",
+          "aliases": [],
+          "rarity": 1.12
+        },
+        {
+          "id": "sb_8",
+          "canonical": "Li-Ning",
+          "aliases": [
+            "lining",
+            "li ning"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "sb_9",
+          "canonical": "ASICS",
+          "aliases": [],
+          "rarity": 1.16
+        },
+        {
+          "id": "sb_10",
+          "canonical": "Under Armour",
+          "aliases": [
+            "ua"
+          ],
+          "rarity": 1.17
+        },
+        {
+          "id": "sb_11",
+          "canonical": "Reebok",
+          "aliases": [],
+          "rarity": 1.19
+        },
+        {
+          "id": "sb_12",
+          "canonical": "Fila",
+          "aliases": [],
+          "rarity": 1.21
+        },
+        {
+          "id": "sb_13",
+          "canonical": "Mizuno",
+          "aliases": [],
+          "rarity": 1.23
+        },
+        {
+          "id": "sb_14",
+          "canonical": "Skechers",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "sb_15",
+          "canonical": "Biti's",
+          "aliases": [
+            "bitis",
+            "biti's hunter",
+            "bitis hunter"
+          ],
+          "rarity": 1.27
+        },
+        {
+          "id": "sb_16",
+          "canonical": "Anta",
+          "aliases": [],
+          "rarity": 1.29
+        },
+        {
+          "id": "sb_17",
+          "canonical": "Decathlon",
+          "aliases": [],
+          "rarity": 1.31
+        },
+        {
+          "id": "sb_18",
+          "canonical": "Victor",
+          "aliases": [],
+          "rarity": 1.33
+        },
+        {
+          "id": "sb_19",
+          "canonical": "Wilson",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "sb_20",
+          "canonical": "Lululemon",
+          "aliases": [],
+          "rarity": 1.37
+        },
+        {
+          "id": "sb_21",
+          "canonical": "The North Face",
+          "aliases": [
+            "tnf"
+          ],
+          "rarity": 1.39
+        },
+        {
+          "id": "sb_22",
+          "canonical": "Columbia",
+          "aliases": [
+            "columbia sportswear"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "sb_23",
+          "canonical": "Salomon",
+          "aliases": [],
+          "rarity": 1.41
+        },
+        {
+          "id": "sb_24",
+          "canonical": "Hoka",
+          "aliases": [
+            "hoka one one"
+          ],
+          "rarity": 1.43
+        },
+        {
+          "id": "sb_25",
+          "canonical": "On",
+          "aliases": [
+            "on running",
+            "giày on"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "sb_26",
+          "canonical": "Champion",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "sb_27",
+          "canonical": "Kappa",
+          "aliases": [],
+          "rarity": 1.47
+        },
+        {
+          "id": "sb_28",
+          "canonical": "Umbro",
+          "aliases": [],
+          "rarity": 1.49
+        },
+        {
+          "id": "sb_29",
+          "canonical": "Kamito",
+          "aliases": [],
+          "rarity": 1.52
+        },
+        {
+          "id": "sb_30",
+          "canonical": "Động Lực",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "sb_31",
+          "canonical": "Peak",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "sb_32",
+          "canonical": "361°",
+          "aliases": [
+            "361",
+            "361 degrees"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "sb_33",
+          "canonical": "Xtep",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "sb_34",
+          "canonical": "Brooks",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "sb_35",
+          "canonical": "Saucony",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "sb_36",
+          "canonical": "Babolat",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "sb_37",
+          "canonical": "Head",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "sb_38",
+          "canonical": "Lacoste",
+          "aliases": [],
+          "rarity": 1.72
+        },
+        {
+          "id": "sb_39",
+          "canonical": "Oakley",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "sb_40",
+          "canonical": "Speedo",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "sb_41",
+          "canonical": "Arena",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "sb_42",
+          "canonical": "Patagonia",
+          "aliases": [],
+          "rarity": 1.78
+        },
+        {
+          "id": "sb_43",
+          "canonical": "Gymshark",
+          "aliases": [],
+          "rarity": 1.79
+        },
+        {
+          "id": "sb_44",
+          "canonical": "Spalding",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "sb_45",
+          "canonical": "Molten",
+          "aliases": [],
+          "rarity": 1.81
+        },
+        {
+          "id": "sb_46",
+          "canonical": "Erke",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "sb_47",
+          "canonical": "Lotto",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "sb_48",
+          "canonical": "Zocker",
+          "aliases": [],
+          "rarity": 1.86
+        },
+        {
+          "id": "sb_49",
+          "canonical": "Wika",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "sb_50",
+          "canonical": "Jogarbola",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "sb_51",
+          "canonical": "Grand Sport",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "sb_52",
+          "canonical": "Diadora",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "sb_53",
+          "canonical": "Joma",
+          "aliases": [],
+          "rarity": 1.96
+        },
+        {
+          "id": "sb_54",
+          "canonical": "Macron",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "sb_55",
+          "canonical": "Hummel",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "sb_56",
+          "canonical": "Le Coq Sportif",
+          "aliases": [],
+          "rarity": 2.02
+        },
+        {
+          "id": "sb_57",
+          "canonical": "Ellesse",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "sb_58",
+          "canonical": "Alo Yoga",
+          "aliases": [
+            "alo"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "sb_59",
+          "canonical": "Vuori",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "sb_60",
+          "canonical": "Arc'teryx",
+          "aliases": [
+            "arcteryx"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "sb_61",
+          "canonical": "Mammut",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "sb_62",
+          "canonical": "Merrell",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "sb_63",
+          "canonical": "Altra",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "sb_64",
+          "canonical": "K-Swiss",
+          "aliases": [
+            "k swiss"
+          ],
+          "rarity": 2.17
+        },
+        {
+          "id": "sb_65",
+          "canonical": "Dunlop",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "sb_66",
+          "canonical": "Prince",
+          "aliases": [],
+          "rarity": 2.19
+        },
+        {
+          "id": "sb_67",
+          "canonical": "Tecnifibre",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "sb_68",
+          "canonical": "Kipsta",
+          "aliases": [],
+          "rarity": 2.21
+        },
+        {
+          "id": "sb_69",
+          "canonical": "Kalenji",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "sb_70",
+          "canonical": "Quechua",
+          "aliases": [],
+          "rarity": 2.24
+        },
+        {
+          "id": "sb_71",
+          "canonical": "Kawasaki",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "sb_72",
+          "canonical": "Apacs",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "sb_73",
+          "canonical": "Kumpoo",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "sb_74",
+          "canonical": "Felet",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "sb_75",
+          "canonical": "ProAce",
+          "aliases": [],
+          "rarity": 2.34
+        },
+        {
+          "id": "sb_76",
+          "canonical": "Joola",
+          "aliases": [],
+          "rarity": 2.36
+        },
+        {
+          "id": "sb_77",
+          "canonical": "Selkirk",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "sb_78",
+          "canonical": "Butterfly",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "sb_79",
+          "canonical": "DHS",
+          "aliases": [
+            "double happiness"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "sb_80",
+          "canonical": "Titleist",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "sb_81",
+          "canonical": "TaylorMade",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "sb_82",
+          "canonical": "Callaway",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "sb_83",
+          "canonical": "Ping",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "sb_84",
+          "canonical": "Kelme",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "sb_85",
+          "canonical": "Erreà",
+          "aliases": [],
+          "rarity": 2.54
+        },
+        {
+          "id": "sb_86",
+          "canonical": "Castore",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "sb_87",
+          "canonical": "Onitsuka Tiger",
+          "aliases": [],
+          "rarity": 2.56
+        },
+        {
+          "id": "sb_88",
+          "canonical": "Karhu",
+          "aliases": [],
+          "rarity": 2.57
+        },
+        {
+          "id": "sb_89",
+          "canonical": "La Sportiva",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "sb_90",
+          "canonical": "Scarpa",
+          "aliases": [],
+          "rarity": 2.59
+        },
+        {
+          "id": "sb_91",
+          "canonical": "TYR",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "sb_92",
+          "canonical": "Rapha",
+          "aliases": [],
+          "rarity": 2.61
+        },
+        {
+          "id": "sb_93",
+          "canonical": "Specialized",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "sb_94",
+          "canonical": "Trek",
+          "aliases": [],
+          "rarity": 2.63
+        },
+        {
+          "id": "sb_95",
+          "canonical": "Giant",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "sb_96",
+          "canonical": "Everlast",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "sb_97",
+          "canonical": "Venum",
+          "aliases": [],
+          "rarity": 2.67
+        },
+        {
+          "id": "sb_98",
+          "canonical": "Fairtex",
+          "aliases": [],
+          "rarity": 2.69
+        },
+        {
+          "id": "sb_99",
+          "canonical": "Norda",
+          "aliases": [],
+          "rarity": 2.74
+        },
+        {
+          "id": "sb_100",
+          "canonical": "Tracksmith",
+          "aliases": [],
+          "rarity": 2.78
+        },
+        {
+          "id": "sb_101",
+          "canonical": "Satisfy",
+          "aliases": [],
+          "rarity": 2.81
+        },
+        {
+          "id": "sb_102",
+          "canonical": "Soar Running",
+          "aliases": [],
+          "rarity": 2.84
+        },
+        {
+          "id": "sb_103",
+          "canonical": "Kettler",
+          "aliases": [],
+          "rarity": 2.87
+        },
+        {
+          "id": "sb_104",
+          "canonical": "Slazenger",
+          "aliases": [],
+          "rarity": 2.9
+        },
+        {
+          "id": "sb_105",
+          "canonical": "Stiga",
+          "aliases": [],
+          "rarity": 2.93
+        },
+        {
+          "id": "sb_106",
+          "canonical": "Donnay",
+          "aliases": [],
+          "rarity": 2.96
+        },
+        {
+          "id": "sb_107",
+          "canonical": "Canterbury",
+          "aliases": [],
+          "rarity": 2.99
+        }
+      ]
     }
   ]
 }

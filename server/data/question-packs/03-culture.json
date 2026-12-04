@@ -3120,6 +3120,1530 @@
           "rarity": 2.98
         }
       ]
+    },
+    {
+      "id": "vietnamese_surnames",
+      "prompt": "Kể tên một Họ của Người Việt",
+      "category": "Văn hóa Việt Nam",
+      "hint": "Từ các họ phổ biến cho tới các họ hiếm, họ kép hay họ các dân tộc Việt Nam.",
+      "answers": [
+        {
+          "id": "ho_0",
+          "canonical": "Nguyễn",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "ho_1",
+          "canonical": "Trần",
+          "aliases": [],
+          "rarity": 1.02
+        },
+        {
+          "id": "ho_2",
+          "canonical": "Lê",
+          "aliases": [],
+          "rarity": 1.04
+        },
+        {
+          "id": "ho_3",
+          "canonical": "Phạm",
+          "aliases": [],
+          "rarity": 1.06
+        },
+        {
+          "id": "ho_4",
+          "canonical": "Hoàng",
+          "aliases": [],
+          "rarity": 1.08
+        },
+        {
+          "id": "ho_5",
+          "canonical": "Huỳnh",
+          "aliases": [],
+          "rarity": 1.09
+        },
+        {
+          "id": "ho_6",
+          "canonical": "Vũ",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "ho_7",
+          "canonical": "Võ",
+          "aliases": [],
+          "rarity": 1.11
+        },
+        {
+          "id": "ho_8",
+          "canonical": "Phan",
+          "aliases": [],
+          "rarity": 1.12
+        },
+        {
+          "id": "ho_9",
+          "canonical": "Trương",
+          "aliases": [],
+          "rarity": 1.13
+        },
+        {
+          "id": "ho_10",
+          "canonical": "Bùi",
+          "aliases": [],
+          "rarity": 1.14
+        },
+        {
+          "id": "ho_11",
+          "canonical": "Đặng",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "ho_12",
+          "canonical": "Đỗ",
+          "aliases": [],
+          "rarity": 1.16
+        },
+        {
+          "id": "ho_13",
+          "canonical": "Ngô",
+          "aliases": [],
+          "rarity": 1.17
+        },
+        {
+          "id": "ho_14",
+          "canonical": "Hồ",
+          "aliases": [],
+          "rarity": 1.18
+        },
+        {
+          "id": "ho_15",
+          "canonical": "Dương",
+          "aliases": [],
+          "rarity": 1.19
+        },
+        {
+          "id": "ho_16",
+          "canonical": "Lý",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "ho_17",
+          "canonical": "Đinh",
+          "aliases": [],
+          "rarity": 1.21
+        },
+        {
+          "id": "ho_18",
+          "canonical": "Đoàn",
+          "aliases": [],
+          "rarity": 1.23
+        },
+        {
+          "id": "ho_19",
+          "canonical": "Trịnh",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "ho_20",
+          "canonical": "Mai",
+          "aliases": [],
+          "rarity": 1.27
+        },
+        {
+          "id": "ho_21",
+          "canonical": "Cao",
+          "aliases": [],
+          "rarity": 1.29
+        },
+        {
+          "id": "ho_22",
+          "canonical": "Đào",
+          "aliases": [],
+          "rarity": 1.31
+        },
+        {
+          "id": "ho_23",
+          "canonical": "Lương",
+          "aliases": [],
+          "rarity": 1.33
+        },
+        {
+          "id": "ho_24",
+          "canonical": "Tạ",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "ho_25",
+          "canonical": "Lưu",
+          "aliases": [],
+          "rarity": 1.37
+        },
+        {
+          "id": "ho_26",
+          "canonical": "Chu",
+          "aliases": [],
+          "rarity": 1.39
+        },
+        {
+          "id": "ho_27",
+          "canonical": "Tô",
+          "aliases": [],
+          "rarity": 1.41
+        },
+        {
+          "id": "ho_28",
+          "canonical": "Thái",
+          "aliases": [],
+          "rarity": 1.43
+        },
+        {
+          "id": "ho_29",
+          "canonical": "Vương",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "ho_30",
+          "canonical": "Phùng",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "ho_31",
+          "canonical": "Châu",
+          "aliases": [],
+          "rarity": 1.47
+        },
+        {
+          "id": "ho_32",
+          "canonical": "Hà",
+          "aliases": [],
+          "rarity": 1.48
+        },
+        {
+          "id": "ho_33",
+          "canonical": "Lâm",
+          "aliases": [],
+          "rarity": 1.49
+        },
+        {
+          "id": "ho_34",
+          "canonical": "Tống",
+          "aliases": [],
+          "rarity": 1.51
+        },
+        {
+          "id": "ho_35",
+          "canonical": "Quách",
+          "aliases": [],
+          "rarity": 1.53
+        },
+        {
+          "id": "ho_36",
+          "canonical": "Mạc",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "ho_37",
+          "canonical": "Tăng",
+          "aliases": [],
+          "rarity": 1.57
+        },
+        {
+          "id": "ho_38",
+          "canonical": "Hứa",
+          "aliases": [],
+          "rarity": 1.59
+        },
+        {
+          "id": "ho_39",
+          "canonical": "Diệp",
+          "aliases": [],
+          "rarity": 1.61
+        },
+        {
+          "id": "ho_40",
+          "canonical": "Bạch",
+          "aliases": [],
+          "rarity": 1.63
+        },
+        {
+          "id": "ho_41",
+          "canonical": "Kiều",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "ho_42",
+          "canonical": "Triệu",
+          "aliases": [],
+          "rarity": 1.67
+        },
+        {
+          "id": "ho_43",
+          "canonical": "La",
+          "aliases": [],
+          "rarity": 1.69
+        },
+        {
+          "id": "ho_44",
+          "canonical": "Nông",
+          "aliases": [],
+          "rarity": 1.71
+        },
+        {
+          "id": "ho_45",
+          "canonical": "Thạch",
+          "aliases": [],
+          "rarity": 1.73
+        },
+        {
+          "id": "ho_46",
+          "canonical": "Từ",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "ho_47",
+          "canonical": "Đồng",
+          "aliases": [],
+          "rarity": 1.79
+        },
+        {
+          "id": "ho_48",
+          "canonical": "Tôn",
+          "aliases": [],
+          "rarity": 1.81
+        },
+        {
+          "id": "ho_49",
+          "canonical": "Nghiêm",
+          "aliases": [],
+          "rarity": 1.83
+        },
+        {
+          "id": "ho_50",
+          "canonical": "Lại",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "ho_51",
+          "canonical": "Khúc",
+          "aliases": [],
+          "rarity": 1.86
+        },
+        {
+          "id": "ho_52",
+          "canonical": "Thân",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "ho_53",
+          "canonical": "Doãn",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "ho_54",
+          "canonical": "Tào",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "ho_55",
+          "canonical": "Đàm",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "ho_56",
+          "canonical": "Vi",
+          "aliases": [],
+          "rarity": 1.96
+        },
+        {
+          "id": "ho_57",
+          "canonical": "Bế",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "ho_58",
+          "canonical": "Ma",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "ho_59",
+          "canonical": "Sơn",
+          "aliases": [],
+          "rarity": 2.02
+        },
+        {
+          "id": "ho_60",
+          "canonical": "Danh",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "ho_61",
+          "canonical": "Giang",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "ho_62",
+          "canonical": "Lục",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "ho_63",
+          "canonical": "Chung",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "ho_64",
+          "canonical": "Tiêu",
+          "aliases": [],
+          "rarity": 2.11
+        },
+        {
+          "id": "ho_65",
+          "canonical": "Khổng",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "ho_66",
+          "canonical": "Cù",
+          "aliases": [],
+          "rarity": 2.13
+        },
+        {
+          "id": "ho_67",
+          "canonical": "Khuất",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "ho_68",
+          "canonical": "Phí",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "ho_69",
+          "canonical": "Tôn Thất",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "ho_70",
+          "canonical": "Tôn Nữ",
+          "aliases": [],
+          "rarity": 2.17
+        },
+        {
+          "id": "ho_71",
+          "canonical": "Lò",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "ho_72",
+          "canonical": "Sùng",
+          "aliases": [],
+          "rarity": 2.19
+        },
+        {
+          "id": "ho_73",
+          "canonical": "Thào",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "ho_74",
+          "canonical": "Vàng",
+          "aliases": [],
+          "rarity": 2.21
+        },
+        {
+          "id": "ho_75",
+          "canonical": "Mẫn",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "ho_76",
+          "canonical": "Chế",
+          "aliases": [],
+          "rarity": 2.23
+        },
+        {
+          "id": "ho_77",
+          "canonical": "Khương",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "ho_78",
+          "canonical": "Ngụy",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "ho_79",
+          "canonical": "Nhâm",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "ho_80",
+          "canonical": "Uông",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "ho_81",
+          "canonical": "Khâu",
+          "aliases": [],
+          "rarity": 2.34
+        },
+        {
+          "id": "ho_82",
+          "canonical": "Sầm",
+          "aliases": [],
+          "rarity": 2.36
+        },
+        {
+          "id": "ho_83",
+          "canonical": "Bành",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "ho_84",
+          "canonical": "Thẩm",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "ho_85",
+          "canonical": "Lư",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "ho_86",
+          "canonical": "Sử",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "ho_87",
+          "canonical": "Ông",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "ho_88",
+          "canonical": "Trầm",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "ho_89",
+          "canonical": "Tưởng",
+          "aliases": [],
+          "rarity": 2.51
+        },
+        {
+          "id": "ho_90",
+          "canonical": "Nhan",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "ho_91",
+          "canonical": "Ninh",
+          "aliases": [],
+          "rarity": 2.53
+        },
+        {
+          "id": "ho_92",
+          "canonical": "Viên",
+          "aliases": [],
+          "rarity": 2.54
+        },
+        {
+          "id": "ho_93",
+          "canonical": "Đường",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "ho_94",
+          "canonical": "Thiều",
+          "aliases": [],
+          "rarity": 2.56
+        },
+        {
+          "id": "ho_95",
+          "canonical": "Biện",
+          "aliases": [],
+          "rarity": 2.57
+        },
+        {
+          "id": "ho_96",
+          "canonical": "Chử",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "ho_97",
+          "canonical": "Cấn",
+          "aliases": [],
+          "rarity": 2.59
+        },
+        {
+          "id": "ho_98",
+          "canonical": "Hàn",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "ho_99",
+          "canonical": "Ân",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "ho_100",
+          "canonical": "Quàng",
+          "aliases": [],
+          "rarity": 2.63
+        },
+        {
+          "id": "ho_101",
+          "canonical": "Mùa",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "ho_102",
+          "canonical": "Lầu",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "ho_103",
+          "canonical": "Cà",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "ho_104",
+          "canonical": "Xa",
+          "aliases": [],
+          "rarity": 2.67
+        },
+        {
+          "id": "ho_105",
+          "canonical": "Dư",
+          "aliases": [],
+          "rarity": 2.68
+        },
+        {
+          "id": "ho_106",
+          "canonical": "Âu",
+          "aliases": [],
+          "rarity": 2.69
+        },
+        {
+          "id": "ho_107",
+          "canonical": "Hoàng Phủ",
+          "aliases": [],
+          "rarity": 2.72
+        },
+        {
+          "id": "ho_108",
+          "canonical": "Nguyễn Khoa",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "ho_109",
+          "canonical": "Âu Dương",
+          "aliases": [],
+          "rarity": 2.78
+        },
+        {
+          "id": "ho_110",
+          "canonical": "Điêu",
+          "aliases": [],
+          "rarity": 2.8
+        },
+        {
+          "id": "ho_111",
+          "canonical": "Rơ Châm",
+          "aliases": [],
+          "rarity": 2.82
+        },
+        {
+          "id": "ho_112",
+          "canonical": "Ksor",
+          "aliases": [],
+          "rarity": 2.85
+        },
+        {
+          "id": "ho_113",
+          "canonical": "Ứng",
+          "aliases": [],
+          "rarity": 2.88
+        },
+        {
+          "id": "ho_114",
+          "canonical": "Bá",
+          "aliases": [],
+          "rarity": 2.91
+        },
+        {
+          "id": "ho_115",
+          "canonical": "Lều",
+          "aliases": [],
+          "rarity": 2.94
+        },
+        {
+          "id": "ho_116",
+          "canonical": "Hạch",
+          "aliases": [],
+          "rarity": 2.97
+        },
+        {
+          "id": "ho_117",
+          "canonical": "Trác",
+          "aliases": [],
+          "rarity": 2.99
+        }
+      ]
+    },
+    {
+      "id": "vietnamese_breakfast",
+      "prompt": "Các món ăn sáng Việt Nam",
+      "category": "Ẩm thực",
+      "hint": "Các món ăn sáng phổ biến ở Việt Nam",
+      "answers": [
+        {
+          "id": "vn_bf_001",
+          "canonical": "Phở",
+          "aliases": [
+            "phở nước"
+          ],
+          "rarity": 1.00
+        },
+        {
+          "id": "vn_bf_002",
+          "canonical": "Bánh mì",
+          "aliases": [
+            "bánh mỳ",
+            "bánh mì thịt",
+            "bánh mỳ thịt",
+            "bánh mì kẹp",
+            "bánh mỳ kẹp"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "vn_bf_003",
+          "canonical": "Xôi",
+          "aliases": [],
+          "rarity": 1.04
+        },
+        {
+          "id": "vn_bf_004",
+          "canonical": "Cơm tấm",
+          "aliases": [
+            "cơm sườn",
+            "cơm tấm sườn",
+            "cơm tấm sườn bì chả"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "vn_bf_005",
+          "canonical": "Bún bò Huế",
+          "aliases": [
+            "bún bò"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "vn_bf_006",
+          "canonical": "Hủ tiếu",
+          "aliases": [
+            "hủ tíu"
+          ],
+          "rarity": 1.10
+        },
+        {
+          "id": "vn_bf_007",
+          "canonical": "Bánh cuốn",
+          "aliases": [
+            "bánh cuốn nóng",
+            "bánh cuốn nhân thịt"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "vn_bf_008",
+          "canonical": "Cháo",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "vn_bf_009",
+          "canonical": "Bún riêu",
+          "aliases": [
+            "bún riêu cua",
+            "bún riêu ốc"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "vn_bf_010",
+          "canonical": "Phở bò",
+          "aliases": [
+            "phở tái",
+            "phở chín",
+            "phở tái nạm",
+            "phở bò tái"
+          ],
+          "rarity": 1.20
+        },
+        {
+          "id": "vn_bf_011",
+          "canonical": "Phở gà",
+          "aliases": [],
+          "rarity": 1.22
+        },
+        {
+          "id": "vn_bf_012",
+          "canonical": "Xôi xéo",
+          "aliases": [],
+          "rarity": 1.24
+        },
+        {
+          "id": "vn_bf_013",
+          "canonical": "Bánh giò",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "vn_bf_014",
+          "canonical": "Bánh mì ốp la",
+          "aliases": [
+            "bánh mỳ ốp la",
+            "bánh mì trứng",
+            "bánh mỳ trứng",
+            "bánh mì trứng ốp la",
+            "bánh mỳ trứng ốp la"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "vn_bf_015",
+          "canonical": "Cháo lòng",
+          "aliases": [],
+          "rarity": 1.30
+        },
+        {
+          "id": "vn_bf_016",
+          "canonical": "Mì Quảng",
+          "aliases": [
+            "mỳ Quảng"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "vn_bf_017",
+          "canonical": "Xôi mặn",
+          "aliases": [
+            "xôi thập cẩm"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "vn_bf_018",
+          "canonical": "Bánh mì chảo",
+          "aliases": [
+            "bánh mỳ chảo"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "vn_bf_019",
+          "canonical": "Bánh ướt",
+          "aliases": [
+            "bánh ướt chả lụa"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "vn_bf_020",
+          "canonical": "Cháo sườn",
+          "aliases": [
+            "cháo sườn sụn",
+            "cháo sườn quẩy"
+          ],
+          "rarity": 1.40
+        },
+        {
+          "id": "vn_bf_021",
+          "canonical": "Bún mọc",
+          "aliases": [],
+          "rarity": 1.42
+        },
+        {
+          "id": "vn_bf_022",
+          "canonical": "Hủ tiếu Nam Vang",
+          "aliases": [
+            "hủ tíu Nam Vang"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "vn_bf_023",
+          "canonical": "Xôi gà",
+          "aliases": [
+            "xôi gà xé"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "vn_bf_024",
+          "canonical": "Bún thịt nướng",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "vn_bf_025",
+          "canonical": "Bánh mì pate",
+          "aliases": [
+            "bánh mỳ pate",
+            "bánh mì pa tê",
+            "bánh mỳ pa tê"
+          ],
+          "rarity": 1.47
+        },
+        {
+          "id": "vn_bf_026",
+          "canonical": "Bún ốc",
+          "aliases": [
+            "bún ốc nguội"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "vn_bf_027",
+          "canonical": "Bánh canh",
+          "aliases": [],
+          "rarity": 1.49
+        },
+        {
+          "id": "vn_bf_028",
+          "canonical": "Xôi gấc",
+          "aliases": [],
+          "rarity": 1.50
+        },
+        {
+          "id": "vn_bf_029",
+          "canonical": "Cháo gà",
+          "aliases": [],
+          "rarity": 1.52
+        },
+        {
+          "id": "vn_bf_030",
+          "canonical": "Bò kho",
+          "aliases": [
+            "bánh mì bò kho",
+            "bánh mỳ bò kho",
+            "hủ tiếu bò kho",
+            "hủ tíu bò kho"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "vn_bf_031",
+          "canonical": "Bò né",
+          "aliases": [],
+          "rarity": 1.56
+        },
+        {
+          "id": "vn_bf_032",
+          "canonical": "Bánh mì chả cá",
+          "aliases": [
+            "bánh mỳ chả cá",
+            "bánh mì chả cá nóng",
+            "bánh mỳ chả cá nóng"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "vn_bf_033",
+          "canonical": "Xôi khúc",
+          "aliases": [
+            "bánh khúc"
+          ],
+          "rarity": 1.60
+        },
+        {
+          "id": "vn_bf_034",
+          "canonical": "Bún cá",
+          "aliases": [
+            "bún cá rô đồng"
+          ],
+          "rarity": 1.61
+        },
+        {
+          "id": "vn_bf_035",
+          "canonical": "Bánh mì xíu mại",
+          "aliases": [
+            "bánh mỳ xíu mại",
+            "bánh mì xíu mại chén",
+            "bánh mỳ xíu mại chén"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "vn_bf_036",
+          "canonical": "Bún thang",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "vn_bf_037",
+          "canonical": "Bánh canh cua",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "vn_bf_038",
+          "canonical": "Bánh dày giò",
+          "aliases": [
+            "bánh dầy giò",
+            "bánh giầy giò",
+            "bánh dày chả",
+            "bánh dầy chả",
+            "bánh dày",
+            "bánh dầy",
+            "bánh giầy"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "vn_bf_039",
+          "canonical": "Súp cua",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "vn_bf_040",
+          "canonical": "Bánh mì que",
+          "aliases": [
+            "bánh mỳ que",
+            "bánh mì cay",
+            "bánh mỳ cay",
+            "bánh mì que Hải Phòng",
+            "bánh mỳ que Hải Phòng"
+          ],
+          "rarity": 1.70
+        },
+        {
+          "id": "vn_bf_041",
+          "canonical": "Xôi đậu xanh",
+          "aliases": [
+            "xôi đỗ xanh"
+          ],
+          "rarity": 1.71
+        },
+        {
+          "id": "vn_bf_042",
+          "canonical": "Bánh mì thịt nướng",
+          "aliases": [
+            "bánh mỳ thịt nướng"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "vn_bf_043",
+          "canonical": "Xôi lạc",
+          "aliases": [
+            "xôi đậu phộng"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "vn_bf_044",
+          "canonical": "Hủ tiếu gõ",
+          "aliases": [
+            "hủ tíu gõ"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "vn_bf_045",
+          "canonical": "Cháo vịt",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "vn_bf_046",
+          "canonical": "Bánh mì chả lụa",
+          "aliases": [
+            "bánh mỳ chả lụa",
+            "bánh mì chả",
+            "bánh mỳ chả",
+            "bánh mì giò chả",
+            "bánh mỳ giò chả"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "vn_bf_047",
+          "canonical": "Cháo trắng",
+          "aliases": [
+            "cháo trắng hột vịt muối",
+            "cháo trắng trứng muối",
+            "cháo trắng lá dứa"
+          ],
+          "rarity": 1.79
+        },
+        {
+          "id": "vn_bf_048",
+          "canonical": "Bún chả cá",
+          "aliases": [
+            "bún chả cá Nha Trang",
+            "bún chả cá Quy Nhơn",
+            "bún chả cá Đà Nẵng"
+          ],
+          "rarity": 1.80
+        },
+        {
+          "id": "vn_bf_049",
+          "canonical": "Bánh bèo",
+          "aliases": [
+            "bánh bèo chén"
+          ],
+          "rarity": 1.81
+        },
+        {
+          "id": "vn_bf_050",
+          "canonical": "Bánh bột lọc",
+          "aliases": [
+            "bánh lọc"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "vn_bf_051",
+          "canonical": "Miến gà",
+          "aliases": [],
+          "rarity": 1.83
+        },
+        {
+          "id": "vn_bf_052",
+          "canonical": "Bánh chưng",
+          "aliases": [
+            "bánh chưng rán",
+            "bánh chưng chiên"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "vn_bf_053",
+          "canonical": "Cao lầu",
+          "aliases": [],
+          "rarity": 1.86
+        },
+        {
+          "id": "vn_bf_054",
+          "canonical": "Bún mắm",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "vn_bf_055",
+          "canonical": "Bánh mì heo quay",
+          "aliases": [
+            "bánh mỳ heo quay"
+          ],
+          "rarity": 1.90
+        },
+        {
+          "id": "vn_bf_056",
+          "canonical": "Xôi vò",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "vn_bf_057",
+          "canonical": "Bánh đa cua",
+          "aliases": [
+            "bánh đa cua Hải Phòng"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "vn_bf_058",
+          "canonical": "Cháo lươn",
+          "aliases": [
+            "cháo lươn Nghệ An"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "vn_bf_059",
+          "canonical": "Bánh hỏi",
+          "aliases": [
+            "bánh hỏi lòng heo",
+            "bánh hỏi thịt nướng",
+            "bánh hỏi heo quay"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "vn_bf_060",
+          "canonical": "Bánh căn",
+          "aliases": [
+            "bánh căn Đà Lạt",
+            "bánh căn Nha Trang"
+          ],
+          "rarity": 2.00
+        },
+        {
+          "id": "vn_bf_061",
+          "canonical": "Cháo trai",
+          "aliases": [],
+          "rarity": 2.02
+        },
+        {
+          "id": "vn_bf_062",
+          "canonical": "Xôi bắp",
+          "aliases": [
+            "xôi ngô"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "vn_bf_063",
+          "canonical": "Bánh tằm bì",
+          "aliases": [
+            "bánh tằm"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "vn_bf_064",
+          "canonical": "Bánh mì bì",
+          "aliases": [
+            "bánh mỳ bì"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "vn_bf_065",
+          "canonical": "Miến lươn",
+          "aliases": [],
+          "rarity": 2.10
+        },
+        {
+          "id": "vn_bf_066",
+          "canonical": "Bánh canh chả cá",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "vn_bf_067",
+          "canonical": "Xôi thịt",
+          "aliases": [
+            "xôi thịt kho",
+            "xôi trứng thịt"
+          ],
+          "rarity": 2.13
+        },
+        {
+          "id": "vn_bf_068",
+          "canonical": "Xôi ruốc",
+          "aliases": [
+            "xôi chà bông"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "vn_bf_069",
+          "canonical": "Bánh mì gà",
+          "aliases": [
+            "bánh mỳ gà",
+            "bánh mì gà xé",
+            "bánh mỳ gà xé"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "vn_bf_070",
+          "canonical": "Bánh đúc nóng",
+          "aliases": [
+            "bánh đúc"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "vn_bf_071",
+          "canonical": "Bánh canh giò heo",
+          "aliases": [
+            "bánh canh xương"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "vn_bf_072",
+          "canonical": "Xôi đậu đen",
+          "aliases": [
+            "xôi đỗ đen"
+          ],
+          "rarity": 2.19
+        },
+        {
+          "id": "vn_bf_073",
+          "canonical": "Bún sườn chua",
+          "aliases": [
+            "bún dọc mùng"
+          ],
+          "rarity": 2.20
+        },
+        {
+          "id": "vn_bf_074",
+          "canonical": "Bánh nậm",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "vn_bf_075",
+          "canonical": "Cơm hến",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "vn_bf_076",
+          "canonical": "Hủ tiếu Mỹ Tho",
+          "aliases": [
+            "hủ tíu Mỹ Tho"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "vn_bf_077",
+          "canonical": "Hủ tiếu Sa Đéc",
+          "aliases": [
+            "hủ tíu Sa Đéc"
+          ],
+          "rarity": 2.30
+        },
+        {
+          "id": "vn_bf_078",
+          "canonical": "Bánh ướt lòng gà",
+          "aliases": [
+            "bánh ướt lòng gà Đà Lạt"
+          ],
+          "rarity": 2.33
+        },
+        {
+          "id": "vn_bf_079",
+          "canonical": "Phở khô Gia Lai",
+          "aliases": [
+            "phở khô",
+            "phở hai tô"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "vn_bf_080",
+          "canonical": "Bánh mì cá hộp",
+          "aliases": [
+            "bánh mỳ cá hộp",
+            "bánh mì cá mòi",
+            "bánh mỳ cá mòi"
+          ],
+          "rarity": 2.39
+        },
+        {
+          "id": "vn_bf_081",
+          "canonical": "Bún nước lèo",
+          "aliases": [
+            "bún nước lèo Sóc Trăng",
+            "bún nước lèo Trà Vinh"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "vn_bf_082",
+          "canonical": "Xôi ngũ sắc",
+          "aliases": [
+            "xôi năm màu"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "vn_bf_083",
+          "canonical": "Xôi sắn",
+          "aliases": [
+            "xôi khoai mì"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "vn_bf_084",
+          "canonical": "Bánh canh ghẹ",
+          "aliases": [],
+          "rarity": 2.50
+        },
+        {
+          "id": "vn_bf_085",
+          "canonical": "Bánh canh cá lóc",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "vn_bf_086",
+          "canonical": "Bún quậy",
+          "aliases": [
+            "bún quậy Phú Quốc"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "vn_bf_087",
+          "canonical": "Xôi lá cẩm",
+          "aliases": [],
+          "rarity": 2.57
+        },
+        {
+          "id": "vn_bf_088",
+          "canonical": "Phở chua",
+          "aliases": [
+            "phở chua Lạng Sơn",
+            "phở chua Cao Bằng"
+          ],
+          "rarity": 2.59
+        },
+        {
+          "id": "vn_bf_089",
+          "canonical": "Cháo hàu",
+          "aliases": [],
+          "rarity": 2.61
+        },
+        {
+          "id": "vn_bf_090",
+          "canonical": "Bún bung",
+          "aliases": [],
+          "rarity": 2.63
+        },
+        {
+          "id": "vn_bf_091",
+          "canonical": "Bún ngan",
+          "aliases": [
+            "bún ngan măng tiết"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "vn_bf_092",
+          "canonical": "Bánh canh Trảng Bàng",
+          "aliases": [],
+          "rarity": 2.68
+        },
+        {
+          "id": "vn_bf_093",
+          "canonical": "Bánh canh hẹ",
+          "aliases": [
+            "bánh canh hẹ Phú Yên"
+          ],
+          "rarity": 2.71
+        },
+        {
+          "id": "vn_bf_094",
+          "canonical": "Bánh cuốn Cao Bằng",
+          "aliases": [
+            "bánh cuốn canh",
+            "bánh cuốn canh Cao Bằng",
+            "bánh cuốn nước xương"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "vn_bf_095",
+          "canonical": "Xôi chim",
+          "aliases": [
+            "xôi chim câu",
+            "xôi bồ câu"
+          ],
+          "rarity": 2.77
+        },
+        {
+          "id": "vn_bf_096",
+          "canonical": "Bánh mướt",
+          "aliases": [
+            "bánh mướt Nghệ An",
+            "bánh mướt xáo lòng"
+          ],
+          "rarity": 2.80
+        },
+        {
+          "id": "vn_bf_097",
+          "canonical": "Cháo canh",
+          "aliases": [
+            "cháo canh Quảng Bình",
+            "cháo canh cá lóc"
+          ],
+          "rarity": 2.83
+        },
+        {
+          "id": "vn_bf_098",
+          "canonical": "Phở vịt quay",
+          "aliases": [
+            "phở vịt quay Lạng Sơn",
+            "phở vịt"
+          ],
+          "rarity": 2.87
+        },
+        {
+          "id": "vn_bf_099",
+          "canonical": "Bún kèn",
+          "aliases": [
+            "bún kèn Phú Quốc",
+            "bún kèn Hà Tiên"
+          ],
+          "rarity": 2.91
+        },
+        {
+          "id": "vn_bf_100",
+          "canonical": "Bún nhâm",
+          "aliases": [
+            "bún nhâm Hà Tiên"
+          ],
+          "rarity": 2.96
+        }
+      ]
     }
   ]
 }

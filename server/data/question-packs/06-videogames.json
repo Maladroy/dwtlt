@@ -1784,6 +1784,1777 @@
                     "rarity": 2.99
                 }
             ]
+        },
+        {
+            "id": "sports_video_games",
+            "prompt": "Kể tên một Trò chơi điện tử Thể thao",
+            "category": "Game & Giải trí",
+            "hint": "Không tính hậu bản hay phiên bản theo năm. Bao gồm bóng đá, thể thao mạo hiểm, quản lý đội bóng... (không tính game đua xe thuần túy).",
+            "answers": [
+                {
+                    "id": "svg_0",
+                    "canonical": "FIFA",
+                    "aliases": [
+                        "ea sports fc",
+                        "ea fc",
+                        "fifa online",
+                        "fc online",
+                        "fo4",
+                        "fco"
+                    ],
+                    "rarity": 1.00
+                },
+                {
+                    "id": "svg_1",
+                    "canonical": "PES",
+                    "aliases": [
+                        "pro evolution soccer",
+                        "efootball",
+                        "winning eleven"
+                    ],
+                    "rarity": 1.03
+                },
+                {
+                    "id": "svg_2",
+                    "canonical": "NBA 2K",
+                    "aliases": [],
+                    "rarity": 1.07
+                },
+                {
+                    "id": "svg_3",
+                    "canonical": "Dream League Soccer",
+                    "aliases": [
+                        "dls"
+                    ],
+                    "rarity": 1.11
+                },
+                {
+                    "id": "svg_4",
+                    "canonical": "Rocket League",
+                    "aliases": [],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "svg_5",
+                    "canonical": "Wii Sports",
+                    "aliases": [
+                        "nintendo switch sports"
+                    ],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "svg_6",
+                    "canonical": "Football Manager",
+                    "aliases": [
+                        "fm",
+                        "championship manager"
+                    ],
+                    "rarity": 1.22
+                },
+                {
+                    "id": "svg_7",
+                    "canonical": "8 Ball Pool",
+                    "aliases": [
+                        "bida 8 bóng"
+                    ],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "svg_8",
+                    "canonical": "WWE 2K",
+                    "aliases": [
+                        "wwe",
+                        "wwe smackdown"
+                    ],
+                    "rarity": 1.28
+                },
+                {
+                    "id": "svg_9",
+                    "canonical": "EA Sports UFC",
+                    "aliases": [
+                        "ufc"
+                    ],
+                    "rarity": 1.31
+                },
+                {
+                    "id": "svg_10",
+                    "canonical": "The Spike",
+                    "aliases": [
+                        "the spike cross",
+                        "the spike volleyball"
+                    ],
+                    "rarity": 1.34
+                },
+                {
+                    "id": "svg_11",
+                    "canonical": "Top Eleven",
+                    "aliases": [],
+                    "rarity": 1.37
+                },
+                {
+                    "id": "svg_12",
+                    "canonical": "Score! Hero",
+                    "aliases": [
+                        "score hero"
+                    ],
+                    "rarity": 1.40
+                },
+                {
+                    "id": "svg_13",
+                    "canonical": "Madden NFL",
+                    "aliases": [
+                        "madden"
+                    ],
+                    "rarity": 1.43
+                },
+                {
+                    "id": "svg_14",
+                    "canonical": "Tony Hawk's Pro Skater",
+                    "aliases": [
+                        "tony hawk",
+                        "thps"
+                    ],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "svg_15",
+                    "canonical": "Captain Tsubasa",
+                    "aliases": [
+                        "captain tsubasa dream team",
+                        "tsubasa"
+                    ],
+                    "rarity": 1.47
+                },
+                {
+                    "id": "svg_16",
+                    "canonical": "Golf With Your Friends",
+                    "aliases": [],
+                    "rarity": 1.48
+                },
+                {
+                    "id": "svg_17",
+                    "canonical": "Head Soccer",
+                    "aliases": [],
+                    "rarity": 1.49
+                },
+                {
+                    "id": "svg_18",
+                    "canonical": "NBA Live",
+                    "aliases": [],
+                    "rarity": 1.52
+                },
+                {
+                    "id": "svg_19",
+                    "canonical": "Inazuma Eleven",
+                    "aliases": [],
+                    "rarity": 1.55
+                },
+                {
+                    "id": "svg_20",
+                    "canonical": "Mario & Sonic at the Olympic Games",
+                    "aliases": [
+                        "mario and sonic"
+                    ],
+                    "rarity": 1.58
+                },
+                {
+                    "id": "svg_21",
+                    "canonical": "MLB The Show",
+                    "aliases": [],
+                    "rarity": 1.61
+                },
+                {
+                    "id": "svg_22",
+                    "canonical": "Mario Tennis",
+                    "aliases": [],
+                    "rarity": 1.64
+                },
+                {
+                    "id": "svg_23",
+                    "canonical": "FIFA Street",
+                    "aliases": [],
+                    "rarity": 1.66
+                },
+                {
+                    "id": "svg_24",
+                    "canonical": "Skate",
+                    "aliases": [],
+                    "rarity": 1.69
+                },
+                {
+                    "id": "svg_25",
+                    "canonical": "NBA Jam",
+                    "aliases": [],
+                    "rarity": 1.71
+                },
+                {
+                    "id": "svg_26",
+                    "canonical": "Fight Night",
+                    "aliases": [
+                        "fight night champion"
+                    ],
+                    "rarity": 1.73
+                },
+                {
+                    "id": "svg_27",
+                    "canonical": "EA Sports NHL",
+                    "aliases": [
+                        "nhl"
+                    ],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "svg_28",
+                    "canonical": "Rematch",
+                    "aliases": [],
+                    "rarity": 1.77
+                },
+                {
+                    "id": "svg_29",
+                    "canonical": "Kunio-kun no Nekketsu Soccer League",
+                    "aliases": [
+                        "goal 3",
+                        "đá bóng chưởng",
+                        "nekketsu soccer"
+                    ],
+                    "rarity": 1.79
+                },
+                {
+                    "id": "svg_30",
+                    "canonical": "Pong",
+                    "aliases": [],
+                    "rarity": 1.81
+                },
+                {
+                    "id": "svg_31",
+                    "canonical": "Steep",
+                    "aliases": [],
+                    "rarity": 1.82
+                },
+                {
+                    "id": "svg_32",
+                    "canonical": "Riders Republic",
+                    "aliases": [],
+                    "rarity": 1.83
+                },
+                {
+                    "id": "svg_33",
+                    "canonical": "PGA Tour 2K",
+                    "aliases": [
+                        "pga tour"
+                    ],
+                    "rarity": 1.84
+                },
+                {
+                    "id": "svg_34",
+                    "canonical": "Mario Strikers",
+                    "aliases": [
+                        "super mario strikers"
+                    ],
+                    "rarity": 1.87
+                },
+                {
+                    "id": "svg_35",
+                    "canonical": "Mario Golf",
+                    "aliases": [],
+                    "rarity": 1.90
+                },
+                {
+                    "id": "svg_36",
+                    "canonical": "What the Golf?",
+                    "aliases": [
+                        "what the golf"
+                    ],
+                    "rarity": 1.93
+                },
+                {
+                    "id": "svg_37",
+                    "canonical": "Punch-Out!!",
+                    "aliases": [
+                        "punch-out",
+                        "punch out"
+                    ],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "svg_38",
+                    "canonical": "SSX",
+                    "aliases": [
+                        "ssx tricky"
+                    ],
+                    "rarity": 1.99
+                },
+                {
+                    "id": "svg_39",
+                    "canonical": "TopSpin",
+                    "aliases": [
+                        "top spin"
+                    ],
+                    "rarity": 2.02
+                },
+                {
+                    "id": "svg_40",
+                    "canonical": "Virtua Tennis",
+                    "aliases": [],
+                    "rarity": 2.05
+                },
+                {
+                    "id": "svg_41",
+                    "canonical": "New Star Soccer",
+                    "aliases": [
+                        "nss"
+                    ],
+                    "rarity": 2.08
+                },
+                {
+                    "id": "svg_42",
+                    "canonical": "FreeStyle Street Basketball",
+                    "aliases": [
+                        "freestyle basketball",
+                        "3on3 freestyle"
+                    ],
+                    "rarity": 2.11
+                },
+                {
+                    "id": "svg_43",
+                    "canonical": "EA Sports College Football",
+                    "aliases": [
+                        "ncaa football"
+                    ],
+                    "rarity": 2.14
+                },
+                {
+                    "id": "svg_44",
+                    "canonical": "Retro Bowl",
+                    "aliases": [],
+                    "rarity": 2.17
+                },
+                {
+                    "id": "svg_45",
+                    "canonical": "Undisputed",
+                    "aliases": [],
+                    "rarity": 2.20
+                },
+                {
+                    "id": "svg_46",
+                    "canonical": "NBA Street",
+                    "aliases": [],
+                    "rarity": 2.22
+                },
+                {
+                    "id": "svg_47",
+                    "canonical": "Tiger Woods PGA Tour",
+                    "aliases": [
+                        "ea sports pga tour"
+                    ],
+                    "rarity": 2.23
+                },
+                {
+                    "id": "svg_48",
+                    "canonical": "PangYa",
+                    "aliases": [],
+                    "rarity": 2.24
+                },
+                {
+                    "id": "svg_49",
+                    "canonical": "Everybody's Golf",
+                    "aliases": [
+                        "hot shots golf"
+                    ],
+                    "rarity": 2.28
+                },
+                {
+                    "id": "svg_50",
+                    "canonical": "NFL Blitz",
+                    "aliases": [],
+                    "rarity": 2.32
+                },
+                {
+                    "id": "svg_51",
+                    "canonical": "OlliOlli",
+                    "aliases": [
+                        "olliolli world"
+                    ],
+                    "rarity": 2.36
+                },
+                {
+                    "id": "svg_52",
+                    "canonical": "Descenders",
+                    "aliases": [],
+                    "rarity": 2.40
+                },
+                {
+                    "id": "svg_53",
+                    "canonical": "Out of the Park Baseball",
+                    "aliases": [
+                        "ootp"
+                    ],
+                    "rarity": 2.44
+                },
+                {
+                    "id": "svg_54",
+                    "canonical": "Super Mega Baseball",
+                    "aliases": [],
+                    "rarity": 2.48
+                },
+                {
+                    "id": "svg_55",
+                    "canonical": "Golf Story",
+                    "aliases": [],
+                    "rarity": 2.52
+                },
+                {
+                    "id": "svg_56",
+                    "canonical": "Eleven Table Tennis",
+                    "aliases": [],
+                    "rarity": 2.56
+                },
+                {
+                    "id": "svg_57",
+                    "canonical": "Blood Bowl",
+                    "aliases": [],
+                    "rarity": 2.60
+                },
+                {
+                    "id": "svg_58",
+                    "canonical": "Pro Cycling Manager",
+                    "aliases": [
+                        "tour de france"
+                    ],
+                    "rarity": 2.64
+                },
+                {
+                    "id": "svg_59",
+                    "canonical": "Windjammers",
+                    "aliases": [],
+                    "rarity": 2.68
+                },
+                {
+                    "id": "svg_60",
+                    "canonical": "International Superstar Soccer",
+                    "aliases": [
+                        "iss"
+                    ],
+                    "rarity": 2.73
+                },
+                {
+                    "id": "svg_61",
+                    "canonical": "Sensible Soccer",
+                    "aliases": [
+                        "sensible world of soccer",
+                        "swos"
+                    ],
+                    "rarity": 2.79
+                },
+                {
+                    "id": "svg_62",
+                    "canonical": "Tecmo Bowl",
+                    "aliases": [
+                        "tecmo super bowl"
+                    ],
+                    "rarity": 2.84
+                },
+                {
+                    "id": "svg_63",
+                    "canonical": "Track & Field",
+                    "aliases": [
+                        "hyper olympic"
+                    ],
+                    "rarity": 2.89
+                },
+                {
+                    "id": "svg_64",
+                    "canonical": "Speedball",
+                    "aliases": [],
+                    "rarity": 2.94
+                },
+                {
+                    "id": "svg_65",
+                    "canonical": "Tennis for Two",
+                    "aliases": [],
+                    "rarity": 2.98
+                }
+            ]
+        },
+        {
+            "id": "game_genres",
+            "prompt": "Kể tên một Thể loại Trò chơi điện tử",
+            "category": "Game & Giải trí",
+            "hint": "Bao gồm thể loại chính và tiểu thể loại phổ biến bằng tiếng Việt hoặc tiếng Anh.",
+            "answers": [
+                {
+                    "id": "gg_0",
+                    "canonical": "Nhập vai",
+                    "aliases": [
+                        "rpg",
+                        "role-playing game",
+                        "game nhập vai"
+                    ],
+                    "rarity": 1.00
+                },
+                {
+                    "id": "gg_1",
+                    "canonical": "Hành động",
+                    "aliases": [
+                        "action",
+                        "game hành động"
+                    ],
+                    "rarity": 1.03
+                },
+                {
+                    "id": "gg_2",
+                    "canonical": "MOBA",
+                    "aliases": [
+                        "đấu trường trực tuyến nhiều người chơi",
+                        "multiplayer online battle arena"
+                    ],
+                    "rarity": 1.06
+                },
+                {
+                    "id": "gg_3",
+                    "canonical": "FPS",
+                    "aliases": [
+                        "bắn súng góc nhìn thứ nhất",
+                        "first-person shooter",
+                        "game bắn súng góc nhìn thứ nhất"
+                    ],
+                    "rarity": 1.09
+                },
+                {
+                    "id": "gg_4",
+                    "canonical": "Sinh tồn",
+                    "aliases": [
+                        "survival",
+                        "game sinh tồn"
+                    ],
+                    "rarity": 1.12
+                },
+                {
+                    "id": "gg_5",
+                    "canonical": "Chiến thuật",
+                    "aliases": [
+                        "strategy",
+                        "game chiến thuật"
+                    ],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "gg_6",
+                    "canonical": "Kinh dị",
+                    "aliases": [
+                        "horror",
+                        "game kinh dị"
+                    ],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "gg_7",
+                    "canonical": "Phiêu lưu",
+                    "aliases": [
+                        "adventure",
+                        "game phiêu lưu"
+                    ],
+                    "rarity": 1.21
+                },
+                {
+                    "id": "gg_8",
+                    "canonical": "Battle Royale",
+                    "aliases": [
+                        "đấu trường sinh tử"
+                    ],
+                    "rarity": 1.23
+                },
+                {
+                    "id": "gg_9",
+                    "canonical": "Giải đố",
+                    "aliases": [
+                        "puzzle",
+                        "game giải đố"
+                    ],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "gg_10",
+                    "canonical": "Thể thao",
+                    "aliases": [
+                        "sports",
+                        "game thể thao"
+                    ],
+                    "rarity": 1.27
+                },
+                {
+                    "id": "gg_11",
+                    "canonical": "Đua xe",
+                    "aliases": [
+                        "racing",
+                        "game đua xe"
+                    ],
+                    "rarity": 1.29
+                },
+                {
+                    "id": "gg_12",
+                    "canonical": "Đối kháng",
+                    "aliases": [
+                        "fighting",
+                        "game đối kháng"
+                    ],
+                    "rarity": 1.31
+                },
+                {
+                    "id": "gg_13",
+                    "canonical": "Mô phỏng",
+                    "aliases": [
+                        "simulation",
+                        "sim",
+                        "game mô phỏng"
+                    ],
+                    "rarity": 1.33
+                },
+                {
+                    "id": "gg_14",
+                    "canonical": "Thế giới mở",
+                    "aliases": [
+                        "open world",
+                        "game thế giới mở"
+                    ],
+                    "rarity": 1.36
+                },
+                {
+                    "id": "gg_15",
+                    "canonical": "Bắn súng",
+                    "aliases": [
+                        "shooter",
+                        "game bắn súng"
+                    ],
+                    "rarity": 1.39
+                },
+                {
+                    "id": "gg_16",
+                    "canonical": "MMORPG",
+                    "aliases": [
+                        "nhập vai trực tuyến nhiều người chơi"
+                    ],
+                    "rarity": 1.42
+                },
+                {
+                    "id": "gg_17",
+                    "canonical": "Gacha",
+                    "aliases": [
+                        "game gacha"
+                    ],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "gg_18",
+                    "canonical": "Sandbox",
+                    "aliases": [
+                        "game sandbox"
+                    ],
+                    "rarity": 1.47
+                },
+                {
+                    "id": "gg_19",
+                    "canonical": "Âm nhạc",
+                    "aliases": [
+                        "rhythm",
+                        "rhythm game",
+                        "nhịp điệu",
+                        "game âm nhạc",
+                        "game nhịp điệu"
+                    ],
+                    "rarity": 1.49
+                },
+                {
+                    "id": "gg_20",
+                    "canonical": "Soulslike",
+                    "aliases": [
+                        "souls-like"
+                    ],
+                    "rarity": 1.51
+                },
+                {
+                    "id": "gg_21",
+                    "canonical": "Roguelike",
+                    "aliases": [
+                        "rogue-like"
+                    ],
+                    "rarity": 1.53
+                },
+                {
+                    "id": "gg_22",
+                    "canonical": "Thủ thành",
+                    "aliases": [
+                        "tower defense",
+                        "td",
+                        "game thủ thành"
+                    ],
+                    "rarity": 1.55
+                },
+                {
+                    "id": "gg_23",
+                    "canonical": "Chặt chém",
+                    "aliases": [
+                        "hack and slash",
+                        "hack & slash",
+                        "game chặt chém"
+                    ],
+                    "rarity": 1.57
+                },
+                {
+                    "id": "gg_24",
+                    "canonical": "Hành động - Phiêu lưu",
+                    "aliases": [
+                        "action-adventure",
+                        "action adventure",
+                        "hành động phiêu lưu"
+                    ],
+                    "rarity": 1.60
+                },
+                {
+                    "id": "gg_25",
+                    "canonical": "TPS",
+                    "aliases": [
+                        "bắn súng góc nhìn thứ ba",
+                        "third-person shooter",
+                        "game bắn súng góc nhìn thứ ba"
+                    ],
+                    "rarity": 1.62
+                },
+                {
+                    "id": "gg_26",
+                    "canonical": "RTS",
+                    "aliases": [
+                        "chiến thuật thời gian thực",
+                        "real-time strategy"
+                    ],
+                    "rarity": 1.64
+                },
+                {
+                    "id": "gg_27",
+                    "canonical": "Thẻ bài",
+                    "aliases": [
+                        "card game",
+                        "tcg",
+                        "ccg",
+                        "game thẻ bài"
+                    ],
+                    "rarity": 1.66
+                },
+                {
+                    "id": "gg_28",
+                    "canonical": "Đi cảnh",
+                    "aliases": [
+                        "platformer",
+                        "game đi cảnh",
+                        "nhảy bục"
+                    ],
+                    "rarity": 1.69
+                },
+                {
+                    "id": "gg_29",
+                    "canonical": "Visual Novel",
+                    "aliases": [
+                        "tiểu thuyết trực quan",
+                        "tiểu thuyết tương tác"
+                    ],
+                    "rarity": 1.71
+                },
+                {
+                    "id": "gg_30",
+                    "canonical": "Kinh dị sinh tồn",
+                    "aliases": [
+                        "survival horror",
+                        "game kinh dị sinh tồn"
+                    ],
+                    "rarity": 1.73
+                },
+                {
+                    "id": "gg_31",
+                    "canonical": "Auto Battler",
+                    "aliases": [
+                        "auto chess",
+                        "cờ nhân phẩm"
+                    ],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "gg_32",
+                    "canonical": "Nông trại",
+                    "aliases": [
+                        "farming sim",
+                        "game nông trại",
+                        "mô phỏng nông trại"
+                    ],
+                    "rarity": 1.77
+                },
+                {
+                    "id": "gg_33",
+                    "canonical": "JRPG",
+                    "aliases": [
+                        "nhập vai nhật bản",
+                        "japanese rpg"
+                    ],
+                    "rarity": 1.79
+                },
+                {
+                    "id": "gg_34",
+                    "canonical": "ARPG",
+                    "aliases": [
+                        "nhập vai hành động",
+                        "action rpg"
+                    ],
+                    "rarity": 1.81
+                },
+                {
+                    "id": "gg_35",
+                    "canonical": "Metroidvania",
+                    "aliases": [],
+                    "rarity": 1.82
+                },
+                {
+                    "id": "gg_36",
+                    "canonical": "Idle",
+                    "aliases": [
+                        "idle game",
+                        "clicker",
+                        "incremental",
+                        "game treo máy"
+                    ],
+                    "rarity": 1.84
+                },
+                {
+                    "id": "gg_37",
+                    "canonical": "Lén lút",
+                    "aliases": [
+                        "stealth",
+                        "game lén lút",
+                        "hành động lén lút"
+                    ],
+                    "rarity": 1.86
+                },
+                {
+                    "id": "gg_38",
+                    "canonical": "Dating Sim",
+                    "aliases": [
+                        "mô phỏng hẹn hò",
+                        "game hẹn hò"
+                    ],
+                    "rarity": 1.89
+                },
+                {
+                    "id": "gg_39",
+                    "canonical": "MMO",
+                    "aliases": [
+                        "massively multiplayer online"
+                    ],
+                    "rarity": 1.91
+                },
+                {
+                    "id": "gg_40",
+                    "canonical": "Roguelite",
+                    "aliases": [
+                        "rogue-lite"
+                    ],
+                    "rarity": 1.93
+                },
+                {
+                    "id": "gg_41",
+                    "canonical": "Chiến thuật theo lượt",
+                    "aliases": [
+                        "turn-based strategy",
+                        "tbs",
+                        "theo lượt",
+                        "turn-based"
+                    ],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "gg_42",
+                    "canonical": "Nhập vai chiến thuật",
+                    "aliases": [
+                        "tactical rpg",
+                        "srpg",
+                        "trpg"
+                    ],
+                    "rarity": 1.98
+                },
+                {
+                    "id": "gg_43",
+                    "canonical": "Arcade",
+                    "aliases": [
+                        "game thùng"
+                    ],
+                    "rarity": 2.00
+                },
+                {
+                    "id": "gg_44",
+                    "canonical": "Party Game",
+                    "aliases": [
+                        "game tiệc tùng",
+                        "game nhóm"
+                    ],
+                    "rarity": 2.03
+                },
+                {
+                    "id": "gg_45",
+                    "canonical": "Mô phỏng cuộc sống",
+                    "aliases": [
+                        "life sim",
+                        "life simulation"
+                    ],
+                    "rarity": 2.05
+                },
+                {
+                    "id": "gg_46",
+                    "canonical": "Xây dựng thành phố",
+                    "aliases": [
+                        "city builder",
+                        "city-building"
+                    ],
+                    "rarity": 2.07
+                },
+                {
+                    "id": "gg_47",
+                    "canonical": "Phim tương tác",
+                    "aliases": [
+                        "interactive movie",
+                        "interactive drama",
+                        "fmv",
+                        "full motion video"
+                    ],
+                    "rarity": 2.09
+                },
+                {
+                    "id": "gg_48",
+                    "canonical": "Kinh dị tâm lý",
+                    "aliases": [
+                        "psychological horror",
+                        "game kinh dị tâm lý"
+                    ],
+                    "rarity": 2.11
+                },
+                {
+                    "id": "gg_49",
+                    "canonical": "Cozy Game",
+                    "aliases": [
+                        "game chữa lành",
+                        "wholesome game",
+                        "game thư giãn"
+                    ],
+                    "rarity": 2.13
+                },
+                {
+                    "id": "gg_50",
+                    "canonical": "CRPG",
+                    "aliases": [
+                        "computer rpg"
+                    ],
+                    "rarity": 2.15
+                },
+                {
+                    "id": "gg_51",
+                    "canonical": "Extraction Shooter",
+                    "aliases": [],
+                    "rarity": 2.17
+                },
+                {
+                    "id": "gg_52",
+                    "canonical": "Hero Shooter",
+                    "aliases": [],
+                    "rarity": 2.19
+                },
+                {
+                    "id": "gg_53",
+                    "canonical": "Looter Shooter",
+                    "aliases": [],
+                    "rarity": 2.21
+                },
+                {
+                    "id": "gg_54",
+                    "canonical": "Match-3",
+                    "aliases": [
+                        "match 3",
+                        "xếp hình nối 3"
+                    ],
+                    "rarity": 2.22
+                },
+                {
+                    "id": "gg_55",
+                    "canonical": "Tycoon",
+                    "aliases": [
+                        "quản lý kinh doanh",
+                        "business sim"
+                    ],
+                    "rarity": 2.24
+                }
+            ]
+        },
+        {
+            "id": "roguelike_games",
+            "prompt": "Kể tên một Tựa game Roguelike / Roguelite",
+            "category": "Game & Giải trí",
+            "hint": "Bao gồm cả roguelike cổ điển lẫn roguelite hiện đại trên PC, console và mobile (mỗi series tính 1 đáp án).",
+            "answers": [
+                {
+                    "id": "rg_0",
+                    "canonical": "Hades",
+                    "aliases": [
+                        "hades 2",
+                        "hades ii"
+                    ],
+                    "rarity": 1.00
+                },
+                {
+                    "id": "rg_1",
+                    "canonical": "Dead Cells",
+                    "aliases": [],
+                    "rarity": 1.03
+                },
+                {
+                    "id": "rg_2",
+                    "canonical": "The Binding of Isaac",
+                    "aliases": [
+                        "binding of isaac",
+                        "tboi",
+                        "isaac"
+                    ],
+                    "rarity": 1.06
+                },
+                {
+                    "id": "rg_3",
+                    "canonical": "Balatro",
+                    "aliases": [],
+                    "rarity": 1.09
+                },
+                {
+                    "id": "rg_4",
+                    "canonical": "Slay the Spire",
+                    "aliases": [
+                        "sts",
+                        "slay the spire 2"
+                    ],
+                    "rarity": 1.12
+                },
+                {
+                    "id": "rg_5",
+                    "canonical": "Vampire Survivors",
+                    "aliases": [],
+                    "rarity": 1.15
+                },
+                {
+                    "id": "rg_6",
+                    "canonical": "Soul Knight",
+                    "aliases": [],
+                    "rarity": 1.18
+                },
+                {
+                    "id": "rg_7",
+                    "canonical": "Risk of Rain",
+                    "aliases": [
+                        "risk of rain 2",
+                        "ror2",
+                        "ror"
+                    ],
+                    "rarity": 1.21
+                },
+                {
+                    "id": "rg_8",
+                    "canonical": "Enter the Gungeon",
+                    "aliases": [
+                        "etg",
+                        "exit the gungeon"
+                    ],
+                    "rarity": 1.24
+                },
+                {
+                    "id": "rg_9",
+                    "canonical": "Darkest Dungeon",
+                    "aliases": [
+                        "darkest dungeon 2",
+                        "darkest dungeon ii"
+                    ],
+                    "rarity": 1.26
+                },
+                {
+                    "id": "rg_10",
+                    "canonical": "Cult of the Lamb",
+                    "aliases": [
+                        "cotl"
+                    ],
+                    "rarity": 1.29
+                },
+                {
+                    "id": "rg_11",
+                    "canonical": "Brotato",
+                    "aliases": [],
+                    "rarity": 1.31
+                },
+                {
+                    "id": "rg_12",
+                    "canonical": "Inscryption",
+                    "aliases": [],
+                    "rarity": 1.34
+                },
+                {
+                    "id": "rg_13",
+                    "canonical": "Returnal",
+                    "aliases": [],
+                    "rarity": 1.36
+                },
+                {
+                    "id": "rg_14",
+                    "canonical": "Noita",
+                    "aliases": [],
+                    "rarity": 1.38
+                },
+                {
+                    "id": "rg_15",
+                    "canonical": "Gunfire Reborn",
+                    "aliases": [],
+                    "rarity": 1.40
+                },
+                {
+                    "id": "rg_16",
+                    "canonical": "Spelunky",
+                    "aliases": [
+                        "spelunky 2"
+                    ],
+                    "rarity": 1.42
+                },
+                {
+                    "id": "rg_17",
+                    "canonical": "FTL: Faster Than Light",
+                    "aliases": [
+                        "ftl",
+                        "faster than light"
+                    ],
+                    "rarity": 1.44
+                },
+                {
+                    "id": "rg_18",
+                    "canonical": "Skul: The Hero Slayer",
+                    "aliases": [
+                        "skul"
+                    ],
+                    "rarity": 1.46
+                },
+                {
+                    "id": "rg_19",
+                    "canonical": "Survivor.io",
+                    "aliases": [],
+                    "rarity": 1.47
+                },
+                {
+                    "id": "rg_20",
+                    "canonical": "Archero",
+                    "aliases": [
+                        "archero 2"
+                    ],
+                    "rarity": 1.49
+                },
+                {
+                    "id": "rg_21",
+                    "canonical": "Rogue Legacy",
+                    "aliases": [
+                        "rogue legacy 2"
+                    ],
+                    "rarity": 1.51
+                },
+                {
+                    "id": "rg_22",
+                    "canonical": "Into the Breach",
+                    "aliases": [
+                        "itb"
+                    ],
+                    "rarity": 1.53
+                },
+                {
+                    "id": "rg_23",
+                    "canonical": "Crypt of the NecroDancer",
+                    "aliases": [
+                        "necrodancer"
+                    ],
+                    "rarity": 1.55
+                },
+                {
+                    "id": "rg_24",
+                    "canonical": "Moonlighter",
+                    "aliases": [
+                        "moonlighter 2"
+                    ],
+                    "rarity": 1.57
+                },
+                {
+                    "id": "rg_25",
+                    "canonical": "Loop Hero",
+                    "aliases": [],
+                    "rarity": 1.59
+                },
+                {
+                    "id": "rg_26",
+                    "canonical": "Elden Ring Nightreign",
+                    "aliases": [
+                        "nightreign"
+                    ],
+                    "rarity": 1.61
+                },
+                {
+                    "id": "rg_27",
+                    "canonical": "Nuclear Throne",
+                    "aliases": [],
+                    "rarity": 1.63
+                },
+                {
+                    "id": "rg_28",
+                    "canonical": "Monster Train",
+                    "aliases": [
+                        "monster train 2"
+                    ],
+                    "rarity": 1.65
+                },
+                {
+                    "id": "rg_29",
+                    "canonical": "Wizard of Legend",
+                    "aliases": [
+                        "wizard of legend 2"
+                    ],
+                    "rarity": 1.67
+                },
+                {
+                    "id": "rg_30",
+                    "canonical": "Neon Abyss",
+                    "aliases": [
+                        "neon abyss 2"
+                    ],
+                    "rarity": 1.69
+                },
+                {
+                    "id": "rg_31",
+                    "canonical": "Otherworld Legends",
+                    "aliases": [
+                        "chiến hồn minh giới"
+                    ],
+                    "rarity": 1.71
+                },
+                {
+                    "id": "rg_32",
+                    "canonical": "Pixel Dungeon",
+                    "aliases": [
+                        "shattered pixel dungeon"
+                    ],
+                    "rarity": 1.73
+                },
+                {
+                    "id": "rg_33",
+                    "canonical": "Curse of the Dead Gods",
+                    "aliases": [],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "rg_34",
+                    "canonical": "Have a Nice Death",
+                    "aliases": [],
+                    "rarity": 1.77
+                },
+                {
+                    "id": "rg_35",
+                    "canonical": "HoloCure",
+                    "aliases": [
+                        "holocure - save the fans!",
+                        "holocure save the fans"
+                    ],
+                    "rarity": 1.78
+                },
+                {
+                    "id": "rg_36",
+                    "canonical": "20 Minutes Till Dawn",
+                    "aliases": [],
+                    "rarity": 1.80
+                },
+                {
+                    "id": "rg_37",
+                    "canonical": "Children of Morta",
+                    "aliases": [],
+                    "rarity": 1.81
+                },
+                {
+                    "id": "rg_38",
+                    "canonical": "Deep Rock Galactic: Survivor",
+                    "aliases": [
+                        "drg survivor"
+                    ],
+                    "rarity": 1.82
+                },
+                {
+                    "id": "rg_39",
+                    "canonical": "Roboquest",
+                    "aliases": [],
+                    "rarity": 1.84
+                },
+                {
+                    "id": "rg_40",
+                    "canonical": "Ravenswatch",
+                    "aliases": [],
+                    "rarity": 1.86
+                },
+                {
+                    "id": "rg_41",
+                    "canonical": "Peglin",
+                    "aliases": [],
+                    "rarity": 1.88
+                },
+                {
+                    "id": "rg_42",
+                    "canonical": "CloverPit",
+                    "aliases": [],
+                    "rarity": 1.90
+                },
+                {
+                    "id": "rg_43",
+                    "canonical": "Windblown",
+                    "aliases": [],
+                    "rarity": 1.92
+                },
+                {
+                    "id": "rg_44",
+                    "canonical": "Megabonk",
+                    "aliases": [],
+                    "rarity": 1.94
+                },
+                {
+                    "id": "rg_45",
+                    "canonical": "Shape of Dreams",
+                    "aliases": [],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "rg_46",
+                    "canonical": "The Rogue Prince of Persia",
+                    "aliases": [],
+                    "rarity": 1.98
+                },
+                {
+                    "id": "rg_47",
+                    "canonical": "9 Kings",
+                    "aliases": [],
+                    "rarity": 2.00
+                },
+                {
+                    "id": "rg_48",
+                    "canonical": "Luck be a Landlord",
+                    "aliases": [],
+                    "rarity": 2.02
+                },
+                {
+                    "id": "rg_49",
+                    "canonical": "Backpack Hero",
+                    "aliases": [],
+                    "rarity": 2.04
+                },
+                {
+                    "id": "rg_50",
+                    "canonical": "Dome Keeper",
+                    "aliases": [],
+                    "rarity": 2.06
+                },
+                {
+                    "id": "rg_51",
+                    "canonical": "Warm Snow",
+                    "aliases": [
+                        "noãn tuyết"
+                    ],
+                    "rarity": 2.08
+                },
+                {
+                    "id": "rg_52",
+                    "canonical": "Astral Ascent",
+                    "aliases": [],
+                    "rarity": 2.10
+                },
+                {
+                    "id": "rg_53",
+                    "canonical": "BlazBlue Entropy Effect",
+                    "aliases": [
+                        "entropy effect"
+                    ],
+                    "rarity": 2.12
+                },
+                {
+                    "id": "rg_54",
+                    "canonical": "Across the Obelisk",
+                    "aliases": [],
+                    "rarity": 2.14
+                },
+                {
+                    "id": "rg_55",
+                    "canonical": "Slice & Dice",
+                    "aliases": [
+                        "slice and dice"
+                    ],
+                    "rarity": 2.16
+                },
+                {
+                    "id": "rg_56",
+                    "canonical": "Wildfrost",
+                    "aliases": [],
+                    "rarity": 2.18
+                },
+                {
+                    "id": "rg_57",
+                    "canonical": "One Step From Eden",
+                    "aliases": [],
+                    "rarity": 2.20
+                },
+                {
+                    "id": "rg_58",
+                    "canonical": "Synthetik",
+                    "aliases": [
+                        "synthetik 2"
+                    ],
+                    "rarity": 2.22
+                },
+                {
+                    "id": "rg_59",
+                    "canonical": "Soulstone Survivors",
+                    "aliases": [],
+                    "rarity": 2.24
+                },
+                {
+                    "id": "rg_60",
+                    "canonical": "Rogue",
+                    "aliases": [],
+                    "rarity": 2.26
+                },
+                {
+                    "id": "rg_61",
+                    "canonical": "Barony",
+                    "aliases": [],
+                    "rarity": 2.29
+                },
+                {
+                    "id": "rg_62",
+                    "canonical": "Ember Knights",
+                    "aliases": [],
+                    "rarity": 2.32
+                },
+                {
+                    "id": "rg_63",
+                    "canonical": "Streets of Rogue",
+                    "aliases": [
+                        "streets of rogue 2"
+                    ],
+                    "rarity": 2.35
+                },
+                {
+                    "id": "rg_64",
+                    "canonical": "BALL x PIT",
+                    "aliases": [
+                        "ball pit"
+                    ],
+                    "rarity": 2.38
+                },
+                {
+                    "id": "rg_65",
+                    "canonical": "Realm of the Mad God",
+                    "aliases": [
+                        "rotmg"
+                    ],
+                    "rarity": 2.41
+                },
+                {
+                    "id": "rg_66",
+                    "canonical": "Dungeon of the Endless",
+                    "aliases": [
+                        "endless dungeon"
+                    ],
+                    "rarity": 2.44
+                },
+                {
+                    "id": "rg_67",
+                    "canonical": "Caves of Qud",
+                    "aliases": [
+                        "qud"
+                    ],
+                    "rarity": 2.47
+                },
+                {
+                    "id": "rg_68",
+                    "canonical": "Cobalt Core",
+                    "aliases": [],
+                    "rarity": 2.50
+                },
+                {
+                    "id": "rg_69",
+                    "canonical": "Tiny Rogues",
+                    "aliases": [],
+                    "rarity": 2.53
+                },
+                {
+                    "id": "rg_70",
+                    "canonical": "Void Bastards",
+                    "aliases": [],
+                    "rarity": 2.56
+                },
+                {
+                    "id": "rg_71",
+                    "canonical": "Shiren the Wanderer",
+                    "aliases": [
+                        "shiren"
+                    ],
+                    "rarity": 2.59
+                },
+                {
+                    "id": "rg_72",
+                    "canonical": "Tales of Maj'Eyal",
+                    "aliases": [
+                        "tome",
+                        "tome4"
+                    ],
+                    "rarity": 2.62
+                },
+                {
+                    "id": "rg_73",
+                    "canonical": "Cataclysm: Dark Days Ahead",
+                    "aliases": [
+                        "cdda"
+                    ],
+                    "rarity": 2.65
+                },
+                {
+                    "id": "rg_74",
+                    "canonical": "Elona",
+                    "aliases": [
+                        "elin"
+                    ],
+                    "rarity": 2.67
+                },
+                {
+                    "id": "rg_75",
+                    "canonical": "Cogmind",
+                    "aliases": [],
+                    "rarity": 2.69
+                },
+                {
+                    "id": "rg_76",
+                    "canonical": "NetHack",
+                    "aliases": [],
+                    "rarity": 2.75
+                },
+                {
+                    "id": "rg_77",
+                    "canonical": "Angband",
+                    "aliases": [],
+                    "rarity": 2.83
+                },
+                {
+                    "id": "rg_78",
+                    "canonical": "Dungeon Crawl Stone Soup",
+                    "aliases": [
+                        "dcss"
+                    ],
+                    "rarity": 2.90
+                },
+                {
+                    "id": "rg_79",
+                    "canonical": "ADOM",
+                    "aliases": [
+                        "ancient domains of mystery"
+                    ],
+                    "rarity": 2.97
+                }
+            ]
+        },
+        {
+            "id": "lol_worlds_finalists",
+            "prompt": "Kể tên các đội tuyển từng lọt vào trận Chung kết Thế giới Liên Minh Huyền Thoại (2011–2026)",
+            "category": "Game & Giải trí",
+            "hint": "Các đội tuyển lọt vào trận Chung kết Thế giới Liên Minh Huyền Thoại từ năm 2011 đến 2026, bao gồm cả các đội tuyển đã thay đổi tên hoặc giải thể. Mỗi đội tuyển chỉ tính 1 đáp án.",
+            "answers": [
+                {
+                    "id": "lwf_1",
+                    "canonical": "T1",
+                    "aliases": [
+                        "skt",
+                        "skt t1",
+                        "sk telecom",
+                        "sk telecom t1"
+                    ],
+                    "rarity": 1.0
+                },
+                {
+                    "id": "lwf_2",
+                    "canonical": "Gen.G",
+                    "aliases": [
+                        "gen g",
+                        "geng",
+                        "gen.g esports",
+                        "gen"
+                    ],
+                    "rarity": 1.14
+                },
+                {
+                    "id": "lwf_3",
+                    "canonical": "Bilibili Gaming",
+                    "aliases": [
+                        "blg",
+                        "bilibili"
+                    ],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "lwf_4",
+                    "canonical": "DRX",
+                    "aliases": [
+                        "dragonx"
+                    ],
+                    "rarity": 1.35
+                },
+                {
+                    "id": "lwf_5",
+                    "canonical": "Suning",
+                    "aliases": [
+                        "sn",
+                        "suning gaming"
+                    ],
+                    "rarity": 1.45
+                },
+                {
+                    "id": "lwf_6",
+                    "canonical": "DAMWON Gaming",
+                    "aliases": [
+                        "dwg",
+                        "dwg kia",
+                        "dplus kia",
+                        "dk",
+                        "damwon",
+                        "damwon kia"
+                    ],
+                    "rarity": 1.54
+                },
+                {
+                    "id": "lwf_7",
+                    "canonical": "EDward Gaming",
+                    "aliases": [
+                        "edg",
+                        "edward"
+                    ],
+                    "rarity": 1.62
+                },
+                {
+                    "id": "lwf_8",
+                    "canonical": "KT Rolster",
+                    "aliases": [
+                        "kt"
+                    ],
+                    "rarity": 1.72
+                },
+                {
+                    "id": "lwf_9",
+                    "canonical": "Weibo Gaming",
+                    "aliases": [
+                        "wbg",
+                        "weibo"
+                    ],
+                    "rarity": 1.81
+                },
+                {
+                    "id": "lwf_10",
+                    "canonical": "G2 Esports",
+                    "aliases": [
+                        "g2"
+                    ],
+                    "rarity": 1.88
+                },
+                {
+                    "id": "lwf_11",
+                    "canonical": "Fnatic",
+                    "aliases": [
+                        "fnc"
+                    ],
+                    "rarity": 1.96
+                },
+                {
+                    "id": "lwf_12",
+                    "canonical": "Invictus Gaming",
+                    "aliases": [
+                        "ig"
+                    ],
+                    "rarity": 2.04
+                },
+                {
+                    "id": "lwf_13",
+                    "canonical": "FunPlus Phoenix",
+                    "aliases": [
+                        "fpx"
+                    ],
+                    "rarity": 2.12
+                },
+                {
+                    "id": "lwf_14",
+                    "canonical": "Samsung Galaxy",
+                    "aliases": [
+                        "ssg"
+                    ],
+                    "rarity": 2.2
+                },
+                {
+                    "id": "lwf_15",
+                    "canonical": "Samsung White",
+                    "aliases": [
+                        "ssw",
+                        "samsung galaxy white"
+                    ],
+                    "rarity": 2.3
+                },
+                {
+                    "id": "lwf_16",
+                    "canonical": "KOO Tigers",
+                    "aliases": [
+                        "koo",
+                        "rox tigers",
+                        "rox",
+                        "huya tigers"
+                    ],
+                    "rarity": 2.4
+                },
+                {
+                    "id": "lwf_17",
+                    "canonical": "Taipei Assassins",
+                    "aliases": [
+                        "tpa"
+                    ],
+                    "rarity": 2.5
+                },
+                {
+                    "id": "lwf_18",
+                    "canonical": "Royal Club",
+                    "aliases": [
+                        "star horn royal club",
+                        "shrc",
+                        "ryc"
+                    ],
+                    "rarity": 2.6
+                },
+                {
+                    "id": "lwf_19",
+                    "canonical": "Azubu Frost",
+                    "aliases": [
+                        "cj entus frost",
+                        "mig frost",
+                        "azf"
+                    ],
+                    "rarity": 2.68
+                },
+                {
+                    "id": "lwf_20",
+                    "canonical": "against All authority",
+                    "aliases": [
+                        "aaa",
+                        "against all authorities"
+                    ],
+                    "rarity": 2.9
+                }
+            ]
         }
     ]
 }

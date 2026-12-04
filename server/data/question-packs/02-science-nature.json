@@ -5444,6 +5444,1293 @@
           "rarity": 2.98
         }
       ]
+    },
+    {
+      "id": "vietnamese_edible_mushrooms",
+      "prompt": "Kể tên các loại nấm ăn và nấm dược liệu ở Việt Nam",
+      "category": "Thiên nhiên",
+      "hint": "Các loại nấm phổ biến ở Việt Nam",
+      "answers": [
+        {
+          "id": "vem_1",
+          "canonical": "Nấm rơm",
+          "aliases": [
+            "nấm rạ",
+            "nấm rơm trắng",
+            "nấm rơm đen",
+            "nấm rơm xám",
+            "straw mushroom",
+            "paddy straw mushroom",
+            "volvariella volvacea"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "vem_2",
+          "canonical": "Nấm kim châm",
+          "aliases": [
+            "nấm ích não",
+            "nấm giá",
+            "nấm trâm vàng",
+            "enoki",
+            "enokitake",
+            "nấm ê nô ki",
+            "flammulina velutipes",
+            "flammulina filiformis"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "vem_3",
+          "canonical": "Nấm hương",
+          "aliases": [
+            "nấm đông cô",
+            "đông cô",
+            "nấm hoa cô",
+            "hương cô",
+            "nấm thơm",
+            "shiitake",
+            "nấm xi ta kê",
+            "nấm si ta kê",
+            "lentinula edodes"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "vem_4",
+          "canonical": "Nấm mèo",
+          "aliases": [
+            "mộc nhĩ",
+            "mộc nhĩ đen",
+            "nấm mèo đen",
+            "nấm tai mèo",
+            "tai mèo",
+            "nấm mộc nhĩ lông mịn",
+            "wood ear",
+            "black fungus",
+            "auricularia heimuer",
+            "auricularia auricula",
+            "auricularia auricula-judae"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "vem_5",
+          "canonical": "Nấm đùi gà",
+          "aliases": [
+            "nấm sò vua",
+            "nấm đùi gà baby",
+            "eryngii",
+            "king oyster mushroom",
+            "king trumpet",
+            "pleurotus eryngii"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "vem_6",
+          "canonical": "Nấm bào ngư",
+          "aliases": [
+            "nấm sò",
+            "nấm bào ngư xám",
+            "nấm sò nâu",
+            "nấm sò xám",
+            "nấm tai lệch",
+            "nấm xòe",
+            "nấm bèo",
+            "oyster mushroom",
+            "pleurotus ostreatus",
+            "pleurotus florida"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "vem_7",
+          "canonical": "Nấm linh chi",
+          "aliases": [
+            "linh chi",
+            "linh chi đỏ",
+            "xích chi",
+            "hồng chi",
+            "tiên thảo",
+            "nấm trường thọ",
+            "vạn niên nhung",
+            "hổ nhũ linh chi",
+            "mộc linh chi",
+            "nấm vạn năm",
+            "nấm thần tiên",
+            "reishi",
+            "lingzhi",
+            "ganoderma lucidum",
+            "ganoderma lingzhi"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "vem_8",
+          "canonical": "Nấm mỡ",
+          "aliases": [
+            "nấm nút",
+            "nấm nút trắng",
+            "nấm portobello",
+            "nấm cremini",
+            "button mushroom",
+            "agaricus bisporus"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "vem_9",
+          "canonical": "Nấm mối",
+          "aliases": [
+            "nấm mối trắng",
+            "nấm đầu gà",
+            "nghi khuẩn",
+            "termite mushroom",
+            "termitomyces albuminosus"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "vem_10",
+          "canonical": "Đông trùng hạ thảo",
+          "aliases": [
+            "nấm đông trùng hạ thảo",
+            "trùng thảo",
+            "hạ thảo đông trùng",
+            "caterpillar fungus",
+            "ophiocordyceps sinensis",
+            "cordyceps sinensis"
+          ],
+          "rarity": 1.17
+        },
+        {
+          "id": "vem_11",
+          "canonical": "Nấm tuyết",
+          "aliases": [
+            "ngân nhĩ",
+            "mộc nhĩ trắng",
+            "nấm mèo trắng",
+            "bạch mộc nhĩ",
+            "tuyết nhĩ",
+            "nấm tuyết nhĩ",
+            "snow fungus",
+            "tremella fuciformis"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "vem_12",
+          "canonical": "Nấm tràm",
+          "aliases": [
+            "nấm búp tràm",
+            "nấm bạch đàn",
+            "nấm tràm phú quốc",
+            "tylopilus felleus",
+            "tylopilus griseipurpureus",
+            "boletus felleus"
+          ],
+          "rarity": 1.19
+        },
+        {
+          "id": "vem_13",
+          "canonical": "Nấm lim xanh",
+          "aliases": [
+            "lim xanh",
+            "nấm lim",
+            "nấm lim đỏ",
+            "ganoderma orbiforme"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "vem_14",
+          "canonical": "Nấm thủy tiên",
+          "aliases": [
+            "nấm hải sản",
+            "nấm bạch tuyết",
+            "nấm ngọc châm",
+            "nấm ngọc trâm",
+            "nấm ngọc tẩm",
+            "nấm vị cua",
+            "nấm thủy tinh trắng",
+            "nấm thủy tinh nâu",
+            "nấm linh chi nâu",
+            "nấm linh chi trắng",
+            "nấm shimeji",
+            "shimeji",
+            "beech mushroom",
+            "hypsizygus tessellatus",
+            "hypsizygus marmoreus"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "vem_15",
+          "canonical": "Nấm mối đen",
+          "aliases": [
+            "black termite mushroom",
+            "oudemansiella raphanipes",
+            "hymenopellis raphanipes"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "vem_16",
+          "canonical": "Nấm bào ngư vàng",
+          "aliases": [
+            "nấm hoàng kim",
+            "nấm ngô",
+            "nấm sò vàng",
+            "golden oyster mushroom",
+            "pleurotus citrinopileatus"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "vem_17",
+          "canonical": "Nấm bào ngư trắng",
+          "aliases": [
+            "nấm sò trắng",
+            "phoenix oyster",
+            "pleurotus pulmonarius"
+          ],
+          "rarity": 1.27
+        },
+        {
+          "id": "vem_18",
+          "canonical": "Nấm bào ngư hồng",
+          "aliases": [
+            "nấm sò hồng",
+            "nấm hồng ngọc",
+            "pink oyster mushroom",
+            "pleurotus djamor",
+            "pleurotus salmoneostramineus"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "vem_19",
+          "canonical": "Nấm hầu thủ",
+          "aliases": [
+            "nấm đầu khỉ",
+            "nấm lông nhím",
+            "lion's mane",
+            "lions mane",
+            "monkey's head",
+            "monkeys head",
+            "hericium erinaceus"
+          ],
+          "rarity": 1.29
+        },
+        {
+          "id": "vem_20",
+          "canonical": "Nhộng trùng thảo",
+          "aliases": [
+            "nấm nhộng trùng thảo",
+            "đông trùng hạ thảo nhân tạo",
+            "cordyceps militaris"
+          ],
+          "rarity": 1.31
+        },
+        {
+          "id": "vem_21",
+          "canonical": "Nấm thông",
+          "aliases": [
+            "nấm thông rằng",
+            "porcini",
+            "cep",
+            "boletus edulis"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "vem_22",
+          "canonical": "Nấm cục",
+          "aliases": [
+            "nấm truýp",
+            "truffle",
+            "nấm truffle",
+            "nấm truffle trắng",
+            "nấm tơ rúp",
+            "tuber"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "vem_23",
+          "canonical": "Nấm tùng nhung",
+          "aliases": [
+            "matsutake",
+            "nấm matsutake",
+            "nấm mat su ta kê",
+            "nấm mầm thông",
+            "tricholoma matsutake"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "vem_24",
+          "canonical": "Nấm bụng dê",
+          "aliases": [
+            "nấm nhăn",
+            "morel",
+            "nấm morel",
+            "nấm mô ren",
+            "morchella esculenta"
+          ],
+          "rarity": 1.37
+        },
+        {
+          "id": "vem_25",
+          "canonical": "Nấm vân chi",
+          "aliases": [
+            "turkey tail",
+            "trametes versicolor",
+            "coriolus versicolor"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "vem_26",
+          "canonical": "Nấm trà tân",
+          "aliases": [
+            "nấm trân châu",
+            "nấm cây trà",
+            "pioppino",
+            "cyclocybe aegerita",
+            "agrocybe aegerita"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "vem_27",
+          "canonical": "Nấm trứng gà",
+          "aliases": [
+            "nấm hột gà",
+            "nấm caesar",
+            "nấm trứng công",
+            "nấm trứng ngỗng",
+            "caesar's mushroom",
+            "caesars mushroom",
+            "amanita caesarea"
+          ],
+          "rarity": 1.41
+        },
+        {
+          "id": "vem_28",
+          "canonical": "Nấm gan bò",
+          "aliases": [
+            "nấm gan",
+            "nấm gan bò đỏ",
+            "nấm gan bò vàng",
+            "nấm gan bò đen",
+            "nấm gan bò trắng",
+            "boletus reticulatus",
+            "boletus aestivalis"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "vem_29",
+          "canonical": "Nấm chẹo",
+          "aliases": [
+            "nấm hồng cô",
+            "nấm chẹo đỏ",
+            "russula griseocarnosa"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "vem_30",
+          "canonical": "Nấm chân chim",
+          "aliases": [
+            "split gill",
+            "schizophyllum commune"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "vem_31",
+          "canonical": "Nấm mào gà",
+          "aliases": [
+            "nấm mồng gà",
+            "nấm mỡ gà",
+            "nấm kèn",
+            "nấm kèn vàng",
+            "chanterelle",
+            "golden chanterelle",
+            "cantharellus cibarius"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "vem_32",
+          "canonical": "Nấm Thái dương",
+          "aliases": [
+            "nấm agaricus",
+            "nấm blazei",
+            "nấm kê tùng",
+            "agaricus subrufescens",
+            "agaricus blazei"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "vem_33",
+          "canonical": "Nấm múa",
+          "aliases": [
+            "nấm khiêu vũ",
+            "nấm tọa kê",
+            "nấm lỗ mọc chùm",
+            "maitake",
+            "nấm maitake",
+            "hen of the woods",
+            "grifola frondosa"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "vem_34",
+          "canonical": "Nấm hoàng đế",
+          "aliases": [
+            "nấm milky",
+            "milky mushroom",
+            "calocybe indica"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "vem_35",
+          "canonical": "Nấm bào ngư Nhật",
+          "aliases": [
+            "nấm bào ngư đen",
+            "abalone mushroom",
+            "pleurotus abalonus",
+            "pleurotus cystidiosus"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "vem_36",
+          "canonical": "Nấm phục linh",
+          "aliases": [
+            "phục linh",
+            "bạch linh",
+            "bạch phục linh",
+            "phục linh thiên",
+            "phục thần",
+            "xích phục linh",
+            "poria",
+            "wolfiporia cocos",
+            "poria cocos"
+          ],
+          "rarity": 1.53
+        },
+        {
+          "id": "vem_37",
+          "canonical": "Nấm thượng hoàng",
+          "aliases": [
+            "nấm hoàng sơn",
+            "sanghuang",
+            "phellinus linteus",
+            "sanghuangporus sanghuang"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "vem_38",
+          "canonical": "Nấm chaga",
+          "aliases": [
+            "chaga",
+            "inonotus obliquus"
+          ],
+          "rarity": 1.57
+        },
+        {
+          "id": "vem_39",
+          "canonical": "Nấm súp lơ",
+          "aliases": [
+            "cauliflower mushroom",
+            "sparassis crispa"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "vem_40",
+          "canonical": "Nấm tử chi",
+          "aliases": [
+            "tử chi",
+            "linh chi tím",
+            "nấm linh chi tím",
+            "ganoderma sinense",
+            "ganoderma japonicum"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "vem_41",
+          "canonical": "Nấm linh chi đen",
+          "aliases": [
+            "hắc chi",
+            "huyền chi",
+            "nấm hắc chi",
+            "linh chi đen",
+            "ganoderma atrum"
+          ],
+          "rarity": 1.61
+        },
+        {
+          "id": "vem_42",
+          "canonical": "Nấm cổ linh chi",
+          "aliases": [
+            "cổ linh chi",
+            "nấm linh chi tầng",
+            "linh chi lưỡi cây",
+            "linh chi đa niên nhiều tầng",
+            "artist's conk",
+            "artists conk",
+            "ganoderma applanatum"
+          ],
+          "rarity": 1.63
+        },
+        {
+          "id": "vem_43",
+          "canonical": "Nấm linh chi vàng",
+          "aliases": [
+            "hoàng chi",
+            "linh chi vàng",
+            "ganoderma colossus",
+            "ganoderma colossum"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "vem_44",
+          "canonical": "Nấm linh chi cổ cò",
+          "aliases": [
+            "nấm cổ cò",
+            "linh chi cổ cò",
+            "ganoderma flexipes"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "vem_45",
+          "canonical": "Nấm trúc",
+          "aliases": [
+            "nấm trúc linh chi",
+            "ganoderma neojaponicum"
+          ],
+          "rarity": 1.67
+        },
+        {
+          "id": "vem_46",
+          "canonical": "Nấm lưới",
+          "aliases": [
+            "nấm tâm trúc",
+            "nấm trúc tôn",
+            "nấm báo mưa",
+            "nấm hoa ngọc",
+            "nấm măng hoa",
+            "bamboo mushroom",
+            "veiled lady",
+            "phallus indusiatus",
+            "dictyophora indusiata",
+            "dictyophora multicolor"
+          ],
+          "rarity": 1.69
+        },
+        {
+          "id": "vem_47",
+          "canonical": "Nấm mộc nhĩ lông",
+          "aliases": [
+            "mao mộc nhĩ",
+            "mộc nhĩ lông",
+            "nấm mèo lông",
+            "cloud ear fungus",
+            "auricularia polytricha",
+            "auricularia cornea"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "vem_48",
+          "canonical": "Nấm mộc nhĩ nhăn",
+          "aliases": [
+            "mộc nhĩ nhăn",
+            "auricularia delicata"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "vem_49",
+          "canonical": "Mộc nhĩ vảy",
+          "aliases": [
+            "nấm mộc nhĩ vảy",
+            "auricularia mesenterica"
+          ],
+          "rarity": 1.73
+        },
+        {
+          "id": "vem_50",
+          "canonical": "Nấm chân dài",
+          "aliases": [
+            "nấm chân dài đà lạt",
+            "clitocybe maxima"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "vem_51",
+          "canonical": "Nấm kaki vàng",
+          "aliases": [
+            "nấm ka ki vàng",
+            "nấm kaki đà lạt"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "vem_52",
+          "canonical": "Nấm kaki đỏ",
+          "aliases": [
+            "nấm ka ki đỏ",
+            "nấm kaki tím"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "vem_53",
+          "canonical": "Nấm xơ mít",
+          "aliases": [
+            "nấm xơ mít đà lạt"
+          ],
+          "rarity": 1.77
+        },
+        {
+          "id": "vem_54",
+          "canonical": "Nấm gạch",
+          "aliases": [
+            "nấm gạch đà lạt"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "vem_55",
+          "canonical": "Nấm cà",
+          "aliases": [
+            "sordid blewit",
+            "lepista sordida"
+          ],
+          "rarity": 1.79
+        },
+        {
+          "id": "vem_56",
+          "canonical": "Nấm sò tím",
+          "aliases": [
+            "nấm hương chân ngắn",
+            "lentinus polychrous"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "vem_57",
+          "canonical": "Nấm phễu có vòng",
+          "aliases": [
+            "nấm sò hương",
+            "lentinus sajor-caju",
+            "pleurotus sajor-caju"
+          ],
+          "rarity": 1.81
+        },
+        {
+          "id": "vem_58",
+          "canonical": "Nấm Vân chi đỏ",
+          "aliases": [
+            "pycnoporus sanguineus",
+            "trametes sanguinea"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "vem_59",
+          "canonical": "Nấm bần đỏ",
+          "aliases": [
+            "trametes cinnabarina",
+            "pycnoporus cinnabarinus"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "vem_60",
+          "canonical": "Nấm san hô",
+          "aliases": [
+            "nấm san hô đá",
+            "coral mushroom",
+            "ramaria flava"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "vem_61",
+          "canonical": "Nấm sữa",
+          "aliases": [
+            "lactarius volemus",
+            "lactifluus volemus"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "vem_62",
+          "canonical": "Nấm bạch ngọc",
+          "aliases": [
+            "nấm kim phúc",
+            "macrocybe titans"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "vem_63",
+          "canonical": "Nấm đầu bờm",
+          "aliases": [
+            "nấm mực tóc",
+            "shaggy ink cap",
+            "lawyer's wig",
+            "lawyers wig",
+            "coprinus comatus"
+          ],
+          "rarity": 1.89
+        },
+        {
+          "id": "vem_64",
+          "canonical": "Nấm kèn đen",
+          "aliases": [
+            "nấm loa kèn",
+            "black trumpet",
+            "craterellus cornucopioides"
+          ],
+          "rarity": 1.91
+        },
+        {
+          "id": "vem_65",
+          "canonical": "Nấm trư linh",
+          "aliases": [
+            "trư linh",
+            "polyporus umbellatus",
+            "grifola umbellata"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "vem_66",
+          "canonical": "Nấm lôi hoàn",
+          "aliases": [
+            "lôi hoàn",
+            "nấm gốc tre ruột trắng",
+            "omphalia lapidescens",
+            "laccocephalum mylittae"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "vem_67",
+          "canonical": "Nấm than cây ngô",
+          "aliases": [
+            "nấm than ngô",
+            "huitlacoche",
+            "corn smut",
+            "ustilago maydis"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "vem_68",
+          "canonical": "Nấm than cây niễng",
+          "aliases": [
+            "nấm than niễng",
+            "củ niễng",
+            "ustilago esculenta"
+          ],
+          "rarity": 1.97
+        },
+        {
+          "id": "vem_69",
+          "canonical": "Nấm tiểu thiền thảo",
+          "aliases": [
+            "tiểu thiền thảo",
+            "kim thiền hoa",
+            "cordyceps sobolifera",
+            "cordyceps cicadae"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "vem_70",
+          "canonical": "Địa thán bông",
+          "aliases": [
+            "ô linh sâm",
+            "nấm tổ mối đen",
+            "xylaria nigripes"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "vem_71",
+          "canonical": "Nấm mối gan gà",
+          "aliases": [
+            "termitomyces clypeatus"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "vem_72",
+          "canonical": "Nấm mối sọc",
+          "aliases": [
+            "termitomyces striatus"
+          ],
+          "rarity": 2.03
+        },
+        {
+          "id": "vem_73",
+          "canonical": "Nấm mối nhỏ",
+          "aliases": [
+            "termitomyces microcarpus"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "vem_74",
+          "canonical": "Nấm mối rễ dài",
+          "aliases": [
+            "termitomyces eurrhizus"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "vem_75",
+          "canonical": "Nấm bụng dê đầu nhọn",
+          "aliases": [
+            "morchella conica"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "vem_76",
+          "canonical": "Nấm đĩa vàng da cam",
+          "aliases": [
+            "aleuria aurantia"
+          ],
+          "rarity": 2.09
+        },
+        {
+          "id": "vem_77",
+          "canonical": "Nấm ô lớn",
+          "aliases": [
+            "parasol mushroom",
+            "macrolepiota procera"
+          ],
+          "rarity": 2.11
+        },
+        {
+          "id": "vem_78",
+          "canonical": "Nấm lưu huỳnh",
+          "aliases": [
+            "nấm gà rừng",
+            "chicken of the woods",
+            "laetiporus sulphureus"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "vem_79",
+          "canonical": "Nấm tùng cam",
+          "aliases": [
+            "laetiporus caribensis"
+          ],
+          "rarity": 2.13
+        },
+        {
+          "id": "vem_80",
+          "canonical": "Nấm rễ sâu",
+          "aliases": [
+            "oudemansiella radicata",
+            "hymenopellis radicata"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "vem_81",
+          "canonical": "Nấm ngo xanh",
+          "aliases": [
+            "nấm thạch nhũ xanh",
+            "quilted green russula",
+            "russula virescens"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "vem_82",
+          "canonical": "Nấm mỡ chẹo",
+          "aliases": [
+            "russula alutacea"
+          ],
+          "rarity": 2.17
+        },
+        {
+          "id": "vem_83",
+          "canonical": "Nấm mỡ đỏ",
+          "aliases": [
+            "russula vinosa"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "vem_84",
+          "canonical": "Nấm thông đỏ",
+          "aliases": [
+            "lactarius hatsudake"
+          ],
+          "rarity": 2.19
+        },
+        {
+          "id": "vem_85",
+          "canonical": "Nấm lá sen",
+          "aliases": [
+            "pleurotus giganteus",
+            "lentinus giganteus"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "vem_86",
+          "canonical": "Nấm tổ ong lông thô",
+          "aliases": [
+            "hexagonia apiaria"
+          ],
+          "rarity": 2.21
+        },
+        {
+          "id": "vem_87",
+          "canonical": "Nấm mộc nhĩ lông mịn giòn",
+          "aliases": [
+            "auricularia tenuis"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "vem_88",
+          "canonical": "Nấm mộc nhĩ hồng nâu",
+          "aliases": [
+            "auricularia fuscosuccinea"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "vem_89",
+          "canonical": "Ngân nhĩ vàng",
+          "aliases": [
+            "nấm thạch vàng",
+            "nấm bơ phù thủy",
+            "tremella mesenterica"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "vem_90",
+          "canonical": "Ngân nhĩ màu chu sa",
+          "aliases": [
+            "ngân nhĩ màu da cam",
+            "tremella cinnabarina"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "vem_91",
+          "canonical": "Ngân nhĩ trà",
+          "aliases": [
+            "tremella foliacea"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "vem_92",
+          "canonical": "Ngân nhĩ đỏ",
+          "aliases": [
+            "tremella sanguinea"
+          ],
+          "rarity": 2.29
+        },
+        {
+          "id": "vem_93",
+          "canonical": "Ngân nhĩ vàng kim",
+          "aliases": [
+            "tremella aurantia"
+          ],
+          "rarity": 2.31
+        },
+        {
+          "id": "vem_94",
+          "canonical": "Nấm thùy keo vàng",
+          "aliases": [
+            "dacryopinax spathularia"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "vem_95",
+          "canonical": "Nấm mỡ gà nhỏ",
+          "aliases": [
+            "cantharellus minor"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "vem_96",
+          "canonical": "Nấm sữa hổ",
+          "aliases": [
+            "tiger milk mushroom",
+            "pleurotus tuber-regium"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "vem_97",
+          "canonical": "Nấm da báo",
+          "aliases": [
+            "lentinus tigrinus"
+          ],
+          "rarity": 2.37
+        },
+        {
+          "id": "vem_98",
+          "canonical": "Linh chi phương Nam",
+          "aliases": [
+            "ganoderma australe"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "vem_99",
+          "canonical": "Linh chi nhiệt đới",
+          "aliases": [
+            "ganoderma tropicum"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "vem_100",
+          "canonical": "Linh chi vân vòng dày",
+          "aliases": [
+            "ganoderma densizonatum"
+          ],
+          "rarity": 2.41
+        },
+        {
+          "id": "vem_101",
+          "canonical": "Nấm linh chi đen bóng",
+          "aliases": [
+            "ganoderma mastoporum"
+          ],
+          "rarity": 2.43
+        },
+        {
+          "id": "vem_102",
+          "canonical": "Nấm linh chi nhiều năm có cuống",
+          "aliases": [
+            "ganoderma gibbosum"
+          ],
+          "rarity": 2.44
+        },
+        {
+          "id": "vem_103",
+          "canonical": "Nấm linh chi châu Âu",
+          "aliases": [
+            "ganoderma pfeifferi"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "vem_104",
+          "canonical": "Nấm ống gai lông thô",
+          "aliases": [
+            "inonotus hispidus"
+          ],
+          "rarity": 2.47
+        },
+        {
+          "id": "vem_105",
+          "canonical": "Nấm ống gai da mỏng",
+          "aliases": [
+            "inonotus cuticularis"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "vem_106",
+          "canonical": "Nấm lỗ nhỏ cuống vàng",
+          "aliases": [
+            "microporus xanthopus"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "vem_107",
+          "canonical": "Nấm lỗ nhỏ mọc liền",
+          "aliases": [
+            "microporus affinis"
+          ],
+          "rarity": 2.51
+        },
+        {
+          "id": "vem_108",
+          "canonical": "Nấm lỗ nhỏ bóng",
+          "aliases": [
+            "microporus vernicipes"
+          ],
+          "rarity": 2.53
+        },
+        {
+          "id": "vem_109",
+          "canonical": "Nấm lỗ vân sọc",
+          "aliases": [
+            "polyporus grammocephalus"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "vem_110",
+          "canonical": "Nấm bần phương đông",
+          "aliases": [
+            "trametes orientalis"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "vem_111",
+          "canonical": "Nấm bần hương",
+          "aliases": [
+            "trametes suaveolens"
+          ],
+          "rarity": 2.57
+        },
+        {
+          "id": "vem_112",
+          "canonical": "Nấm bần phiến nhăn",
+          "aliases": [
+            "trametes corrugata"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "vem_113",
+          "canonical": "Nấm tán da lông",
+          "aliases": [
+            "coriolus hirsutus",
+            "trametes hirsuta"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "vem_114",
+          "canonical": "Nấm răng bừa nang trắng",
+          "aliases": [
+            "irpex lacteus"
+          ],
+          "rarity": 2.61
+        },
+        {
+          "id": "vem_115",
+          "canonical": "Linh chi xếp lớp",
+          "aliases": [
+            "ganoderma lobatum"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "vem_116",
+          "canonical": "Linh chi mép vàng",
+          "aliases": [
+            "ganoderma luteomarginatum"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "vem_117",
+          "canonical": "Linh chi phân cành",
+          "aliases": [
+            "ganoderma ramosissimum"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "vem_118",
+          "canonical": "Linh chi tán mỏng",
+          "aliases": [
+            "ganoderma capense"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "vem_119",
+          "canonical": "Nấm ống tầng dược liệu",
+          "aliases": [
+            "nấm ống tầng cây thông",
+            "fomitopsis officinalis"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "vem_120",
+          "canonical": "Nấm linh chi đen chân dài",
+          "aliases": [
+            "amauroderma rugosum"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "vem_121",
+          "canonical": "Quế linh chi",
+          "aliases": [
+            "humphreya endertii"
+          ],
+          "rarity": 2.69
+        },
+        {
+          "id": "vem_122",
+          "canonical": "Nấm Bạch kim hương",
+          "aliases": [
+            "bạch kim hương",
+            "nấm bạch hương",
+            "lentinula platinedodes"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "vem_123",
+          "canonical": "Hoàng chi Cát Tiên",
+          "aliases": [
+            "tomophagus cattienensis"
+          ],
+          "rarity": 2.83
+        },
+        {
+          "id": "vem_124",
+          "canonical": "Nấm lưỡi bò",
+          "aliases": [
+            "beefsteak fungus",
+            "fistulina hepatica"
+          ],
+          "rarity": 2.91
+        },
+        {
+          "id": "vem_125",
+          "canonical": "Nấm ly hồng lông thô",
+          "aliases": [
+            "cookeina tricholoma"
+          ],
+          "rarity": 3.0
+        }
+      ]
     }
   ]
 }

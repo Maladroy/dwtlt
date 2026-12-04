@@ -2023,6 +2023,838 @@
           "rarity": 2.96
         }
       ]
+    },
+    {
+      "id": "design_graphics_tools",
+      "prompt": "Kể tên một Phần mềm hoặc Công cụ Thiết kế / Đồ họa",
+      "category": "Công nghệ & Thiết kế",
+      "hint": "Bao gồm phần mềm cài đặt, app vẽ trên điện thoại/tablet và công cụ chạy trên web (UI/UX, 2D, 3D, CAD, chỉnh sửa ảnh).",
+      "answers": [
+        {
+          "id": "dg_0",
+          "canonical": "Adobe Photoshop",
+          "aliases": [
+            "photoshop",
+            "pts",
+            "ps"
+          ],
+          "rarity": 1.00
+        },
+        {
+          "id": "dg_1",
+          "canonical": "Canva",
+          "aliases": [],
+          "rarity": 1.03
+        },
+        {
+          "id": "dg_2",
+          "canonical": "Figma",
+          "aliases": [],
+          "rarity": 1.06
+        },
+        {
+          "id": "dg_3",
+          "canonical": "Adobe Illustrator",
+          "aliases": [
+            "illustrator",
+            "ai"
+          ],
+          "rarity": 1.09
+        },
+        {
+          "id": "dg_4",
+          "canonical": "AutoCAD",
+          "aliases": [
+            "cad"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "dg_5",
+          "canonical": "Blender",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "dg_6",
+          "canonical": "Microsoft Paint",
+          "aliases": [
+            "ms paint",
+            "paint"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "dg_7",
+          "canonical": "CorelDRAW",
+          "aliases": [
+            "corel",
+            "corel draw"
+          ],
+          "rarity": 1.21
+        },
+        {
+          "id": "dg_8",
+          "canonical": "Adobe After Effects",
+          "aliases": [
+            "after effects",
+            "ae"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "dg_9",
+          "canonical": "SketchUp",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "dg_10",
+          "canonical": "Adobe Lightroom",
+          "aliases": [
+            "lightroom",
+            "lr"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "dg_11",
+          "canonical": "Procreate",
+          "aliases": [],
+          "rarity": 1.30
+        },
+        {
+          "id": "dg_12",
+          "canonical": "Adobe InDesign",
+          "aliases": [
+            "indesign",
+            "id"
+          ],
+          "rarity": 1.33
+        },
+        {
+          "id": "dg_13",
+          "canonical": "Photopea",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "dg_14",
+          "canonical": "Picsart",
+          "aliases": [],
+          "rarity": 1.37
+        },
+        {
+          "id": "dg_15",
+          "canonical": "ibisPaint",
+          "aliases": [
+            "ibis paint",
+            "ibis paint x"
+          ],
+          "rarity": 1.39
+        },
+        {
+          "id": "dg_16",
+          "canonical": "3ds Max",
+          "aliases": [
+            "3d max",
+            "autodesk 3ds max"
+          ],
+          "rarity": 1.41
+        },
+        {
+          "id": "dg_17",
+          "canonical": "Autodesk Maya",
+          "aliases": [
+            "maya"
+          ],
+          "rarity": 1.43
+        },
+        {
+          "id": "dg_18",
+          "canonical": "Adobe XD",
+          "aliases": [
+            "xd"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "dg_19",
+          "canonical": "PaintTool SAI",
+          "aliases": [
+            "sai",
+            "paint tool sai"
+          ],
+          "rarity": 1.47
+        },
+        {
+          "id": "dg_20",
+          "canonical": "Snapseed",
+          "aliases": [],
+          "rarity": 1.49
+        },
+        {
+          "id": "dg_21",
+          "canonical": "Cinema 4D",
+          "aliases": [
+            "c4d"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "dg_22",
+          "canonical": "ZBrush",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "dg_23",
+          "canonical": "Clip Studio Paint",
+          "aliases": [
+            "csp"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "dg_24",
+          "canonical": "GIMP",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "dg_25",
+          "canonical": "Inkscape",
+          "aliases": [],
+          "rarity": 1.60
+        },
+        {
+          "id": "dg_26",
+          "canonical": "Sketch",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "dg_27",
+          "canonical": "SolidWorks",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "dg_28",
+          "canonical": "Revit",
+          "aliases": [
+            "autodesk revit"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "dg_29",
+          "canonical": "Framer",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "dg_30",
+          "canonical": "Webflow",
+          "aliases": [],
+          "rarity": 1.70
+        },
+        {
+          "id": "dg_31",
+          "canonical": "Krita",
+          "aliases": [],
+          "rarity": 1.72
+        },
+        {
+          "id": "dg_32",
+          "canonical": "Pixlr",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "dg_33",
+          "canonical": "Affinity Designer",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "dg_34",
+          "canonical": "PhotoScape",
+          "aliases": [
+            "photoscape x"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "dg_35",
+          "canonical": "Rhino 3D",
+          "aliases": [
+            "rhinoceros",
+            "rhino"
+          ],
+          "rarity": 1.80
+        },
+        {
+          "id": "dg_36",
+          "canonical": "Draw.io",
+          "aliases": [
+            "diagrams.net"
+          ],
+          "rarity": 1.81
+        },
+        {
+          "id": "dg_37",
+          "canonical": "Miro",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "dg_38",
+          "canonical": "MediBang Paint",
+          "aliases": [
+            "medibang"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "dg_39",
+          "canonical": "Affinity Photo",
+          "aliases": [],
+          "rarity": 1.87
+        },
+        {
+          "id": "dg_40",
+          "canonical": "Paint.NET",
+          "aliases": [],
+          "rarity": 1.90
+        },
+        {
+          "id": "dg_41",
+          "canonical": "Substance 3D Painter",
+          "aliases": [
+            "substance painter"
+          ],
+          "rarity": 1.93
+        },
+        {
+          "id": "dg_42",
+          "canonical": "Fotor",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "dg_43",
+          "canonical": "Excalidraw",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "dg_44",
+          "canonical": "Tinkercad",
+          "aliases": [],
+          "rarity": 2.00
+        },
+        {
+          "id": "dg_45",
+          "canonical": "Houdini",
+          "aliases": [
+            "sidefx houdini"
+          ],
+          "rarity": 2.03
+        },
+        {
+          "id": "dg_46",
+          "canonical": "Spline",
+          "aliases": [
+            "spline 3d"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "dg_47",
+          "canonical": "Rive",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "dg_48",
+          "canonical": "Lunacy",
+          "aliases": [],
+          "rarity": 2.11
+        },
+        {
+          "id": "dg_49",
+          "canonical": "Aseprite",
+          "aliases": [],
+          "rarity": 2.13
+        },
+        {
+          "id": "dg_50",
+          "canonical": "Lumion",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "dg_51",
+          "canonical": "Fusion 360",
+          "aliases": [
+            "autodesk fusion"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "dg_52",
+          "canonical": "KeyShot",
+          "aliases": [],
+          "rarity": 2.20
+        },
+        {
+          "id": "dg_53",
+          "canonical": "Corel Painter",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "dg_54",
+          "canonical": "V-Ray",
+          "aliases": [
+            "vray"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "dg_55",
+          "canonical": "Penpot",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "dg_56",
+          "canonical": "Affinity Publisher",
+          "aliases": [],
+          "rarity": 2.31
+        },
+        {
+          "id": "dg_57",
+          "canonical": "Pixelmator",
+          "aliases": [
+            "pixelmator pro"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "dg_58",
+          "canonical": "Vectr",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "dg_59",
+          "canonical": "Kittl",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "dg_60",
+          "canonical": "Axure RP",
+          "aliases": [
+            "axure"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "dg_61",
+          "canonical": "Zeplin",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "dg_62",
+          "canonical": "MagicaVoxel",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "dg_63",
+          "canonical": "Marvelous Designer",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "dg_64",
+          "canonical": "D5 Render",
+          "aliases": [],
+          "rarity": 2.59
+        },
+        {
+          "id": "dg_65",
+          "canonical": "Archicad",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "dg_66",
+          "canonical": "CATIA",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "dg_67",
+          "canonical": "QuarkXPress",
+          "aliases": [
+            "quark"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "dg_68",
+          "canonical": "Macromedia FreeHand",
+          "aliases": [
+            "freehand",
+            "adobe freehand"
+          ],
+          "rarity": 2.73
+        },
+        {
+          "id": "dg_69",
+          "canonical": "Aldus PageMaker",
+          "aliases": [
+            "pagemaker",
+            "adobe pagemaker"
+          ],
+          "rarity": 2.78
+        },
+        {
+          "id": "dg_70",
+          "canonical": "Graphite",
+          "aliases": [
+            "graphite.rs"
+          ],
+          "rarity": 2.83
+        },
+        {
+          "id": "dg_71",
+          "canonical": "Kid Pix",
+          "aliases": [],
+          "rarity": 2.87
+        },
+        {
+          "id": "dg_72",
+          "canonical": "Deluxe Paint",
+          "aliases": [
+            "dpaint"
+          ],
+          "rarity": 2.91
+        },
+        {
+          "id": "dg_73",
+          "canonical": "Sculptris",
+          "aliases": [],
+          "rarity": 2.95
+        },
+        {
+          "id": "dg_74",
+          "canonical": "Sketchpad",
+          "aliases": [],
+          "rarity": 2.98
+        }
+      ]
+    },
+    {
+      "id": "web_browsers",
+      "prompt": "Kể tên một Trình duyệt Web",
+      "category": "Công nghệ & Thiết kế",
+      "hint": "Trình duyệt trên máy tính, điện thoại, trình duyệt bảo mật, gaming hoặc trình duyệt cổ điển đều được tính.",
+      "answers": [
+        {
+          "id": "wb_0",
+          "canonical": "Google Chrome",
+          "aliases": [
+            "chrome"
+          ],
+          "rarity": 1.00
+        },
+        {
+          "id": "wb_1",
+          "canonical": "Safari",
+          "aliases": [],
+          "rarity": 1.04
+        },
+        {
+          "id": "wb_2",
+          "canonical": "Cốc Cốc",
+          "aliases": [
+            "coccoc",
+            "cờ rôm+",
+            "cờ rôm cộng"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "wb_3",
+          "canonical": "Microsoft Edge",
+          "aliases": [
+            "edge",
+            "ms edge"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "wb_4",
+          "canonical": "Firefox",
+          "aliases": [
+            "mozilla firefox"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "wb_5",
+          "canonical": "Internet Explorer",
+          "aliases": [
+            "ie"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "wb_6",
+          "canonical": "Opera",
+          "aliases": [],
+          "rarity": 1.28
+        },
+        {
+          "id": "wb_7",
+          "canonical": "Brave",
+          "aliases": [
+            "brave browser"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "wb_8",
+          "canonical": "Tor Browser",
+          "aliases": [
+            "tor",
+            "trình duyệt tor"
+          ],
+          "rarity": 1.40
+        },
+        {
+          "id": "wb_9",
+          "canonical": "Samsung Internet",
+          "aliases": [
+            "samsung browser"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "wb_10",
+          "canonical": "UC Browser",
+          "aliases": [
+            "uc"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "wb_11",
+          "canonical": "Opera GX",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "wb_12",
+          "canonical": "Opera Mini",
+          "aliases": [],
+          "rarity": 1.59
+        },
+        {
+          "id": "wb_13",
+          "canonical": "Chromium",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "wb_14",
+          "canonical": "Vivaldi",
+          "aliases": [],
+          "rarity": 1.69
+        },
+        {
+          "id": "wb_15",
+          "canonical": "Arc",
+          "aliases": [
+            "arc browser"
+          ],
+          "rarity": 1.73
+        },
+        {
+          "id": "wb_16",
+          "canonical": "Yandex Browser",
+          "aliases": [
+            "yandex"
+          ],
+          "rarity": 1.77
+        },
+        {
+          "id": "wb_17",
+          "canonical": "Netscape Navigator",
+          "aliases": [
+            "netscape"
+          ],
+          "rarity": 1.80
+        },
+        {
+          "id": "wb_18",
+          "canonical": "Puffin",
+          "aliases": [
+            "puffin browser"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "wb_19",
+          "canonical": "QQ Browser",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "wb_20",
+          "canonical": "Aloha Browser",
+          "aliases": [
+            "aloha"
+          ],
+          "rarity": 1.93
+        },
+        {
+          "id": "wb_21",
+          "canonical": "Dolphin Browser",
+          "aliases": [
+            "dolphin"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "wb_22",
+          "canonical": "Zen Browser",
+          "aliases": [
+            "zen"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "wb_23",
+          "canonical": "Mi Browser",
+          "aliases": [
+            "xiaomi browser"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "wb_24",
+          "canonical": "Huawei Browser",
+          "aliases": [],
+          "rarity": 2.11
+        },
+        {
+          "id": "wb_25",
+          "canonical": "Maxthon",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "wb_26",
+          "canonical": "Pale Moon",
+          "aliases": [],
+          "rarity": 2.19
+        },
+        {
+          "id": "wb_27",
+          "canonical": "Waterfox",
+          "aliases": [],
+          "rarity": 2.23
+        },
+        {
+          "id": "wb_28",
+          "canonical": "LibreWolf",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "wb_29",
+          "canonical": "Mullvad Browser",
+          "aliases": [
+            "mullvad"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "wb_30",
+          "canonical": "SeaMonkey",
+          "aliases": [],
+          "rarity": 2.40
+        },
+        {
+          "id": "wb_31",
+          "canonical": "Epiphany",
+          "aliases": [
+            "gnome web"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "wb_32",
+          "canonical": "Konqueror",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "wb_33",
+          "canonical": "Midori",
+          "aliases": [],
+          "rarity": 2.57
+        },
+        {
+          "id": "wb_34",
+          "canonical": "Ungoogled Chromium",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "wb_35",
+          "canonical": "Ladybird",
+          "aliases": [
+            "ladybird browser"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "wb_36",
+          "canonical": "Lynx",
+          "aliases": [],
+          "rarity": 2.74
+        },
+        {
+          "id": "wb_37",
+          "canonical": "Mosaic",
+          "aliases": [
+            "ncsa mosaic"
+          ],
+          "rarity": 2.81
+        },
+        {
+          "id": "wb_38",
+          "canonical": "Qutebrowser",
+          "aliases": [],
+          "rarity": 2.89
+        },
+        {
+          "id": "wb_39",
+          "canonical": "WorldWideWeb",
+          "aliases": [
+            "nexus"
+          ],
+          "rarity": 2.97
+        }
+      ]
     }
   ]
 }
