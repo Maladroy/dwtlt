@@ -1,5 +1,5 @@
 # Stage 1: Build Protobuf Q&A bank + Vite frontend bundle
-FROM node:22-bookworm-slim AS builder
+FROM node:25-bookworm-slim AS builder
 WORKDIR /app
 
 COPY package*.json ./
@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev && rm -rf /app/server/data/question-packs && find /app/server -name '*.test.ts' -delete
 
 # Stage 2: Minimal Node 22 production runtime (native TypeScript execution)
-FROM node:22-bookworm-slim AS runner
+FROM node:25-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
