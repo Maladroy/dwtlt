@@ -2855,6 +2855,1128 @@
           "rarity": 2.97
         }
       ]
+    },
+    {
+      "id": "pc_laptop_brands",
+      "prompt": "Kể tên một Hãng sản xuất Máy tính hoặc Laptop",
+      "category": "Công nghệ",
+      "hint": "Gồm các thương hiệu sản xuất laptop, PC đồng bộ hoặc mini PC như Apple (MacBook), Dell, HP, Asus, Lenovo, MSI, Razer, SingPC, Masstel... (không tính hãng chỉ làm chip như Intel hay AMD).",
+      "answers": [
+        {
+          "id": "pcbrand_0",
+          "canonical": "Apple",
+          "aliases": [
+            "MacBook",
+            "iMac",
+            "Mac mini",
+            "Mac Studio"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcbrand_1",
+          "canonical": "Dell",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcbrand_2",
+          "canonical": "HP",
+          "aliases": [
+            "Hewlett-Packard"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcbrand_3",
+          "canonical": "Asus",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "pcbrand_4",
+          "canonical": "Lenovo",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "pcbrand_5",
+          "canonical": "Acer",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "pcbrand_6",
+          "canonical": "MSI",
+          "aliases": [
+            "Micro-Star International"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "pcbrand_7",
+          "canonical": "Microsoft",
+          "aliases": [
+            "Surface",
+            "Microsoft Surface"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pcbrand_8",
+          "canonical": "Razer",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "pcbrand_9",
+          "canonical": "LG",
+          "aliases": [
+            "LG Gram"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "pcbrand_10",
+          "canonical": "Samsung",
+          "aliases": [
+            "Samsung Galaxy Book"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "pcbrand_11",
+          "canonical": "Alienware",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "pcbrand_12",
+          "canonical": "Gigabyte",
+          "aliases": [
+            "Aorus"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "pcbrand_13",
+          "canonical": "Huawei",
+          "aliases": [
+            "MateBook"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "pcbrand_14",
+          "canonical": "Xiaomi",
+          "aliases": [
+            "RedmiBook"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "pcbrand_15",
+          "canonical": "VAIO",
+          "aliases": [
+            "Sony VAIO",
+            "Sony"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "pcbrand_16",
+          "canonical": "Toshiba",
+          "aliases": [
+            "Dynabook"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "pcbrand_17",
+          "canonical": "Google",
+          "aliases": [
+            "Pixelbook",
+            "Chromebook Pixel"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "pcbrand_18",
+          "canonical": "Honor",
+          "aliases": [
+            "MagicBook"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "pcbrand_19",
+          "canonical": "Fujitsu",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "pcbrand_20",
+          "canonical": "Panasonic",
+          "aliases": [
+            "Toughbook",
+            "Let's Note"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "pcbrand_21",
+          "canonical": "Compaq",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "pcbrand_22",
+          "canonical": "IBM",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "pcbrand_23",
+          "canonical": "Corsair",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "pcbrand_24",
+          "canonical": "NZXT",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "pcbrand_25",
+          "canonical": "Framework",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pcbrand_26",
+          "canonical": "Chuwi",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "pcbrand_27",
+          "canonical": "Masstel",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcbrand_28",
+          "canonical": "SingPC",
+          "aliases": [
+            "Silicom"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcbrand_29",
+          "canonical": "Realme",
+          "aliases": [
+            "Realme Book"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcbrand_30",
+          "canonical": "Infinix",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "pcbrand_31",
+          "canonical": "Tecno",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "pcbrand_32",
+          "canonical": "NEC",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "pcbrand_33",
+          "canonical": "Gateway",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pcbrand_34",
+          "canonical": "Origin PC",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "pcbrand_35",
+          "canonical": "iBUYPOWER",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "pcbrand_36",
+          "canonical": "CyberPowerPC",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "pcbrand_37",
+          "canonical": "System76",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pcbrand_38",
+          "canonical": "GPD",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "pcbrand_39",
+          "canonical": "AYANEO",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "pcbrand_40",
+          "canonical": "Packard Bell",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "pcbrand_41",
+          "canonical": "eMachines",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "pcbrand_42",
+          "canonical": "Teclast",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "pcbrand_43",
+          "canonical": "Hasee",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "pcbrand_44",
+          "canonical": "Thunderobot",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "pcbrand_45",
+          "canonical": "Machenike",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "pcbrand_46",
+          "canonical": "Mechrevo",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "pcbrand_47",
+          "canonical": "Beelink",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "pcbrand_48",
+          "canonical": "Minisforum",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "pcbrand_49",
+          "canonical": "One-Netbook",
+          "aliases": [
+            "OneXPlayer"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "pcbrand_50",
+          "canonical": "Clevo",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "pcbrand_51",
+          "canonical": "XMG",
+          "aliases": [
+            "Schenker"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "pcbrand_52",
+          "canonical": "Tuxedo Computers",
+          "aliases": [
+            "Tuxedo"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "pcbrand_53",
+          "canonical": "Maingear",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "pcbrand_54",
+          "canonical": "Falcon Northwest",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "pcbrand_55",
+          "canonical": "Digital Storm",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "pcbrand_56",
+          "canonical": "Medion",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "pcbrand_57",
+          "canonical": "Avita",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "pcbrand_58",
+          "canonical": "Getac",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "pcbrand_59",
+          "canonical": "Star Labs",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "pcbrand_60",
+          "canonical": "Purism",
+          "aliases": [
+            "Librem"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "pcbrand_61",
+          "canonical": "MNT Research",
+          "aliases": [
+            "MNT Reform"
+          ],
+          "rarity": 2.9
+        }
+      ]
+    },
+    {
+      "id": "pc_components_accessories",
+      "prompt": "Kể tên một Linh kiện hoặc Phụ kiện dành cho Máy tính / Laptop",
+      "category": "Công nghệ",
+      "hint": "Tính cả linh kiện phần cứng bên trong (CPU, RAM, SSD, Card đồ họa, Nguồn, Mainboard...) lẫn thiết bị ngoại vi và phụ kiện ngoài (Chuột, Bàn phím, Màn hình, Hub USB-C, Đế tản nhiệt, Balo laptop...).",
+      "answers": [
+        {
+          "id": "pcpart_0",
+          "canonical": "CPU",
+          "aliases": [
+            "Bộ vi xử lý",
+            "Vi xử lý",
+            "Chip xử lý"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcpart_1",
+          "canonical": "RAM",
+          "aliases": [
+            "Bộ nhớ trong",
+            "Thanh RAM"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcpart_2",
+          "canonical": "Card đồ họa",
+          "aliases": [
+            "GPU",
+            "VGA",
+            "Card màn hình"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "pcpart_3",
+          "canonical": "Ổ cứng SSD",
+          "aliases": [
+            "SSD",
+            "Ổ thể rắn"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "pcpart_4",
+          "canonical": "Chuột máy tính",
+          "aliases": [
+            "Chuột",
+            "Mouse",
+            "Chuột không dây",
+            "Chuột gaming"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "pcpart_5",
+          "canonical": "Bàn phím",
+          "aliases": [
+            "Keyboard",
+            "Bàn phím cơ",
+            "Bàn phím không dây"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "pcpart_6",
+          "canonical": "Màn hình",
+          "aliases": [
+            "Monitor",
+            "Màn hình máy tính"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "pcpart_7",
+          "canonical": "Bo mạch chủ",
+          "aliases": [
+            "Mainboard",
+            "Motherboard",
+            "Main"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "pcpart_8",
+          "canonical": "Nguồn máy tính",
+          "aliases": [
+            "PSU",
+            "Bộ nguồn"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "pcpart_9",
+          "canonical": "Ổ cứng HDD",
+          "aliases": [
+            "HDD",
+            "Ổ đĩa cứng"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pcpart_10",
+          "canonical": "Vỏ máy tính",
+          "aliases": [
+            "Case",
+            "Case PC",
+            "Thùng máy"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pcpart_11",
+          "canonical": "Tai nghe",
+          "aliases": [
+            "Headphone",
+            "Headset",
+            "Tai nghe gaming"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "pcpart_12",
+          "canonical": "Loa máy tính",
+          "aliases": [
+            "Loa",
+            "Speaker"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "pcpart_13",
+          "canonical": "Sạc laptop",
+          "aliases": [
+            "Adapter",
+            "Cục sạc laptop",
+            "Bộ sạc laptop"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "pcpart_14",
+          "canonical": "Pin laptop",
+          "aliases": [
+            "Battery",
+            "Pin máy tính"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "pcpart_15",
+          "canonical": "Quạt tản nhiệt",
+          "aliases": [
+            "Fan case",
+            "Quạt case",
+            "Quạt làm mát"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "pcpart_16",
+          "canonical": "Lót chuột",
+          "aliases": [
+            "Bàn di chuột",
+            "Mousepad",
+            "Pad chuột"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "pcpart_17",
+          "canonical": "Webcam",
+          "aliases": [
+            "Camera máy tính"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "pcpart_18",
+          "canonical": "USB Flash",
+          "aliases": [
+            "USB",
+            "Ổ cứng USB",
+            "Ổ flash USB"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "pcpart_19",
+          "canonical": "Balo laptop",
+          "aliases": [
+            "Túi chống sốc",
+            "Cặp laptop",
+            "Túi đựng laptop"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "pcpart_20",
+          "canonical": "Đế tản nhiệt",
+          "aliases": [
+            "Đế tản nhiệt laptop",
+            "Cooling pad"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "pcpart_21",
+          "canonical": "Tản nhiệt khí",
+          "aliases": [
+            "Heatsink",
+            "Tháp tản nhiệt"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "pcpart_22",
+          "canonical": "Tản nhiệt nước",
+          "aliases": [
+            "Tản nhiệt AIO",
+            "Liquid cooler",
+            "Water cooling",
+            "Tản nước"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "pcpart_23",
+          "canonical": "Hub USB",
+          "aliases": [
+            "Hub USB-C",
+            "Cổng chuyển đổi",
+            "Đầu chuyển USB-C",
+            "Dongle"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "pcpart_24",
+          "canonical": "Micro",
+          "aliases": [
+            "Mic",
+            "Microphone",
+            "Mic thu âm"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "pcpart_25",
+          "canonical": "Keo tản nhiệt",
+          "aliases": [
+            "Thermal paste",
+            "Kem tản nhiệt"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "pcpart_26",
+          "canonical": "Giá đỡ laptop",
+          "aliases": [
+            "Kệ kê laptop",
+            "Laptop stand"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "pcpart_27",
+          "canonical": "Ổ cứng di động",
+          "aliases": [
+            "Ổ cứng ngoài",
+            "External SSD",
+            "External HDD"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "pcpart_28",
+          "canonical": "Dây HDMI",
+          "aliases": [
+            "Cáp HDMI"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "pcpart_29",
+          "canonical": "Card Wi-Fi",
+          "aliases": [
+            "Card mạng không dây",
+            "Wi-Fi card",
+            "USB Wi-Fi"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "pcpart_30",
+          "canonical": "Tay cầm chơi game",
+          "aliases": [
+            "Gamepad",
+            "Controller",
+            "Tay cầm"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "pcpart_31",
+          "canonical": "Dây DisplayPort",
+          "aliases": [
+            "Cáp DisplayPort",
+            "Cáp DP"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "pcpart_32",
+          "canonical": "Dây mạng LAN",
+          "aliases": [
+            "Cáp mạng",
+            "Cáp Ethernet",
+            "Dây RJ45"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "pcpart_33",
+          "canonical": "Arm màn hình",
+          "aliases": [
+            "Giá treo màn hình",
+            "Monitor arm"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "pcpart_34",
+          "canonical": "Bluetooth Adapter",
+          "aliases": [
+            "USB Bluetooth",
+            "Bộ thu phát Bluetooth"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "pcpart_35",
+          "canonical": "Đầu đọc thẻ nhớ",
+          "aliases": [
+            "Card reader"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcpart_36",
+          "canonical": "Đèn treo màn hình",
+          "aliases": [
+            "Lightbar",
+            "Monitor light bar"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcpart_37",
+          "canonical": "Bộ lưu điện",
+          "aliases": [
+            "UPS"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "pcpart_38",
+          "canonical": "Card âm thanh",
+          "aliases": [
+            "Sound card"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "pcpart_39",
+          "canonical": "Ổ đĩa quang",
+          "aliases": [
+            "Ổ DVD",
+            "Ổ CD",
+            "Optical drive"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "pcpart_40",
+          "canonical": "Bảng vẽ điện tử",
+          "aliases": [
+            "Drawing tablet",
+            "Pen tablet",
+            "Wacom"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "pcpart_41",
+          "canonical": "Bút cảm ứng",
+          "aliases": [
+            "Stylus",
+            "Bút stylus"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "pcpart_42",
+          "canonical": "Miếng dán màn hình",
+          "aliases": [
+            "Kính cường lực laptop",
+            "Miếng dán chống nhìn trộm"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "pcpart_43",
+          "canonical": "Docking station",
+          "aliases": [
+            "Dock laptop",
+            "Thunderbolt dock"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "pcpart_44",
+          "canonical": "Tản nhiệt SSD",
+          "aliases": [
+            "Heatsink SSD",
+            "Tản nhiệt M.2"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "pcpart_45",
+          "canonical": "Keycap",
+          "aliases": [
+            "Nút bàn phím"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "pcpart_46",
+          "canonical": "Switch bàn phím cơ",
+          "aliases": [
+            "Switch cơ",
+            "Mechanical switch"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "pcpart_47",
+          "canonical": "Kê tay bàn phím",
+          "aliases": [
+            "Kê tay chuột",
+            "Wrist rest"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "pcpart_48",
+          "canonical": "Cáp Thunderbolt",
+          "aliases": [
+            "Dây Thunderbolt"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "pcpart_49",
+          "canonical": "Box ổ cứng",
+          "aliases": [
+            "Enclosure",
+            "Vỏ ổ cứng ngoài",
+            "Caddy Bay"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "pcpart_50",
+          "canonical": "Dây nối dài nguồn",
+          "aliases": [
+            "Dây nguồn bọc dù",
+            "Cable extension"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "pcpart_51",
+          "canonical": "Capture card",
+          "aliases": [
+            "Card ghi hình"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "pcpart_52",
+          "canonical": "Giá đỡ VGA",
+          "aliases": [
+            "Chống xệ card",
+            "GPU bracket",
+            "GPU sag bracket"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "pcpart_53",
+          "canonical": "Pin CMOS",
+          "aliases": [
+            "Pin BIOS"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "pcpart_54",
+          "canonical": "Miếng dán tản nhiệt",
+          "aliases": [
+            "Thermal pad"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "pcpart_55",
+          "canonical": "Card mạng LAN",
+          "aliases": [
+            "NIC",
+            "Card Ethernet"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "pcpart_56",
+          "canonical": "KVM Switch",
+          "aliases": [
+            "Bộ chuyển mạch KVM"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "pcpart_57",
+          "canonical": "Stream Deck",
+          "aliases": [
+            "Bàn phím macro livestream"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "pcpart_58",
+          "canonical": "DAC/AMP",
+          "aliases": [
+            "DAC",
+            "Headphone amplifier"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "pcpart_59",
+          "canonical": "Dây riser PCIe",
+          "aliases": [
+            "Cáp riser",
+            "PCIe riser"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "pcpart_60",
+          "canonical": "Đầu nối góc 90 độ",
+          "aliases": [
+            "Adapter 12VHPWR",
+            "Cút nối nguồn GPU"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "pcpart_61",
+          "canonical": "Vô lăng chơi game",
+          "aliases": [
+            "Racing wheel"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "pcpart_62",
+          "canonical": "Khung chống cong CPU",
+          "aliases": [
+            "Contact frame",
+            "Gông CPU"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "pcpart_63",
+          "canonical": "Lưới lọc bụi case",
+          "aliases": [
+            "Dust filter"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "pcpart_64",
+          "canonical": "Phủ bàn phím silicon",
+          "aliases": [
+            "Miếng phủ bàn phím",
+            "Keyboard cover"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "pcpart_65",
+          "canonical": "Bộ điều khiển quạt",
+          "aliases": [
+            "Fan hub",
+            "Fan controller"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "pcpart_66",
+          "canonical": "Khóa Kensington",
+          "aliases": [
+            "Khóa chống trộm laptop",
+            "Kensington lock"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "pcpart_67",
+          "canonical": "eGPU",
+          "aliases": [
+            "Dock card đồ họa rời",
+            "External GPU"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "pcpart_68",
+          "canonical": "Keo kim loại lỏng",
+          "aliases": [
+            "Liquid metal"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "pcpart_69",
+          "canonical": "Màn hình phụ mini",
+          "aliases": [
+            "Màn hình gắn case",
+            "Sensor panel"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "pcpart_70",
+          "canonical": "Bút vệ sinh máy tính",
+          "aliases": [
+            "Bộ vệ sinh laptop",
+            "Bình khí nén vệ sinh PC"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "pcpart_71",
+          "canonical": "Card mở rộng M.2",
+          "aliases": [
+            "Adapter PCIe sang M.2",
+            "M.2 expansion card"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "pcpart_72",
+          "canonical": "TPM module",
+          "aliases": [
+            "Chip bảo mật TPM",
+            "Mô-đun TPM"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "pcpart_73",
+          "canonical": "Bản lề laptop",
+          "aliases": [
+            "Laptop hinge"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "pcpart_74",
+          "canonical": "Đầu nối PCIe Bifurcation",
+          "aliases": [
+            "Card chia làn PCIe",
+            "PCIe bifurcation card"
+          ],
+          "rarity": 2.95
+        }
+      ]
     }
   ]
 }

@@ -7210,6 +7210,2437 @@
           "rarity": 2.85
         }
       ]
+    },
+    {
+      "id": "vietnamese_news_media",
+      "prompt": "Kể tên một Cơ quan báo chí hoặc Kênh truyền thông tin tức của Việt Nam",
+      "category": "Văn hóa & Xã hội",
+      "hint": "Gồm báo in, báo điện tử, tạp chí, đài phát thanh và truyền hình trong nước như VnExpress, Tuổi Trẻ, Dân trí, VTV, VOV, HTV, CafeF, Kenh14...",
+      "answers": [
+        {
+          "id": "news_0",
+          "canonical": "VTV",
+          "aliases": [
+            "Đài Truyền hình Việt Nam",
+            "VTV1",
+            "VTV3",
+            "VTV24",
+            "VTVgo"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "news_1",
+          "canonical": "VnExpress",
+          "aliases": [
+            "Báo VnExpress"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "news_2",
+          "canonical": "Báo Tuổi Trẻ",
+          "aliases": [
+            "Tuổi Trẻ",
+            "Tuổi Trẻ Online"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "news_3",
+          "canonical": "Báo Thanh Niên",
+          "aliases": [
+            "Thanh Niên",
+            "Thanh Niên Online"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "news_4",
+          "canonical": "Báo Dân trí",
+          "aliases": [
+            "Dân trí"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "news_5",
+          "canonical": "VOV",
+          "aliases": [
+            "Đài Tiếng nói Việt Nam",
+            "VOV1",
+            "VOV Giao thông"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "news_6",
+          "canonical": "Kenh14",
+          "aliases": [
+            "Kênh 14"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "news_7",
+          "canonical": "Báo VietNamNet",
+          "aliases": [
+            "VietNamNet"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "news_8",
+          "canonical": "Báo Nhân Dân",
+          "aliases": [
+            "Nhân Dân",
+            "Truyền hình Nhân Dân"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "news_9",
+          "canonical": "Báo Lao Động",
+          "aliases": [
+            "Lao Động"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "news_10",
+          "canonical": "Znews",
+          "aliases": [
+            "Zing News",
+            "Tạp chí Tri thức"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "news_11",
+          "canonical": "Báo Tiền Phong",
+          "aliases": [
+            "Tiền Phong"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "news_12",
+          "canonical": "24h",
+          "aliases": [
+            "Báo 24h",
+            "Tin tức 24h"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "news_13",
+          "canonical": "HTV",
+          "aliases": [
+            "Đài Truyền hình TP.HCM",
+            "Đài Phát thanh và Truyền hình TP.HCM",
+            "HTV7",
+            "HTV9"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "news_14",
+          "canonical": "CafeF",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "news_15",
+          "canonical": "Thông tấn xã Việt Nam",
+          "aliases": [
+            "TTXVN",
+            "VNEWS",
+            "Truyền hình Thông tấn"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "news_16",
+          "canonical": "VTC News",
+          "aliases": [
+            "VTC",
+            "Đài Truyền hình Kỹ thuật số VTC"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "news_17",
+          "canonical": "THVL",
+          "aliases": [
+            "Truyền hình Vĩnh Long",
+            "Đài Phát thanh - Truyền hình Vĩnh Long"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "news_18",
+          "canonical": "Báo Mới",
+          "aliases": [
+            "Baomoi"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "news_19",
+          "canonical": "Soha",
+          "aliases": [
+            "Soha News"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "news_20",
+          "canonical": "Báo Công an nhân dân",
+          "aliases": [
+            "Công an nhân dân",
+            "ANTV",
+            "Truyền hình Công an nhân dân"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "news_21",
+          "canonical": "Báo Quân đội nhân dân",
+          "aliases": [
+            "Quân đội nhân dân",
+            "QPVN",
+            "Truyền hình Quốc phòng Việt Nam"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "news_22",
+          "canonical": "Đài Hà Nội",
+          "aliases": [
+            "HanoiTV",
+            "Hanoionline",
+            "Đài Phát thanh - Truyền hình Hà Nội"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "news_23",
+          "canonical": "Báo Người Lao Động",
+          "aliases": [
+            "Người Lao Động"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "news_24",
+          "canonical": "Báo Chính phủ",
+          "aliases": [
+            "Cổng Thông tin điện tử Chính phủ"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "news_25",
+          "canonical": "Báo Pháp Luật TP.HCM",
+          "aliases": [
+            "Pháp Luật TP.HCM",
+            "PLO"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "news_26",
+          "canonical": "Báo Sài Gòn Giải Phóng",
+          "aliases": [
+            "Sài Gòn Giải Phóng",
+            "SGGP"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "news_27",
+          "canonical": "Báo Hoa Học Trò",
+          "aliases": [
+            "Hoa Học Trò"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "news_28",
+          "canonical": "Báo Bóng đá",
+          "aliases": [
+            "Bongdaplus",
+            "Tạp chí Bóng đá"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "news_29",
+          "canonical": "CafeBiz",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "news_30",
+          "canonical": "Báo Dân Việt",
+          "aliases": [
+            "Dân Việt"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "news_31",
+          "canonical": "VietnamPlus",
+          "aliases": [
+            "Báo điện tử VietnamPlus"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "news_32",
+          "canonical": "VnEconomy",
+          "aliases": [
+            "Tạp chí Kinh tế Việt Nam"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "news_33",
+          "canonical": "GenK",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "news_34",
+          "canonical": "Báo Thiếu niên Tiền phong và Nhi đồng",
+          "aliases": [
+            "Thiếu niên Tiền phong",
+            "Báo Nhi đồng"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "news_35",
+          "canonical": "Báo Đời sống và Pháp luật",
+          "aliases": [
+            "Đời sống và Pháp luật",
+            "Người Đưa Tin"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "news_36",
+          "canonical": "Báo Công Thương",
+          "aliases": [
+            "Công Thương"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "news_37",
+          "canonical": "Báo Sức khỏe và Đời sống",
+          "aliases": [
+            "Sức khỏe và Đời sống"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "news_38",
+          "canonical": "Báo Tài chính - Đầu tư",
+          "aliases": [
+            "Báo Đầu tư",
+            "Thời báo Tài chính Việt Nam",
+            "Báo Đấu thầu"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "news_39",
+          "canonical": "Báo Giáo dục và Thời đại",
+          "aliases": [
+            "Giáo dục và Thời đại"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "news_40",
+          "canonical": "Báo Pháp luật Việt Nam",
+          "aliases": [
+            "Pháp luật Việt Nam"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "news_41",
+          "canonical": "Báo Thể thao và Văn hóa",
+          "aliases": [
+            "Thể thao và Văn hóa"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "news_42",
+          "canonical": "Báo Hà Nội Mới",
+          "aliases": [
+            "Hà Nội Mới"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "news_43",
+          "canonical": "Báo Nông nghiệp và Môi trường",
+          "aliases": [
+            "Báo Nông nghiệp Việt Nam",
+            "Báo Tài nguyên và Môi trường"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "news_44",
+          "canonical": "Báo Phụ nữ Việt Nam",
+          "aliases": [
+            "Phụ nữ Việt Nam"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "news_45",
+          "canonical": "Tạp chí Cộng sản",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "news_46",
+          "canonical": "GameK",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "news_47",
+          "canonical": "Báo Xây dựng",
+          "aliases": [
+            "Báo Giao thông"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "news_48",
+          "canonical": "Báo Tin tức",
+          "aliases": [
+            "Báo Tin tức và Dân tộc"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "news_49",
+          "canonical": "Báo Đại biểu Nhân dân",
+          "aliases": [
+            "Đại biểu Nhân dân",
+            "Truyền hình Quốc hội"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "news_50",
+          "canonical": "Báo Đại Đoàn Kết",
+          "aliases": [
+            "Đại Đoàn Kết"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "news_51",
+          "canonical": "Báo Thế giới và Việt Nam",
+          "aliases": [
+            "Thế giới và Việt Nam"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "news_52",
+          "canonical": "Báo Văn hóa",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "news_53",
+          "canonical": "Báo Phụ nữ TP.HCM",
+          "aliases": [
+            "Phụ nữ TP.HCM"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "news_54",
+          "canonical": "Báo Tuổi trẻ Thủ đô",
+          "aliases": [
+            "Tuổi trẻ Thủ đô"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "news_55",
+          "canonical": "Báo Bảo vệ Pháp luật",
+          "aliases": [
+            "Bảo vệ Pháp luật"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "news_56",
+          "canonical": "Vietstock",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "news_57",
+          "canonical": "Tạp chí Kinh tế Sài Gòn",
+          "aliases": [
+            "The Saigon Times",
+            "Saigon Times"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "news_58",
+          "canonical": "Trung tâm Truyền thông Quảng Ninh",
+          "aliases": [
+            "QTV",
+            "Báo Quảng Ninh"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "news_59",
+          "canonical": "Đài Phát thanh - Truyền hình Bình Dương",
+          "aliases": [
+            "BTV",
+            "Báo Bình Dương"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "news_60",
+          "canonical": "Báo và Phát thanh - Truyền hình Đà Nẵng",
+          "aliases": [
+            "Đà Nẵng TV",
+            "DRT",
+            "Báo Đà Nẵng"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "news_61",
+          "canonical": "Báo và Phát thanh - Truyền hình Hải Phòng",
+          "aliases": [
+            "THP",
+            "Báo Hải Phòng"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "news_62",
+          "canonical": "Vietnam Today",
+          "aliases": [
+            "Kênh truyền hình đối ngoại quốc gia Vietnam Today"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "news_63",
+          "canonical": "Báo Kiểm toán",
+          "aliases": [],
+          "rarity": 2.8
+        },
+        {
+          "id": "news_64",
+          "canonical": "Tạp chí Quốc phòng toàn dân",
+          "aliases": [],
+          "rarity": 2.9
+        }
+      ]
+    },
+    {
+      "id": "vn_tv_channels_active",
+      "prompt": "Kể tên một Kênh truyền hình Việt Nam hiện ĐANG phát sóng",
+      "category": "Truyền thông & Giải trí",
+      "hint": "Gồm các kênh quảng bá và trả tiền trong nước đang hoạt động như VTV1–VTV10, Vietnam Today, và các kênh đài tỉnh/thành sau sáp nhập.",
+      "answers": [
+        {
+          "id": "tv_on_0",
+          "canonical": "VTV1",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_on_1",
+          "canonical": "VTV2",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_on_2",
+          "canonical": "VTV3",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_on_3",
+          "canonical": "VTV4",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_4",
+          "canonical": "VTV5",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_5",
+          "canonical": "VTV6",
+          "aliases": [
+            "VTV Sports"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_on_6",
+          "canonical": "VTV7",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_7",
+          "canonical": "VTV8",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_8",
+          "canonical": "VTV9",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_9",
+          "canonical": "HTV7",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_on_10",
+          "canonical": "HTV9",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_on_11",
+          "canonical": "THVL1",
+          "aliases": [
+            "Vĩnh Long 1"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_on_12",
+          "canonical": "ANTV",
+          "aliases": [
+            "Truyền hình Công an nhân dân"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_on_13",
+          "canonical": "QPVN",
+          "aliases": [
+            "Truyền hình Quốc phòng Việt Nam"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "tv_on_14",
+          "canonical": "VTV10",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_on_15",
+          "canonical": "Vietnam Today",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_16",
+          "canonical": "VTV5 Tây Nam Bộ",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_on_17",
+          "canonical": "VTV5 Tây Nguyên",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_on_18",
+          "canonical": "HTV2 - Vie Channel",
+          "aliases": [
+            "HTV2",
+            "Vie Channel"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_on_19",
+          "canonical": "HTV3",
+          "aliases": [
+            "HTV3 DreamsTV"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_on_20",
+          "canonical": "THVL2",
+          "aliases": [
+            "Vĩnh Long 2"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_on_21",
+          "canonical": "THVL3",
+          "aliases": [
+            "Vĩnh Long 3"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_22",
+          "canonical": "THVL4",
+          "aliases": [
+            "Vĩnh Long 4"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_on_23",
+          "canonical": "HanoiTV1",
+          "aliases": [
+            "H1",
+            "Hà Nội 1"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_on_24",
+          "canonical": "HanoiTV2",
+          "aliases": [
+            "H2",
+            "Hà Nội 2"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_25",
+          "canonical": "ON Sports",
+          "aliases": [
+            "VTVcab 3",
+            "Thể thao TV"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_on_26",
+          "canonical": "ON Football",
+          "aliases": [
+            "VTVcab 16",
+            "Bóng đá TV"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_27",
+          "canonical": "ON Bibi",
+          "aliases": [
+            "VTVcab 8",
+            "Bibi"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_28",
+          "canonical": "ON Kids",
+          "aliases": [
+            "VTVcab 21",
+            "Cartoon Kids"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_on_29",
+          "canonical": "ON Vie Giải Trí",
+          "aliases": [
+            "VTVcab 1",
+            "Vie Giải Trí"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_on_30",
+          "canonical": "SCTV2 - TodayTV",
+          "aliases": [
+            "SCTV2",
+            "TodayTV"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_on_31",
+          "canonical": "SCTV14 - Kênh Phim Việt",
+          "aliases": [
+            "SCTV14"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_on_32",
+          "canonical": "SCTV17 - SSPORT",
+          "aliases": [
+            "SCTV17",
+            "SSPORT"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "tv_on_33",
+          "canonical": "HTV Thể thao",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_on_34",
+          "canonical": "HTVC Thuần Việt",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "tv_on_35",
+          "canonical": "HTVC Phim",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "tv_on_36",
+          "canonical": "HTV1",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tv_on_37",
+          "canonical": "HTV4",
+          "aliases": [
+            "HTV Key"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_38",
+          "canonical": "HTV5 - Bchannel",
+          "aliases": [
+            "HTV5",
+            "Bchannel"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_39",
+          "canonical": "HTVC Gia Đình",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_40",
+          "canonical": "HTVC Phụ Nữ",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_on_41",
+          "canonical": "HTVC Du Lịch & Cuộc Sống",
+          "aliases": [
+            "HTVC Du Lịch và Cuộc Sống"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_42",
+          "canonical": "HTVC+",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_43",
+          "canonical": "THVL5",
+          "aliases": [
+            "Vĩnh Long 5"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tv_on_44",
+          "canonical": "HiTV",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_on_45",
+          "canonical": "ON Vie Dramas",
+          "aliases": [
+            "VTVcab 19",
+            "Vie Dramas"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_46",
+          "canonical": "ON Phim Việt",
+          "aliases": [
+            "VTVcab 2",
+            "Phim Việt"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_47",
+          "canonical": "ON Cine",
+          "aliases": [
+            "VTVcab 17",
+            "HayTV"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_on_48",
+          "canonical": "ON Movies - YouTV",
+          "aliases": [
+            "YouTV",
+            "ON Movies",
+            "VTVcab 22"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_on_49",
+          "canonical": "ON Echannel",
+          "aliases": [
+            "VTVcab 5",
+            "Echannel"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_50",
+          "canonical": "ON Sports+",
+          "aliases": [
+            "Thể thao TV HD"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_on_51",
+          "canonical": "ON Sports News",
+          "aliases": [
+            "VTVcab 18",
+            "Thể thao Tin tức HD"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_52",
+          "canonical": "ON Info TV",
+          "aliases": [
+            "VTVcab 9",
+            "InfoTV"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_on_53",
+          "canonical": "SCTV1",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_54",
+          "canonical": "SCTV4",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_on_55",
+          "canonical": "SCTV6 - FIM360",
+          "aliases": [
+            "SCTV6",
+            "FIM360"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_56",
+          "canonical": "SCTV8 - VITV",
+          "aliases": [
+            "SCTV8",
+            "VITV"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_on_57",
+          "canonical": "SCTV9",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_on_58",
+          "canonical": "SCTV11 - TV STAR",
+          "aliases": [
+            "SCTV11",
+            "TV STAR"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "tv_on_59",
+          "canonical": "SCTV15 - SSPORT2",
+          "aliases": [
+            "SCTV15",
+            "SSPORT2"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_on_60",
+          "canonical": "SCTV22 - SSPORT1",
+          "aliases": [
+            "SCTV22",
+            "SSPORT1"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_on_61",
+          "canonical": "SCTV Phim Tổng hợp",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_on_62",
+          "canonical": "Truyền hình Thanh Hóa",
+          "aliases": [
+            "TTV Thanh Hóa"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "tv_on_63",
+          "canonical": "NaTV",
+          "aliases": [
+            "Truyền hình Nghệ An",
+            "NTV Nghệ An"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "tv_on_64",
+          "canonical": "ON O2TV",
+          "aliases": [
+            "VTVcab 10",
+            "O2TV"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_on_65",
+          "canonical": "ON Style TV",
+          "aliases": [
+            "VTVcab 12",
+            "StyleTV"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_66",
+          "canonical": "ON Music",
+          "aliases": [
+            "VTVcab 15",
+            "MChannel"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_67",
+          "canonical": "ON Golf",
+          "aliases": [
+            "Thể thao Golf HD"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_on_68",
+          "canonical": "ON Home Shopping",
+          "aliases": [
+            "VTVcab 13",
+            "VTV Hyundai"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_on_69",
+          "canonical": "SCTV3 - SeeTV",
+          "aliases": [
+            "SCTV3",
+            "SeeTV"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_on_70",
+          "canonical": "SCTV5 - SCJ TV Shopping",
+          "aliases": [
+            "SCTV5",
+            "SCJ"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_71",
+          "canonical": "SCTV7 - SHOW TV",
+          "aliases": [
+            "SCTV7",
+            "SHOW TV"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_on_72",
+          "canonical": "CầnThơ1",
+          "aliases": [
+            "Cần Thơ 1",
+            "THTPCT"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_on_73",
+          "canonical": "DNRT1",
+          "aliases": [
+            "Đà Nẵng 1",
+            "Truyền hình Đà Nẵng 1"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_on_74",
+          "canonical": "THP",
+          "aliases": [
+            "Truyền hình Hải Phòng"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_on_75",
+          "canonical": "HUETV",
+          "aliases": [
+            "Truyền hình Huế"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_76",
+          "canonical": "ĐNNRTV1",
+          "aliases": [
+            "ĐN1-RTV",
+            "Đồng Nai 1"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_77",
+          "canonical": "THĐT1",
+          "aliases": [
+            "Đồng Tháp 1"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_on_78",
+          "canonical": "THĐT2 - Miền Tây",
+          "aliases": [
+            "THĐT2",
+            "Miền Tây"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_on_79",
+          "canonical": "QTV1",
+          "aliases": [
+            "Quảng Ninh 1"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_on_80",
+          "canonical": "BTV Bắc Ninh",
+          "aliases": [
+            "Truyền hình Bắc Ninh"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_on_81",
+          "canonical": "HYTV",
+          "aliases": [
+            "HY",
+            "Truyền hình Hưng Yên"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_on_82",
+          "canonical": "NBTV",
+          "aliases": [
+            "Truyền hình Ninh Bình"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_on_83",
+          "canonical": "PTV",
+          "aliases": [
+            "Truyền hình Phú Thọ"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_on_84",
+          "canonical": "Truyền hình Thái Nguyên",
+          "aliases": [
+            "TNTV",
+            "TN1"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tv_on_85",
+          "canonical": "Truyền hình Tây Ninh",
+          "aliases": [
+            "Tây Ninh TV",
+            "TTV11"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tv_on_86",
+          "canonical": "ATV1",
+          "aliases": [
+            "An Giang 1"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_on_87",
+          "canonical": "CTV",
+          "aliases": [
+            "Truyền hình Cà Mau",
+            "Cà Mau TV"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_on_88",
+          "canonical": "KTV",
+          "aliases": [
+            "Truyền hình Khánh Hòa"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_on_89",
+          "canonical": "SCTV10 - Happymall",
+          "aliases": [
+            "SCTV10",
+            "Happymall"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_on_90",
+          "canonical": "SCTV19 - Channel T",
+          "aliases": [
+            "SCTV19",
+            "Channel T"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_on_91",
+          "canonical": "LTV1",
+          "aliases": [
+            "Lâm Đồng 1",
+            "LTV1 Lâm Đồng"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_on_92",
+          "canonical": "QNgTV1",
+          "aliases": [
+            "Quảng Ngãi 1",
+            "PTQ"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_on_93",
+          "canonical": "SCTV12",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_on_94",
+          "canonical": "SCTV13",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_on_95",
+          "canonical": "SCTV16",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_on_96",
+          "canonical": "SCTV18",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_on_97",
+          "canonical": "ON Life",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_on_98",
+          "canonical": "ATV2",
+          "aliases": [
+            "An Giang 2"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_on_99",
+          "canonical": "ATV3",
+          "aliases": [
+            "An Giang 3"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_on_100",
+          "canonical": "CầnThơ2",
+          "aliases": [
+            "Cần Thơ 2"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_on_101",
+          "canonical": "CầnThơ3",
+          "aliases": [
+            "Cần Thơ 3"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_on_102",
+          "canonical": "CRTV",
+          "aliases": [
+            "Truyền hình Cao Bằng"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_on_103",
+          "canonical": "DNRT2",
+          "aliases": [
+            "Đà Nẵng 2"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_on_104",
+          "canonical": "DRT",
+          "aliases": [
+            "Truyền hình Đắk Lắk"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_on_105",
+          "canonical": "ĐTV",
+          "aliases": [
+            "Truyền hình Điện Biên"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_106",
+          "canonical": "ĐNNRTV2",
+          "aliases": [
+            "ĐN2-RTV",
+            "Đồng Nai 2"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_on_107",
+          "canonical": "GTV",
+          "aliases": [
+            "Truyền hình Gia Lai"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_on_108",
+          "canonical": "THP3",
+          "aliases": [
+            "Hải Phòng 3"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_109",
+          "canonical": "KTV1",
+          "aliases": [
+            "Khánh Hòa 1"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_on_110",
+          "canonical": "LTV Lai Châu",
+          "aliases": [
+            "Truyền hình Lai Châu"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tv_on_111",
+          "canonical": "LTV2",
+          "aliases": [
+            "Lâm Đồng 2",
+            "LTV2 Lâm Đồng"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_112",
+          "canonical": "LSTV",
+          "aliases": [
+            "Truyền hình Lạng Sơn"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_113",
+          "canonical": "THLC",
+          "aliases": [
+            "Truyền hình Lào Cai"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_on_114",
+          "canonical": "QNgTV2",
+          "aliases": [
+            "Quảng Ngãi 2"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tv_on_115",
+          "canonical": "QTV3",
+          "aliases": [
+            "Quảng Ninh 3"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_on_116",
+          "canonical": "QTTV",
+          "aliases": [
+            "Truyền hình Quảng Trị"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_117",
+          "canonical": "STV - SNews",
+          "aliases": [
+            "STV Sơn La",
+            "Truyền hình Sơn La",
+            "SNews"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "tv_on_118",
+          "canonical": "Truyền hình Tuyên Quang",
+          "aliases": [
+            "TTV Tuyên Quang"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_on_119",
+          "canonical": "BTV6 - Shopping 24h",
+          "aliases": [
+            "Shopping 24h"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "tv_on_120",
+          "canonical": "SCTV21 - Việt Nam Ký Ức",
+          "aliases": [
+            "SCTV21",
+            "Việt Nam Ký Ức"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "tv_on_121",
+          "canonical": "ON Trending TV",
+          "aliases": [
+            "VTVcab 20",
+            "V-Shopping"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "tv_on_122",
+          "canonical": "ON VFamily",
+          "aliases": [
+            "VFamily"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "tv_on_123",
+          "canonical": "BHTTV",
+          "aliases": [
+            "Truyền hình Hà Tĩnh",
+            "HTTV"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "tv_on_124",
+          "canonical": "ĐNNRTV3",
+          "aliases": [
+            "ĐN3-RTV",
+            "Đồng Nai 3"
+          ],
+          "rarity": 2.95
+        }
+      ]
+    },
+    {
+      "id": "vn_tv_channels_defunct",
+      "prompt": "Kể tên một Kênh truyền hình tại Việt Nam ĐÃ NGỪNG phát sóng",
+      "category": "Truyền thông & Giải trí",
+      "hint": "Gồm các kênh đã dừng sóng hoặc bị sáp nhập/giải thể như hệ thống VTC1–VTC16, K+ (K+SPORT 1, K+CINE...), Disney Channel, Fox Sports hay các đài tỉnh cũ.",
+      "answers": [
+        {
+          "id": "tv_off_0",
+          "canonical": "VTC1",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_off_1",
+          "canonical": "VTC3",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_off_2",
+          "canonical": "VTC14",
+          "aliases": [],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_off_3",
+          "canonical": "K+SPORT 1",
+          "aliases": [
+            "K+PM",
+            "K+ Sport 1"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "tv_off_4",
+          "canonical": "K+SPORT 2",
+          "aliases": [
+            "K+PC",
+            "K+ Sport 2"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_off_5",
+          "canonical": "K+CINE",
+          "aliases": [
+            "K+1",
+            "K+ Cine"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "tv_off_6",
+          "canonical": "VOVTV",
+          "aliases": [
+            "Truyền hình VOV",
+            "Vietnam Journey"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_off_7",
+          "canonical": "Nhân Dân TV",
+          "aliases": [
+            "Truyền hình Nhân Dân"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_off_8",
+          "canonical": "Quốc Hội TV",
+          "aliases": [
+            "Truyền hình Quốc hội Việt Nam"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_off_9",
+          "canonical": "VNEWS",
+          "aliases": [
+            "Truyền hình Thông tấn"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "tv_off_10",
+          "canonical": "iTV",
+          "aliases": [
+            "iTV Music"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "tv_off_11",
+          "canonical": "Disney Channel",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "tv_off_12",
+          "canonical": "VTC2",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_off_13",
+          "canonical": "VTC4",
+          "aliases": [
+            "Yeah1 Family cũ"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_off_14",
+          "canonical": "VTC5",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_off_15",
+          "canonical": "VTC7",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_off_16",
+          "canonical": "VTC9",
+          "aliases": [
+            "VTC9 - Let's Việt"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_off_17",
+          "canonical": "VTC10",
+          "aliases": [
+            "NetViet"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_off_18",
+          "canonical": "VTC16",
+          "aliases": [
+            "Kênh Nông nghiệp VTC16"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_off_19",
+          "canonical": "K+ACTION",
+          "aliases": [
+            "K+LIFE",
+            "K+NS",
+            "K+ Action"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_off_20",
+          "canonical": "K+KIDS",
+          "aliases": [
+            "K+ Kids"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_off_21",
+          "canonical": "YANTV",
+          "aliases": [
+            "Yan TV"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "tv_off_22",
+          "canonical": "MTV Việt Nam",
+          "aliases": [
+            "MTV Vietnam"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "tv_off_23",
+          "canonical": "Let's Việt",
+          "aliases": [
+            "Let's Viet"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_off_24",
+          "canonical": "VTV Cần Thơ",
+          "aliases": [
+            "VTV Cần Thơ 1",
+            "VTV Cần Thơ 2",
+            "CVTV1",
+            "CVTV2"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "tv_off_25",
+          "canonical": "Boomerang",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_off_26",
+          "canonical": "Animax",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "tv_off_27",
+          "canonical": "Fox Sports",
+          "aliases": [
+            "Fox Sports 2"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "tv_off_28",
+          "canonical": "National Geographic",
+          "aliases": [
+            "Nat Geo"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "tv_off_29",
+          "canonical": "FBNC",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "tv_off_30",
+          "canonical": "BTV1",
+          "aliases": [
+            "BTV1 Bình Dương",
+            "Truyền hình Bình Dương 1"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "tv_off_31",
+          "canonical": "VTC6",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tv_off_32",
+          "canonical": "VTC8",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_33",
+          "canonical": "VTC11",
+          "aliases": [
+            "Kids & Family TV"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_34",
+          "canonical": "VTC12",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_off_35",
+          "canonical": "VTC13",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_off_36",
+          "canonical": "BTV2",
+          "aliases": [
+            "BTV2 Bình Dương",
+            "Truyền hình Bình Dương 2"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_37",
+          "canonical": "BRT",
+          "aliases": [
+            "Truyền hình Bà Rịa - Vũng Tàu"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_38",
+          "canonical": "LA34",
+          "aliases": [
+            "Truyền hình Long An",
+            "THLA"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_39",
+          "canonical": "THTG",
+          "aliases": [
+            "Truyền hình Tiền Giang"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_off_40",
+          "canonical": "Vietnamnet TV",
+          "aliases": [
+            "VNN TV"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_off_41",
+          "canonical": "Disney Junior",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "tv_off_42",
+          "canonical": "Fox Movies",
+          "aliases": [
+            "Star Movies"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "tv_off_43",
+          "canonical": "Nat Geo Wild",
+          "aliases": [
+            "National Geographic Wild"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_off_44",
+          "canonical": "Yeah1TV",
+          "aliases": [
+            "Yeah1 TV"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "tv_off_45",
+          "canonical": "Yeah1 Family",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "tv_off_46",
+          "canonical": "BTV11 - SAM",
+          "aliases": [
+            "BTV11",
+            "SAM TV"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_off_47",
+          "canonical": "VTV Huế",
+          "aliases": [
+            "HVTV"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_off_48",
+          "canonical": "VTV Đà Nẵng",
+          "aliases": [
+            "DVTV"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "tv_off_49",
+          "canonical": "BGTV",
+          "aliases": [
+            "Truyền hình Bắc Giang"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_off_50",
+          "canonical": "THD",
+          "aliases": [
+            "Truyền hình Hải Dương",
+            "HDTV1",
+            "HDTV2"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "tv_off_51",
+          "canonical": "TRT",
+          "aliases": [
+            "Truyền hình Thừa Thiên Huế"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "tv_off_52",
+          "canonical": "TBTV",
+          "aliases": [
+            "Truyền hình Thái Bình",
+            "THTB"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "tv_off_53",
+          "canonical": "HGTV Hậu Giang",
+          "aliases": [
+            "Truyền hình Hậu Giang"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "tv_off_54",
+          "canonical": "HGTV Hà Giang",
+          "aliases": [
+            "Truyền hình Hà Giang"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "tv_off_55",
+          "canonical": "Paramount Channel Việt Nam",
+          "aliases": [
+            "Paramount Channel Vietnam"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "tv_off_56",
+          "canonical": "Nickelodeon Việt Nam",
+          "aliases": [
+            "Nick & You"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_off_57",
+          "canonical": "Happy Kids",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "tv_off_58",
+          "canonical": "Channel B",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_off_59",
+          "canonical": "BTV6 - Vietteen",
+          "aliases": [
+            "Vietteen"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_off_60",
+          "canonical": "BTV10 - NCM",
+          "aliases": [
+            "BTV10",
+            "NCM"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "tv_off_61",
+          "canonical": "BPTV3 - ANT",
+          "aliases": [
+            "BPTV3",
+            "ANT"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_off_62",
+          "canonical": "ON Sports Action",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_off_63",
+          "canonical": "VTV Phú Yên",
+          "aliases": [
+            "PVTV"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_off_64",
+          "canonical": "VTVcab 14",
+          "aliases": [
+            "Lotte Đất Việt Homeshopping"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_off_65",
+          "canonical": "VTVcab 11",
+          "aliases": [
+            "VGS Shop"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_off_66",
+          "canonical": "HTVC Mua sắm & Tiêu dùng",
+          "aliases": [
+            "HTVC VGS Shop"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_off_67",
+          "canonical": "HTV Co.op",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_off_68",
+          "canonical": "BPTV1",
+          "aliases": [
+            "Truyền hình Bình Phước",
+            "BPTV2"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "tv_off_69",
+          "canonical": "BLTV",
+          "aliases": [
+            "Truyền hình Bạc Liêu",
+            "THBL"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_off_70",
+          "canonical": "THBT",
+          "aliases": [
+            "Truyền hình Bến Tre"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "tv_off_71",
+          "canonical": "TBK",
+          "aliases": [
+            "Truyền hình Bắc Kạn"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_off_72",
+          "canonical": "Bình Định TV",
+          "aliases": [
+            "Truyền hình Bình Định"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_off_73",
+          "canonical": "Bình Thuận TV",
+          "aliases": [
+            "Truyền hình Bình Thuận"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "tv_off_74",
+          "canonical": "PTD",
+          "aliases": [
+            "Truyền hình Đắk Nông"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tv_off_75",
+          "canonical": "THHN",
+          "aliases": [
+            "Truyền hình Hà Nam"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tv_off_76",
+          "canonical": "HBTV",
+          "aliases": [
+            "Truyền hình Hòa Bình"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "tv_off_77",
+          "canonical": "KG-PTTH",
+          "aliases": [
+            "Truyền hình Kiên Giang",
+            "THKG10"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_off_78",
+          "canonical": "KRT",
+          "aliases": [
+            "Truyền hình Kon Tum"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_off_79",
+          "canonical": "NTV Nam Định",
+          "aliases": [
+            "Truyền hình Nam Định"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "tv_off_80",
+          "canonical": "NTV Ninh Thuận",
+          "aliases": [
+            "Truyền hình Ninh Thuận",
+            "TNT"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "tv_off_81",
+          "canonical": "PTP",
+          "aliases": [
+            "Truyền hình Phú Yên"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "tv_off_82",
+          "canonical": "QBTV",
+          "aliases": [
+            "Truyền hình Quảng Bình"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_off_83",
+          "canonical": "QRT",
+          "aliases": [
+            "Truyền hình Quảng Nam"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_off_84",
+          "canonical": "QRTV",
+          "aliases": [
+            "Truyền hình Quảng Trị cũ"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_off_85",
+          "canonical": "STV1 Sóc Trăng",
+          "aliases": [
+            "Truyền hình Sóc Trăng",
+            "THST"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_off_86",
+          "canonical": "THTV",
+          "aliases": [
+            "Truyền hình Trà Vinh"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_off_87",
+          "canonical": "VP",
+          "aliases": [
+            "VPTV",
+            "Truyền hình Vĩnh Phúc"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "tv_off_88",
+          "canonical": "YTV",
+          "aliases": [
+            "Truyền hình Yên Bái"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_off_89",
+          "canonical": "ANTG",
+          "aliases": [
+            "An ninh Thế giới"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "tv_off_90",
+          "canonical": "Phim hay",
+          "aliases": [
+            "Hanoicab 6"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_off_91",
+          "canonical": "UNI Channel",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_off_92",
+          "canonical": "UM Channel",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_off_93",
+          "canonical": "Fox Action Movies Việt Nam",
+          "aliases": [
+            "Fox Action Movies"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "tv_off_94",
+          "canonical": "Astro Cảm xúc",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_off_95",
+          "canonical": "iMovie TV",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_off_96",
+          "canonical": "BabyTV",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "tv_off_97",
+          "canonical": "BabyFirst",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_off_98",
+          "canonical": "In The Box",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_off_99",
+          "canonical": "Dr.Fit",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_off_100",
+          "canonical": "Planet Earth",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "tv_off_101",
+          "canonical": "MAN",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "tv_off_102",
+          "canonical": "SCTV20",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_off_103",
+          "canonical": "SCTV 4K",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "tv_off_104",
+          "canonical": "Hà Tây TV",
+          "aliases": [
+            "Truyền hình Hà Tây"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "tv_off_105",
+          "canonical": "Hải Hưng TV",
+          "aliases": [
+            "Truyền hình Hải Hưng"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tv_off_106",
+          "canonical": "Hà Bắc TV",
+          "aliases": [
+            "Truyền hình Hà Bắc"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tv_off_107",
+          "canonical": "Cửu Long TV",
+          "aliases": [
+            "THCL"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "tv_off_108",
+          "canonical": "Sông Bé TV",
+          "aliases": [
+            "Truyền hình Sông Bé"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "tv_off_109",
+          "canonical": "Nghệ Tĩnh TV",
+          "aliases": [
+            "THNT"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "tv_off_110",
+          "canonical": "Joy FM",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "tv_off_111",
+          "canonical": "Zee Phim",
+          "aliases": [],
+          "rarity": 2.8
+        },
+        {
+          "id": "tv_off_112",
+          "canonical": "Thuận Hải TV",
+          "aliases": [
+            "THTH"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "tv_off_113",
+          "canonical": "Đài Truyền hình Sài Gòn",
+          "aliases": [
+            "THVN9"
+          ],
+          "rarity": 2.9
+        },
+        {
+          "id": "tv_off_114",
+          "canonical": "Đài Truyền hình Sài Gòn Giải phóng",
+          "aliases": [
+            "THSGGP"
+          ],
+          "rarity": 2.95
+        }
+      ]
     }
   ]
 }
