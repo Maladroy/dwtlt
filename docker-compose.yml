@@ -18,6 +18,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    networks:
+      - local-dwtlt
 
   redis:
     image: redis:7-alpine
@@ -35,6 +37,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 5s
+    networks:
+      - local-dwtlt
 
   app:
     build:
@@ -85,7 +89,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
-
+    networks:
+      - local-dwtlt
+      - proxy-net
   # On-demand backup runner: docker compose --profile backup run --rm mega-backup
   mega-backup:
     # Pinned instead of :latest. Replace with the current stable version, ideally by digest:
@@ -96,7 +102,7 @@ services:
     environment:
       SOURCE_DIR: /workspace
       RCLONE_REMOTE: "${RCLONE_REMOTE:-mega:tower-of-lang-son-backups}"
-    # (no cap_drop here: as root inside the container it needs DAC_OVERRIDE to read a chmod 600 .rclone.conf)
+    # (no cap_drop here: as root inside the container it needs DAC_OVERRIDE to read a chmod600 .rclone.conf)
     security_opt:
       - no-new-privileges:true
     volumes:
@@ -106,3 +112,8 @@ services:
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  local-dwtlt:
+  proxy-net:
+     external: true
