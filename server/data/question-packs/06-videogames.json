@@ -1787,7 +1787,7 @@
         },
         {
             "id": "sports_video_games",
-            "prompt": "Kể tên một Trò chơi điện tử Thể thao",
+            "prompt": "Kể tên một Trò chơi điện tử thể loại Thể thao (Bao gồm bóng đá, bóng rổ, v.v...)",
             "category": "Game & Giải trí",
             "hint": "Không tính hậu bản hay phiên bản theo năm. Bao gồm bóng đá, thể thao mạo hiểm, quản lý đội bóng... (không tính game đua xe thuần túy).",
             "answers": [

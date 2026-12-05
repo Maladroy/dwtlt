@@ -40,7 +40,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: tower-of-lang-son
+    container_name: dwtlt
     restart: unless-stopped
     depends_on:
       postgres:
