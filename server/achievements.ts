@@ -19,7 +19,7 @@ export interface AchievementDefinition {
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   {
     id: 'login_3',
-    goal: 3, rewardItemId: 'amber_cap', condition: { kind: 'login_count' }
+    goal: 3, rewardItemId: 'amber_cap', condition: { kind: 'login_streak' }
   },
   {
     id: 'login_10',
@@ -42,12 +42,12 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     goal: 7, rewardItemId: 'wind_fan', condition: { kind: 'answer_streak' }
   },
   {
-    id: 'streak_5',
-    goal: 5, rewardItemId: 'ink_brush', condition: { kind: 'answer_streak' }
+    id: 'streak_15',
+    goal: 15, rewardItemId: 'ink_brush', condition: { kind: 'answer_streak' }
   },
   {
-    id: 'streak_10',
-    goal: 10, rewardItemId: 'lotus_pin', condition: { kind: 'answer_streak' }
+    id: 'streak_20',
+    goal: 20, rewardItemId: 'lotus_pin', condition: { kind: 'answer_streak' }
   },
   {
     id: 'tier6_1',

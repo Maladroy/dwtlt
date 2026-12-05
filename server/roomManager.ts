@@ -13,6 +13,7 @@ import {
   DEFAULT_ROOM_OVERRIDES,
   MAX_ROOM_NAME_LENGTH,
   resolveGameConfig,
+  resolveSecondsPerAnswer,
   type QuestionPackId,
   type ResolvedConfig,
   type RoomConfigOverrides,
@@ -356,18 +357,16 @@ function createLobbyStageState(isRanked = false): MatchState {
     currentQuestion: null,
     usedQuestionIds: [],
     claimedAnswers: [],
-    floorDuration: 45,
-    floorTimeRemaining: 45,
-    requiredAnswers: 5,
+    floorDuration: 0,
+    floorTimeRemaining: 0,
+    requiredAnswers: 0,
+    hpLossPenalty: 0,
     floorBaseTurnTimer: 15,
     accumulatedTurnReduction: 0,
     turnDuration: 15,
     turnTimeRemaining: 15,
     earlyTypePenalized: false,
     phaseDelayRemainingMs: 0,
-    playersLostHealthThisFloor: [],
-    rushedArmed: false,
-    rushedOverload: false,
     isRanked,
     lastFloorEndReason: null,
     lastResolutionBanner: null,
@@ -1950,13 +1949,7 @@ export class RoomManager {
               Math.min(30, Math.round(msg.baseTurnTimerSeconds * 2) / 2),
             )
             : room.config.baseTurnTimerSeconds;
-        const nextFloorTimerBaseSeconds =
-          typeof msg.floorTimerBaseSeconds === 'number' && Number.isFinite(msg.floorTimerBaseSeconds)
-            ? Math.max(
-              DEFAULT_GAME_CONFIG.minFloorTimerSeconds,
-              Math.min(120, Math.round(msg.floorTimerBaseSeconds)),
-            )
-            : room.config.floorTimerBaseSeconds;
+        const nextSecondsPerAnswer = resolveSecondsPerAnswer(msg.secondsPerAnswer, room.config.secondsPerAnswer);
         const nextEarlyTypePenaltyEnabled =
           typeof msg.earlyTypePenaltyEnabled === 'boolean'
             ? msg.earlyTypePenaltyEnabled
@@ -1985,7 +1978,7 @@ export class RoomManager {
           maxPlayers: clampedMax,
           maxHealth: nextMaxHealth,
           baseTurnTimerSeconds: nextBaseTurnTimerSeconds,
-          floorTimerBaseSeconds: nextFloorTimerBaseSeconds,
+          secondsPerAnswer: nextSecondsPerAnswer,
           earlyTypePenaltyEnabled: nextEarlyTypePenaltyEnabled,
           autocorrectEnabled: nextAutocorrectEnabled,
           matchConfidenceThreshold: nextMatchConfidenceThreshold,

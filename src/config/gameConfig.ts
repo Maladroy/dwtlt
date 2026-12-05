@@ -108,18 +108,11 @@ export interface GameConfig {
   burnAnimationMs: number;
   floorTransitionMs: number;
 
-  // Floor-End Criteria (checked top-to-bottom: 1. Clear -> 2. Rushed -> 3. Timer)
-  minRequiredAnswers: number;
-  clearBaseAnswers: number;
-  clearPerExtraPlayer: number;
-  clearPerFloor: number;
-
-  rushedHealthLossPlayersThreshold: number;
-
-  minFloorTimerSeconds: number;
-  floorTimerBaseSeconds: number;
-  floorTimerPerExtraPlayerSeconds: number;
-  floorTimerReductionSeconds: number;
+  // Floor target and countdown
+  extraAnswers: number;
+  secondsPerAnswer: number;
+  maxAnswerShare: number;
+  minSecondsAfterCut: number;
 
   // Power Bar, Rarity & Abilities
   powerBarMax: number;
@@ -175,18 +168,11 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   burnAnimationMs: 1650,
   floorTransitionMs: 1700,
 
-  // Floor-End Criteria
-  minRequiredAnswers: 5,
-  clearBaseAnswers: 5,
-  clearPerExtraPlayer: 2,
-  clearPerFloor: 0.75,
-
-  rushedHealthLossPlayersThreshold: 2,
-
-  minFloorTimerSeconds: 30,
-  floorTimerBaseSeconds: 45,
-  floorTimerPerExtraPlayerSeconds: 8,
-  floorTimerReductionSeconds: 2.0,
+  // Floor target and countdown
+  extraAnswers: 3,
+  secondsPerAnswer: 7,
+  maxAnswerShare: 0.6,
+  minSecondsAfterCut: 5,
 
   // Power Bar, Rarity & Abilities
   powerBarMax: 500,
@@ -219,12 +205,20 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
 };
 
 export const MAX_ROOM_NAME_LENGTH = 40;
+export const MIN_SECONDS_PER_ANSWER = 3;
+export const MAX_SECONDS_PER_ANSWER = 15;
+
+export function resolveSecondsPerAnswer(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(MIN_SECONDS_PER_ANSWER, Math.min(MAX_SECONDS_PER_ANSWER, Math.round(value)))
+    : fallback;
+}
 
 export interface RoomConfigOverrides {
   maxPlayers: number;
   maxHealth: number;
   baseTurnTimerSeconds: number;
-  floorTimerBaseSeconds: number;
+  secondsPerAnswer: number;
   earlyTypePenaltyEnabled: boolean;
   autocorrectEnabled: boolean;
   matchConfidenceThreshold: number;
@@ -242,7 +236,7 @@ export const DEFAULT_ROOM_OVERRIDES: RoomConfigOverrides = {
   maxPlayers: DEFAULT_GAME_CONFIG.defaultRoomMaxPlayers,
   maxHealth: DEFAULT_GAME_CONFIG.defaultMaxHealth,
   baseTurnTimerSeconds: DEFAULT_GAME_CONFIG.baseTurnTimerSeconds,
-  floorTimerBaseSeconds: DEFAULT_GAME_CONFIG.floorTimerBaseSeconds,
+  secondsPerAnswer: DEFAULT_GAME_CONFIG.secondsPerAnswer,
   earlyTypePenaltyEnabled: DEFAULT_GAME_CONFIG.earlyTypePenaltyEnabled,
   autocorrectEnabled: DEFAULT_GAME_CONFIG.autocorrectEnabled,
   matchConfidenceThreshold: DEFAULT_GAME_CONFIG.matchConfidenceThreshold,
@@ -279,7 +273,7 @@ export function resolveGameConfig(
     roomMaxPlayers,
     maxHealth,
     baseTurnTimerSeconds: overrides.baseTurnTimerSeconds ?? base.baseTurnTimerSeconds,
-    floorTimerBaseSeconds: overrides.floorTimerBaseSeconds ?? base.floorTimerBaseSeconds,
+    secondsPerAnswer: resolveSecondsPerAnswer(overrides.secondsPerAnswer, base.secondsPerAnswer),
     earlyTypePenaltyEnabled: overrides.earlyTypePenaltyEnabled ?? base.earlyTypePenaltyEnabled,
     autocorrectEnabled: overrides.autocorrectEnabled ?? base.autocorrectEnabled,
     matchConfidenceThreshold: overrides.matchConfidenceThreshold ?? base.matchConfidenceThreshold,

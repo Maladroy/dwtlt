@@ -6,9 +6,7 @@ import {
   advanceToNextFloor,
   completeGrabBeatdown,
   computeFloorBaseTurnTimer,
-  computeFloorDuration,
   computePowerGain,
-  computeRequiredAnswers,
   computeTurnDuration,
   createInitialMatch,
   eliminateDisconnectedPlayer,
@@ -23,7 +21,7 @@ import {
 } from '../../server/gameEngine.ts';
 import type { QuestionSourceProvider } from '../../server/questionBank.ts';
 import { resolveGameConfig } from '../../src/config/gameConfig.ts';
-import { getOffTurnGrabActor } from '../../src/engine/gameLogic.ts';
+import { computeFloorRules, getOffTurnGrabActor } from '../../src/engine/gameLogic.ts';
 import type { PlayerSetup, QuestionEntry } from '../../src/engine/gameTypes.ts';
 
 const TEST_QUESTION: QuestionEntry = {
@@ -44,6 +42,19 @@ const TEST_PROVIDER: QuestionSourceProvider = {
   getQuestions: () => [TEST_QUESTION],
 };
 
+const LARGE_SET_PROVIDER: QuestionSourceProvider = {
+  getQuestions: () => [{
+    ...TEST_QUESTION,
+    id: 'q_large',
+    answers: Array.from({ length: 100 }, (_, i) => ({
+      id: `ans_${i}`,
+      canonical: `Answer${i}`,
+      aliases: [`Alias${i}`],
+      rarity: 1.4,
+    })),
+  }],
+};
+
 function makePlayers(count = 2): PlayerSetup[] {
   return Array.from({ length: count }, (_, i) => ({
     id: `p${i + 1}`,
@@ -58,11 +69,20 @@ describe('server/gameEngine.ts', () => {
   const cfg = resolveGameConfig({ maxPlayers: 4, powerUpsEnabled: true });
 
   describe('Core scaling formulas', () => {
-    it('computes required answers, floor duration, turn duration, and power gain cleanly', () => {
-      assert.equal(computeRequiredAnswers(1, cfg, 12), 9); // 5 + (4-2)*2 + 0 = 9
-      assert.equal(computeRequiredAnswers(10, cfg, 10), 10); // capped at availableAnswerCount
-      assert.equal(computeFloorDuration(1, cfg), 61); // 45 + 16 = 61
-      assert.equal(computeFloorDuration(20, cfg), cfg.minFloorTimerSeconds);
+    for (const [alive, answers, requiredAnswers, floorDuration, hpLossPenalty] of [
+      [2, 100, 5, 35, 17.5],
+      [4, 100, 7, 49, 12.25],
+      [10, 100, 13, 91, 9.1],
+      [10, 20, 12, 84, 8.4],
+      [10, 11, 7, 49, 4.9], // Round the answer share up.
+      [2, 0, 1, 7, 3.5], // Keep at least one required answer.
+    ]) {
+      it(`scales a floor with ${alive} alive players and ${answers} available answers`, () => {
+        assert.deepEqual(computeFloorRules(alive, answers, cfg), { requiredAnswers, floorDuration, hpLossPenalty });
+      });
+    }
+
+    it('keeps turn duration and power gain scaling unchanged', () => {
       assert.equal(computeFloorBaseTurnTimer(1, cfg), 15);
       assert.equal(computeFloorBaseTurnTimer(20, cfg), cfg.minFloorBaseTurnTimerSeconds);
 
@@ -88,6 +108,55 @@ describe('server/gameEngine.ts', () => {
       assert.equal(state.players[0].health, cfg.startingHealth);
       assert.equal(state.players[1].avatarDataUrl, null);
       assert.equal(state.players[1].skinCensored, true);
+      assert.equal(state.requiredAnswers, 5);
+      assert.equal(state.floorDuration, 35);
+      assert.equal(state.floorTimeRemaining, 35);
+      assert.equal(state.hpLossPenalty, 17.5);
+    });
+
+    it('extends a live floor 1 on late join without resetting elapsed time, HP cuts, claims or the turn', () => {
+      const start = createInitialMatch(makePlayers(2), cfg, LARGE_SET_PROVIDER);
+      const passing = submitAnswerAction(start, 'p1', 'Answer0', cfg).state;
+      const turn = finishPotPass(passing, cfg);
+      const played = { ...turn, floorTimeRemaining: 32, turnTimeRemaining: 11.25 };
+      const cut = completeGrabBeatdown(played, 'p1', 'p2', cfg).state;
+      assert.equal(cut.floorTimeRemaining, 14.5);
+
+      const joined = addLateJoinerAtFloorOne(cut, makePlayers(3)[2], cfg);
+      assert.equal(joined.requiredAnswers, 6);
+      assert.equal(joined.floorDuration, 42);
+      assert.equal(joined.floorTimeRemaining, 21.5);
+      assert.equal(joined.hpLossPenalty, 14);
+      assert.equal(joined.claimedAnswers, cut.claimedAnswers);
+      assert.equal(joined.phase, cut.phase);
+      assert.equal(joined.activePlayerIndex, cut.activePlayerIndex);
+      assert.equal(joined.turnDuration, cut.turnDuration);
+      assert.equal(joined.turnTimeRemaining, cut.turnTimeRemaining);
+      assert.equal(joined.accumulatedTurnReduction, cut.accumulatedTurnReduction);
+    });
+
+    it('keeps the ended floor unchanged if a late joiner arrives during its transition', () => {
+      const start = createInitialMatch(makePlayers(2), cfg, TEST_PROVIDER);
+      const ended = enterFloorEnd({ ...start, floorTimeRemaining: 0 }, 'Timer', cfg);
+      const joined = addLateJoinerAtFloorOne(ended, makePlayers(3)[2], cfg);
+      assert.deepEqual(joined, { ...ended, players: [...ended.players, joined.players[2]] });
+      assert.equal(joined.players[2].alive, true);
+
+      const next = advanceToNextFloor(joined, cfg, TEST_PROVIDER).state;
+      assert.equal(next.requiredAnswers, 6);
+      assert.equal(next.floorTimeRemaining, 42);
+      assert.equal(next.hpLossPenalty, 14);
+    });
+
+    it('recomputes from the alive count on late join even after someone disconnected', () => {
+      const start = createInitialMatch(makePlayers(3), cfg, TEST_PROVIDER);
+      const left = eliminateDisconnectedPlayer(start, 'p2', cfg).state;
+      const joined = addLateJoinerAtFloorOne(left, makePlayers(4)[3], cfg);
+      assert.equal(joined.players.length, 4);
+      assert.equal(joined.requiredAnswers, 6);
+      assert.equal(joined.floorDuration, 42);
+      assert.equal(joined.floorTimeRemaining, left.floorTimeRemaining);
+      assert.equal(joined.hpLossPenalty, 14);
     });
 
     it('allows late joiners on Floor 1 only, rejects duplicates and Floor >= 2 or victory', () => {
@@ -194,25 +263,75 @@ describe('server/gameEngine.ts', () => {
       assert.equal(toFloor5.state.players[0].healedThisFloor, false);
     });
 
-    it('triggers Rushed floor end & Rushed overload on 3rd distinct player losing HP', () => {
+    for (const [left, afterCut] of [[35, 17.5], [20, 5], [4, 4]]) {
+      it(`cuts ${left}s to ${afterCut}s after a 17.5s HP penalty from timeout or Grab`, () => {
+        const base = createInitialMatch(makePlayers(2), cfg, TEST_PROVIDER);
+        const state = { ...base, floorTimeRemaining: left };
+        const burn = triggerTimeoutBurn(state, cfg).state;
+        assert.equal(burn.floorTimeRemaining, afterCut);
+        assert.equal(burn.phase, 'burn');
+        assert.equal(burn.players[0].health, state.players[0].health - 1);
+
+        const grabbed = completeGrabBeatdown(state, 'p2', 'p1', cfg).state;
+        assert.equal(grabbed.floorTimeRemaining, afterCut);
+        assert.equal(grabbed.phase, 'turn');
+        assert.equal(grabbed.turnTimeRemaining, state.turnTimeRemaining);
+        assert.equal(grabbed.players[0].health, state.players[0].health - 1);
+      });
+    }
+
+    it('continues the floor after three different players lose HP and the next answer is correct', () => {
       let state = createInitialMatch(makePlayers(4), cfg, TEST_PROVIDER);
+      for (const remaining of [36.75, 24.5, 12.25]) {
+        const res = triggerTimeoutBurn(state, cfg);
+        assert.equal(res.state.floorTimeRemaining, remaining);
+        assert.equal(res.state.phase, 'burn');
+        assert.equal(res.floorEnded, undefined);
+        state = finishPotPass(finishBurnAndPassPot(res.state, cfg), cfg);
+      }
+      const answer = submitAnswerAction(state, 'p4', 'Answer0', cfg);
+      assert.equal(answer.accepted, true);
+      assert.equal(answer.floorEnded, undefined);
+      assert.equal(answer.state.phase, 'passing');
+    });
 
-      // P1 burns (1st player losing HP)
-      let res = triggerTimeoutBurn(state, cfg);
-      assert.equal(res.state.phase, 'burn');
-      assert.equal(res.state.rushedArmed, false);
-      state = finishPotPass(finishBurnAndPassPot(res.state, cfg), cfg);
+    it('uses the same penalty after eliminating a player, then rescales on the next floor', () => {
+      const smallQuestion = { ...TEST_QUESTION, id: 'q_small', answers: TEST_QUESTION.answers.slice(0, 4) };
+      const nextProvider: QuestionSourceProvider = { getQuestions: () => [smallQuestion] };
+      const base = createInitialMatch(makePlayers(4), { ...cfg, startingHealth: 1 }, TEST_PROVIDER);
+      const burn = triggerTimeoutBurn(base, cfg).state;
+      assert.equal(burn.players[0].alive, false);
+      assert.equal(burn.floorTimeRemaining, 36.75);
+      assert.equal(burn.floorDuration, 49);
+      assert.equal(burn.requiredAnswers, 7);
+      assert.equal(burn.hpLossPenalty, 12.25);
 
-      // P2 burns (2nd player losing HP -> arms Rushed)
-      res = triggerTimeoutBurn(state, cfg);
-      assert.equal(res.state.rushedArmed, true);
-      state = finishPotPass(finishBurnAndPassPot(res.state, cfg), cfg);
+      const disconnected = eliminateDisconnectedPlayer(burn, 'p2', cfg).state;
+      assert.equal(disconnected.players[1].alive, false);
+      assert.equal(disconnected.floorTimeRemaining, burn.floorTimeRemaining);
+      assert.equal(disconnected.floorDuration, burn.floorDuration);
+      assert.equal(disconnected.requiredAnswers, burn.requiredAnswers);
+      assert.equal(disconnected.hpLossPenalty, burn.hpLossPenalty);
 
-      // P3 burns (3rd distinct player -> Rushed overload immediate floorEnd)
-      res = triggerTimeoutBurn(state, cfg);
-      assert.equal(res.floorEnded, 'Rushed');
-      assert.equal(res.state.phase, 'floorEnd');
-      assert.equal(res.state.rushedOverload, true);
+      const next = advanceToNextFloor(disconnected, cfg, nextProvider).state;
+      assert.equal(next.floor, 2);
+      assert.equal(next.requiredAnswers, 3);
+      assert.equal(next.floorDuration, 21);
+      assert.equal(next.floorTimeRemaining, 21);
+      assert.equal(next.hpLossPenalty, 10.5);
+    });
+
+    it('does not scale the floor rules with floor number or interrupt ordinary Timer expiry', () => {
+      const base = createInitialMatch(makePlayers(2), cfg, TEST_PROVIDER);
+      const expired = triggerTimeoutBurn({ ...base, floorTimeRemaining: 0 }, cfg);
+      assert.equal(expired.floorEnded, 'Timer');
+      assert.equal(expired.state.floorTimeRemaining, 0);
+      assert.equal(expired.state.phaseDelayRemainingMs, cfg.floorTransitionMs);
+      const next = advanceToNextFloor(expired.state, cfg, TEST_PROVIDER).state;
+      assert.equal(next.requiredAnswers, base.requiredAnswers);
+      assert.equal(next.floorDuration, base.floorDuration);
+      assert.equal(next.hpLossPenalty, base.hpLossPenalty);
+      assert.ok(next.floorBaseTurnTimer < base.floorBaseTurnTimer);
     });
 
     it('ends floor with Clear when requiredAnswers is met', () => {
@@ -306,6 +425,9 @@ describe('server/gameEngine.ts', () => {
       const clientSafe = sanitizeMatchStateForClient(state);
       assert.deepEqual(clientSafe.currentQuestion?.answers, []);
       assert.equal(clientSafe.currentQuestion?.answerCount, TEST_QUESTION.answers.length);
+      assert.equal(clientSafe.requiredAnswers, state.requiredAnswers);
+      assert.equal(clientSafe.floorDuration, state.floorDuration);
+      assert.equal(clientSafe.floorTimeRemaining, state.floorTimeRemaining);
     });
   });
 

@@ -72,7 +72,7 @@ const ITEMS = [
     preview: { icon: 'steam', accent: '#5a4fd8', swatch: '#d8d4ff' },
     mannequin: [
       { kind: 'material', finish: { kind: 'toon', color: 0xd8d4ff } },
-      { kind: 'model', model: 'steamSoap', anchor: 'shoulderR' },
+      { kind: 'model', model: 'steamSoap', anchor: 'handL' },
     ]
   },
   {
@@ -91,7 +91,7 @@ const ITEMS = [
     id: 'mosaic_tile', name: 'Viên Gạch Mosaic', slot: 'torso', skillStyle: 'ink_mosaic',
     effect: 'Ô màu nảy che đáp án', unlockHint: 'Tìm 1 đáp án hiếm bậc 6',
     preview: { icon: 'mosaic', accent: '#d52e80' },
-    mannequin: [{ kind: 'model', model: 'mosaicTile', anchor: 'face', scale: 1.1 }]
+    mannequin: [{ kind: 'model', model: 'mosaicTile', anchor: 'face', scale: 1.1, rotation: [1, 0, 0] }]
   },
   {
     id: 'wind_fan', name: 'Quạt Cuồng Phong', slot: 'head', skillStyle: 'grab_cyclone',
@@ -99,7 +99,7 @@ const ITEMS = [
     preview: { icon: 'wind', accent: '#087fb3', swatch: '#b8e7ff' },
     mannequin: [
       { kind: 'material', finish: { kind: 'toon', color: 0xb8e7ff } },
-      { kind: 'model', model: 'windFan', anchor: 'handR', rotation: [-0.5, 0, 0], scale: 1.5 },
+      { kind: 'model', model: 'windFan', anchor: 'handR', rotation: [-0.5, 0, 0], scale: 2.0 },
     ]
   },
   {
@@ -116,7 +116,7 @@ const ITEMS = [
   },
   {
     id: 'jade_coat', name: 'Áo Ngọc', slot: 'torso',
-    effect: 'Thân ngọc bóng, vân đá 3D', unlockHint: 'Đăng nhập Discord 10 lần',
+    effect: 'Thân ngọc bóng, vân đá 3D', unlockHint: 'Đăng nhập 10 ngày',
     preview: { icon: 'jade', accent: '#087653', swatch: 'linear-gradient(138deg, #06483b, #15946d 39%, #c8ffe8 55%, #3fbb90 69%, #07644e)' },
     mannequin: [{
       kind: 'material', finish: {
@@ -129,11 +129,11 @@ const ITEMS = [
     id: 'amber_cap', name: 'Mũ Hổ Phách', slot: 'head',
     effect: 'Mũ lưỡi trai hổ phách', unlockHint: 'Đăng nhập liên tiếp 3 ngày',
     preview: { icon: 'cap', accent: '#954c15', swatch: 'linear-gradient(138deg, #8a4214, #eda323 42%, #ffefad 56%, #de8f16 70%, #a1500e)' },
-    mannequin: [{ kind: 'model', model: 'amberCap', anchor: 'headzTop', rotation: [0, 0.24, -0.09] }]
+    mannequin: [{ kind: 'model', model: 'amberCap', anchor: 'headTop', rotation: [0, 0.24, -0.09] }]
   },
   {
     id: 'bamboo_hat', name: 'Nón Lá', slot: 'head',
-    effect: 'Nón lá đan 3D, quai hồng', unlockHint: 'Đăng nhập liên tiếp 25 ngày',
+    effect: 'Nón lá đan 3D, quai hồng', unlockHint: 'Đăng nhập 25 ngày',
     preview: { icon: 'cap', accent: '#a9782c', swatch: 'linear-gradient(138deg, #b48a46, #f3dba0 48%, #d9b36a 70%, #d9456f)' },
     mannequin: [{ kind: 'model', model: 'bambooHat', anchor: 'headTop' }]
   },
@@ -163,15 +163,27 @@ const ITEMS = [
   },
   {
     id: 'obsidian_coat', name: 'Áo Hắc Diệu Thạch', slot: 'torso',
-    effect: 'Thân đá đen bóng, vân tím ánh cầu vồng', unlockHint: 'Đăng nhập Discord 50 lần',
+    effect: 'Thân đá đen bóng, vân tím ánh cầu vồng', unlockHint: 'Đăng nhập 50 ngày',
     preview: { icon: 'jade', accent: '#5b2fd0', swatch: 'linear-gradient(138deg, #07040d, #2a1a4a 42%, #8f6bff 56%, #1a1226 70%, #07040d)' },
     mannequin: [{
       kind: 'material', finish: {
         kind: 'physical', color: 0x241a38, roughness: 0.14, metalness: 0.25,
         clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 1, stone: { deep: 0x07040d, vein: 0x8f6bff, scale: 5 }
       }
-    }]
-
+    },
+    ]
+  },
+  {
+    id: 'golden_spray', name: 'Spray Mạ vàng', slot: 'torso', effect: 'Hoá thành vàng', unlockHint: 'Đăng nhập 80 Ngày',
+    preview: { icon: 'bar', accent: '#ffaa00', swatch: 'linear-gradient(138deg, #07040d, #2a1a4a 42%, #faca00 56%, #1a1226 70%, #07040d)' },
+    mannequin: [
+      {
+        kind: 'material', finish: {
+          kind: 'physical', color: 0xffd700, roughness: 0.1, metalness: 1,
+          clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.6, thickness: 0.1, transmission: 0.5, attenuationColor: 0xffd700, attenuationDistance: 0.2
+        }
+      }
+    ]
   }
 ] as const satisfies readonly CatalogEntry[];
 

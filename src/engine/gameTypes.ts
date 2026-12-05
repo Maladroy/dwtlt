@@ -86,7 +86,7 @@ export type GamePhase =
   | 'floorEnd'    // Tower rotating, lowest step crumbling, advancing to next floor/question
   | 'victory';    // Last survivor standing
 
-export type FloorEndReason = 'Clear' | 'Rushed' | 'Timer' | 'LastSurvivor';
+export type FloorEndReason = 'Clear' | 'Timer' | 'LastSurvivor';
 
 export interface SceneEffectEvent {
   id: number;
@@ -142,17 +142,13 @@ export interface MatchState {
   floorDuration: number;
   floorTimeRemaining: number;
   requiredAnswers: number;
+  hpLossPenalty: number;
   floorBaseTurnTimer: number;
   accumulatedTurnReduction: number;
   turnDuration: number;
   turnTimeRemaining: number;
   earlyTypePenalized: boolean;
   phaseDelayRemainingMs: number;
-
-  // Rushed rule tracking
-  playersLostHealthThisFloor: string[];
-  rushedArmed: boolean;
-  rushedOverload: boolean;
 
   // Floor / Match End metadata
   isRanked?: boolean;

@@ -72,8 +72,24 @@ interface Behavior {
   ability?: (ctx: AbilityContext) => AbilityAction | undefined;
 }
 
-const STUMPED = ['chiu', 'gg', 'ko biet', 'eo biet', 'wtf', '???', 'ai biet dc', '????', 'ggggg', 'ff', 'sad', 'khong biet'];
+const STUMPED = [
+  // Original ones
+  'chiu', 'gg', 'ko biet', 'eo biet', 'wtf', '???', 'ai biet dc', '????', 'ggggg', 'ff', 'sad', 'khong biet',
 
+  // Vietnamese shorthand & slang (no diacritics)
+  'chiu thua', 'chiu roi', 'chiu luon', 'chiu chet', 'k biet', 'kbiet', 'ko bjet',
+  'bo tay', 'botay', 'toang', 'toang roi', 'het cuu', 'het cuu roi', 'kho qua',
+  'kho the', 'kho vcl', 'kho vai', 'ao ma', 'ao that day', 'bi roi', 'tịt',
+  'tit luon', 'dau hang', 'xin thua', 'em chiu', 'tui chiu', 'chịu', 'k biết',
+  'bó tay', 'khó quá', 'chịu luôn', 'hết cứu', 'ko nho', 'quen mat',
+  'quen roi', 'ko nho noi', 'chua gap bao h', 'chua nghe bao h', 'gi vay troi',
+  'cai gi vay', 'sao ma biet', 'ai ma biet', 'chiu thoi', 'thua', 'thua luon',
+
+  // English gamer reactions & keyboard smashes
+  'idk', 'no idea', 'rip', 'bruh', 'bro', 'huh', 'wut', 'what', 'welp', 'oof',
+  'pass', 'skip', 'next', 'give up', 'surrender', 'ggwp', 'ez', 'hard', 'too hard',
+  'asdfgh', '...', '.....', '?!', '??!', ':(', ':((', 'T_T', '._.', '-_-', 'x_x'
+];
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 // ---------------------------------------------------------------------------
@@ -340,9 +356,9 @@ export const BOT_PROFILES = [
   // Hothead: fast, mostly keyboard-smashes (sometimes lands a common answer), jumps the gun, inks people.
   compileBotProfile('spammer', 'prepper', 'ink-user', 'stumper'),
   // Nerd: slow but clever (tier 2-5, tier 6 only as a rare specialty flex), grabs. Stays silent rather than flaming.
-  compileBotProfile('slow-typer', 'smart-ass', 'grab-user'),
+  compileBotProfile('slow-typer', 'grab-user'),
   // Sweat: clever picks + head starts + uses every ability.
-  compileBotProfile('prepper', 'smart-ass', 'ink-user', 'grab-user'),
+  compileBotProfile('prepper', 'ink-user', 'grab-user'),
   // Rookie: forgets a lot, slow, says "ko biet" when lost.
   compileBotProfile('newbie', 'slow-typer', 'stumper'),
   // Chaos goblin: random tiers, typos, spam, trolls with ink.

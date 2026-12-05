@@ -1,7 +1,21 @@
-import { RARITY_TIERS, type RarityTierConfig, type ResolvedConfig } from '../config/gameConfig.ts';
+import { RARITY_TIERS, type GameConfig, type RarityTierConfig, type ResolvedConfig } from '../config/gameConfig.ts';
 import type { MatchState, PlayerState } from './gameTypes.ts';
 
 export type RarityStyle = RarityTierConfig;
+
+// A live floor always starts with at least one alive player.
+export function computeFloorRules(
+  alivePlayers: number,
+  answerCount: number,
+  config: Pick<GameConfig, 'extraAnswers' | 'secondsPerAnswer' | 'maxAnswerShare'>,
+): Pick<MatchState, 'requiredAnswers' | 'floorDuration' | 'hpLossPenalty'> {
+  const requiredAnswers = Math.max(1, Math.min(
+    alivePlayers + config.extraAnswers,
+    Math.ceil(answerCount * config.maxAnswerShare),
+  ));
+  const floorDuration = requiredAnswers * config.secondsPerAnswer;
+  return { requiredAnswers, floorDuration, hpLossPenalty: floorDuration / alivePlayers };
+}
 
 export function getRarityStyle(rarity: number): RarityStyle {
   for (let i = 0; i < RARITY_TIERS.length; i++) {
@@ -10,6 +24,15 @@ export function getRarityStyle(rarity: number): RarityStyle {
     }
   }
   return RARITY_TIERS[RARITY_TIERS.length - 1];
+}
+
+export function fifoDowngrade(rarity: number): number {
+  if (getRarityStyle(rarity).tier < 6) return rarity;
+  const tier6 = RARITY_TIERS.find((t) => t.tier === 6);
+  const tier5 = RARITY_TIERS.find((t) => t.tier === 5);
+  if (!tier6) return rarity;
+  const capped = Number((tier6.minRarity - 0.01).toFixed(2));
+  return tier5 ? Math.max(tier5.minRarity, capped) : capped;
 }
 
 export function getValidInkTargets(state: MatchState, actorId: string): PlayerState[] {

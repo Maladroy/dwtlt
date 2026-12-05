@@ -14,6 +14,8 @@ import {
 import {
   DEFAULT_GAME_CONFIG,
   MAX_ROOM_NAME_LENGTH,
+  MAX_SECONDS_PER_ANSWER,
+  MIN_SECONDS_PER_ANSWER,
   QuestionPackId,
   type QuestionPackOption,
   RoomConfigOverrides,
@@ -204,7 +206,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
       </div>
 
       {/* Main Room Setup / Waiting Room Panel */}
-      <div className="pointer-events-auto sk-panel w-full max-w-[600px] max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden">
+      <div className="pointer-events-auto sk-panel w-full max-w-(--sk-lobby-panel-width) max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden">
         <div className="px-6 pt-5 pb-3.5 border-b-2 border-[#e6e2fa] flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -321,6 +323,25 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
               ) : (
                 <span className="font-num text-base font-black text-[#1d1a4a]">
                   {players.length} / {roomConfig.maxPlayers}
+                </span>
+              )}
+            </div>
+
+            <div className="pt-3 border-t border-[#ddd8f5] flex flex-wrap items-center justify-between gap-4">
+              <div className="text-sm font-extrabold text-[#1d1a4a]">Thời gian tầng</div>
+              {roomSession.isHost && !roomSession.isRanked ? (
+                <SakugaSlider
+                  label="Thời gian cho mỗi đáp án"
+                  value={roomConfig.secondsPerAnswer}
+                  min={MIN_SECONDS_PER_ANSWER}
+                  max={MAX_SECONDS_PER_ANSWER}
+                  step={1}
+                  unit="s"
+                  onChange={(secondsPerAnswer) => onChangeConfig({ ...roomConfig, secondsPerAnswer })}
+                />
+              ) : (
+                <span className="font-num text-sm font-black text-[#1d1a4a]">
+                  {roomConfig.secondsPerAnswer} giây mỗi đáp án
                 </span>
               )}
             </div>

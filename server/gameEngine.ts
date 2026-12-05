@@ -6,7 +6,12 @@ import {
   type GrabStyleId,
 } from '../src/config/cosmetics.ts';
 import type { ResolvedConfig } from '../src/config/gameConfig.ts';
-import { isValidGrabTarget } from '../src/engine/gameLogic.ts';
+import {
+  computeFloorRules,
+  fifoDowngrade,
+  getRarityStyle,
+  isValidGrabTarget,
+} from '../src/engine/gameLogic.ts';
 import type {
   ClaimedAnswerRecord,
   FloorEndReason,
@@ -38,28 +43,6 @@ function nextEffect(
     timestamp: Date.now(),
     ...extra,
   };
-}
-
-export function computeRequiredAnswers(
-  floor: number,
-  config: ResolvedConfig,
-  availableAnswerCount: number,
-): number {
-  const raw = Math.round(
-    config.clearBaseAnswers +
-    (config.roomMaxPlayers - 2) * config.clearPerExtraPlayer +
-    (floor - 1) * config.clearPerFloor,
-  );
-  return Math.min(availableAnswerCount, Math.max(config.minRequiredAnswers, raw));
-}
-
-export function computeFloorDuration(floor: number, config: ResolvedConfig): number {
-  const raw = Math.round(
-    config.floorTimerBaseSeconds +
-    (config.roomMaxPlayers - 2) * config.floorTimerPerExtraPlayerSeconds -
-    (floor - 1) * config.floorTimerReductionSeconds,
-  );
-  return Math.max(config.minFloorTimerSeconds, raw);
 }
 
 export function computeFloorBaseTurnTimer(floor: number, config: ResolvedConfig): number {
@@ -152,8 +135,7 @@ export function createInitialMatch(
 
   const floor = 1;
   const { question } = pickNextQuestion([], config, provider);
-  const floorDuration = computeFloorDuration(floor, config);
-  const requiredAnswers = computeRequiredAnswers(floor, config, question.answers.length);
+  const floorRules = computeFloorRules(getAlivePlayers(players).length, question.answers.length, config);
   const floorBaseTurnTimer = computeFloorBaseTurnTimer(floor, config);
   const turnDuration = computeTurnDuration(floorBaseTurnTimer, 0, false, config);
 
@@ -167,18 +149,14 @@ export function createInitialMatch(
     currentQuestion: question,
     usedQuestionIds: [question.id],
     claimedAnswers: [],
-    floorDuration,
-    floorTimeRemaining: floorDuration,
-    requiredAnswers,
+    ...floorRules,
+    floorTimeRemaining: floorRules.floorDuration,
     floorBaseTurnTimer,
     accumulatedTurnReduction: 0,
     turnDuration,
     turnTimeRemaining: turnDuration,
     earlyTypePenalized: false,
     phaseDelayRemainingMs: 0,
-    playersLostHealthThisFloor: [],
-    rushedArmed: false,
-    rushedOverload: false,
     isRanked: Boolean(opts?.isRanked),
     lastFloorEndReason: null,
     lastResolutionBanner: null,
@@ -226,9 +204,19 @@ export function addLateJoinerAtFloorOne(
     inksLanded: 0,
     grabsLanded: 0,
   };
+  const players = [...state.players, newcomer];
+  if (state.phase === 'floorEnd' || !state.currentQuestion) return { ...state, players };
+
+  const floorRules = computeFloorRules(
+    getAlivePlayers(players).length,
+    state.currentQuestion.answers.length,
+    config,
+  );
   return {
     ...state,
-    players: [...state.players, newcomer],
+    players,
+    ...floorRules,
+    floorTimeRemaining: state.floorTimeRemaining + (floorRules.floorDuration - state.floorDuration),
   };
 }
 
@@ -240,28 +228,24 @@ function applyKnock(
   events: string[],
   effectList: SceneEffectEvent[],
 ): MatchState {
-  const players = state.players.map((p) => ({ ...p }));
-  const lostSet = new Set(state.playersLostHealthThisFloor);
+  const target = state.players.find((p) => p.id === targetId);
+  if (!target?.alive) return state;
 
-  const idx = players.findIndex((p) => p.id === targetId);
-  if (idx === -1 || !players[idx].alive) return state;
+  const health = Math.max(0, target.health - damage);
+  if (health >= target.health) return state;
 
-  players[idx].health = Math.max(0, players[idx].health - damage);
-  players[idx].streak = 0;
-  lostSet.add(players[idx].id);
-
-  if (players[idx].health <= 0) {
-    players[idx].alive = false;
-    events.push(`${players[idx].name} đã rơi khỏi tháp!`);
-    effectList.push(nextEffect('eliminate', { targetId: players[idx].id }));
+  const alive = health > 0;
+  const players = state.players.map((p) => p.id === targetId ? { ...p, health, alive, streak: 0 } : { ...p });
+  if (!alive) {
+    events.push(`${target.name} đã rơi khỏi tháp!`);
+    effectList.push(nextEffect('eliminate', { targetId }));
   }
 
-  const rushedArmed = lostSet.size >= config.rushedHealthLossPlayersThreshold;
+  const left = state.floorTimeRemaining;
   return {
     ...state,
     players,
-    playersLostHealthThisFloor: Array.from(lostSet),
-    rushedArmed,
+    floorTimeRemaining: Math.max(Math.min(left, config.minSecondsAfterCut), left - state.hpLossPenalty),
   };
 }
 
@@ -309,12 +293,12 @@ export function submitAnswerAction(
   const claimedSet = new Set(state.claimedAnswers.map((c) => c.answerId));
   const result = confirmedChoice
     ? {
-        ...confirmedChoice,
-        matched: !claimedSet.has(confirmedChoice.answer.id),
-        alreadyClaimed: claimedSet.has(confirmedChoice.answer.id),
-        autocorrected: true,
-        choices: undefined,
-      }
+      ...confirmedChoice,
+      matched: !claimedSet.has(confirmedChoice.answer.id),
+      alreadyClaimed: claimedSet.has(confirmedChoice.answer.id),
+      autocorrected: true,
+      choices: undefined,
+    }
     : matchAnswer(rawInput, state.currentQuestion, claimedSet, config);
   if (result.choices) {
     return { state, messages: [], answerChoices: { answers: result.choices, confidence: result.confidence } };
@@ -352,16 +336,23 @@ export function submitAnswerAction(
     };
   }
 
-  const effectiveRarity = evaluateEffectiveRarity(
+  const rawEffectiveRarity = evaluateEffectiveRarity(
     state.currentQuestion,
     result.answer,
     state.claimedAnswers.length,
     state.requiredAnswers,
     config,
   );
+  const hasClaimedTier6 = state.claimedAnswers.some(
+    (c) => getRarityStyle(c.rarity).tier >= 6,
+  );
+  const effectiveRarity = hasClaimedTier6
+    ? fifoDowngrade(rawEffectiveRarity)
+    : rawEffectiveRarity;
+
+
   if (!actor.isBot) recordAnswerPick(state.currentQuestion.id, result.answer.id);
 
-  const wasRushedArmedBeforeAnswer = state.rushedArmed;
   const players = state.players.map((p) => ({ ...p }));
   const p = players[state.activePlayerIndex];
 
@@ -458,18 +449,6 @@ export function submitAnswerAction(
     };
   }
 
-  if (wasRushedArmedBeforeAnswer) {
-    return {
-      state: enterFloorEnd(nextState, 'Rushed', config),
-      messages: [...messages, `Tầng ${state.floor} (Rushed) kết thúc sau đáp án cuối!`],
-      accepted: true,
-      resolvedCanonical: result.answer.canonical,
-      autocorrected: result.autocorrected,
-      floorEnded: 'Rushed',
-      rarity: effectiveRarity,
-    };
-  }
-
   if (nextState.floorTimeRemaining <= 0) {
     return {
       state: enterFloorEnd(nextState, 'Timer', config),
@@ -516,7 +495,6 @@ export function triggerTimeoutBurn(state: MatchState, config: ResolvedConfig): A
   const holder = state.players[state.activePlayerIndex];
   if (!holder || !holder.alive) return { state, messages: [] };
 
-  const wasRushedArmed = state.rushedArmed;
   const messages: string[] = [`${holder.name} hết giờ trả lời! (-1 HP)`];
   const effectList: SceneEffectEvent[] = [
     nextEffect('burn', { targetId: holder.id, stepIndex: state.cutStep + holder.health }),
@@ -532,24 +510,6 @@ export function triggerTimeoutBurn(state: MatchState, config: ResolvedConfig): A
   const vic = checkVictory(nextState);
   if (vic) {
     return { state: vic, messages, floorEnded: 'LastSurvivor' };
-  }
-
-  if (
-    wasRushedArmed &&
-    nextState.playersLostHealthThisFloor.length >= config.rushedHealthLossPlayersThreshold + 1
-  ) {
-    const nextFloor = state.floor + 1;
-    return {
-      state: {
-        ...enterFloorEnd(nextState, 'Rushed', config, true),
-        phaseDelayRemainingMs: Math.min(config.floorTransitionMs, 1150),
-      },
-      messages: [
-        ...messages,
-        `Người thứ 3 mất máu khi Rushed! Lên thẳng Tầng ${nextFloor}!`,
-      ],
-      floorEnded: 'Rushed',
-    };
   }
 
   if (nextState.floorTimeRemaining <= 0) {
@@ -612,17 +572,13 @@ export function enterFloorEnd(
   state: MatchState,
   reason: FloorEndReason,
   config: ResolvedConfig,
-  rushedOverload = false,
 ): MatchState {
   return {
     ...state,
     phase: 'floorEnd',
     lastFloorEndReason: reason,
-    rushedOverload,
     phaseDelayRemainingMs: config.floorTransitionMs,
-    lastResolutionBanner: rushedOverload
-      ? `Quá tải Rushed — leo lên Tầng ${state.floor + 1}!`
-      : `Kết thúc Tầng ${state.floor}`,
+    lastResolutionBanner: `Kết thúc Tầng ${state.floor}`,
   };
 }
 
@@ -653,8 +609,7 @@ export function advanceToNextFloor(
 
   const { question, resetUsed } = pickNextQuestion(state.usedQuestionIds, config, provider);
   const usedQuestionIds = resetUsed ? [question.id] : [...state.usedQuestionIds, question.id];
-  const floorDuration = computeFloorDuration(nextFloor, config);
-  const requiredAnswers = computeRequiredAnswers(nextFloor, config, question.answers.length);
+  const floorRules = computeFloorRules(getAlivePlayers(players).length, question.answers.length, config);
   const floorBaseTurnTimer = computeFloorBaseTurnTimer(nextFloor, config);
   const nextActiveIdx = getNextAlivePlayerIndex(players, state.activePlayerIndex);
   const turnDuration = computeTurnDuration(floorBaseTurnTimer, 0, false, config);
@@ -675,18 +630,14 @@ export function advanceToNextFloor(
       currentQuestion: question,
       usedQuestionIds,
       claimedAnswers: [],
-      floorDuration,
-      floorTimeRemaining: floorDuration,
-      requiredAnswers,
+      ...floorRules,
+      floorTimeRemaining: floorRules.floorDuration,
       floorBaseTurnTimer,
       accumulatedTurnReduction: 0,
       turnDuration,
       turnTimeRemaining: turnDuration,
       earlyTypePenalized: false,
       phaseDelayRemainingMs: 0,
-      playersLostHealthThisFloor: [],
-      rushedArmed: false,
-      rushedOverload: false,
       lastFloorEndReason: null,
       lastResolutionBanner: `Tầng ${nextFloor}`,
       lastEffect: nextEffect('floorAdvance', {
@@ -960,9 +911,9 @@ export function sanitizeMatchStateForClient(state: MatchState): MatchState {
     currentQuestion: sanitizeQuestionForClient(state.currentQuestion),
     players: state.players.some((p) => p.isBot)
       ? state.players.map((p) => {
-          const { isBot: _isBot, ...player } = p;
-          return player;
-        })
+        const { isBot: _isBot, ...player } = p;
+        return player;
+      })
       : state.players,
   };
 }

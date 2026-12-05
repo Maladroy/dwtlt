@@ -423,6 +423,40 @@ describe('server/roomManager.ts', () => {
       cleanupRoomSockets(rm, [ws]);
     });
 
+    it('validates seconds per answer in the lobby and applies it to the live floor', () => {
+      const rm = createManager();
+      const room = rm.createRoom('host', { name: 'Host' });
+      const host = attachPlayer(rm, room.code, 'host');
+      const guest = attachPlayer(rm, room.code, 'guest');
+      const read = () => (host.lastSync()!.room as { config: { secondsPerAnswer: number } }).config.secondsPerAnswer;
+      const set = (value: unknown, socket = host) => rm.handleSocketMessage(
+        socket as unknown as WebSocket,
+        JSON.stringify({ type: 'room:update_config', secondsPerAnswer: value }),
+      );
+
+      assert.equal(read(), 7);
+      set(10, guest);
+      assert.equal(read(), 7);
+      set(0);
+      assert.equal(read(), 3);
+      set(45);
+      assert.equal(read(), 15);
+      set(8.6);
+      assert.equal(read(), 9);
+      set('12');
+      set(Infinity); // Serialized to null by the socket client.
+      set(undefined);
+      assert.equal(read(), 9);
+
+      rm.handleSocketMessage(host as unknown as WebSocket, JSON.stringify({ type: 'match:start' }));
+      const state = host.lastSync()!.matchState as { requiredAnswers: number; floorDuration: number; hpLossPenalty: number };
+      assert.equal(state.floorDuration, state.requiredAnswers * 9);
+      assert.equal(state.hpLossPenalty, state.floorDuration / 2);
+      set(12);
+      assert.equal(read(), 9);
+      cleanupRoomSockets(rm, [host, guest]);
+    });
+
     it('enforces config clamping, chat sanitization/mute, skin censorship into match, and kick blocklist', () => {
       const rm = createManager();
       const session = rm.createRoom('host', { name: 'Host' }, { isPublic: true, isGuest: false });
@@ -489,6 +523,42 @@ describe('server/roomManager.ts', () => {
       assert.equal(!rejoin.ok ? rejoin.status : 0, 403);
 
       cleanupRoomSockets(rm, [wsHost]);
+    });
+
+    it('lets only the host mute chat and hide skins during a match, and reverses both in-game', () => {
+      const rm = createManager();
+      const { code } = rm.createRoom('host', { name: 'Host' });
+      const host = attachPlayer(rm, code, 'host');
+      const peer = attachPlayer(rm, code, 'peer', { avatarDataUrl: FIXTURES.PNG });
+      const observer = attachPlayer(rm, code, 'observer');
+      const send = (socket: MockSocket, message: Record<string, unknown>) =>
+        rm.handleSocketMessage(socket as unknown as WebSocket, JSON.stringify(message));
+      send(host, { type: 'match:start' });
+      const state = () => host.lastSync()!.matchState as MatchState;
+      const player = (id: string) => state().players.find((p) => p.id === id)!;
+      assert.equal(state().phase, 'turn');
+      assert.ok(player('peer').avatarHash);
+
+      send(peer, { type: 'room:toggle_mute', targetId: 'observer' });
+      send(peer, { type: 'room:toggle_censor_skin', targetId: 'observer' });
+      assert.equal(player('observer').muted, false);
+      assert.equal(player('observer').skinCensored, false);
+
+      send(host, { type: 'room:toggle_mute', targetId: 'peer' });
+      send(host, { type: 'room:toggle_censor_skin', targetId: 'peer' });
+      assert.equal(player('peer').muted, true);
+      assert.equal(player('peer').skinCensored, true);
+      assert.equal(player('peer').avatarHash, null);
+      send(peer, { type: 'lobby:chat', text: 'Hidden chat message' });
+      assert.ok(!observer.sent.some((m) => m.type === 'lobby:chat' && (m.message as { text: string }).text === 'Hidden chat message'));
+
+      send(host, { type: 'room:toggle_mute', targetId: 'peer' });
+      send(host, { type: 'room:toggle_censor_skin', targetId: 'peer' });
+      assert.equal(player('peer').muted, false);
+      assert.equal(player('peer').skinCensored, false);
+      assert.ok(player('peer').avatarHash);
+      send(peer, { type: 'lobby:chat', text: 'Visible chat message' });
+      assert.ok(observer.sent.some((m) => m.type === 'lobby:chat' && (m.message as { text: string }).text === 'Visible chat message'));
     });
 
     it('transfers host role and clears mute when host leaves', () => {
