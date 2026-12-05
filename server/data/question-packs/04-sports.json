@@ -4732,6 +4732,1437 @@
           "rarity": 2.99
         }
       ]
+    },
+    {
+      "id": "world_cup_nations",
+      "prompt": "Kể tên một Quốc gia (đội tuyển) từng góp mặt tại Vòng chung kết World Cup nam",
+      "category": "Thể thao",
+      "hint": "Tính tất cả 84 đội tuyển từng dự VCK FIFA World Cup nam từ năm 1930 đến hết World Cup 2026 (bao gồm cả các đội tiền thân như Liên Xô, Tiệp Khắc, Nam Tư, Đông Đức, Tây Đức...).",
+      "answers": [
+        {
+          "id": "wc_0",
+          "canonical": "Brazil",
+          "aliases": [
+            "Bra-xin"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "wc_1",
+          "canonical": "Argentina",
+          "aliases": [
+            "Ác-hen-ti-na"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "wc_2",
+          "canonical": "Pháp",
+          "aliases": [
+            "France"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "wc_3",
+          "canonical": "Đức",
+          "aliases": [
+            "Germany",
+            "Tây Đức",
+            "West Germany"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "wc_4",
+          "canonical": "Anh",
+          "aliases": [
+            "England"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "wc_5",
+          "canonical": "Tây Ban Nha",
+          "aliases": [
+            "Spain"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "wc_6",
+          "canonical": "Bồ Đào Nha",
+          "aliases": [
+            "Portugal"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "wc_7",
+          "canonical": "Ý",
+          "aliases": [
+            "Italy"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "wc_8",
+          "canonical": "Hà Lan",
+          "aliases": [
+            "Netherlands",
+            "Holland"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "wc_9",
+          "canonical": "Nhật Bản",
+          "aliases": [
+            "Japan"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "wc_10",
+          "canonical": "Hàn Quốc",
+          "aliases": [
+            "South Korea",
+            "Korea Republic"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "wc_11",
+          "canonical": "Bỉ",
+          "aliases": [
+            "Belgium"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "wc_12",
+          "canonical": "Croatia",
+          "aliases": [
+            "Crô-a-ti-a"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "wc_13",
+          "canonical": "Uruguay",
+          "aliases": [
+            "U-ru-goay"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "wc_14",
+          "canonical": "Mỹ",
+          "aliases": [
+            "Hoa Kỳ",
+            "United States",
+            "USA"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "wc_15",
+          "canonical": "Mexico",
+          "aliases": [
+            "Mê-hi-cô"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "wc_16",
+          "canonical": "Ma-rốc",
+          "aliases": [
+            "Morocco"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "wc_17",
+          "canonical": "Thụy Sĩ",
+          "aliases": [
+            "Switzerland"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "wc_18",
+          "canonical": "Đan Mạch",
+          "aliases": [
+            "Denmark"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "wc_19",
+          "canonical": "Ba Lan",
+          "aliases": [
+            "Poland"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "wc_20",
+          "canonical": "Colombia",
+          "aliases": [
+            "Cô-lôm-bi-a"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "wc_21",
+          "canonical": "Úc",
+          "aliases": [
+            "Australia"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "wc_22",
+          "canonical": "Nga",
+          "aliases": [
+            "Russia",
+            "Liên Xô",
+            "Soviet Union",
+            "USSR"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "wc_23",
+          "canonical": "Senegal",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "wc_24",
+          "canonical": "Thụy Điển",
+          "aliases": [
+            "Sweden"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "wc_25",
+          "canonical": "Iran",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "wc_26",
+          "canonical": "Ả Rập Xê Út",
+          "aliases": [
+            "Saudi Arabia"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "wc_27",
+          "canonical": "Nigeria",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "wc_28",
+          "canonical": "Cameroon",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "wc_29",
+          "canonical": "Ghana",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "wc_30",
+          "canonical": "Serbia",
+          "aliases": [
+            "Nam Tư",
+            "Yugoslavia",
+            "Serbia và Montenegro",
+            "Serbia and Montenegro",
+            "FR Yugoslavia"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "wc_31",
+          "canonical": "Chile",
+          "aliases": [
+            "Chi-lê"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "wc_32",
+          "canonical": "Ecuador",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "wc_33",
+          "canonical": "Costa Rica",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "wc_34",
+          "canonical": "Ai Cập",
+          "aliases": [
+            "Egypt"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "wc_35",
+          "canonical": "Canada",
+          "aliases": [
+            "Ca-na-đa"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "wc_36",
+          "canonical": "Qatar",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "wc_37",
+          "canonical": "Thổ Nhĩ Kỳ",
+          "aliases": [
+            "Turkey",
+            "Türkiye"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "wc_38",
+          "canonical": "Na Uy",
+          "aliases": [
+            "Norway"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "wc_39",
+          "canonical": "Cộng hòa Séc",
+          "aliases": [
+            "Séc",
+            "CH Séc",
+            "Czech Republic",
+            "Czechia",
+            "Tiệp Khắc",
+            "Czechoslovakia"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "wc_40",
+          "canonical": "Hungary",
+          "aliases": [
+            "Hung-ga-ri"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "wc_41",
+          "canonical": "Bờ Biển Ngà",
+          "aliases": [
+            "Ivory Coast",
+            "Côte d'Ivoire"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "wc_42",
+          "canonical": "Tunisia",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "wc_43",
+          "canonical": "Wales",
+          "aliases": [
+            "Xứ Wales"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "wc_44",
+          "canonical": "Scotland",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "wc_45",
+          "canonical": "Áo",
+          "aliases": [
+            "Austria"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "wc_46",
+          "canonical": "Paraguay",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "wc_47",
+          "canonical": "Peru",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "wc_48",
+          "canonical": "Algeria",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "wc_49",
+          "canonical": "Hy Lạp",
+          "aliases": [
+            "Greece"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "wc_50",
+          "canonical": "Romania",
+          "aliases": [
+            "Ru-ma-ni"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "wc_51",
+          "canonical": "Trung Quốc",
+          "aliases": [
+            "China",
+            "China PR"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "wc_52",
+          "canonical": "Nam Phi",
+          "aliases": [
+            "South Africa"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "wc_53",
+          "canonical": "Cộng hòa Ireland",
+          "aliases": [
+            "CH Ireland",
+            "Ireland",
+            "Republic of Ireland"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "wc_54",
+          "canonical": "Ukraine",
+          "aliases": [
+            "U-crai-na"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "wc_55",
+          "canonical": "Bulgaria",
+          "aliases": [
+            "Bun-ga-ri"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "wc_56",
+          "canonical": "Iceland",
+          "aliases": [
+            "Ai-xơ-len"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "wc_57",
+          "canonical": "Triều Tiên",
+          "aliases": [
+            "CHDCND Triều Tiên",
+            "North Korea",
+            "Korea DPR"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "wc_58",
+          "canonical": "New Zealand",
+          "aliases": [
+            "Niu Di-lân"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "wc_59",
+          "canonical": "Slovakia",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "wc_60",
+          "canonical": "Slovenia",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "wc_61",
+          "canonical": "Bosnia và Herzegovina",
+          "aliases": [
+            "Bosnia and Herzegovina",
+            "Bosnia"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "wc_62",
+          "canonical": "Panama",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "wc_63",
+          "canonical": "Bolivia",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "wc_64",
+          "canonical": "Honduras",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "wc_65",
+          "canonical": "Uzbekistan",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "wc_66",
+          "canonical": "Jordan",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "wc_67",
+          "canonical": "Bắc Ireland",
+          "aliases": [
+            "Northern Ireland"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "wc_68",
+          "canonical": "Đông Đức",
+          "aliases": [
+            "East Germany"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "wc_69",
+          "canonical": "Indonesia",
+          "aliases": [
+            "Đông Ấn Hà Lan",
+            "Dutch East Indies"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "wc_70",
+          "canonical": "Iraq",
+          "aliases": [
+            "I-rắc"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "wc_71",
+          "canonical": "UAE",
+          "aliases": [
+            "Các Tiểu vương quốc Ả Rập Thống nhất",
+            "United Arab Emirates"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "wc_72",
+          "canonical": "Jamaica",
+          "aliases": [
+            "Gia-mai-ca"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "wc_73",
+          "canonical": "Togo",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "wc_74",
+          "canonical": "Angola",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "wc_75",
+          "canonical": "Trinidad và Tobago",
+          "aliases": [
+            "Trinidad and Tobago"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "wc_76",
+          "canonical": "Israel",
+          "aliases": [
+            "Ít-xra-en"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "wc_77",
+          "canonical": "Cabo Verde",
+          "aliases": [
+            "Cape Verde"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "wc_78",
+          "canonical": "CHDC Congo",
+          "aliases": [
+            "DR Congo",
+            "Cộng hòa Dân chủ Congo",
+            "Zaire",
+            "Congo DR"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "wc_79",
+          "canonical": "El Salvador",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "wc_80",
+          "canonical": "Kuwait",
+          "aliases": [
+            "Cô-oét"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "wc_81",
+          "canonical": "Haiti",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "wc_82",
+          "canonical": "Curaçao",
+          "aliases": [],
+          "rarity": 2.85
+        },
+        {
+          "id": "wc_83",
+          "canonical": "Cuba",
+          "aliases": [
+            "Cu-ba"
+          ],
+          "rarity": 2.9
+        }
+      ]
+    },
+    {
+      "id": "vietnam_golden_ball",
+      "prompt": "Kể tên một Cầu thủ từng giành danh hiệu Quả bóng Vàng Việt Nam",
+      "category": "Thể thao",
+      "hint": "Tính tất cả 41 cầu thủ từng thắng hạng mục chính Quả bóng Vàng Việt Nam (Nam từ 1995, Nữ từ 2001 và Futsal từ 2015) tính đến mùa giải 2025, như Quang Hải, Hoàng Đức, Huỳnh Như, Hồ Văn Ý...",
+      "answers": [
+        {
+          "id": "vgb_0",
+          "canonical": "Nguyễn Quang Hải",
+          "aliases": [
+            "Quang Hải"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "vgb_1",
+          "canonical": "Nguyễn Hoàng Đức",
+          "aliases": [
+            "Hoàng Đức"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "vgb_2",
+          "canonical": "Lê Công Vinh",
+          "aliases": [
+            "Công Vinh"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "vgb_3",
+          "canonical": "Nguyễn Tiến Linh",
+          "aliases": [
+            "Tiến Linh"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "vgb_4",
+          "canonical": "Huỳnh Như",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "vgb_5",
+          "canonical": "Phạm Thành Lương",
+          "aliases": [
+            "Thành Lương"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "vgb_6",
+          "canonical": "Nguyễn Văn Quyết",
+          "aliases": [
+            "Văn Quyết"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "vgb_7",
+          "canonical": "Đỗ Hùng Dũng",
+          "aliases": [
+            "Hùng Dũng"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "vgb_8",
+          "canonical": "Lê Huỳnh Đức",
+          "aliases": [
+            "Huỳnh Đức"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "vgb_9",
+          "canonical": "Nguyễn Anh Đức",
+          "aliases": [
+            "Anh Đức"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "vgb_10",
+          "canonical": "Phạm Văn Quyến",
+          "aliases": [
+            "Văn Quyến"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "vgb_11",
+          "canonical": "Nguyễn Thị Tuyết Dung",
+          "aliases": [
+            "Tuyết Dung"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "vgb_12",
+          "canonical": "Nguyễn Hồng Sơn",
+          "aliases": [
+            "Tiền vệ Hồng Sơn"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "vgb_13",
+          "canonical": "Dương Hồng Sơn",
+          "aliases": [
+            "Thủ môn Hồng Sơn"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "vgb_14",
+          "canonical": "Phan Văn Tài Em",
+          "aliases": [
+            "Tài Em"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "vgb_15",
+          "canonical": "Nguyễn Minh Phương",
+          "aliases": [
+            "Minh Phương"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "vgb_16",
+          "canonical": "Hồ Văn Ý",
+          "aliases": [
+            "Văn Ý"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "vgb_17",
+          "canonical": "Nguyễn Thị Bích Thùy",
+          "aliases": [
+            "Bích Thùy"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "vgb_18",
+          "canonical": "Trần Thị Kim Thanh",
+          "aliases": [
+            "Kim Thanh"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "vgb_19",
+          "canonical": "Đoàn Thị Kim Chi",
+          "aliases": [
+            "Kim Chi"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "vgb_20",
+          "canonical": "Đặng Thị Kiều Trinh",
+          "aliases": [
+            "Kiều Trinh"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "vgb_21",
+          "canonical": "Đinh Thanh Trung",
+          "aliases": [
+            "Thanh Trung"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "vgb_22",
+          "canonical": "Huỳnh Quốc Anh",
+          "aliases": [
+            "Quốc Anh"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "vgb_23",
+          "canonical": "Trần Thị Thùy Trang",
+          "aliases": [
+            "Thùy Trang"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "vgb_24",
+          "canonical": "Châu Đoàn Phát",
+          "aliases": [
+            "Đoàn Phát"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "vgb_25",
+          "canonical": "Phạm Đức Hòa",
+          "aliases": [
+            "Đức Hòa"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "vgb_26",
+          "canonical": "Nguyễn Minh Trí",
+          "aliases": [
+            "Minh Trí"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "vgb_27",
+          "canonical": "Trần Văn Vũ",
+          "aliases": [
+            "Văn Vũ"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "vgb_28",
+          "canonical": "Võ Hoàng Bửu",
+          "aliases": [
+            "Hoàng Bửu"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "vgb_29",
+          "canonical": "Trần Công Minh",
+          "aliases": [
+            "Công Minh"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "vgb_30",
+          "canonical": "Võ Văn Hạnh",
+          "aliases": [
+            "Văn Hạnh"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "vgb_31",
+          "canonical": "Nguyễn Thịnh Phát",
+          "aliases": [
+            "Thịnh Phát"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "vgb_32",
+          "canonical": "Đỗ Thị Ngọc Châm",
+          "aliases": [
+            "Ngọc Châm"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "vgb_33",
+          "canonical": "Phùng Trọng Luân",
+          "aliases": [
+            "Trọng Luân"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "vgb_34",
+          "canonical": "Vũ Quốc Hưng",
+          "aliases": [
+            "Quốc Hưng"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "vgb_35",
+          "canonical": "Lưu Ngọc Mai",
+          "aliases": [
+            "Ngọc Mai"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "vgb_36",
+          "canonical": "Văn Thị Thanh",
+          "aliases": [
+            "Thị Thanh"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "vgb_37",
+          "canonical": "Nguyễn Thị Minh Nguyệt",
+          "aliases": [
+            "Minh Nguyệt"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "vgb_38",
+          "canonical": "Đào Thị Miện",
+          "aliases": [
+            "Thị Miện"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "vgb_39",
+          "canonical": "Trần Thị Kim Hồng",
+          "aliases": [
+            "Tiền vệ Kim Hồng"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "vgb_40",
+          "canonical": "Nguyễn Thị Kim Hồng",
+          "aliases": [
+            "Thủ môn Kim Hồng"
+          ],
+          "rarity": 2.85
+        }
+      ]
+    },
+    {
+      "id": "athlete_team_sportswear",
+      "prompt": "Kể tên một Thương hiệu quần áo hoặc đồ thể thao do VĐV chuyên nghiệp hoặc Đội thể thao lập nên",
+      "category": "Thể thao & Thời trang",
+      "hint": "Gồm thương hiệu do VĐV sáng lập  và thương hiệu áo đấu/thời trang riêng do CLB lập ra (Ferrari Style, Goool.de, DIIY...).",
+      "answers": [
+        {
+          "id": "brand_0",
+          "canonical": "Jordan Brand",
+          "aliases": [
+            "Air Jordan",
+            "Jordan"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "brand_1",
+          "canonical": "Lacoste",
+          "aliases": [
+            "Cá sấu Lacoste"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "brand_2",
+          "canonical": "Li-Ning",
+          "aliases": [
+            "Lý Ninh",
+            "Li Ning"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "brand_3",
+          "canonical": "CR7",
+          "aliases": [
+            "CR7 Underwear",
+            "CR7 Clothing"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "brand_4",
+          "canonical": "Fred Perry",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "brand_5",
+          "canonical": "Curry Brand",
+          "aliases": [
+            "Stephen Curry Brand"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "brand_6",
+          "canonical": "On",
+          "aliases": [
+            "On Running"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "brand_7",
+          "canonical": "The Messi Store",
+          "aliases": [
+            "Messi Brand",
+            "The Messi Collection"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "brand_8",
+          "canonical": "Kobe Brand",
+          "aliases": [
+            "Kobe"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "brand_9",
+          "canonical": "Quiksilver",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "brand_10",
+          "canonical": "Billabong",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "brand_11",
+          "canonical": "DB Bodywear",
+          "aliases": [
+            "David Beckham Bodywear"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "brand_12",
+          "canonical": "Sergio Tacchini",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "brand_13",
+          "canonical": "Rip Curl",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "brand_14",
+          "canonical": "Spalding",
+          "aliases": [
+            "A.G. Spalding & Bros."
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "brand_15",
+          "canonical": "Patagonia",
+          "aliases": [],
+          "rarity": 1.55
+        },
+        {
+          "id": "brand_16",
+          "canonical": "DC Shoes",
+          "aliases": [
+            "DC"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "brand_17",
+          "canonical": "Castore",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "brand_18",
+          "canonical": "Björn Borg",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "brand_19",
+          "canonical": "Ferrari Style",
+          "aliases": [
+            "Scuderia Ferrari Collection"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "brand_20",
+          "canonical": "Big Baller Brand",
+          "aliases": [
+            "BBB"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "brand_21",
+          "canonical": "AlphaTauri",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "brand_22",
+          "canonical": "Cruyff",
+          "aliases": [
+            "Cruyff Classics",
+            "Cruyff Sports"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "brand_23",
+          "canonical": "Etnies",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "brand_24",
+          "canonical": "Sun Day Red",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "brand_25",
+          "canonical": "HUF",
+          "aliases": [],
+          "rarity": 1.85
+        },
+        {
+          "id": "brand_26",
+          "canonical": "TB12",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "brand_27",
+          "canonical": "Shaq",
+          "aliases": [
+            "Shaq Brand",
+            "Dunkman"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "brand_28",
+          "canonical": "EleVen by Venus",
+          "aliases": [
+            "EleVen"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "brand_29",
+          "canonical": "S by Serena",
+          "aliases": [
+            "Aneres"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "brand_30",
+          "canonical": "Birdhouse",
+          "aliases": [
+            "Birdhouse Skateboards"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "brand_31",
+          "canonical": "BALR.",
+          "aliases": [
+            "BALR"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "brand_32",
+          "canonical": "Primitive",
+          "aliases": [
+            "Primitive Skateboarding"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "brand_33",
+          "canonical": "Lakai",
+          "aliases": [
+            "Lakai Limited Footwear"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "brand_34",
+          "canonical": "Starbury",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "brand_35",
+          "canonical": "A-Z",
+          "aliases": [
+            "A-Z Sportswear"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "brand_36",
+          "canonical": "JLingz",
+          "aliases": [],
+          "rarity": 2.15
+        },
+        {
+          "id": "brand_37",
+          "canonical": "M10 Streetwear",
+          "aliases": [
+            "M10"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "brand_38",
+          "canonical": "Goool.de",
+          "aliases": [
+            "Goool"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "brand_39",
+          "canonical": "Manière De Voir",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "brand_40",
+          "canonical": "Baker",
+          "aliases": [
+            "Baker Skateboards"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "brand_41",
+          "canonical": "Memphis Depay Clothing",
+          "aliases": [
+            "MDC"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "brand_42",
+          "canonical": "Pelé Sports",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "brand_43",
+          "canonical": "DIIY",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "brand_44",
+          "canonical": "Greg Norman Collection",
+          "aliases": [
+            "Greg Norman"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "brand_45",
+          "canonical": "Jack Nicklaus Apparel",
+          "aliases": [
+            "Jack Nicklaus"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "brand_46",
+          "canonical": "100% Athletic",
+          "aliases": [],
+          "rarity": 2.45
+        },
+        {
+          "id": "brand_47",
+          "canonical": "Beast Mode",
+          "aliases": [
+            "Beast Mode Apparel"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "brand_48",
+          "canonical": "Gospel Estudios",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "brand_49",
+          "canonical": "Leovici",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "brand_50",
+          "canonical": "Bristol Sport",
+          "aliases": [],
+          "rarity": 2.55
+        },
+        {
+          "id": "brand_51",
+          "canonical": "Fox Leisure",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "brand_52",
+          "canonical": "M908",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "brand_53",
+          "canonical": "Leão 1918",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "brand_54",
+          "canonical": "Vozão",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "brand_55",
+          "canonical": "RBP",
+          "aliases": [],
+          "rarity": 2.65
+        },
+        {
+          "id": "brand_56",
+          "canonical": "RUGE",
+          "aliases": [
+            "Ruge Estudiantes"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "brand_57",
+          "canonical": "No Fuchs Given",
+          "aliases": [],
+          "rarity": 2.75
+        },
+        {
+          "id": "brand_58",
+          "canonical": "Elev8",
+          "aliases": [],
+          "rarity": 2.85
+        },
+        {
+          "id": "brand_59",
+          "canonical": "GFC Leisure",
+          "aliases": [
+            "Gills Leisure"
+          ],
+          "rarity": 2.9
+        }
+      ]
     }
   ]
 }

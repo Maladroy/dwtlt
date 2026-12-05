@@ -1046,28 +1046,36 @@
         {
           "id": "bev_0",
           "canonical": "Espresso",
-          "aliases": [],
-          "rarity": 1
+          "aliases": [
+            "cà phê espresso"
+          ],
+          "rarity": 1.05
         },
         {
           "id": "bev_1",
           "canonical": "Latte",
           "aliases": [
-            "caffe latte"
+            "caffe latte",
+            "cà phê latte"
           ],
-          "rarity": 1
+          "rarity": 1.05
         },
         {
           "id": "bev_2",
           "canonical": "Cappuccino",
-          "aliases": [],
-          "rarity": 1
+          "aliases": [
+            "cà phê cappuccino",
+            "capuchino",
+            "cà phê capuchino"
+          ],
+          "rarity": 1.05
         },
         {
           "id": "bev_3",
           "canonical": "Americano",
           "aliases": [
-            "caffe americano"
+            "caffe americano",
+            "cà phê americano"
           ],
           "rarity": 1.1
         },
@@ -1075,89 +1083,106 @@
           "id": "bev_4",
           "canonical": "Mocha",
           "aliases": [
-            "caffe mocha"
+            "caffe mocha",
+            "cà phê mocha"
           ],
-          "rarity": 1.1
+          "rarity": 1.35
         },
         {
           "id": "bev_5",
           "canonical": "Macchiato",
           "aliases": [
-            "caramel macchiato"
+            "caramel macchiato",
+            "espresso macchiato",
+            "latte macchiato",
+            "cà phê macchiato"
           ],
-          "rarity": 1.15
+          "rarity": 1.3
         },
         {
           "id": "bev_6",
           "canonical": "Cold Brew",
           "aliases": [
-            "ca phe u lanh"
+            "cà phê ủ lạnh",
+            "cold brew coffee"
           ],
-          "rarity": 1.15
+          "rarity": 1.25
         },
         {
           "id": "bev_7",
           "canonical": "Cà phê đá",
           "aliases": [
             "iced coffee",
-            "ca phe sua da",
-            "bac xiu"
+            "cà phê đen",
+            "cà phê đen đá",
+            "đen đá",
+            "cà phê đen nóng"
           ],
-          "rarity": 1.1
+          "rarity": 1.0
         },
         {
           "id": "bev_8",
           "canonical": "Flat White",
-          "aliases": [],
-          "rarity": 1.35
+          "aliases": [
+            "cà phê flat white"
+          ],
+          "rarity": 1.55
         },
         {
           "id": "bev_9",
           "canonical": "Cortado",
-          "aliases": [],
-          "rarity": 1.65
+          "aliases": [
+            "café cortado",
+            "cà phê cortado"
+          ],
+          "rarity": 2.0
         },
         {
           "id": "bev_10",
           "canonical": "Affogato",
-          "aliases": [],
+          "aliases": [
+            "cà phê affogato",
+            "espresso affogato"
+          ],
           "rarity": 1.75
         },
         {
           "id": "bev_11",
           "canonical": "Frappuccino",
           "aliases": [
-            "frappe"
+            "frappé",
+            "cà phê đá xay"
           ],
-          "rarity": 1.2
+          "rarity": 1.35
         },
         {
           "id": "bev_12",
           "canonical": "Trà xanh",
           "aliases": [
             "green tea",
-            "sencha",
-            "tra thai nguyen"
+            "lục trà",
+            "chè xanh"
           ],
-          "rarity": 1.05
+          "rarity": 1.0
         },
         {
           "id": "bev_13",
           "canonical": "Trà đen",
           "aliases": [
             "black tea",
-            "hong tra"
+            "hồng trà"
           ],
-          "rarity": 1.1
+          "rarity": 1.05
         },
         {
           "id": "bev_14",
           "canonical": "Matcha",
           "aliases": [
             "matcha latte",
-            "tra xanh nhat"
+            "trà matcha",
+            "trà xanh matcha"
           ],
-          "rarity": 1.2
+          "rarity": 1.05
         },
         {
           "id": "bev_15",
@@ -1165,24 +1190,28 @@
           "aliases": [
             "chai",
             "masala chai",
-            "chai latte"
+            "chai latte",
+            "trà sữa chai",
+            "trà masala"
           ],
-          "rarity": 1.15
+          "rarity": 1.75
         },
         {
           "id": "bev_16",
           "canonical": "Trà Bá tước",
           "aliases": [
-            "earl grey"
+            "earl grey",
+            "trà earl grey"
           ],
-          "rarity": 1.25
+          "rarity": 1.4
         },
         {
           "id": "bev_17",
           "canonical": "Trà hoa cúc",
           "aliases": [
             "chamomile",
-            "chamomile tea"
+            "chamomile tea",
+            "trà cúc"
           ],
           "rarity": 1.25
         },
@@ -1194,7 +1223,7 @@
             "mint tea",
             "peppermint"
           ],
-          "rarity": 1.3
+          "rarity": 1.4
         },
         {
           "id": "bev_19",
@@ -1202,18 +1231,18 @@
           "aliases": [
             "oolong",
             "oolong tea",
-            "o long"
+            "trà oolong"
           ],
-          "rarity": 1.5
+          "rarity": 1.1
         },
         {
           "id": "bev_20",
           "canonical": "Bạch trà",
           "aliases": [
             "white tea",
-            "tra trang"
+            "trà trắng"
           ],
-          "rarity": 1.55
+          "rarity": 1.8
         },
         {
           "id": "bev_21",
@@ -1221,34 +1250,40 @@
           "aliases": [
             "jasmine tea",
             "jasmine",
-            "tra lai"
+            "trà lài",
+            "lục trà lài",
+            "trà nhài"
           ],
-          "rarity": 1.45
+          "rarity": 1.2
         },
         {
           "id": "bev_22",
           "canonical": "English Breakfast",
           "aliases": [
-            "tra buoi sang anh"
+            "trà buổi sáng anh",
+            "english breakfast tea"
           ],
-          "rarity": 1.35
+          "rarity": 1.7
         },
         {
           "id": "bev_23",
           "canonical": "Hồng trà Nam Phi",
           "aliases": [
             "rooibos",
-            "red bush tea"
+            "red bush tea",
+            "trà rooibos"
           ],
-          "rarity": 1.85
+          "rarity": 2.3
         },
         {
           "id": "bev_24",
           "canonical": "Yerba Mate",
           "aliases": [
-            "mate"
+            "mate",
+            "trà yerba mate",
+            "trà mate"
           ],
-          "rarity": 1.7
+          "rarity": 2.15
         },
         {
           "id": "bev_25",
@@ -1257,62 +1292,75 @@
             "bubble tea",
             "boba",
             "milk tea",
-            "tra sua tran chau"
+            "trà sữa trân châu",
+            "boba tea"
           ],
-          "rarity": 1.2
+          "rarity": 1.0
         },
         {
           "id": "bev_26",
           "canonical": "Cà phê Thổ Nhĩ Kỳ",
           "aliases": [
-            "turkish coffee"
+            "turkish coffee",
+            "türk kahvesi"
           ],
-          "rarity": 1.55
+          "rarity": 1.75
         },
         {
           "id": "bev_27",
           "canonical": "Cà phê Ai-len",
           "aliases": [
-            "irish coffee"
+            "irish coffee",
+            "cà phê ireland",
+            "cà phê ai len"
           ],
-          "rarity": 1.5
+          "rarity": 1.85
         },
         {
           "id": "bev_28",
           "canonical": "Pour Over",
           "aliases": [
             "drip coffee",
-            "ca phe phin"
+            "cà phê pour over",
+            "v60",
+            "cà phê v60",
+            "cà phê giấy lọc"
           ],
-          "rarity": 1.4
+          "rarity": 1.65
         },
         {
           "id": "bev_29",
           "canonical": "Ristretto",
-          "aliases": [],
-          "rarity": 2.05
+          "aliases": [
+            "cà phê ristretto"
+          ],
+          "rarity": 2.25
         },
         {
           "id": "bev_30",
           "canonical": "Lungo",
-          "aliases": [],
-          "rarity": 2.15
+          "aliases": [
+            "cà phê lungo"
+          ],
+          "rarity": 2.3
         },
         {
           "id": "bev_31",
           "canonical": "Trà Darjeeling",
           "aliases": [
-            "darjeeling"
+            "darjeeling",
+            "darjeeling tea"
           ],
-          "rarity": 1.85
+          "rarity": 2.25
         },
         {
           "id": "bev_32",
           "canonical": "Trà Assam",
           "aliases": [
-            "assam"
+            "assam",
+            "assam tea"
           ],
-          "rarity": 1.95
+          "rarity": 2.15
         },
         {
           "id": "bev_33",
@@ -1320,17 +1368,21 @@
           "aliases": [
             "pu erh",
             "puerh",
-            "pu-erh"
+            "pu-erh",
+            "phổ nhĩ",
+            "trà phổ nhĩ vân nam"
           ],
-          "rarity": 2.4
+          "rarity": 1.85
         },
         {
           "id": "bev_34",
           "canonical": "Trà gạo lứt",
           "aliases": [
-            "genmaicha"
+            "genmaicha",
+            "trà gạo rang",
+            "trà genmaicha"
           ],
-          "rarity": 2.45
+          "rarity": 1.6
         },
         {
           "id": "bev_35",
@@ -1339,9 +1391,1064 @@
             "hibiscus tea",
             "hibiscus",
             "agua de jamaica",
-            "atiso do"
+            "atiso đỏ",
+            "trà hibiscus",
+            "trà atiso đỏ"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_36",
+          "canonical": "Cà phê sữa đá",
+          "aliases": [
+            "cà phê sữa",
+            "nâu đá",
+            "cà phê nâu",
+            "cà phê nâu đá",
+            "cà phê sữa nóng",
+            "vietnamese iced coffee"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "bev_37",
+          "canonical": "Bạc xỉu",
+          "aliases": [
+            "bạc sỉu",
+            "bạc xỉu đá"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "bev_38",
+          "canonical": "Cà phê muối",
+          "aliases": [
+            "salted coffee",
+            "salt coffee",
+            "cà phê muối huế"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bev_39",
+          "canonical": "Cà phê trứng",
+          "aliases": [
+            "egg coffee",
+            "cà phê trứng hà nội"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "bev_40",
+          "canonical": "Trà đá",
+          "aliases": [
+            "iced tea",
+            "trà đá vỉa hè"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "bev_41",
+          "canonical": "Trà chanh",
+          "aliases": [
+            "lemon tea",
+            "trà chanh vỉa hè"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bev_42",
+          "canonical": "Trà đào",
+          "aliases": [
+            "peach tea",
+            "trà đào cam sả"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "bev_43",
+          "canonical": "Trà tắc",
+          "aliases": [
+            "trà quất",
+            "kumquat tea",
+            "trà tắc mật ong"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_44",
+          "canonical": "Cà phê cốt dừa",
+          "aliases": [
+            "cà phê dừa",
+            "coconut coffee"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_45",
+          "canonical": "Cà phê phin",
+          "aliases": [
+            "phin coffee",
+            "cà phê pha phin"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_46",
+          "canonical": "Trà vải",
+          "aliases": [
+            "lychee tea",
+            "trà vải hoa hồng",
+            "lục trà vải"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_47",
+          "canonical": "Trà Thái",
+          "aliases": [
+            "thai tea",
+            "thai iced tea",
+            "trà sữa thái",
+            "trà thái xanh",
+            "trà thái đỏ",
+            "trà sữa thái xanh",
+            "trà sữa thái đỏ",
+            "cha yen"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "bev_48",
+          "canonical": "Trà sen",
+          "aliases": [
+            "lotus tea",
+            "trà sen tây hồ",
+            "trà ướp sen",
+            "trà sen vàng"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_49",
+          "canonical": "Trà gừng",
+          "aliases": [
+            "ginger tea",
+            "trà gừng mật ong"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_50",
+          "canonical": "Cà phê hòa tan",
+          "aliases": [
+            "instant coffee",
+            "cà phê gói",
+            "cà phê 3 trong 1"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bev_51",
+          "canonical": "Trà bí đao",
+          "aliases": [
+            "winter melon tea",
+            "trà bí đao hạt chia"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bev_52",
+          "canonical": "Trà sữa trân châu đường đen",
+          "aliases": [
+            "trà sữa đường đen",
+            "brown sugar boba",
+            "brown sugar milk tea"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bev_53",
+          "canonical": "Sữa chua cà phê",
+          "aliases": [
+            "cà phê sữa chua",
+            "yogurt coffee"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_54",
+          "canonical": "Trà atiso",
+          "aliases": [
+            "trà hoa atiso",
+            "artichoke tea"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_55",
+          "canonical": "Trà Thái Nguyên",
+          "aliases": [
+            "chè thái nguyên",
+            "trà tân cương",
+            "chè tân cương",
+            "trà nõn tôm",
+            "trà móc câu",
+            "trà bắc",
+            "trà mạn"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bev_56",
+          "canonical": "Cà phê sữa tươi",
+          "aliases": [
+            "fresh milk coffee"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_57",
+          "canonical": "Dalgona Coffee",
+          "aliases": [
+            "cà phê dalgona",
+            "cà phê bọt biển"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_58",
+          "canonical": "Trà sả",
+          "aliases": [
+            "trà sả chanh",
+            "lemongrass tea",
+            "trà chanh sả"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_59",
+          "canonical": "Trà dâu",
+          "aliases": [
+            "strawberry tea",
+            "trà dâu tằm"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bev_60",
+          "canonical": "Trà mãng cầu",
+          "aliases": [
+            "soursop tea"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bev_61",
+          "canonical": "Trà chanh dây",
+          "aliases": [
+            "passion fruit tea"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bev_62",
+          "canonical": "Cà phê chồn",
+          "aliases": [
+            "kopi luwak",
+            "weasel coffee",
+            "civet coffee"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_63",
+          "canonical": "Trà ổi hồng",
+          "aliases": [
+            "pink guava tea",
+            "trà ổi"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_64",
+          "canonical": "Trà vối",
+          "aliases": [
+            "nước vối",
+            "trà lá vối",
+            "trà nụ vối"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_65",
+          "canonical": "Trà táo đỏ kỷ tử",
+          "aliases": [
+            "trà táo đỏ",
+            "trà dưỡng nhan",
+            "jujube tea"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bev_66",
+          "canonical": "Trà quế",
+          "aliases": [
+            "cinnamon tea",
+            "trà cam quế"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_67",
+          "canonical": "Trà hoa đậu biếc",
+          "aliases": [
+            "butterfly pea tea",
+            "trà đậu biếc"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_68",
+          "canonical": "Trà kem cheese",
+          "aliases": [
+            "cheese tea",
+            "trà kem phô mai",
+            "hồng trà kem cheese"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "bev_69",
+          "canonical": "Nitro Cold Brew",
+          "aliases": [
+            "cà phê nitro",
+            "nitro coffee"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bev_70",
+          "canonical": "Trà sâm dứa",
+          "aliases": [
+            "ginseng pandan tea"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bev_71",
+          "canonical": "Trà nhân trần",
+          "aliases": [
+            "nhân trần",
+            "trà lá nhân trần"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bev_72",
+          "canonical": "Trà dưa lưới",
+          "aliases": [
+            "melon tea",
+            "ô long dưa lưới"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bev_73",
+          "canonical": "Trà hoa hồng",
+          "aliases": [
+            "rose tea"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_74",
+          "canonical": "Trà Kombucha",
+          "aliases": [
+            "kombucha",
+            "trà lên men kombucha"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_75",
+          "canonical": "Espresso Tonic",
+          "aliases": [
+            "cà phê tonic",
+            "cold brew tonic"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_76",
+          "canonical": "Dirty Coffee",
+          "aliases": [
+            "cà phê dirty",
+            "dirty latte"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bev_77",
+          "canonical": "Trà chanh giã tay",
+          "aliases": [
+            "hand-smashed lemon tea"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_78",
+          "canonical": "Trà Shan Tuyết",
+          "aliases": [
+            "shan tuyết",
+            "chè shan tuyết",
+            "trà shan tuyết cổ thụ"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_79",
+          "canonical": "Trà tâm sen",
+          "aliases": [
+            "trà tim sen",
+            "lotus seed heart tea"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_80",
+          "canonical": "Trà Hojicha",
+          "aliases": [
+            "hojicha",
+            "trà rang nhật bản"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bev_81",
+          "canonical": "French Press",
+          "aliases": [
+            "cà phê ép kiểu pháp",
+            "cafetière"
           ],
           "rarity": 1.75
+        },
+        {
+          "id": "bev_82",
+          "canonical": "Cà phê bơ",
+          "aliases": [
+            "cà phê trái bơ",
+            "avocado coffee"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "bev_83",
+          "canonical": "Trà hoa mộc tê",
+          "aliases": [
+            "osmanthus tea",
+            "trà quế hoa",
+            "trà mộc tê"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "bev_84",
+          "canonical": "Trà khổ qua",
+          "aliases": [
+            "trà mướp đắng",
+            "bitter melon tea"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_85",
+          "canonical": "Moka Pot",
+          "aliases": [
+            "cà phê moka",
+            "moka",
+            "ấm moka"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_86",
+          "canonical": "Teh Tarik",
+          "aliases": [
+            "trà kéo",
+            "trà sữa kéo malaysia"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_87",
+          "canonical": "Trà Ceylon",
+          "aliases": [
+            "ceylon",
+            "ceylon tea",
+            "trà sri lanka"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_88",
+          "canonical": "Long Black",
+          "aliases": [
+            "cà phê long black"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_89",
+          "canonical": "Café au Lait",
+          "aliases": [
+            "cà phê sữa kiểu pháp"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_90",
+          "canonical": "Trà Thiết Quan Âm",
+          "aliases": [
+            "tieguanyin",
+            "thiết quan âm",
+            "iron goddess"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bev_91",
+          "canonical": "Doppio",
+          "aliases": [
+            "double espresso",
+            "espresso đôi"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "bev_92",
+          "canonical": "Trà Long Tỉnh",
+          "aliases": [
+            "longjing",
+            "dragon well",
+            "tây hồ long tỉnh",
+            "long tỉnh"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "bev_93",
+          "canonical": "Trà lúa mạch",
+          "aliases": [
+            "mugicha",
+            "boricha",
+            "barley tea",
+            "trà đại mạch"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "bev_94",
+          "canonical": "Yuanyang",
+          "aliases": [
+            "yuenyeung",
+            "cà phê uyên ương",
+            "trà sữa cà phê",
+            "trà uyên ương"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "bev_95",
+          "canonical": "Trà lá sen",
+          "aliases": [
+            "lotus leaf tea"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "bev_96",
+          "canonical": "Trà Sencha",
+          "aliases": [
+            "sencha",
+            "lục trà sencha"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "bev_97",
+          "canonical": "Piccolo Latte",
+          "aliases": [
+            "piccolo",
+            "cà phê piccolo"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "bev_98",
+          "canonical": "Kopi",
+          "aliases": [
+            "kopi o",
+            "kopi c",
+            "cà phê singapore",
+            "cà phê malaysia"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "bev_99",
+          "canonical": "Bulletproof Coffee",
+          "aliases": [
+            "cà phê chống đạn",
+            "cà phê bulletproof",
+            "cà phê bơ keto"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "bev_100",
+          "canonical": "Trà Đại Hồng Bào",
+          "aliases": [
+            "da hong pao",
+            "đại hồng bào",
+            "big red robe"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "bev_101",
+          "canonical": "Espresso Con Panna",
+          "aliases": [
+            "con panna",
+            "cà phê con panna"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "bev_102",
+          "canonical": "Café con Leche",
+          "aliases": [
+            "cà phê tây ban nha"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "bev_103",
+          "canonical": "Trà bơ Tây Tạng",
+          "aliases": [
+            "butter tea",
+            "po cha",
+            "trà bơ",
+            "trà bơ yak"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "bev_104",
+          "canonical": "Trà nở hoa",
+          "aliases": [
+            "blooming tea",
+            "flowering tea",
+            "trà nghệ thuật"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "bev_105",
+          "canonical": "Café Cubano",
+          "aliases": [
+            "cuban coffee",
+            "cà phê cuba",
+            "cafecito"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "bev_106",
+          "canonical": "Trà A Lý Sơn",
+          "aliases": [
+            "alishan",
+            "alishan oolong",
+            "trà ô long a lý sơn"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "bev_107",
+          "canonical": "AeroPress",
+          "aliases": [
+            "cà phê aeropress"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "bev_108",
+          "canonical": "Syphon",
+          "aliases": [
+            "siphon",
+            "cà phê siphon",
+            "cà phê syphon"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "bev_109",
+          "canonical": "Trà giảo cổ lam",
+          "aliases": [
+            "jiaogulan tea",
+            "giảo cổ lam"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "bev_110",
+          "canonical": "Trà hoa oải hương",
+          "aliases": [
+            "lavender tea",
+            "trà lavender"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "bev_111",
+          "canonical": "Trà kiều mạch",
+          "aliases": [
+            "sobacha",
+            "buckwheat tea"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "bev_112",
+          "canonical": "Trà bạc hà Ma-rốc",
+          "aliases": [
+            "moroccan mint tea",
+            "trà ma rốc",
+            "atay",
+            "maghrebi mint tea"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "bev_113",
+          "canonical": "Café Bombón",
+          "aliases": [
+            "cà phê bombón"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_114",
+          "canonical": "Espresso Romano",
+          "aliases": [
+            "cà phê chanh ý"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_115",
+          "canonical": "Trà Bạch Hào Ngân Châm",
+          "aliases": [
+            "silver needle",
+            "baihao yinzhen",
+            "bạch hào ngân châm"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_116",
+          "canonical": "Hoàng trà",
+          "aliases": [
+            "yellow tea",
+            "trà vàng",
+            "quân sơn ngân châm",
+            "junshan yinzhen"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_117",
+          "canonical": "Trà Bích Loa Xuân",
+          "aliases": [
+            "biluochun",
+            "bích loa xuân"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_118",
+          "canonical": "Cà phê voi",
+          "aliases": [
+            "black ivory coffee",
+            "cà phê phân voi"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "bev_119",
+          "canonical": "Café de Olla",
+          "aliases": [
+            "cà phê mexico"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "bev_120",
+          "canonical": "Red Eye",
+          "aliases": [
+            "red eye coffee",
+            "black eye"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "bev_121",
+          "canonical": "Breve",
+          "aliases": [
+            "café breve",
+            "cà phê breve"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "bev_122",
+          "canonical": "Trà Đông Đỉnh",
+          "aliases": [
+            "dong ding",
+            "đông đỉnh",
+            "trà ô long đông đỉnh"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "bev_123",
+          "canonical": "Einspänner",
+          "aliases": [
+            "cà phê viên",
+            "vienna coffee",
+            "cà phê vienna"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_124",
+          "canonical": "Trà Gyokuro",
+          "aliases": [
+            "gyokuro",
+            "trà ngọc lộ"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_125",
+          "canonical": "Trà tầm xuân",
+          "aliases": [
+            "rosehip tea"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_126",
+          "canonical": "Cascara",
+          "aliases": [
+            "trà vỏ cà phê",
+            "cascara tea"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "bev_127",
+          "canonical": "Shakerato",
+          "aliases": [
+            "caffè shakerato",
+            "cà phê lắc"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "bev_128",
+          "canonical": "Trà Chính Sơn Tiểu Chủng",
+          "aliases": [
+            "lapsang souchong",
+            "chính sơn tiểu chủng"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "bev_129",
+          "canonical": "Trà Bancha",
+          "aliases": [
+            "bancha",
+            "trà bancha nhật bản"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "bev_130",
+          "canonical": "Marocchino",
+          "aliases": [
+            "cà phê marocchino"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "bev_131",
+          "canonical": "Gibraltar",
+          "aliases": [
+            "cà phê gibraltar"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "bev_132",
+          "canonical": "Buna",
+          "aliases": [
+            "cà phê ethiopia",
+            "jebena buna"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "bev_133",
+          "canonical": "Trà Kỳ Môn",
+          "aliases": [
+            "keemun",
+            "qimen",
+            "kỳ môn hồng trà"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "bev_134",
+          "canonical": "Trà Đông Phương Mỹ Nhân",
+          "aliases": [
+            "oriental beauty",
+            "đông phương mỹ nhân"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "bev_135",
+          "canonical": "Galão",
+          "aliases": [
+            "cà phê galão"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "bev_136",
+          "canonical": "Carajillo",
+          "aliases": [
+            "cà phê carajillo"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "bev_137",
+          "canonical": "Kopi Joss",
+          "aliases": [
+            "cà phê than củi",
+            "charcoal coffee"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "bev_138",
+          "canonical": "Bicerin",
+          "aliases": [
+            "cà phê bicerin"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "bev_139",
+          "canonical": "Trà Kukicha",
+          "aliases": [
+            "kukicha",
+            "trà cành"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "bev_140",
+          "canonical": "Trà Hoàng Sơn Mao Phong",
+          "aliases": [
+            "huangshan maofeng",
+            "hoàng sơn mao phong"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "bev_141",
+          "canonical": "Mazagran",
+          "aliases": [
+            "cà phê mazagran"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "bev_142",
+          "canonical": "Kopi Tubruk",
+          "aliases": [
+            "cà phê indonesia",
+            "tubruk"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "bev_143",
+          "canonical": "Kaffeost",
+          "aliases": [
+            "cheese coffee",
+            "cà phê phô mai phần lan",
+            "cà phê phô mai bắc âu"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "bev_144",
+          "canonical": "Kashmiri Kahwa",
+          "aliases": [
+            "kahwa",
+            "trà kahwa",
+            "trà xanh kashmir"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "bev_145",
+          "canonical": "Barraquito",
+          "aliases": [
+            "cà phê barraquito"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "bev_146",
+          "canonical": "Trà Lục An Qua Phiến",
+          "aliases": [
+            "lu'an melon seed",
+            "luan melon seed",
+            "lục an qua phiến"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "bev_147",
+          "canonical": "Café Touba",
+          "aliases": [
+            "cà phê touba"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "bev_148",
+          "canonical": "Trà gấu trúc",
+          "aliases": [
+            "panda dung tea",
+            "trà phân gấu trúc"
+          ],
+          "rarity": 2.9
         }
       ]
     },
@@ -4642,6 +5749,1465 @@
             "bún nhâm Hà Tiên"
           ],
           "rarity": 2.96
+        }
+      ]
+    },
+    {
+      "id": "oscar_animated_films",
+      "prompt": "Kể tên một Phim hoạt hình từng được đề cử giải Oscar (không tính phim ngắn)",
+      "category": "Điện ảnh",
+      "hint": "Tính tất cả các hạng mục Oscar (Phim hoạt hình xuất sắc nhất, Nhạc phim, Ca khúc gốc, Kịch bản, Phim hay nhất...), gồm cả phim Disney kinh điển trước năm 2001 như Vua Sư Tử, Người Đẹp và Quái Vật.",
+      "answers": [
+        {
+          "id": "anim_0",
+          "canonical": "Frozen",
+          "aliases": [
+            "Nữ hoàng băng giá",
+            "Frozen 1",
+            "Nữ hoàng băng giá 1"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anim_1",
+          "canonical": "The Lion King",
+          "aliases": [
+            "Vua sư tử"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anim_2",
+          "canonical": "Toy Story",
+          "aliases": [
+            "Câu chuyện đồ chơi",
+            "Câu chuyện đồ chơi 1",
+            "Toy Story 1"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anim_3",
+          "canonical": "Coco",
+          "aliases": [
+            "Hội ngộ diệu kỳ"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_4",
+          "canonical": "Finding Nemo",
+          "aliases": [
+            "Đi tìm Nemo"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_5",
+          "canonical": "Inside Out",
+          "aliases": [
+            "Những mảnh ghép cảm xúc",
+            "Inside Out 1",
+            "Những mảnh ghép cảm xúc 1"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_6",
+          "canonical": "Shrek",
+          "aliases": [
+            "Gã chằn tinh tốt bụng",
+            "Chằn tinh Shrek",
+            "Shrek 1"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_7",
+          "canonical": "Spirited Away",
+          "aliases": [
+            "Vùng đất linh hồn",
+            "Sen và Chihiro ở thế giới thần bí",
+            "Sen và Chihiro"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_8",
+          "canonical": "Up",
+          "aliases": [
+            "Vút bay"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_9",
+          "canonical": "Zootopia",
+          "aliases": [
+            "Phi vụ động trời",
+            "Zootropolis",
+            "Zootopia 1"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_10",
+          "canonical": "Beauty and the Beast",
+          "aliases": [
+            "Người đẹp và quái vật"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_11",
+          "canonical": "Ratatouille",
+          "aliases": [
+            "Chú chuột đầu bếp"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_12",
+          "canonical": "Spider-Man: Into the Spider-Verse",
+          "aliases": [
+            "Người nhện: Vũ trụ mới",
+            "Into the Spider-Verse",
+            "Spider-Man Vũ trụ mới"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_13",
+          "canonical": "Toy Story 3",
+          "aliases": [
+            "Câu chuyện đồ chơi 3"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_14",
+          "canonical": "WALL-E",
+          "aliases": [
+            "Rô-bốt biết yêu",
+            "Robot biết yêu",
+            "Wall E"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_15",
+          "canonical": "Inside Out 2",
+          "aliases": [
+            "Những mảnh ghép cảm xúc 2"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "anim_16",
+          "canonical": "KPop Demon Hunters",
+          "aliases": [
+            "Thợ săn quỷ KPop",
+            "K-Pop Demon Hunters"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "anim_17",
+          "canonical": "Kung Fu Panda",
+          "aliases": [
+            "Gấu trúc Kung Fu",
+            "Kung Fu Panda 1"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "anim_18",
+          "canonical": "Big Hero 6",
+          "aliases": [
+            "Biệt đội Big Hero 6",
+            "Biệt đội siêu anh hùng"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_19",
+          "canonical": "Brave",
+          "aliases": [
+            "Công chúa tóc xù"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_20",
+          "canonical": "Encanto",
+          "aliases": [
+            "Vùng đất thần kỳ",
+            "Encanto: Vùng đất thần kỳ"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_21",
+          "canonical": "Frozen II",
+          "aliases": [
+            "Frozen 2",
+            "Nữ hoàng băng giá 2"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_22",
+          "canonical": "How to Train Your Dragon",
+          "aliases": [
+            "Bí kíp luyện rồng",
+            "Bí kíp luyện rồng 1"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_23",
+          "canonical": "Moana",
+          "aliases": [
+            "Hành trình của Moana"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_24",
+          "canonical": "Monsters, Inc.",
+          "aliases": [
+            "Công ty quái vật",
+            "Monsters Inc"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_25",
+          "canonical": "Soul",
+          "aliases": [
+            "Cuộc sống nhiệm màu"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_26",
+          "canonical": "The Incredibles",
+          "aliases": [
+            "Gia đình siêu nhân",
+            "Gia đình siêu nhân 1"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_27",
+          "canonical": "Toy Story 4",
+          "aliases": [
+            "Câu chuyện đồ chơi 4"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_28",
+          "canonical": "Aladdin",
+          "aliases": [
+            "Aladdin và cây đèn thần"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_29",
+          "canonical": "Elemental",
+          "aliases": [
+            "Xứ sở các nguyên tố"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_30",
+          "canonical": "Snow White and the Seven Dwarfs",
+          "aliases": [
+            "Nàng bạch tuyết và bảy chú lùn",
+            "Bạch tuyết và bảy chú lùn",
+            "Snow White"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_31",
+          "canonical": "Spider-Man: Across the Spider-Verse",
+          "aliases": [
+            "Người nhện: Du hành vũ trụ nhện",
+            "Across the Spider-Verse",
+            "Spider-Man Du hành vũ trụ nhện"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_32",
+          "canonical": "Tangled",
+          "aliases": [
+            "Công chúa tóc mây",
+            "Người đẹp tóc mây"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_33",
+          "canonical": "The Boy and the Heron",
+          "aliases": [
+            "Thiếu niên và chim diệc"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_34",
+          "canonical": "The Little Mermaid",
+          "aliases": [
+            "Nàng tiên cá"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_35",
+          "canonical": "Turning Red",
+          "aliases": [
+            "Gấu đỏ biến hình"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_36",
+          "canonical": "Zootopia 2",
+          "aliases": [
+            "Phi vụ động trời 2",
+            "Zootropolis 2"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_37",
+          "canonical": "Flow",
+          "aliases": [
+            "Lạc trôi"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "anim_38",
+          "canonical": "Mulan",
+          "aliases": [
+            "Hoa mộc lan"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "anim_39",
+          "canonical": "The Wild Robot",
+          "aliases": [
+            "Robot hoang dã",
+            "Rô-bốt hoang dã"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "anim_40",
+          "canonical": "Cars",
+          "aliases": [
+            "Vương quốc xe hơi"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_41",
+          "canonical": "Cinderella",
+          "aliases": [
+            "Cô bé lọ lem",
+            "Nàng lọ lem"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_42",
+          "canonical": "Despicable Me 2",
+          "aliases": [
+            "Kẻ trộm mặt trăng 2"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_43",
+          "canonical": "Howl's Moving Castle",
+          "aliases": [
+            "Lâu đài bay của pháp sư Howl",
+            "Lâu đài di động của Howl"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_44",
+          "canonical": "Incredibles 2",
+          "aliases": [
+            "Gia đình siêu nhân 2",
+            "The Incredibles 2"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_45",
+          "canonical": "Toy Story 2",
+          "aliases": [
+            "Câu chuyện đồ chơi 2"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_46",
+          "canonical": "Ice Age",
+          "aliases": [
+            "Kỷ băng hà",
+            "Kỷ băng hà 1"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "anim_47",
+          "canonical": "Kung Fu Panda 2",
+          "aliases": [
+            "Gấu trúc Kung Fu 2"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "anim_48",
+          "canonical": "Puss in Boots: The Last Wish",
+          "aliases": [
+            "Mèo đi hia: Điều ước cuối cùng",
+            "Mèo đi hia 2"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "anim_49",
+          "canonical": "Shrek 2",
+          "aliases": [
+            "Gã chằn tinh tốt bụng 2"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "anim_50",
+          "canonical": "How to Train Your Dragon 2",
+          "aliases": [
+            "Bí kíp luyện rồng 2"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_51",
+          "canonical": "Luca",
+          "aliases": [
+            "Mùa hè của Luca"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_52",
+          "canonical": "Raya and the Last Dragon",
+          "aliases": [
+            "Raya và rồng thần cuối cùng"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_53",
+          "canonical": "The Lego Movie",
+          "aliases": [
+            "Bộ phim Lego",
+            "Lego Movie"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_54",
+          "canonical": "The Princess and the Frog",
+          "aliases": [
+            "Công chúa và chàng ếch"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_55",
+          "canonical": "Wreck-It Ralph",
+          "aliases": [
+            "Ráp-phờ đập phá",
+            "Ralph đập phá"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_56",
+          "canonical": "Guillermo del Toro's Pinocchio",
+          "aliases": [
+            "Pinocchio của Guillermo del Toro"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_57",
+          "canonical": "How to Train Your Dragon: The Hidden World",
+          "aliases": [
+            "Bí kíp luyện rồng 3",
+            "Bí kíp luyện rồng: Vùng đất bí ẩn"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_58",
+          "canonical": "Lilo & Stitch",
+          "aliases": [
+            "Lilo và Stitch",
+            "Lilo and Stitch"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_59",
+          "canonical": "Pinocchio",
+          "aliases": [
+            "Cậu bé người gỗ",
+            "Cậu bé người gỗ Pinocchio"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_60",
+          "canonical": "Puss in Boots",
+          "aliases": [
+            "Mèo đi hia",
+            "Mèo đi hia 1"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_61",
+          "canonical": "Bolt",
+          "aliases": [
+            "Tia chớp",
+            "Chú chó tia chớp"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_62",
+          "canonical": "Coraline",
+          "aliases": [
+            "Coraline và thế giới bí mật"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_63",
+          "canonical": "Klaus",
+          "aliases": [
+            "Klaus: Câu chuyện Giáng sinh"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_64",
+          "canonical": "Rango",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_65",
+          "canonical": "Tarzan",
+          "aliases": [
+            "Cậu bé rừng xanh Tarzan"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_66",
+          "canonical": "The Boss Baby",
+          "aliases": [
+            "Nhóc trùm"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_67",
+          "canonical": "Corpse Bride",
+          "aliases": [
+            "Cô dâu ma"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_68",
+          "canonical": "Happy Feet",
+          "aliases": [
+            "Vũ điệu chim cánh cụt"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_69",
+          "canonical": "Pocahontas",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_70",
+          "canonical": "Ralph Breaks the Internet",
+          "aliases": [
+            "Ráp-phờ đập phá 2",
+            "Ralph đập phá 2",
+            "Wreck-It Ralph 2"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_71",
+          "canonical": "Rio",
+          "aliases": [
+            "Rio 1"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_72",
+          "canonical": "Trolls",
+          "aliases": [
+            "Quỷ lùn tinh nghịch"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_73",
+          "canonical": "Elio",
+          "aliases": [
+            "Elio: Cậu bé đến từ Trái Đất"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_74",
+          "canonical": "Hercules",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_75",
+          "canonical": "Sleeping Beauty",
+          "aliases": [
+            "Công chúa ngủ trong rừng"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_76",
+          "canonical": "The Croods",
+          "aliases": [
+            "Cuộc phiêu lưu của nhà Croods",
+            "Nhà Croods"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_77",
+          "canonical": "The Jungle Book",
+          "aliases": [
+            "Cậu bé rừng xanh"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_78",
+          "canonical": "The Nightmare Before Christmas",
+          "aliases": [
+            "Đêm kinh hoàng trước Giáng sinh"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_79",
+          "canonical": "The Wind Rises",
+          "aliases": [
+            "Gió nổi"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_80",
+          "canonical": "Alice in Wonderland",
+          "aliases": [
+            "Alice ở xứ sở thần tiên"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_81",
+          "canonical": "Dumbo",
+          "aliases": [
+            "Chú voi biết bay"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_82",
+          "canonical": "Onward",
+          "aliases": [
+            "Truy tìm phép thuật"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_83",
+          "canonical": "Shaun the Sheep Movie",
+          "aliases": [
+            "Cừu quê ra phố"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_84",
+          "canonical": "The Mitchells vs. the Machines",
+          "aliases": [
+            "Nhà Mitchell đối đầu máy móc",
+            "The Mitchells vs the Machines"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_85",
+          "canonical": "The Tale of the Princess Kaguya",
+          "aliases": [
+            "Chuyện công chúa Kaguya"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_86",
+          "canonical": "Wallace & Gromit: The Curse of the Were-Rabbit",
+          "aliases": [
+            "Wallace và Gromit: Lời nguyền của thỏ ma",
+            "Wallace và Gromit: Lời nguyền của thỏ thành tinh",
+            "Wallace and Gromit: The Curse of the Were-Rabbit"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_87",
+          "canonical": "A Bug's Life",
+          "aliases": [
+            "Đời sống côn trùng",
+            "Thế giới côn trùng"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_88",
+          "canonical": "Bambi",
+          "aliases": [
+            "Chú nai Bambi"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_89",
+          "canonical": "Fantastic Mr. Fox",
+          "aliases": [
+            "Ngài Cáo tuyệt vời",
+            "Ông cáo tuyệt đỉnh"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_90",
+          "canonical": "Monster House",
+          "aliases": [
+            "Ngôi nhà ma"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_91",
+          "canonical": "Shark Tale",
+          "aliases": [
+            "Câu chuyện cá mập"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_92",
+          "canonical": "The Polar Express",
+          "aliases": [
+            "Tàu tốc hành Bắc Cực"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "anim_93",
+          "canonical": "The Prince of Egypt",
+          "aliases": [
+            "Hoàng tử Ai Cập"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "anim_94",
+          "canonical": "When Marnie Was There",
+          "aliases": [
+            "Hồi ức về Marnie"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "anim_95",
+          "canonical": "Isle of Dogs",
+          "aliases": [
+            "Đảo của những chú chó"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_96",
+          "canonical": "Kubo and the Two Strings",
+          "aliases": [
+            "Kubo và sứ mệnh samurai"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_97",
+          "canonical": "The Adventures of Tintin",
+          "aliases": [
+            "Những cuộc phiêu lưu của Tintin",
+            "Tintin"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_98",
+          "canonical": "The Hunchback of Notre Dame",
+          "aliases": [
+            "Thằng gù nhà thờ Đức Bà"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_99",
+          "canonical": "Anastasia",
+          "aliases": [
+            "Công chúa Anastasia"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_100",
+          "canonical": "Brother Bear",
+          "aliases": [
+            "Anh em nhà gấu"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_101",
+          "canonical": "Ferdinand",
+          "aliases": [
+            "Bò tót Ferdinand"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_102",
+          "canonical": "Mirai",
+          "aliases": [
+            "Mirai: Em gái đến từ tương lai",
+            "Mirai no Mirai"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_103",
+          "canonical": "Nimona",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_104",
+          "canonical": "Treasure Planet",
+          "aliases": [
+            "Hành tinh kho báu"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_105",
+          "canonical": "Frankenweenie",
+          "aliases": [
+            "Chó ma Frankenweenie"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_106",
+          "canonical": "Loving Vincent",
+          "aliases": [
+            "Yêu thương Vincent"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_107",
+          "canonical": "ParaNorman",
+          "aliases": [
+            "Cậu bé ma"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_108",
+          "canonical": "The Emperor's New Groove",
+          "aliases": [
+            "Hoàng đế lạc đà"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_109",
+          "canonical": "The Sea Beast",
+          "aliases": [
+            "Quái vật biển khơi"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_110",
+          "canonical": "Robot Dreams",
+          "aliases": [
+            "Những giấc mơ của robot"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_111",
+          "canonical": "Spirit: Stallion of the Cimarron",
+          "aliases": [
+            "Chú ngựa bất kham"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_112",
+          "canonical": "Wallace & Gromit: Vengeance Most Fowl",
+          "aliases": [
+            "Wallace và Gromit: Lông vũ báo thù",
+            "Wallace and Gromit: Vengeance Most Fowl"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_113",
+          "canonical": "A Shaun the Sheep Movie: Farmageddon",
+          "aliases": [
+            "Cừu quê ra phố: Người bạn ngoài hành tinh",
+            "Shaun the Sheep: Farmageddon"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_114",
+          "canonical": "Flee",
+          "aliases": [
+            "Chạy trốn"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_115",
+          "canonical": "Jimmy Neutron: Boy Genius",
+          "aliases": [
+            "Cậu bé thiên tài Jimmy Neutron",
+            "Jimmy Neutron"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_116",
+          "canonical": "Marcel the Shell with Shoes On",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_117",
+          "canonical": "Memoir of a Snail",
+          "aliases": [
+            "Hồi ức của một chú ốc sên"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_118",
+          "canonical": "Over the Moon",
+          "aliases": [
+            "Vươn tới cung trăng"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_119",
+          "canonical": "Persepolis",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_120",
+          "canonical": "Robin Hood",
+          "aliases": [],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_121",
+          "canonical": "Song of the Sea",
+          "aliases": [
+            "Khúc hát của biển"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_122",
+          "canonical": "South Park: Bigger, Longer & Uncut",
+          "aliases": [
+            "South Park",
+            "South Park: Bigger, Longer and Uncut"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_123",
+          "canonical": "Surf's Up",
+          "aliases": [
+            "Lướt sóng"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_124",
+          "canonical": "The Boxtrolls",
+          "aliases": [
+            "Hội quái hộp"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_125",
+          "canonical": "Wolfwalkers",
+          "aliases": [
+            "Người sói"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_126",
+          "canonical": "Missing Link",
+          "aliases": [
+            "Vượn người tìm tổ"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anim_127",
+          "canonical": "The Breadwinner",
+          "aliases": [
+            "Người trụ cột"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anim_128",
+          "canonical": "The Secret of Kells",
+          "aliases": [
+            "Bí mật của Kells"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anim_129",
+          "canonical": "Arco",
+          "aliases": [],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_130",
+          "canonical": "The Red Turtle",
+          "aliases": [
+            "Rùa đỏ"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_131",
+          "canonical": "The Sword in the Stone",
+          "aliases": [
+            "Thanh gươm trong đá"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_132",
+          "canonical": "Anomalisa",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_133",
+          "canonical": "Ernest & Celestine",
+          "aliases": [
+            "Ernest và Celestine",
+            "Ernest and Celestine"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_134",
+          "canonical": "I Lost My Body",
+          "aliases": [
+            "Tôi đã mất cơ thể",
+            "J'ai perdu mon corps"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_135",
+          "canonical": "Little Amélie or the Character of Rain",
+          "aliases": [
+            "Little Amélie",
+            "Amélie nhỏ bé"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_136",
+          "canonical": "The Pirates! Band of Misfits",
+          "aliases": [
+            "Hải tặc! Băng cướp kỳ khôi",
+            "The Pirates! In an Adventure with Scientists!"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_137",
+          "canonical": "The Rescuers",
+          "aliases": [
+            "Nhân viên cứu hộ"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_138",
+          "canonical": "An American Tail",
+          "aliases": [
+            "Chú chuột phiêu lưu ký"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "anim_139",
+          "canonical": "The Illusionist",
+          "aliases": [
+            "Ảo thuật gia"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "anim_140",
+          "canonical": "The Triplets of Belleville",
+          "aliases": [
+            "Bộ ba thành Belleville"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "anim_141",
+          "canonical": "James and the Giant Peach",
+          "aliases": [
+            "James và quả đào khổng lồ"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "anim_142",
+          "canonical": "My Life as a Zucchini",
+          "aliases": [
+            "Cuộc đời của Bí Ngòi",
+            "Ma vie de Courgette",
+            "My Life as a Courgette"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "anim_143",
+          "canonical": "Waltz with Bashir",
+          "aliases": [
+            "Điệu valse với Bashir"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "anim_144",
+          "canonical": "Boy and the World",
+          "aliases": [
+            "Cậu bé và thế giới",
+            "O Menino e o Mundo"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "anim_145",
+          "canonical": "A Cat in Paris",
+          "aliases": [
+            "Mèo hoang ở Paris",
+            "Une vie de chat"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "anim_146",
+          "canonical": "Chico and Rita",
+          "aliases": [
+            "Chico & Rita"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "anim_147",
+          "canonical": "Quest for Camelot",
+          "aliases": [
+            "Thanh gươm phép thuật"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "anim_148",
+          "canonical": "The Wild Thornberrys Movie",
+          "aliases": [
+            "Gia đình Thornberrys"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "anim_149",
+          "canonical": "A Boy Named Charlie Brown",
+          "aliases": [
+            "Cậu bé tên Charlie Brown"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "anim_150",
+          "canonical": "Gulliver's Travels",
+          "aliases": [
+            "Gulliver du ký"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "anim_151",
+          "canonical": "The Three Caballeros",
+          "aliases": [],
+          "rarity": 2.8
+        },
+        {
+          "id": "anim_152",
+          "canonical": "Saludos Amigos",
+          "aliases": [],
+          "rarity": 2.85
+        },
+        {
+          "id": "anim_153",
+          "canonical": "Victory Through Air Power",
+          "aliases": [],
+          "rarity": 2.95
+        }
+      ]
+    },
+    {
+      "id": "vn_recognized_religions",
+      "prompt": "Kể tên một Tôn giáo được Nhà nước Việt Nam công nhận hoặc cấp đăng ký hoạt động",
+      "category": "Văn hóa & Xã hội",
+      "hint": "Tính đủ 17 tôn giáo đã được công nhận tổ chức hoặc cấp đăng ký hoạt động tại Việt Nam (như Phật giáo, Công giáo, Tin Lành, Cao Đài, Hòa Hảo...; không tính tín ngưỡng dân gian như Thờ Mẫu hay Thờ cúng tổ tiên).",
+      "answers": [
+        {
+          "id": "rel_0",
+          "canonical": "Phật giáo",
+          "aliases": [
+            "Đạo Phật",
+            "Giáo hội Phật giáo Việt Nam"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "rel_1",
+          "canonical": "Công giáo",
+          "aliases": [
+            "Thiên Chúa giáo",
+            "Đạo Thiên Chúa",
+            "Công giáo Rôma",
+            "Giáo hội Công giáo Việt Nam"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "rel_2",
+          "canonical": "Đạo Tin Lành",
+          "aliases": [
+            "Tin Lành",
+            "Tin Lành giáo"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "rel_3",
+          "canonical": "Hồi giáo",
+          "aliases": [
+            "Đạo Hồi",
+            "Islam",
+            "Islam giáo"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "rel_4",
+          "canonical": "Đạo Cao Đài",
+          "aliases": [
+            "Cao Đài",
+            "Đại Đạo Tam Kỳ Phổ Độ"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "rel_5",
+          "canonical": "Phật giáo Hòa Hảo",
+          "aliases": [
+            "Hòa Hảo",
+            "Đạo Hòa Hảo"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "rel_6",
+          "canonical": "Đạo Bà-la-môn",
+          "aliases": [
+            "Bà-la-môn",
+            "Bà-la-môn giáo",
+            "Bà la môn",
+            "Brahmanism",
+            "Ấn Độ giáo",
+            "Hindu giáo"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "rel_7",
+          "canonical": "Tịnh độ Cư sĩ Phật hội Việt Nam",
+          "aliases": [
+            "Tịnh độ Cư sĩ Phật hội",
+            "Tịnh độ Cư sĩ"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "rel_8",
+          "canonical": "Giáo hội Các Thánh hữu Ngày sau của Chúa Giê-su Ki-tô",
+          "aliases": [
+            "Đạo Mormon",
+            "Mormon",
+            "Mặc Môn",
+            "Đạo Mặc Môn",
+            "Giáo hội Mặc Môn"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "rel_9",
+          "canonical": "Đạo Bửu Sơn Kỳ Hương",
+          "aliases": [
+            "Bửu Sơn Kỳ Hương",
+            "Phật giáo Bửu Sơn Kỳ Hương"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "rel_10",
+          "canonical": "Phật giáo Tứ Ân Hiếu Nghĩa",
+          "aliases": [
+            "Tứ Ân Hiếu Nghĩa",
+            "Đạo Tứ Ân Hiếu Nghĩa"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "rel_11",
+          "canonical": "Tôn giáo Baha'i",
+          "aliases": [
+            "Đạo Baha'i",
+            "Baha'i",
+            "Bahai",
+            "Đạo Bahai"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "rel_12",
+          "canonical": "Giáo hội Cơ Đốc Phục Lâm Việt Nam",
+          "aliases": [
+            "Cơ Đốc Phục Lâm",
+            "Đạo Cơ Đốc Phục Lâm",
+            "Phục Lâm"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "rel_13",
+          "canonical": "Giáo hội Phật đường Nam tông Minh Sư đạo",
+          "aliases": [
+            "Minh Sư đạo",
+            "Đạo Minh Sư",
+            "Phật đường Nam tông Minh Sư đạo"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "rel_14",
+          "canonical": "Minh Lý đạo - Tam Tông Miếu",
+          "aliases": [
+            "Minh Lý đạo",
+            "Đạo Minh Lý",
+            "Tam Tông Miếu",
+            "Hội thánh Minh Lý đạo"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "rel_15",
+          "canonical": "Phật giáo Hiếu Nghĩa Tà Lơn",
+          "aliases": [
+            "Hiếu Nghĩa Tà Lơn",
+            "Đạo Tà Lơn",
+            "Tà Lơn"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "rel_16",
+          "canonical": "Pháp tạng Phật giáo Việt Nam",
+          "aliases": [
+            "Pháp tạng Phật giáo",
+            "Đạo Pháp tạng"
+          ],
+          "rarity": 2.85
         }
       ]
     }

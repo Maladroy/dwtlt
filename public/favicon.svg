@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Tower</title>
+  <defs>
+    <path id="t" d="M19.5 59.5L21.5 27H13V6H20.5V13.5H27.5V6H34.5V13.5H41.5V6H49V27H40.5L42.5 59.5Z"/>
+    <clipPath id="c"><use href="#t"/></clipPath>
+  </defs>
+  <g transform="translate(5 4.5)" fill="#b8b3ff" stroke="#b8b3ff" stroke-width="4.5" stroke-linejoin="round"><use href="#t"/></g>
+  <use href="#t" fill="#fff"/>
+  <g clip-path="url(#c)" fill="#b8b3ff"><rect x="35" y="0" width="20" height="64"/></g>
+  <g fill="none" stroke="#1d1a4a" stroke-width="4.5" stroke-linejoin="round">
+    <use href="#t"/>
+    <path d="M21.5 27H40.5"/>
+  </g>
+  <path d="M26 48V40.5a4.5 4.5 0 0 1 9 0V48Z" fill="#ff5fa8" stroke="#1d1a4a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -6731,6 +6731,650 @@
           "rarity": 3.0
         }
       ]
+    },
+    {
+      "id": "flightless_birds",
+      "prompt": "Kể tên một Loài chim không biết bay",
+      "category": "Thế giới động vật",
+      "hint": "Gồm các loài chim tự nhiên không thể bay như Đà điểu, Chim cánh cụt, Chim Kiwi, Vẹt Kakapo hay loài đã tuyệt chủng như Chim Dodo, Chim Moa (không tính gia cầm như gà, vịt nhà).",
+      "answers": [
+        {
+          "id": "anim_0",
+          "canonical": "Đà điểu",
+          "aliases": [
+            "Ostrich",
+            "Common ostrich",
+            "Đà điểu châu Phi"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anim_1",
+          "canonical": "Chim cánh cụt",
+          "aliases": [
+            "Penguin"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anim_2",
+          "canonical": "Chim Dodo",
+          "aliases": [
+            "Dodo"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "anim_3",
+          "canonical": "Chim Kiwi",
+          "aliases": [
+            "Kiwi",
+            "Chim Kiwi nâu",
+            "Kiwi đốm lớn",
+            "Kiwi đốm nhỏ",
+            "Rowi",
+            "Tokoeka"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "anim_4",
+          "canonical": "Chim Emu",
+          "aliases": [
+            "Emu",
+            "Đà điểu Emu",
+            "Đà điểu Úc"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "anim_5",
+          "canonical": "Chim cánh cụt Hoàng đế",
+          "aliases": [
+            "Emperor penguin"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "anim_6",
+          "canonical": "Đà điểu đầu mèo",
+          "aliases": [
+            "Cassowary",
+            "Southern cassowary",
+            "Northern cassowary",
+            "Dwarf cassowary",
+            "Đà điểu đầu mào"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anim_7",
+          "canonical": "Vẹt Kakapo",
+          "aliases": [
+            "Kakapo",
+            "Vẹt cú",
+            "Vẹt đêm"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "anim_8",
+          "canonical": "Chim Moa",
+          "aliases": [
+            "Moa",
+            "Moa khổng lồ",
+            "Giant moa"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "anim_9",
+          "canonical": "Chim cánh cụt Vua",
+          "aliases": [
+            "King penguin"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "anim_10",
+          "canonical": "Chim Rhea",
+          "aliases": [
+            "Rhea",
+            "Đà điểu Nam Mỹ",
+            "Đà điểu Rhea",
+            "Greater rhea",
+            "Lesser rhea"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "anim_11",
+          "canonical": "Chim Voi",
+          "aliases": [
+            "Elephant bird",
+            "Aepyornis",
+            "Vorombe titan",
+            "Chim voi Madagascar"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "anim_12",
+          "canonical": "Chim khủng bố",
+          "aliases": [
+            "Terror bird",
+            "Phorusrhacidae",
+            "Phorusrhacos",
+            "Kelenken",
+            "Titanis"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "anim_13",
+          "canonical": "Chim cánh cụt xanh nhỏ",
+          "aliases": [
+            "Little blue penguin",
+            "Little penguin",
+            "Fairy penguin",
+            "Chim cánh cụt nhỏ",
+            "Chim cánh cụt tí hon"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "anim_14",
+          "canonical": "Chim cánh cụt Macaroni",
+          "aliases": [
+            "Macaroni penguin"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "anim_15",
+          "canonical": "Chim cánh cụt Galapagos",
+          "aliases": [
+            "Galapagos penguin"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "anim_16",
+          "canonical": "Chim cốc không biết bay",
+          "aliases": [
+            "Flightless cormorant",
+            "Chim cốc Galapagos",
+            "Galapagos cormorant",
+            "Chim cốc Cormorant"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anim_17",
+          "canonical": "Chim Takahe",
+          "aliases": [
+            "Takahe",
+            "Gà nước Takahe"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_18",
+          "canonical": "Chim Weka",
+          "aliases": [
+            "Weka"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anim_19",
+          "canonical": "Chim cánh cụt châu Phi",
+          "aliases": [
+            "African penguin"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_20",
+          "canonical": "Chim cánh cụt Gentoo",
+          "aliases": [
+            "Gentoo penguin"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "anim_21",
+          "canonical": "Chim cánh cụt Adélie",
+          "aliases": [
+            "Adélie penguin"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_22",
+          "canonical": "Chim cánh cụt Chinstrap",
+          "aliases": [
+            "Chinstrap penguin",
+            "Chim cánh cụt quai mũ"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_23",
+          "canonical": "Chim cánh cụt Rockhopper",
+          "aliases": [
+            "Rockhopper penguin",
+            "Northern rockhopper penguin",
+            "Southern rockhopper penguin",
+            "Chim cánh cụt nhảy đá"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "anim_24",
+          "canonical": "Gà nước Guam",
+          "aliases": [
+            "Guam rail",
+            "Ko'ko'"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_25",
+          "canonical": "Gà nước Okinawa",
+          "aliases": [
+            "Okinawa rail",
+            "Chim rãnh Okinawa"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_26",
+          "canonical": "Gà nước đảo Inaccessible",
+          "aliases": [
+            "Inaccessible Island rail",
+            "Gà nước Inaccessible",
+            "Atlantisia rogersi"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_27",
+          "canonical": "Chim An ca lớn",
+          "aliases": [
+            "Great auk",
+            "An ca lớn",
+            "Pinguinus impennis"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_28",
+          "canonical": "Chim lặn Titicaca",
+          "aliases": [
+            "Titicaca grebe"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anim_29",
+          "canonical": "Chim cánh cụt mắt vàng",
+          "aliases": [
+            "Yellow-eyed penguin"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "anim_30",
+          "canonical": "Chim cánh cụt Humboldt",
+          "aliases": [
+            "Humboldt penguin"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_31",
+          "canonical": "Chim cánh cụt Magellan",
+          "aliases": [
+            "Magellanic penguin"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anim_32",
+          "canonical": "Gà nước cổ trắng Aldabra",
+          "aliases": [
+            "Aldabra rail",
+            "Aldabra white-throated rail",
+            "Gà nước Aldabra"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "anim_33",
+          "canonical": "Vịt guồng",
+          "aliases": [
+            "Steamer duck",
+            "Vịt hơi nước",
+            "Flightless steamer duck",
+            "Fuegian steamer duck",
+            "Falkland steamer duck",
+            "Chubut steamer duck"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "anim_34",
+          "canonical": "Chim Kagu",
+          "aliases": [
+            "Kagu",
+            "Cagou"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_35",
+          "canonical": "Chim cánh cụt Hoàng gia",
+          "aliases": [
+            "Royal penguin"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anim_36",
+          "canonical": "Mòng két Auckland",
+          "aliases": [
+            "Auckland teal",
+            "Mòng két đảo Auckland"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_37",
+          "canonical": "Mòng két Campbell",
+          "aliases": [
+            "Campbell teal",
+            "Mòng két đảo Campbell",
+            "Vịt trời Campbell"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "anim_38",
+          "canonical": "Gà nước Tasmania",
+          "aliases": [
+            "Tasmanian nativehen",
+            "Tasmanian native hen"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_39",
+          "canonical": "Chim Gastornis",
+          "aliases": [
+            "Gastornis",
+            "Diatryma"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anim_40",
+          "canonical": "Chim Solitaire Rodrigues",
+          "aliases": [
+            "Rodrigues solitaire",
+            "Chim ẩn sĩ Rodrigues"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_41",
+          "canonical": "Chim Hesperornis",
+          "aliases": [
+            "Hesperornis"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_42",
+          "canonical": "Chim cánh cụt Fiordland",
+          "aliases": [
+            "Fiordland penguin"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "anim_43",
+          "canonical": "Chim lặn Junín",
+          "aliases": [
+            "Junín grebe"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "anim_44",
+          "canonical": "Đà điểu Somali",
+          "aliases": [
+            "Somali ostrich"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "anim_45",
+          "canonical": "Sâm cầm khổng lồ",
+          "aliases": [
+            "Giant coot"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "anim_46",
+          "canonical": "Gà nước Lord Howe",
+          "aliases": [
+            "Lord Howe woodhen"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "anim_47",
+          "canonical": "Chim cánh cụt Snares",
+          "aliases": [
+            "Snares penguin"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "anim_48",
+          "canonical": "Chim cánh cụt mào đứng",
+          "aliases": [
+            "Erect-crested penguin"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anim_49",
+          "canonical": "Gà nước vô hình",
+          "aliases": [
+            "Invisible rail",
+            "Wallace's rail"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anim_50",
+          "canonical": "Snoring rail",
+          "aliases": [
+            "Gà nước Platen",
+            "Gà nước ngáy"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_51",
+          "canonical": "Chim lặn Atitlán",
+          "aliases": [
+            "Atitlán grebe"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_52",
+          "canonical": "Dromornis",
+          "aliases": [
+            "Mihirung",
+            "Demon duck"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "anim_53",
+          "canonical": "Genyornis",
+          "aliases": [
+            "Genyornis newtoni"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_54",
+          "canonical": "Gà nước Calayan",
+          "aliases": [
+            "Calayan rail"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_55",
+          "canonical": "Vịt Eaton",
+          "aliases": [
+            "Eaton's pintail"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "anim_56",
+          "canonical": "Gà nước New Guinea",
+          "aliases": [
+            "New Guinea flightless rail"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "anim_57",
+          "canonical": "Gà nước Henderson",
+          "aliases": [
+            "Henderson crake"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "anim_58",
+          "canonical": "Gà nước đảo Gough",
+          "aliases": [
+            "Gough moorhen",
+            "Sâm cầm đảo Gough"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "anim_59",
+          "canonical": "Gà nước New Caledonia",
+          "aliases": [
+            "New Caledonian rail"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "anim_60",
+          "canonical": "Gà nước đảo Roviana",
+          "aliases": [
+            "Roviana rail"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "anim_61",
+          "canonical": "Gà nước đảo Makira",
+          "aliases": [
+            "Makira woodhen"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "anim_62",
+          "canonical": "Gà nước Samoa",
+          "aliases": [
+            "Samoan woodhen"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "anim_63",
+          "canonical": "Gà nước New Britain",
+          "aliases": [
+            "Pink-legged rail",
+            "New Britain rail"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "anim_64",
+          "canonical": "Gà nước Woodford",
+          "aliases": [
+            "Woodford's rail"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "anim_65",
+          "canonical": "Gà nước Laysan",
+          "aliases": [
+            "Laysan rail"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "anim_66",
+          "canonical": "Gà nước đỏ Mauritius",
+          "aliases": [
+            "Red rail"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "anim_67",
+          "canonical": "Sếu Cuba không biết bay",
+          "aliases": [
+            "Cuban flightless crane"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "anim_68",
+          "canonical": "Chim tiêu điền đảo Stephens",
+          "aliases": [
+            "Stephens Island wren",
+            "Lyall's wren"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "anim_69",
+          "canonical": "Moa-nalo",
+          "aliases": [
+            "Moa nalo",
+            "Vịt khổng lồ Hawaii"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "anim_70",
+          "canonical": "Xenicibis",
+          "aliases": [
+            "Chim cò quăm Jamaica",
+            "Jamaican ibis"
+          ],
+          "rarity": 2.95
+        }
+      ]
     }
   ]
 }

@@ -3555,6 +3555,360 @@
                     "rarity": 2.9
                 }
             ]
+        },
+        {
+            "id": "esports_major_games",
+            "prompt": "Kể tên một Tựa game Esports từng thi đấu tại SEA Games, ASIAD hoặc Esports World Cup (EWC)",
+            "category": "Esports",
+            "hint": "Tính toàn bộ các tựa game đã từng góp mặt (chính thức hoặc biểu diễn) tại SEA Games (từ 2019), ASIAD (từ 2018) và Esports World Cup (từ 2024), như Liên Minh Huyền Thoại, Liên Quân Mobile, Valorant, CS2...",
+            "answers": [
+                {
+                    "id": "esports_game_0",
+                    "canonical": "Liên Minh Huyền Thoại",
+                    "aliases": [
+                        "League of Legends",
+                        "LMHT",
+                        "LoL"
+                    ],
+                    "rarity": 1.0
+                },
+                {
+                    "id": "esports_game_1",
+                    "canonical": "Liên Quân Mobile",
+                    "aliases": [
+                        "Arena of Valor",
+                        "AoV",
+                        "Liên Quân"
+                    ],
+                    "rarity": 1.0
+                },
+                {
+                    "id": "esports_game_2",
+                    "canonical": "Valorant",
+                    "aliases": [],
+                    "rarity": 1.05
+                },
+                {
+                    "id": "esports_game_3",
+                    "canonical": "PUBG Mobile",
+                    "aliases": [
+                        "Peacekeeper Elite"
+                    ],
+                    "rarity": 1.1
+                },
+                {
+                    "id": "esports_game_4",
+                    "canonical": "Counter-Strike 2",
+                    "aliases": [
+                        "CS2",
+                        "CS:GO",
+                        "Counter-Strike",
+                        "CSGO"
+                    ],
+                    "rarity": 1.2
+                },
+                {
+                    "id": "esports_game_5",
+                    "canonical": "Free Fire",
+                    "aliases": [
+                        "Garena Free Fire"
+                    ],
+                    "rarity": 1.2
+                },
+                {
+                    "id": "esports_game_6",
+                    "canonical": "EA Sports FC",
+                    "aliases": [
+                        "EA Sports FC Online",
+                        "FC Online",
+                        "FIFA Online 4",
+                        "FO4",
+                        "FIFA",
+                        "EA FC",
+                        "EA Sports FC 24",
+                        "EA Sports FC 25",
+                        "EA Sports FC 26"
+                    ],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "esports_game_7",
+                    "canonical": "Đấu Trường Chân Lý",
+                    "aliases": [
+                        "Teamfight Tactics",
+                        "TFT",
+                        "ĐTCL"
+                    ],
+                    "rarity": 1.25
+                },
+                {
+                    "id": "esports_game_8",
+                    "canonical": "Dota 2",
+                    "aliases": [],
+                    "rarity": 1.3
+                },
+                {
+                    "id": "esports_game_9",
+                    "canonical": "PUBG: Battlegrounds",
+                    "aliases": [
+                        "PUBG",
+                        "PUBG PC",
+                        "PlayerUnknown's Battlegrounds"
+                    ],
+                    "rarity": 1.35
+                },
+                {
+                    "id": "esports_game_10",
+                    "canonical": "Mobile Legends: Bang Bang",
+                    "aliases": [
+                        "Mobile Legends",
+                        "MLBB"
+                    ],
+                    "rarity": 1.4
+                },
+                {
+                    "id": "esports_game_11",
+                    "canonical": "Liên Minh Huyền Thoại: Tốc Chiến",
+                    "aliases": [
+                        "Tốc Chiến",
+                        "Wild Rift",
+                        "League of Legends: Wild Rift",
+                        "LMHT: Tốc Chiến"
+                    ],
+                    "rarity": 1.5
+                },
+                {
+                    "id": "esports_game_12",
+                    "canonical": "Đột Kích",
+                    "aliases": [
+                        "CrossFire",
+                        "CF"
+                    ],
+                    "rarity": 1.5
+                },
+                {
+                    "id": "esports_game_13",
+                    "canonical": "Vương Giả Vinh Diệu",
+                    "aliases": [
+                        "Honor of Kings",
+                        "HoK"
+                    ],
+                    "rarity": 1.55
+                },
+                {
+                    "id": "esports_game_14",
+                    "canonical": "Fortnite",
+                    "aliases": [
+                        "Fortnite Reload"
+                    ],
+                    "rarity": 1.6
+                },
+                {
+                    "id": "esports_game_15",
+                    "canonical": "Apex Legends",
+                    "aliases": [],
+                    "rarity": 1.65
+                },
+                {
+                    "id": "esports_game_16",
+                    "canonical": "Overwatch 2",
+                    "aliases": [
+                        "Overwatch"
+                    ],
+                    "rarity": 1.65
+                },
+                {
+                    "id": "esports_game_17",
+                    "canonical": "eFootball",
+                    "aliases": [
+                        "PES",
+                        "Pro Evolution Soccer"
+                    ],
+                    "rarity": 1.7
+                },
+                {
+                    "id": "esports_game_18",
+                    "canonical": "Call of Duty",
+                    "aliases": [
+                        "Call of Duty: Modern Warfare III",
+                        "Call of Duty: Black Ops 6",
+                        "Call of Duty: Black Ops 7",
+                        "CoD"
+                    ],
+                    "rarity": 1.75
+                },
+                {
+                    "id": "esports_game_19",
+                    "canonical": "Audition",
+                    "aliases": [
+                        "Audition Next Level"
+                    ],
+                    "rarity": 1.8
+                },
+                {
+                    "id": "esports_game_20",
+                    "canonical": "Cờ vua",
+                    "aliases": [
+                        "Chess",
+                        "Cờ vua trực tuyến"
+                    ],
+                    "rarity": 1.85
+                },
+                {
+                    "id": "esports_game_21",
+                    "canonical": "Street Fighter",
+                    "aliases": [
+                        "Street Fighter V",
+                        "Street Fighter 6"
+                    ],
+                    "rarity": 1.9
+                },
+                {
+                    "id": "esports_game_22",
+                    "canonical": "Tekken",
+                    "aliases": [
+                        "Tekken 7",
+                        "Tekken 8"
+                    ],
+                    "rarity": 1.95
+                },
+                {
+                    "id": "esports_game_23",
+                    "canonical": "Call of Duty: Warzone",
+                    "aliases": [
+                        "Warzone"
+                    ],
+                    "rarity": 2.0
+                },
+                {
+                    "id": "esports_game_24",
+                    "canonical": "StarCraft II",
+                    "aliases": [
+                        "StarCraft 2",
+                        "SC2"
+                    ],
+                    "rarity": 2.0
+                },
+                {
+                    "id": "esports_game_25",
+                    "canonical": "Hearthstone",
+                    "aliases": [],
+                    "rarity": 2.05
+                },
+                {
+                    "id": "esports_game_26",
+                    "canonical": "Naraka: Bladepoint",
+                    "aliases": [
+                        "Naraka"
+                    ],
+                    "rarity": 2.1
+                },
+                {
+                    "id": "esports_game_27",
+                    "canonical": "Clash Royale",
+                    "aliases": [],
+                    "rarity": 2.15
+                },
+                {
+                    "id": "esports_game_28",
+                    "canonical": "Rainbow Six Siege",
+                    "aliases": [
+                        "Tom Clancy's Rainbow Six Siege",
+                        "Rainbow Six Siege X",
+                        "R6",
+                        "R6 Siege"
+                    ],
+                    "rarity": 2.2
+                },
+                {
+                    "id": "esports_game_29",
+                    "canonical": "Rocket League",
+                    "aliases": [],
+                    "rarity": 2.2
+                },
+                {
+                    "id": "esports_game_30",
+                    "canonical": "Pokémon UNITE",
+                    "aliases": [],
+                    "rarity": 2.25
+                },
+                {
+                    "id": "esports_game_31",
+                    "canonical": "Identity V",
+                    "aliases": [],
+                    "rarity": 2.3
+                },
+                {
+                    "id": "esports_game_32",
+                    "canonical": "Gran Turismo 7",
+                    "aliases": [
+                        "Gran Turismo"
+                    ],
+                    "rarity": 2.4
+                },
+                {
+                    "id": "esports_game_33",
+                    "canonical": "The King of Fighters XV",
+                    "aliases": [
+                        "King of Fighters",
+                        "KOF XV",
+                        "KOF"
+                    ],
+                    "rarity": 2.45
+                },
+                {
+                    "id": "esports_game_34",
+                    "canonical": "Magic Chess: Go Go",
+                    "aliases": [
+                        "Magic Chess"
+                    ],
+                    "rarity": 2.5
+                },
+                {
+                    "id": "esports_game_35",
+                    "canonical": "Fatal Fury: City of the Wolves",
+                    "aliases": [
+                        "Fatal Fury"
+                    ],
+                    "rarity": 2.55
+                },
+                {
+                    "id": "esports_game_36",
+                    "canonical": "Trackmania",
+                    "aliases": [],
+                    "rarity": 2.6
+                },
+                {
+                    "id": "esports_game_37",
+                    "canonical": "Mộng Tam Quốc 2",
+                    "aliases": [
+                        "Dream Three Kingdoms 2"
+                    ],
+                    "rarity": 2.65
+                },
+                {
+                    "id": "esports_game_38",
+                    "canonical": "Rennsport",
+                    "aliases": [],
+                    "rarity": 2.65
+                },
+                {
+                    "id": "esports_game_39",
+                    "canonical": "Puyo Puyo Champions",
+                    "aliases": [
+                        "Puyo Puyo"
+                    ],
+                    "rarity": 2.8
+                },
+                {
+                    "id": "esports_game_40",
+                    "canonical": "Attack Online 2",
+                    "aliases": [
+                        "AK2"
+                    ],
+                    "rarity": 2.9
+                }
+            ]
         }
     ]
 }

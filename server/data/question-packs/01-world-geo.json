@@ -6091,6 +6091,839 @@
           "rarity": 2.99
         }
       ]
+    },
+    {
+      "id": "geological_landforms",
+      "prompt": "Kể tên một Dạng địa hình tự nhiên trên Trái Đất",
+      "category": "Địa lý & Khoa học",
+      "hint": "Ví dụ như Núi, Đồng bằng, Cao nguyên, Thung lũng, Sa mạc, Hẻm núi, Hang động, Đảo san hô... (chỉ tính khái niệm dạng địa hình, không tính tên riêng địa danh như Fansipan hay Vịnh Hạ Long).",
+      "answers": [
+        {
+          "id": "land_0",
+          "canonical": "Núi",
+          "aliases": [
+            "Mountain",
+            "Ngọn núi",
+            "Dãy núi"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "land_1",
+          "canonical": "Đồi",
+          "aliases": [
+            "Hill",
+            "Ngọn đồi"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "land_2",
+          "canonical": "Đồng bằng",
+          "aliases": [
+            "Plain",
+            "Bình nguyên"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "land_3",
+          "canonical": "Cao nguyên",
+          "aliases": [
+            "Plateau",
+            "Sơn nguyên"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "land_4",
+          "canonical": "Thung lũng",
+          "aliases": [
+            "Valley"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "land_5",
+          "canonical": "Sa mạc",
+          "aliases": [
+            "Hoang mạc",
+            "Desert"
+          ],
+          "rarity": 1.05
+        },
+        {
+          "id": "land_6",
+          "canonical": "Đảo",
+          "aliases": [
+            "Island",
+            "Hòn đảo",
+            "Quần đảo"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "land_7",
+          "canonical": "Núi lửa",
+          "aliases": [
+            "Volcano"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "land_8",
+          "canonical": "Hang động",
+          "aliases": [
+            "Hang",
+            "Động",
+            "Cave",
+            "Cavern"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "land_9",
+          "canonical": "Bán đảo",
+          "aliases": [
+            "Peninsula"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "land_10",
+          "canonical": "Vịnh",
+          "aliases": [
+            "Bay",
+            "Vịnh biển",
+            "Vũng"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "land_11",
+          "canonical": "Eo biển",
+          "aliases": [
+            "Strait"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "land_12",
+          "canonical": "Bờ biển",
+          "aliases": [
+            "Bãi biển",
+            "Coast",
+            "Coastline",
+            "Beach"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "land_13",
+          "canonical": "Đồng bằng châu thổ",
+          "aliases": [
+            "Châu thổ",
+            "Delta",
+            "River delta"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "land_14",
+          "canonical": "Hồ",
+          "aliases": [
+            "Lake"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "land_15",
+          "canonical": "Sông",
+          "aliases": [
+            "River",
+            "Dòng sông"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "land_16",
+          "canonical": "Thác nước",
+          "aliases": [
+            "Thác",
+            "Waterfall"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "land_17",
+          "canonical": "Hẻm núi",
+          "aliases": [
+            "Canyon",
+            "Gorge",
+            "Hẻm vực"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "land_18",
+          "canonical": "Rãnh đại dương",
+          "aliases": [
+            "Rãnh sâu đại dương",
+            "Oceanic trench",
+            "Trench",
+            "Vực biển"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "land_19",
+          "canonical": "Cồn cát",
+          "aliases": [
+            "Đồi cát",
+            "Đụn cát",
+            "Sand dune",
+            "Dune"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "land_20",
+          "canonical": "Đầm lầy",
+          "aliases": [
+            "Swamp",
+            "Marsh",
+            "Wetland",
+            "Đất ngập nước"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "land_21",
+          "canonical": "Mũi đất",
+          "aliases": [
+            "Mũi biển",
+            "Cape",
+            "Headland",
+            "Promontory"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "land_22",
+          "canonical": "Sông băng",
+          "aliases": [
+            "Glacier"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "land_23",
+          "canonical": "Vách đá",
+          "aliases": [
+            "Cliff",
+            "Vách núi"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "land_24",
+          "canonical": "Ốc đảo",
+          "aliases": [
+            "Oasis"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "land_25",
+          "canonical": "Miệng núi lửa",
+          "aliases": [
+            "Crater",
+            "Volcanic crater"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "land_26",
+          "canonical": "Đảo san hô",
+          "aliases": [
+            "Đảo san hô vòng",
+            "Atoll",
+            "Rạn san hô vòng"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "land_27",
+          "canonical": "Vịnh hẹp",
+          "aliases": [
+            "Vịnh hẹp băng hà",
+            "Fjord",
+            "Fiord"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "land_28",
+          "canonical": "Địa hình karst",
+          "aliases": [
+            "Các-xtơ",
+            "Karst",
+            "Núi đá vôi"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "land_29",
+          "canonical": "Đầm phá",
+          "aliases": [
+            "Phá",
+            "Lagoon"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "land_30",
+          "canonical": "Suối nước nóng",
+          "aliases": [
+            "Suối khoáng nóng",
+            "Hot spring"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "land_31",
+          "canonical": "Mạch nước phun",
+          "aliases": [
+            "Geyser"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "land_32",
+          "canonical": "Bồn địa",
+          "aliases": [
+            "Lòng chảo",
+            "Basin"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "land_33",
+          "canonical": "Cửa sông",
+          "aliases": [
+            "Estuary",
+            "Cửa biển"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "land_34",
+          "canonical": "Đèo",
+          "aliases": [
+            "Mountain pass",
+            "Pass"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "land_35",
+          "canonical": "Hố sụt",
+          "aliases": [
+            "Hố sụt karst",
+            "Sinkhole",
+            "Doline"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "land_36",
+          "canonical": "Thềm lục địa",
+          "aliases": [
+            "Continental shelf"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "land_37",
+          "canonical": "Sống núi giữa đại dương",
+          "aliases": [
+            "Dãy núi ngầm giữa đại dương",
+            "Mid-ocean ridge"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "land_38",
+          "canonical": "Eo đất",
+          "aliases": [
+            "Isthmus"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "land_39",
+          "canonical": "Núi ngầm",
+          "aliases": [
+            "Núi biển",
+            "Seamount"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "land_40",
+          "canonical": "Bãi bồi",
+          "aliases": [
+            "Cù lao",
+            "Bãi giữa sông",
+            "Floodplain",
+            "River island"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "land_41",
+          "canonical": "Núi mặt bàn",
+          "aliases": [
+            "Núi đỉnh bằng",
+            "Mesa"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "land_42",
+          "canonical": "Cầu đá tự nhiên",
+          "aliases": [
+            "Vòm đá tự nhiên",
+            "Natural arch",
+            "Natural bridge"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "land_43",
+          "canonical": "Cao nguyên bazan",
+          "aliases": [
+            "Cánh đồng dung nham",
+            "Lava plateau",
+            "Lava field"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "land_44",
+          "canonical": "Hồ miệng núi lửa",
+          "aliases": [
+            "Crater lake",
+            "Caldera lake"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "land_45",
+          "canonical": "Hồ móng ngựa",
+          "aliases": [
+            "Hồ sừng bò",
+            "Oxbow lake"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "land_46",
+          "canonical": "Hõm chảo",
+          "aliases": [
+            "Caldera"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "land_47",
+          "canonical": "Núi khối tảng",
+          "aliases": [
+            "Địa lũy",
+            "Horst",
+            "Block mountain"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "land_48",
+          "canonical": "Địa hào",
+          "aliases": [
+            "Thung lũng tách giãn",
+            "Graben",
+            "Rift valley"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "land_49",
+          "canonical": "Thềm sông",
+          "aliases": [
+            "Bậc thềm sông",
+            "River terrace",
+            "Fluvial terrace"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "land_50",
+          "canonical": "Thềm biển",
+          "aliases": [
+            "Bậc thềm biển",
+            "Marine terrace"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "land_51",
+          "canonical": "Khúc uốn sông",
+          "aliases": [
+            "Dòng uốn khúc",
+            "Meander"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "land_52",
+          "canonical": "Nón phóng vật",
+          "aliases": [
+            "Quạt phù sa",
+            "Alluvial fan"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "land_53",
+          "canonical": "Núi đá đơn độc",
+          "aliases": [
+            "Đồi sót",
+            "Inselberg",
+            "Monadnock"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "land_54",
+          "canonical": "Cột đá tự nhiên",
+          "aliases": [
+            "Cột đá biển",
+            "Sea stack",
+            "Stack"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "land_55",
+          "canonical": "Mỏm đá nhô",
+          "aliases": [
+            "Núi nhỏ đỉnh bằng",
+            "Butte"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "land_56",
+          "canonical": "Đê cát ven biển",
+          "aliases": [
+            "Mũi cát",
+            "Dải cát ngầm",
+            "Sandspit",
+            "Spit"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "land_57",
+          "canonical": "Đảo chắn",
+          "aliases": [
+            "Cồn chắn ven bờ",
+            "Barrier island"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "land_58",
+          "canonical": "Băng tích",
+          "aliases": [
+            "Đồi băng tích",
+            "Moraine"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "land_59",
+          "canonical": "Thung lũng treo",
+          "aliases": [
+            "Hanging valley"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "land_60",
+          "canonical": "Rạn san hô",
+          "aliases": [
+            "Coral reef",
+            "Reef"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "land_61",
+          "canonical": "Vùng đất xấu",
+          "aliases": [
+            "Địa hình đất xấu",
+            "Badlands"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "land_62",
+          "canonical": "Chỏm núi băng",
+          "aliases": [
+            "Đỉnh núi chóp băng",
+            "Pyramidal peak",
+            "Glacial horn"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "land_63",
+          "canonical": "Cánh đồng muối",
+          "aliases": [
+            "Lòng chảo muối",
+            "Salt flat",
+            "Salt pan",
+            "Playa"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "land_64",
+          "canonical": "Sống núi hẹp",
+          "aliases": [
+            "Arête"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "land_65",
+          "canonical": "Hố băng hà",
+          "aliases": [
+            "Vòng cung băng hà",
+            "Cirque",
+            "Corrie"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "land_66",
+          "canonical": "Gò đất băng",
+          "aliases": [
+            "Đồi thuôn băng hà",
+            "Drumlin"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "land_67",
+          "canonical": "Dải sỏi băng",
+          "aliases": [
+            "Esker"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "land_68",
+          "canonical": "Núi ngầm đỉnh bằng",
+          "aliases": [
+            "Guyot",
+            "Tablemount"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "land_69",
+          "canonical": "Đồng bằng biển thẳm",
+          "aliases": [
+            "Abyssal plain"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "land_70",
+          "canonical": "Ống dung nham",
+          "aliases": [
+            "Hang dung nham",
+            "Lava tube"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "land_71",
+          "canonical": "Cột đá nấm",
+          "aliases": [
+            "Đá hình nấm",
+            "Hoodoo",
+            "Mushroom rock"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "land_72",
+          "canonical": "Núi lửa dạng tầng",
+          "aliases": [
+            "Núi lửa hỗn hợp",
+            "Stratovolcano"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "land_73",
+          "canonical": "Núi lửa hình khiên",
+          "aliases": [
+            "Shield volcano"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "land_74",
+          "canonical": "Núi lửa bùn",
+          "aliases": [
+            "Mud volcano"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "land_75",
+          "canonical": "Nón xỉ núi lửa",
+          "aliases": [
+            "Cinder cone"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "land_76",
+          "canonical": "Mái vòm dung nham",
+          "aliases": [
+            "Lava dome"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "land_77",
+          "canonical": "Sống núi đá nghiêng",
+          "aliases": [
+            "Cuesta"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "land_78",
+          "canonical": "Hố thiên thạch",
+          "aliases": [
+            "Hố va chạm",
+            "Impact crater"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "land_79",
+          "canonical": "Dải cát nối đảo",
+          "aliases": [
+            "Tombolo"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "land_80",
+          "canonical": "Bãi triều",
+          "aliases": [
+            "Bãi lầy triều",
+            "Tidal flat",
+            "Mudflat"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "land_81",
+          "canonical": "Thung lũng các-xtơ",
+          "aliases": [
+            "Thung lũng mù",
+            "Polje"
+          ],
+          "rarity": 2.55
+        },
+        {
+          "id": "land_82",
+          "canonical": "Đồi hình nón băng hà",
+          "aliases": [
+            "Kame"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "land_83",
+          "canonical": "Hố băng sụt",
+          "aliases": [
+            "Kettle",
+            "Kettle hole"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "land_84",
+          "canonical": "Địa hình đá bào mòn gió",
+          "aliases": [
+            "Yardang"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "land_85",
+          "canonical": "Vách đứt gãy",
+          "aliases": [
+            "Vách bậc đá cứng",
+            "Escarpment",
+            "Fault scarp"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "land_86",
+          "canonical": "Gò băng vĩnh cửu",
+          "aliases": [
+            "Pingo",
+            "Hydrolaccolith"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "land_87",
+          "canonical": "Đá lưng cừu",
+          "aliases": [
+            "Roche moutonnée"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "land_88",
+          "canonical": "Miệng phun thủy nhiệt",
+          "aliases": [
+            "Ống khói đen đáy biển",
+            "Hydrothermal vent",
+            "Black smoker"
+          ],
+          "rarity": 2.85
+        },
+        {
+          "id": "land_89",
+          "canonical": "Hố phễu đá vôi",
+          "aliases": [
+            "Cenote"
+          ],
+          "rarity": 2.95
+        }
+      ]
     }
   ]
 }
