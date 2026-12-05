@@ -87,7 +87,7 @@ const POOL = {
   enNames: ['alex', 'leo', 'lucas', 'mia', 'chloe', 'ryan', 'kevin', 'ethan', 'jenny', 'sam', 'david', 'luna'],
   gamerTags: ['shadow', 'rex', 'ace', 'kuro', 'zero', 'nova', 'fox', 'ghost', 'zen', 'kai', 'milo', 'sky'],
   prefixes: ['it_', 'im', 'not', 'real_', 'just', 'mr', 'dz_', 'be_'],
-  suffixes: ['98', '99', '2k', '2k2', '2k4', '2k5', '_vn', 'dz', 'cute', 'pro', '_01', 'ne', 'x'],
+  suffixes: ['98', '99', '2k', '2k2', '2k4', '2k5', '_vn', 'dz', 'cute', 'pro', '_01', 'ne', ' ', ' ', ' '],
   separators: ['', '', '_', '.'], // weighted toward no separator
 
   roomIntents: [

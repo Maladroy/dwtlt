@@ -327,7 +327,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#ddd8f5] flex flex-wrap items-center justify-between gap-4">
+            {/* <div className="pt-3 border-t border-[#ddd8f5] flex flex-wrap items-center justify-between gap-4">
               <div className="text-sm font-extrabold text-[#1d1a4a]">Thời gian tầng</div>
               {roomSession.isHost && !roomSession.isRanked ? (
                 <SakugaSlider
@@ -344,7 +344,7 @@ export const LobbyPanel: React.FC<LobbyPanelProps> = ({
                   {roomConfig.secondsPerAnswer} giây mỗi đáp án
                 </span>
               )}
-            </div>
+            </div> */}
 
             <div className="pt-3 border-t border-[#ddd8f5] flex flex-wrap items-center justify-between gap-4">
               {!roomSession.isRanked && (

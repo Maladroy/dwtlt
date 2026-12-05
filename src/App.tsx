@@ -13,7 +13,7 @@ import { InventoryModal } from './components/InventoryModal';
 import { LobbyPanel } from './components/LobbyPanel';
 import { SakugaToastVariant } from './components/SakugaBridge';
 import { VictoryScreen } from './components/VictoryScreen';
-import { getCosmeticById, LOADOUT_KEY_BY_SLOT, sanitizeLoadout, type CosmeticItemId, type InventorySnapshot } from './config/cosmetics';
+import { getCosmeticById, LOADOUT_KEY_BY_SLOT, sanitizeLoadout, type CosmeticItemId, type InventoryItem, type InventorySnapshot } from './config/cosmetics';
 import {
   DEFAULT_ROOM_OVERRIDES,
   type QuestionPackOption,
@@ -75,18 +75,16 @@ function createStageMatchState(phase: Extract<GamePhase, 'home' | 'lobby'>): Mat
     currentQuestion: null,
     usedQuestionIds: [],
     claimedAnswers: [],
-    floorDuration: 45,
-    floorTimeRemaining: 45,
-    requiredAnswers: 5,
+    floorDuration: 0,
+    floorTimeRemaining: 0,
+    requiredAnswers: 0,
+    hpLossPenalty: 0,
     floorBaseTurnTimer: 15,
     accumulatedTurnReduction: 0,
     turnDuration: 15,
     turnTimeRemaining: 15,
     earlyTypePenalized: false,
     phaseDelayRemainingMs: 0,
-    playersLostHealthThisFloor: [],
-    rushedArmed: false,
-    rushedOverload: false,
     lastFloorEndReason: null,
     lastResolutionBanner: null,
     winnerId: null,
@@ -382,6 +380,15 @@ export default function App() {
       ? { ...prev, ...loadout, inventoryItems: items }
       : prev);
   }, []);
+
+  const rewardToken = userProfile.isAuthenticated ? getAuthenticatedToken() : null;
+  const handleItemsReceived = useCallback((items: InventoryItem[]) => {
+    setUserProfile((prev) => {
+      if (!rewardToken || getAuthenticatedToken() !== rewardToken || prev.id !== userProfile.id) return prev;
+      const known = new Set(prev.inventoryItems.map(({ id }) => id));
+      return { ...prev, inventoryItems: [...prev.inventoryItems, ...items.filter(({ id }) => !known.has(id))] };
+    });
+  }, [rewardToken, userProfile.id]);
 
   const handleCloseInventory = useCallback(() => setInventoryOpen(false), []);
 
@@ -726,6 +733,7 @@ export default function App() {
     setRoomConfig(nextCfg);
     socketRef.current?.updateConfig({
       maxPlayers: nextCfg.maxPlayers,
+      secondsPerAnswer: nextCfg.secondsPerAnswer,
       questionPacks: nextCfg.questionPacks,
       powerUpsEnabled: nextCfg.powerUpsEnabled,
     });
@@ -1095,6 +1103,8 @@ export default function App() {
       : frozenGameRef.current;
   const activeVictoryMatchState =
     matchState.phase === 'victory' ? matchState : frozenVictoryRef.current;
+  const rewardStage = !recoveringMatch && !stageExiting && !inventoryOpen && renderedStage === targetStage &&
+    (renderedStage === 'home' || renderedStage === 'lobby') ? renderedStage : null;
 
   return (
     <main
@@ -1223,6 +1233,8 @@ export default function App() {
               chatMessages={lobbyMessages}
               onSendChat={handleSendChat}
               chatDisabled={!isMatchLive}
+              onToggleMutePlayer={handleToggleMutePlayer}
+              onToggleCensorSkin={handleToggleCensorSkin}
               cameraHintDismissed={cameraHintDismissed}
               dragMode={dragMode}
               grabActorId={grabActorId}

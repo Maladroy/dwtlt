@@ -194,7 +194,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Main Home Content */}
       <div className="flex-1 min-h-0 flex items-center justify-end py-3">
-        <div className="pointer-events-auto sk-panel w-full max-w-[780px] max-h-full flex flex-col overflow-hidden">
+        <div className="pointer-events-auto sk-panel w-full max-w-(--sk-home-panel-width) max-h-full flex flex-col overflow-hidden">
           <div className="p-5 md:p-6 overflow-y-auto sk-scroll grid grid-cols-1 md:grid-cols-[300px_1fr] gap-6">
             {/* Left Column: Climber Identity + Custom Avatar Painter */}
             <div className="space-y-4">
@@ -232,7 +232,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     disabled={matchmakingBusy || isWaitingRanked}
                     onClick={() => onCreateRoom()}
                   >
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap hover:bg-[#1d1a4a] hover:text-white transition-colors">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                       <Plus className="w-4 h-4" />
                       Tạo Phòng
                     </span>

@@ -90,10 +90,10 @@ const PowerIconButton: React.FC<PowerIconButtonProps> = React.memo(({
           onClick();
         }}
         className={`w-10 h-10 rounded-xl border-[2.6px] flex items-center justify-center transition-all ${disabled
-            ? 'border-[#b9b4d4] bg-[#eceaf7] text-[#9b96b8] opacity-65 shadow-none cursor-not-allowed'
-            : active
-              ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[3px_3px_0_#1d1a4a] cursor-pointer'
-              : 'border-[#1d1a4a] bg-white text-[#1d1a4a] shadow-[3px_3px_0_#b8b3ff] hover:bg-[#f6f4fe] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer'
+          ? 'border-[#b9b4d4] bg-[#eceaf7] text-[#9b96b8] opacity-65 shadow-none cursor-not-allowed'
+          : active
+            ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[3px_3px_0_#1d1a4a] cursor-pointer'
+            : 'border-[#1d1a4a] bg-white text-[#1d1a4a] shadow-[3px_3px_0_#b8b3ff] hover:bg-[#f6f4fe] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer'
           }`}
       >
         {icon}
@@ -128,6 +128,8 @@ interface GameHudProps {
   chatMessages: LobbyChatMessage[];
   onSendChat: (text: string) => void;
   chatDisabled: boolean;
+  onToggleMutePlayer?: (targetId: string) => void;
+  onToggleCensorSkin?: (targetId: string) => void;
   cameraHintDismissed: boolean;
   dragMode: DragAbilityMode;
   grabActorId: string | null;
@@ -154,7 +156,6 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   localPlayerId,
   isHost = false,
   isSpectator = false,
-  spectatorCount = 0,
   roomCode,
   config,
   answerInput,
@@ -166,6 +167,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   chatMessages,
   onSendChat,
   chatDisabled,
+  onToggleMutePlayer,
+  onToggleCensorSkin,
   cameraHintDismissed,
   dragMode,
   grabActorId,
@@ -243,13 +246,11 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   const [floorEndExiting, setFloorEndExiting] = useState(false);
   const floorEndSnapshotRef = useRef({
     floor: matchState.floor,
-    rushedOverload: matchState.rushedOverload,
     lastFloorEndReason: matchState.lastFloorEndReason,
   });
   if (isFloorEnd) {
     floorEndSnapshotRef.current = {
       floor: matchState.floor,
-      rushedOverload: matchState.rushedOverload,
       lastFloorEndReason: matchState.lastFloorEndReason,
     };
   }
@@ -282,8 +283,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
   const choicePrompt = isMyTurn && !showQuitDialog ? answerChoice : null;
   const choicePromptId = choicePrompt?.id;
   useEffect(() => {
-    if (choicePromptId && !document.activeElement?.closest('[data-room-chat]')) firstAnswerChoiceRef.current?.focus();
-  }, [choicePromptId]);
+    if (choicePromptId && !shortcutsDisabled && !document.activeElement?.closest('[data-room-chat]')) {
+      firstAnswerChoiceRef.current?.focus();
+    }
+  }, [choicePromptId, shortcutsDisabled]);
 
   const localPlayer = useMemo(
     () =>
@@ -324,10 +327,12 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
 
   const canTypeAnswer = Boolean(localPlayer?.alive);
   useEffect(() => {
-    if (canTypeAnswer && !showQuitDialog && !choicePromptId && document.activeElement === document.body) {
-      inputRef.current?.focus();
-    }
-  }, [canTypeAnswer, isMyTurn, showQuitDialog, choicePromptId]);
+    if (!canTypeAnswer || showQuitDialog || choicePromptId || shortcutsDisabled || dragMode !== 'none') return;
+    const focused = document.activeElement;
+    // Leave the existing answer field (including its ink cover) and any active editor alone.
+    if (focused?.closest('[data-answer-field], [data-room-chat], [role="dialog"], input, textarea, select, [contenteditable]')) return;
+    if (isMyTurn || focused === document.body) inputRef.current?.focus();
+  }, [canTypeAnswer, isMyTurn, showQuitDialog, choicePromptId, shortcutsDisabled, dragMode]);
 
   const prevClaimCountRef = useRef(matchState.claimedAnswers.length);
   useEffect(() => {
@@ -493,7 +498,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
 
       if (showQuitDialog || matchState.phase === 'victory') return;
       if (choicePromptId && (e.key === 'Tab' || e.key === 'Enter') &&
-          (e.target as HTMLElement | null)?.closest?.('#answer-choices')) return;
+        (e.target as HTMLElement | null)?.closest?.('#answer-choices')) return;
 
       if (e.key === 'Tab') {
         if (!isSpectator && eligibleTargets.length > 0) {
@@ -596,6 +601,9 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               <span className="tracking-wide uppercase text-[#5a4fd8]">
                 Tầng {matchState.floor} · {matchState.currentQuestion.category}
               </span>
+              {/* <span className="font-num text-[#5a4fd8]">
+                Đáp án: {matchState.claimedAnswers.length}/{matchState.requiredAnswers}
+              </span> */}
               {/* {isSpectator ? (
                 <span className="font-num text-[#5a4fd8] inline-flex items-center gap-1">
                   <Eye className="w-3.5 h-3.5" />
@@ -618,6 +626,17 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
             <h2 className="font-display text-xl md:text-2xl font-black italic text-[#1d1a4a] leading-tight mt-1">
               {matchState.currentQuestion.prompt}
             </h2>
+            {/* <div className="mt-2 flex items-center gap-2 text-[11px] font-extrabold text-[#5a4fd8]">
+              <progress
+                aria-label="Thời gian còn lại của tầng"
+                className="h-2 min-w-0 flex-1 accent-[#5a4fd8]"
+                value={floorSecondsLeft}
+                max={matchState.floorDuration}
+              />
+              <span role="timer" aria-label="Thời gian tầng" className="font-num tabular-nums">
+                {Math.ceil(floorSecondsLeft)}s / {matchState.floorDuration}s
+              </span>
+            </div> */}
           </div>
         )}
 
@@ -649,18 +668,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               }`}
           >
             <div className="font-display text-2xl font-black italic text-[#ff5fa8]">
-              {floorEndSnapshotRef.current.rushedOverload
-                ? 'HẾT LƯỢT TĂNG TỐC! LÊN TẦNG!'
-                : floorEndSnapshotRef.current.lastFloorEndReason === 'Clear'
-                  ? 'HOÀN THÀNH TẦNG!'
-                  : floorEndSnapshotRef.current.lastFloorEndReason === 'Rushed'
-                    ? 'QUA TẦNG TĂNG TỐC!'
-                    : 'HẾT GIỜ!'}
-            </div>
-            <div className="text-xs font-extrabold text-[#1d1a4a] mt-1">
-              {floorEndSnapshotRef.current.rushedOverload
-                ? `Thất bại lần 3 khi Tăng tốc · Leo lên Tầng ${floorEndSnapshotRef.current.floor + 1}!`
-                : `Đang leo lên Tầng ${floorEndSnapshotRef.current.floor + 1} · Tháp xoay & cắt bậc thấp nhất...`}
+              LÊN TẦNG
             </div>
           </div>
         </div>
@@ -730,8 +738,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         onMouseEnter={() => setHighlightedTarget(target.id)}
                         onClick={() => onCompleteGrab?.(target.id)}
                         className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${isFocused
-                            ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_2px_0_#1d1a4a]'
-                            : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                          ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_2px_0_#1d1a4a]'
+                          : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
                           }`}
                       >
                         <span
@@ -784,8 +792,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                         onMouseEnter={() => setHighlightedTarget(target.id)}
                         onClick={() => onCompleteInk?.(target.id)}
                         className={`px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${isFocused
-                            ? 'border-[#1d1a4a] bg-[#00b7ff] text-white shadow-[2px_2px_0_#1d1a4a]'
-                            : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                          ? 'border-[#1d1a4a] bg-[#00b7ff] text-white shadow-[2px_2px_0_#1d1a4a]'
+                          : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
                           }`}
                       >
                         <span
@@ -846,8 +854,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                   type="button"
                   onClick={() => setSpectateTarget('auto')}
                   className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors ${effectiveSpectateTargetId === 'auto'
-                      ? 'border-[#1d1a4a] bg-[#8f8df7] text-white shadow-[2px_3px_0_#1d1a4a]'
-                      : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                    ? 'border-[#1d1a4a] bg-[#8f8df7] text-white shadow-[2px_3px_0_#1d1a4a]'
+                    : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
                     }`}
                 >
                   Tự động
@@ -862,10 +870,10 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                       type="button"
                       onClick={() => setSpectateTarget(p.id)}
                       className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${selected
-                          ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_3px_0_#1d1a4a]'
-                          : !p.alive
-                            ? 'border-[#d3cff0] bg-[#f5f3fc] text-[#8580b0] hover:border-[#1d1a4a]'
-                            : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                        ? 'border-[#1d1a4a] bg-[#ff5fa8] text-white shadow-[2px_3px_0_#1d1a4a]'
+                        : !p.alive
+                          ? 'border-[#d3cff0] bg-[#f5f3fc] text-[#8580b0] hover:border-[#1d1a4a]'
+                          : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
                         }`}
                     >
                       <span
@@ -886,8 +894,8 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                   type="button"
                   onClick={() => setSpectateTarget('overview')}
                   className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors ${effectiveSpectateTargetId === 'overview'
-                      ? 'border-[#1d1a4a] bg-[#1d1a4a] text-white shadow-[2px_3px_0_#8f8df7]'
-                      : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
+                    ? 'border-[#1d1a4a] bg-[#1d1a4a] text-white shadow-[2px_3px_0_#8f8df7]'
+                    : 'border-[#1d1a4a]/40 bg-white text-[#1d1a4a] hover:border-[#1d1a4a]'
                     }`}
                 >
                   <Globe className="w-3.5 h-3.5" />
@@ -936,15 +944,11 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
               )}
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
                 <div className="flex-1 min-w-0 flex items-center gap-2 w-full">
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0" data-answer-field>
                     <SakugaInput
                       ref={inputRef}
                       value={answerInput}
-                      placeholder={
-                        isMyTurn
-                          ? 'Nhập đáp án (Enter)...'
-                          : config.earlyTypePenaltyEnabled ? 'Gõ sớm sẽ giảm thời gian lượt sau…' : 'Có thể gõ trước đáp án…'
-                      }
+                      placeholder=""
                       label="Đáp án"
                       disabled={!canTypeAnswer}
                       inkedRemaining={inkedRemaining}
@@ -1032,7 +1036,7 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
           onClick={() => closeQuitDialog()}
         >
           <div
-            className={`sk-panel p-6 max-w-sm w-full text-center space-y-4 ${quitClosing ? 'sk-hud-exit' : 'sk-hud-enter'
+            className={`sk-panel p-6 max-w-sm w-full max-h-[90dvh] overflow-y-auto sk-scroll text-center space-y-4 ${quitClosing ? 'sk-hud-exit' : 'sk-hud-enter'
               }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1060,6 +1064,31 @@ export const GameHud: React.FC<GameHudProps> = React.memo(({
                 </>
               )}
             </div>
+
+            {isHost && !isSpectator && onToggleMutePlayer && onToggleCensorSkin && (
+              <section aria-label="Quản lý người chơi" className="sk-panel-soft p-3 text-left">
+                <h4 className="text-sm font-black text-[#1d1a4a]">Quản lý người chơi</h4>
+                <ul className="mt-1 divide-y divide-[#ddd8f5]">
+                  {matchState.players.filter((player) => player.id !== localPlayerId).map((player) => (
+                    <li key={player.id} className="flex flex-wrap items-center justify-between gap-1.5 py-1.5 text-xs font-bold">
+                      <span className="min-w-0 break-all">{player.name}</span>
+                      <div className="flex flex-wrap gap-1">
+                        <button type="button" onClick={() => onToggleMutePlayer(player.id)}
+                          aria-label={`${player.muted ? 'Mở chat' : 'Tắt chat'}: ${player.name}`}
+                          className="cursor-pointer rounded-lg border-2 border-[#1d1a4a] bg-white px-2 py-1 hover:bg-[#edeaff]">
+                          {player.muted ? 'Mở chat' : 'Tắt chat'}
+                        </button>
+                        <button type="button" onClick={() => onToggleCensorSkin(player.id)}
+                          aria-label={`${player.skinCensored ? 'Hiện skin' : 'Ẩn skin'}: ${player.name}`}
+                          className="cursor-pointer rounded-lg border-2 border-[#1d1a4a] bg-white px-2 py-1 hover:bg-[#edeaff]">
+                          {player.skinCensored ? 'Hiện skin' : 'Ẩn skin'}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               <SakugaButton variant="secondary" onClick={() => closeQuitDialog()}>

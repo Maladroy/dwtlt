@@ -10,7 +10,7 @@ import { resolveGameConfig } from '../../src/config/gameConfig.ts';
 import type { MatchState } from '../../src/engine/gameTypes.ts';
 import { trackCameraGestures } from '../../src/scene/cameraGestures.ts';
 
-test('the answer field keeps its draft and focus through pot passes, and chat keeps its own focus', async (t) => {
+test('the HUD keeps input focus and drafts, and displays changes to the server floor clock', async (t) => {
   const { window } = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true });
   const globals = { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true };
   const previous = Object.fromEntries(Object.keys(globals).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
@@ -32,20 +32,29 @@ test('the answer field keeps its draft and focus through pot passes, and chat ke
     set value(value: string) { this.inp.value = value; }
   }
   window.customElements.define('sakuga-censor', CensorInput);
-  const initial = createInitialMatch([
+  const base = createInitialMatch([
     { id: 'peer', name: 'Peer', color: '#112233' },
     { id: 'local', name: 'Local', color: '#445566' },
   ], config);
+  const initial = {
+    ...base,
+    requiredAnswers: 5,
+    floorDuration: 35,
+    floorTimeRemaining: 35,
+    currentQuestion: { ...base.currentQuestion!, answers: [], answerCount: 0 },
+  };
   let penalties = 0;
   let answers = 0;
   const messages: string[] = [];
+  const moderation: string[] = [];
   const noop = () => {};
-  function Hud({ state, cameraHintDismissed }: { state: MatchState; cameraHintDismissed: boolean }) {
+  function Hud({ state, cameraHintDismissed, isHost }: { state: MatchState; cameraHintDismissed: boolean; isHost: boolean }) {
     const [draft, setDraft] = useState('');
     return React.createElement(GameHud, {
-      matchState: state, localPlayerId: 'local', config, answerInput: draft,
+      matchState: state, localPlayerId: 'local', isHost, config, answerInput: draft,
       onAnswerInputChange: setDraft, onSubmitAnswer: () => { answers++; }, onEarlyTypePenalty: () => { penalties++; },
       chatMessages: [], onSendChat: (text) => messages.push(text), chatDisabled: false, cameraHintDismissed,
+      onToggleMutePlayer: (id) => moderation.push(`mute:${id}`), onToggleCensorSkin: (id) => moderation.push(`skin:${id}`),
       dragMode: 'none', grabActorId: null, inkActorId: null, grabBeatdown: null, onToggleDragMode: noop,
       onSkipTurn: noop, onQuitToLobby: noop, onQuitToHome: noop, toastQueue: [], muted: false, onToggleMute: noop,
     });
@@ -53,8 +62,8 @@ test('the answer field keeps its draft and focus through pot passes, and chat ke
   const { createRoot } = await import('react-dom/client');
   const root = createRoot(window.document.getElementById('root')!);
 
-  const render = (state: MatchState, cameraHintDismissed = false) =>
-    act(() => root.render(React.createElement(Hud, { state, cameraHintDismissed })));
+  const render = (state: MatchState, cameraHintDismissed = false, isHost = true) =>
+    act(() => root.render(React.createElement(Hud, { state, cameraHintDismissed, isHost })));
   const findInput = (label: string) => window.document.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`)!;
   const typeDraft = (element: HTMLInputElement, value: string) => act(() => {
     Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!.call(element, value);
@@ -74,14 +83,24 @@ test('the answer field keeps its draft and focus through pot passes, and chat ke
     assert.equal(answers, 0, 'pretyping must not submit early');
 
     const localTurn = { ...initial, activePlayerIndex: 1 };
+    answer.setSelectionRange(2, 2);
     for (const state of [{ ...initial, phase: 'burn' as const }, { ...localTurn, phase: 'passing' as const }, localTurn]) {
       await render(state);
       assert.equal(findInput('Đáp án'), answer);
       assert.equal(window.document.activeElement, answer);
       assert.equal(answer.value, 'Hà Nội');
+      assert.equal(answer.selectionStart, 2);
     }
     await pressEnter(answer);
     assert.equal(answers, 1);
+    assert.equal(penalties, 1);
+
+    await render(initial);
+    const soundButton = window.document.querySelector<HTMLButtonElement>('[aria-label="Tắt âm thanh"]')!;
+    soundButton.focus();
+    await render(localTurn);
+    assert.equal(window.document.activeElement, answer, 'refocus from a non-editor control when the turn starts');
+    assert.equal(answer.value, 'Hà Nội');
 
     await render({ ...localTurn, players: localTurn.players.map((p) => p.id === 'local' ? { ...p, inkRemaining: 3, inkStyleId: 'ink_steam' } : p) });
     const covered = window.document.querySelector<CensorInput>('sakuga-censor')!;
@@ -111,6 +130,38 @@ test('the answer field keeps its draft and focus through pot passes, and chat ke
     await render(localTurn, true);
     assert.ok(cameraHint.classList.contains('opacity-0'));
     assert.equal(cameraHint.getAttribute('aria-hidden'), 'true');
+
+    const clock = window.document.querySelector<HTMLProgressElement>('progress')!;
+    const clockText = window.document.querySelector('[role="timer"]')!;
+    assert.equal(clock.value, 35);
+    assert.equal(clock.max, 35);
+    assert.equal(clockText.textContent, '35s / 35s');
+    assert.match(window.document.body.textContent ?? '', /Đáp án: 0\/5/);
+
+    const cutState = { ...localTurn, floorTimeRemaining: 17.5, phase: 'burn' as const };
+    await render(cutState);
+    assert.equal(clock.value, 17.5);
+    assert.equal(clockText.textContent, '18s / 35s');
+
+    await render({ ...cutState, requiredAnswers: 6, floorDuration: 42, floorTimeRemaining: 24.5 });
+    assert.equal(clock.value, 24.5);
+    assert.equal(clock.max, 42);
+    assert.equal(clockText.textContent, '25s / 42s');
+    assert.match(window.document.body.textContent ?? '', /Đáp án: 0\/6/);
+
+    const menu = [...window.document.querySelectorAll('button')].find((button) => button.textContent === 'Menu')!;
+    await act(() => menu.click());
+    const findAction = (label: string) => window.document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`);
+    await act(() => findAction('Tắt chat: Peer')!.click());
+    await act(() => findAction('Ẩn skin: Peer')!.click());
+    assert.deepEqual(moderation, ['mute:peer', 'skin:peer']);
+    assert.equal(findAction('Tắt chat: Local'), null);
+    const moderated = { ...localTurn, players: localTurn.players.map((p) => p.id === 'peer' ? { ...p, muted: true, skinCensored: true } : p) };
+    await render(moderated);
+    assert.ok(findAction('Mở chat: Peer'));
+    assert.ok(findAction('Hiện skin: Peer'));
+    await render(moderated, false, false);
+    assert.equal(findAction('Quản lý người chơi'), null);
   } finally {
     await act(() => root.unmount());
   }

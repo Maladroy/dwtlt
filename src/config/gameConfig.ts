@@ -150,7 +150,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   defaultRoomMaxPlayers: 4,
 
   // Health & Tower Floors
-  startingHealth: 3,
+  startingHealth: 2,
   defaultMaxHealth: 3,
   minMaxHealth: 2,
   maxMaxHealthLimit: 5,

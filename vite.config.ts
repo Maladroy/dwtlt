@@ -6,6 +6,36 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'framework',
+                test: /node_modules[\\/](react|react-dom|react-router)/,
+                priority: 20,
+              },
+              {
+                name: 'three',
+                test: /node_modules[\\/]three/,
+                priority: 25,
+              },
+              {
+                name: 'ui-vendor',
+                test: /node_modules[\\/](motion|framer-motion|lucide-react)/,
+                priority: 20,
+              },
+              {
+                name: 'vendor',
+                test: /node_modules[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
