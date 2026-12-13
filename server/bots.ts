@@ -29,7 +29,11 @@ interface Draft {
    * (affinity > 0) and never before TOP_TIER_MIN_CLAIMS answers have been claimed.
    */
   topTierChance: number;
-  choose?: (answers: QuestionAnswer[]) => QuestionAnswer;
+  /**
+   * Picks an answer from the available (unclaimed, non-top-tier) ones. May return undefined when
+   * nothing suitable is left (the bot is then stumped). If unset, the BASELINE table is used.
+   */
+  choose?: (answers: QuestionAnswer[]) => QuestionAnswer | undefined;
   fallback?: string;
 }
 
@@ -158,8 +162,13 @@ type TierWeights = Record<number, number>;
 /**
  * Tier 6 is deliberately absent from every table below: it is never part of the normal pool
  * (see the top-tier gate in planDraft) so a bot can't open a question with the rarest answer.
+ *
+ * The highest tier in a table is also its CEILING: answers rarer than that are never picked from
+ * that table. If only rarer answers remain, the bot is simply stumped instead of "settling" for one.
  */
 const TIER_WEIGHTS = {
+  // Used by every bot that has no explicit picking style. Obvious answers; tier 4 is a rare slip.
+  baseline: { 1: 0.45, 2: 0.32, 3: 0.18, 4: 0.05 },
   // Obvious answers only.
   common: { 1: 0.55, 2: 0.3, 3: 0.15 },
   // Mostly the "safe middle", sometimes a bit rarer.
@@ -167,7 +176,7 @@ const TIER_WEIGHTS = {
   // Tiers 2-5. Never the dull tier 1 unless nothing else exists.
   clever: { 2: 0.25, 3: 0.28, 4: 0.28, 5: 0.19 },
   // Anything below the top tier.
-  wild: { 1: 0.12, 2: 0.18, 3: 0.24, 4: 0.24, 5: 0.22 },
+  wild: { 1: 0.2, 2: 0.28, 3: 0.28, 4: 0.24, 5: 0.11 },
 } satisfies Record<string, TierWeights>;
 
 /** Top-tier flexes need at least this many answers already claimed on the question. */
@@ -192,14 +201,35 @@ function rollTier(weights: TierWeights, random: Random): number {
   return entries[entries.length - 1][0];
 }
 
+interface PickOptions {
+  /**
+   * Let a specialty (affinity > 0) push the bot toward rarer tiers. Off by default: only the
+   * "clever" behavior wants that. Weak spots (affinity < 0) always push toward commoner tiers.
+   */
+  rareOnSpecialty?: boolean;
+}
+
 /**
  * Rolls a target tier from `weights` (skewed by the bot's affinity), then picks a random answer from that tier.
- * If the question has no unclaimed answer in that tier, falls back to the closest tier available.
+ * Answers rarer than the table's ceiling (its highest tier) are never considered. If the rolled tier has no
+ * unclaimed answer, falls back to the closest tier among the remaining ones. If nothing is left under the
+ * ceiling, returns undefined (the bot is stumped).
  */
-function pickByTier(answers: QuestionAnswer[], ctx: DraftContext, weights: TierWeights): QuestionAnswer {
+function pickByTier(
+  answers: QuestionAnswer[],
+  ctx: DraftContext,
+  weights: TierWeights,
+  { rareOnSpecialty = false }: PickOptions = {},
+): QuestionAnswer | undefined {
   const { random, affinity } = ctx;
-  const scored = answers.map((answer) => ({ answer, tier: tierOfAnswer(ctx, answer) }));
-  const target = rollTier(skewWeights(weights, affinity), random);
+  const ceiling = Math.max(...Object.keys(weights).map(Number));
+  const scored = answers
+    .map((answer) => ({ answer, tier: tierOfAnswer(ctx, answer) }))
+    .filter((entry) => entry.tier <= ceiling);
+  if (scored.length === 0) return undefined;
+
+  const effectiveAffinity = rareOnSpecialty ? affinity : Math.min(affinity, 0);
+  const target = rollTier(skewWeights(weights, effectiveAffinity), random);
   const gap = Math.min(...scored.map((entry) => Math.abs(entry.tier - target)));
   const pool = scored.filter((entry) => Math.abs(entry.tier - target) === gap);
   return pool[Math.floor(random() * pool.length)].answer;
@@ -279,11 +309,12 @@ const behaviors = {
     },
   },
   // Picks tier 2-5. Tier 6 is a very rare flex: specialty only, never as the opener (see TOP_TIER_MIN_CLAIMS).
+  // The only behavior whose specialty questions skew toward rarer answers.
   'smart-ass': {
     draft: (draft, ctx) => {
       draft.knowledge += 0.04;
       draft.topTierChance = 0.04;
-      draft.choose = (answers) => pickByTier(answers, ctx, TIER_WEIGHTS.clever);
+      draft.choose = (answers) => pickByTier(answers, ctx, TIER_WEIGHTS.clever, { rareOnSpecialty: true });
     },
   },
   // Plays it safe: common-ish answers, but forgets answers a lot and types slowly.
@@ -371,6 +402,8 @@ export const BOT_PROFILES = [
   compileBotProfile('spammer', 'prepper'),
   // Griefer: here for the abilities; answers are an afterthought.
   compileBotProfile('gambler', 'skipper', 'ink-user', 'grab-user'),
+  // Specialist: clever picks, preps, and sometimes flexes a top-tier answer.
+  compileBotProfile('prepper', 'smart-ass'),
   // Casual: baseline bot with no quirks.
   compileBotProfile(),
 ];
@@ -429,7 +462,10 @@ function planDraft(input: PlanInput, profile: BotProfile) {
     } else {
       const available = unclaimed.filter((entry) => tierOfAnswer(ctx, entry) < MAX_TIER);
       if (available.length > 0) {
-        answer = draft.choose ? draft.choose(available) : available[Math.floor(random() * available.length)];
+        // Bots without an explicit picking style use the baseline (common-leaning) table,
+        // never a uniform pick over every tier.
+        const choose = draft.choose ?? ((list: QuestionAnswer[]) => pickByTier(list, ctx, TIER_WEIGHTS.baseline));
+        answer = choose(available);
       }
     }
   }

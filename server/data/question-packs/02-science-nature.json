@@ -3560,41 +3560,45 @@
           "aliases": [
             "diamond"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "gem_1",
           "canonical": "Hồng ngọc",
           "aliases": [
             "ruby",
-            "ru bi"
+            "ru bi",
+            "đá ruby"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "gem_2",
           "canonical": "Ngọc lục bảo",
           "aliases": [
-            "emerald"
+            "emerald",
+            "đá emerald"
           ],
-          "rarity": 1
+          "rarity": 1.02
         },
         {
           "id": "gem_3",
           "canonical": "Lam ngọc",
           "aliases": [
             "sapphire",
-            "sa phia"
+            "sa phia",
+            "đá sapphire"
           ],
-          "rarity": 1.05
+          "rarity": 1.04
         },
         {
           "id": "gem_4",
           "canonical": "Thạch anh tím",
           "aliases": [
-            "amethyst"
+            "amethyst",
+            "ametit"
           ],
-          "rarity": 1.15
+          "rarity": 1.12
         },
         {
           "id": "gem_5",
@@ -3602,39 +3606,45 @@
           "aliases": [
             "pearl"
           ],
-          "rarity": 1.1
+          "rarity": 1.06
         },
         {
           "id": "gem_6",
           "canonical": "Opal",
           "aliases": [
-            "da mat meo opal"
+            "đá opal",
+            "đá mắt mèo opal",
+            "opan"
           ],
-          "rarity": 1.2
+          "rarity": 1.22
         },
         {
           "id": "gem_7",
           "canonical": "Hoàng ngọc",
           "aliases": [
-            "topaz"
+            "topaz",
+            "đá topaz"
           ],
-          "rarity": 1.2
+          "rarity": 1.24
         },
         {
           "id": "gem_8",
           "canonical": "Ngọc hồng lựu",
           "aliases": [
-            "garnet"
+            "garnet",
+            "granat",
+            "đá garnet"
           ],
-          "rarity": 1.3
+          "rarity": 1.32
         },
         {
           "id": "gem_9",
           "canonical": "Ngọc lam",
           "aliases": [
-            "turquoise"
+            "turquoise",
+            "đá turquoise"
           ],
-          "rarity": 1.25
+          "rarity": 1.28
         },
         {
           "id": "gem_10",
@@ -3643,9 +3653,11 @@
             "jade",
             "jadeite",
             "nephrite",
-            "cam thach"
+            "cẩm thạch",
+            "đá cẩm thạch",
+            "ngọc phỉ thúy"
           ],
-          "rarity": 1.2
+          "rarity": 1.08
         },
         {
           "id": "gem_11",
@@ -3654,149 +3666,184 @@
             "quartz",
             "rose quartz",
             "smoky quartz",
-            "thach anh hong"
+            "thạch anh hồng",
+            "thạch anh khói",
+            "thạch anh trắng"
           ],
-          "rarity": 1.25
+          "rarity": 1.08
         },
         {
           "id": "gem_12",
           "canonical": "Mã não đen",
           "aliases": [
-            "onyx"
+            "onyx",
+            "đá onyx"
           ],
-          "rarity": 1.35
+          "rarity": 1.36
         },
         {
           "id": "gem_13",
           "canonical": "Hổ phách",
           "aliases": [
-            "amber"
+            "amber",
+            "đá hổ phách"
           ],
-          "rarity": 1.25
+          "rarity": 1.16
         },
         {
           "id": "gem_14",
           "canonical": "Ngọc hải lam",
           "aliases": [
-            "aquamarine"
+            "aquamarine",
+            "ngọc xanh biển",
+            "đá aquamarine"
           ],
-          "rarity": 1.35
+          "rarity": 1.34
         },
         {
           "id": "gem_15",
           "canonical": "Peridot",
-          "aliases": [],
-          "rarity": 1.5
+          "aliases": [
+            "đá peridot",
+            "ngọc lục bảo chiều tà"
+          ],
+          "rarity": 1.52
         },
         {
           "id": "gem_16",
           "canonical": "Thạch anh vàng",
           "aliases": [
-            "citrine"
+            "citrine",
+            "đá citrine"
           ],
-          "rarity": 1.55
+          "rarity": 1.42
         },
         {
           "id": "gem_17",
           "canonical": "Đá vỏ chai",
           "aliases": [
             "obsidian",
-            "hac dien thach"
+            "hắc diện thạch",
+            "thủy tinh núi lửa"
           ],
-          "rarity": 1.35
+          "rarity": 1.2
         },
         {
           "id": "gem_18",
           "canonical": "Thanh kim thạch",
           "aliases": [
             "lapis lazuli",
-            "lapis"
+            "lapis",
+            "ngọc lưu ly",
+            "đá lưu ly"
           ],
-          "rarity": 1.55
+          "rarity": 1.3
         },
         {
           "id": "gem_19",
           "canonical": "Đá khổng tước",
           "aliases": [
-            "malachite"
+            "malachite",
+            "đá malachite"
           ],
-          "rarity": 1.7
+          "rarity": 1.62
         },
         {
           "id": "gem_20",
           "canonical": "Đá mặt trăng",
           "aliases": [
-            "moonstone"
+            "moonstone",
+            "đá moonstone"
           ],
-          "rarity": 1.55
+          "rarity": 1.44
         },
         {
           "id": "gem_21",
           "canonical": "Mã não",
           "aliases": [
-            "agate"
+            "agate",
+            "đá mã não",
+            "agat"
           ],
-          "rarity": 1.6
+          "rarity": 1.14
         },
         {
           "id": "gem_22",
           "canonical": "Ngọc bích đỏ",
           "aliases": [
-            "jasper"
+            "jasper",
+            "đá jasper"
           ],
-          "rarity": 1.65
+          "rarity": 1.64
         },
         {
           "id": "gem_23",
           "canonical": "Tourmaline",
-          "aliases": [],
-          "rarity": 1.8
+          "aliases": [
+            "tourmalin",
+            "đá tourmaline",
+            "bích tỷ"
+          ],
+          "rarity": 1.54
         },
         {
           "id": "gem_24",
           "canonical": "Zircon",
           "aliases": [
-            "cubic zirconia"
+            "đá zircon"
           ],
-          "rarity": 1.65
+          "rarity": 1.6
         },
         {
           "id": "gem_25",
           "canonical": "Tanzanite",
-          "aliases": [],
-          "rarity": 1.85
+          "aliases": [
+            "tanzanit",
+            "đá tanzanite"
+          ],
+          "rarity": 1.78
         },
         {
           "id": "gem_26",
           "canonical": "Alexandrite",
-          "aliases": [],
-          "rarity": 2.15
+          "aliases": [
+            "alexandrit",
+            "đá alexandrite"
+          ],
+          "rarity": 2.04
         },
         {
           "id": "gem_27",
           "canonical": "Morganite",
-          "aliases": [],
-          "rarity": 2.15
+          "aliases": [
+            "đá morganite"
+          ],
+          "rarity": 2.02
         },
         {
           "id": "gem_28",
           "canonical": "Spinel",
-          "aliases": [],
-          "rarity": 2.25
+          "aliases": [
+            "đá spinel"
+          ],
+          "rarity": 1.72
         },
         {
           "id": "gem_29",
           "canonical": "Beryl",
-          "aliases": [],
-          "rarity": 2.1
+          "aliases": [
+            "đá beryl"
+          ],
+          "rarity": 2.08
         },
         {
           "id": "gem_30",
           "canonical": "Đá xà cừ",
           "aliases": [
-            "labradorite"
+            "labradorite",
+            "đá labradorite"
           ],
-          "rarity": 2.05
+          "rarity": 1.76
         },
         {
           "id": "gem_31",
@@ -3806,39 +3853,686 @@
             "tiger eye",
             "tiger's eye"
           ],
-          "rarity": 1.6
+          "rarity": 1.32
         },
         {
           "id": "gem_32",
           "canonical": "Ngọc mã não đỏ",
           "aliases": [
-            "carnelian"
+            "carnelian",
+            "đá carnelian"
           ],
-          "rarity": 2.05
+          "rarity": 1.96
         },
         {
           "id": "gem_33",
           "canonical": "Fluorite",
-          "aliases": [],
-          "rarity": 2.15
+          "aliases": [
+            "fluorit",
+            "đá fluorite"
+          ],
+          "rarity": 1.88
         },
         {
           "id": "gem_34",
           "canonical": "Kunzite",
-          "aliases": [],
-          "rarity": 2.55
+          "aliases": [
+            "đá kunzite"
+          ],
+          "rarity": 2.34
         },
         {
           "id": "gem_35",
           "canonical": "Benitoite",
-          "aliases": [],
-          "rarity": 2.95
+          "aliases": [
+            "benitoit"
+          ],
+          "rarity": 2.82
         },
         {
           "id": "gem_36",
           "canonical": "Painite",
+          "aliases": [
+            "painit"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "gem_37",
+          "canonical": "Thạch anh tóc",
+          "aliases": [
+            "rutilated quartz",
+            "thạch anh tóc vàng",
+            "thạch anh tóc đen",
+            "thạch anh tóc đỏ",
+            "thạch anh tóc xanh"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "gem_38",
+          "canonical": "San hô đỏ",
+          "aliases": [
+            "red coral",
+            "đá san hô",
+            "san hô quý"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "gem_39",
+          "canonical": "Moissanite",
+          "aliases": [
+            "đá moissanite",
+            "kim cương moissanite"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "gem_40",
+          "canonical": "Cubic Zirconia",
+          "aliases": [
+            "đá cz",
+            "đá zirconia",
+            "zirconia"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "gem_41",
+          "canonical": "Đá vàng găm",
+          "aliases": [
+            "pyrite",
+            "pyrit",
+            "fools gold",
+            "fool's gold"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "gem_42",
+          "canonical": "Đá thiên thạch Tektite",
+          "aliases": [
+            "tektite",
+            "đá tectit",
+            "tectit",
+            "đá thiên thạch",
+            "đá cứt sao",
+            "indochinit"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "gem_43",
+          "canonical": "Đá mắt mèo Chrysoberyl",
+          "aliases": [
+            "chrysoberyl",
+            "kim lục bảo",
+            "đá mắt mèo"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "gem_44",
+          "canonical": "Đá mặt trời",
+          "aliases": [
+            "sunstone",
+            "đá sunstone",
+            "heliolite"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "gem_45",
+          "canonical": "Đá Aventurine",
+          "aliases": [
+            "aventurine",
+            "ngọc đông linh",
+            "thạch anh xanh aventurine"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "gem_46",
+          "canonical": "Thạch anh ưu linh",
+          "aliases": [
+            "lodolite",
+            "garden quartz",
+            "thạch anh rêu"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "gem_47",
+          "canonical": "Thạch anh dâu tây",
+          "aliases": [
+            "strawberry quartz"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "gem_48",
+          "canonical": "Đá Huyết thạch",
+          "aliases": [
+            "bloodstone",
+            "đá bloodstone",
+            "heliotrope",
+            "huyết thạch"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "gem_49",
+          "canonical": "Moldavite",
+          "aliases": [
+            "đá moldavite",
+            "vltavin",
+            "đá thiên thạch moldavite"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "gem_50",
+          "canonical": "Đá Amazonite",
+          "aliases": [
+            "amazonite",
+            "amazonit",
+            "đá thiên hà"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "gem_51",
+          "canonical": "Ametrine",
+          "aliases": [
+            "ametrin",
+            "thạch anh tím vàng"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "gem_52",
+          "canonical": "Canxedon",
+          "aliases": [
+            "chalcedony",
+            "đá chalcedony",
+            "ngọc tủy"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "gem_53",
+          "canonical": "Đá Sodalite",
+          "aliases": [
+            "sodalite"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "gem_54",
+          "canonical": "Huyền thạch",
+          "aliases": [
+            "jet",
+            "đá jet",
+            "than huyền"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "gem_55",
+          "canonical": "Đá đào hoa",
+          "aliases": [
+            "rhodochrosite",
+            "đá rhodochrosite"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "gem_56",
+          "canonical": "Rhodonite",
+          "aliases": [
+            "rhodonit",
+            "đá rhodonite"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "gem_57",
+          "canonical": "Selenite",
+          "aliases": [
+            "đá selenite",
+            "thạch cao selenite"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "gem_58",
+          "canonical": "Howlite",
+          "aliases": [
+            "đá howlite"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "gem_59",
+          "canonical": "Larimar",
+          "aliases": [
+            "đá larimar",
+            "blue pectolite"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "gem_60",
+          "canonical": "Chu sa",
+          "aliases": [
+            "cinnabar",
+            "thần sa"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "gem_61",
+          "canonical": "Canxit",
+          "aliases": [
+            "calcite",
+            "đá canxit"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "gem_62",
+          "canonical": "Hematite",
+          "aliases": [
+            "hematit",
+            "đá hematit",
+            "quặng hematit"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "gem_63",
+          "canonical": "Serpentine",
+          "aliases": [
+            "đá serpentine",
+            "xà vân thạch"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "gem_64",
+          "canonical": "Chrysocolla",
+          "aliases": [
+            "đá chrysocolla",
+            "crysocolla"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "gem_65",
+          "canonical": "Kyanite",
+          "aliases": [
+            "kyanit",
+            "đá kyanite"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "gem_66",
+          "canonical": "Apatit",
+          "aliases": [
+            "apatite",
+            "đá apatit"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "gem_67",
+          "canonical": "Charoite",
+          "aliases": [
+            "charoit",
+            "đá charoite"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "gem_68",
+          "canonical": "Azurite",
+          "aliases": [
+            "azurit",
+            "lam đồng khoáng"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "gem_69",
+          "canonical": "Ngọc đế quang",
+          "aliases": [
+            "chrysoprase",
+            "đá chrysoprase"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "gem_70",
+          "canonical": "Unakite",
+          "aliases": [
+            "đá unakite"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "gem_71",
+          "canonical": "Lepidolite",
+          "aliases": [
+            "đá lepidolite"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "gem_72",
+          "canonical": "Ammolite",
+          "aliases": [
+            "ammolit",
+            "đá ammolite"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "gem_73",
+          "canonical": "Prehnite",
+          "aliases": [
+            "đá prehnite"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "gem_74",
+          "canonical": "Iolite",
+          "aliases": [
+            "iolit",
+            "cordierite"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "gem_75",
+          "canonical": "Pietersite",
+          "aliases": [
+            "đá pietersite"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "gem_76",
+          "canonical": "Sugilite",
+          "aliases": [
+            "đá sugilite"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "gem_77",
+          "canonical": "Zultanite",
+          "aliases": [
+            "csarite",
+            "diaspore"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "gem_78",
+          "canonical": "Beryl đỏ",
+          "aliases": [
+            "red beryl",
+            "bixbite",
+            "bixbit"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "gem_79",
+          "canonical": "Heliodor",
+          "aliases": [
+            "beryl vàng"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "gem_80",
+          "canonical": "Goshenite",
+          "aliases": [
+            "beryl trắng"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "gem_81",
+          "canonical": "Dioptase",
+          "aliases": [
+            "đá dioptase"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "gem_82",
+          "canonical": "Sphalerite",
+          "aliases": [
+            "sphalerit"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "gem_83",
+          "canonical": "Titanite",
+          "aliases": [
+            "titanit",
+            "sphene"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "gem_84",
+          "canonical": "Celestine",
+          "aliases": [
+            "celestin",
+            "celestite"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "gem_85",
+          "canonical": "Zoisite",
+          "aliases": [
+            "zoisit"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "gem_86",
+          "canonical": "Danburite",
+          "aliases": [
+            "đá danburite"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "gem_87",
+          "canonical": "Andalusite",
+          "aliases": [
+            "andalusit"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "gem_88",
+          "canonical": "Hiddenite",
+          "aliases": [
+            "spodumene xanh"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "gem_89",
+          "canonical": "Spodumene",
+          "aliases": [
+            "spodumen"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "gem_90",
+          "canonical": "Hùng hoàng",
+          "aliases": [
+            "realgar"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "gem_91",
+          "canonical": "Corundum",
+          "aliases": [
+            "cương ngọc"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "gem_92",
+          "canonical": "Idocrase",
+          "aliases": [
+            "vesuvianite",
+            "vesuvianit"
+          ],
+          "rarity": 2.26
+        },
+        {
+          "id": "gem_93",
+          "canonical": "Diopside",
+          "aliases": [
+            "chrome diopside"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "gem_94",
+          "canonical": "Scapolite",
+          "aliases": [
+            "scapolit"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "gem_95",
+          "canonical": "Periclase",
           "aliases": [],
-          "rarity": 2.9
+          "rarity": 2.32
+        },
+        {
+          "id": "gem_96",
+          "canonical": "Cassiterite",
+          "aliases": [
+            "cassiterit",
+            "quặng thiếc"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "gem_97",
+          "canonical": "Scheelite",
+          "aliases": [
+            "scheelit"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "gem_98",
+          "canonical": "Rhodizite",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "gem_99",
+          "canonical": "Sinhalite",
+          "aliases": [
+            "sinhalit"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "gem_100",
+          "canonical": "Amblygonite",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "gem_101",
+          "canonical": "Kornerupine",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "gem_102",
+          "canonical": "Axinite",
+          "aliases": [
+            "axinit"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "gem_103",
+          "canonical": "Euclase",
+          "aliases": [
+            "euclas"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "gem_104",
+          "canonical": "Phenakite",
+          "aliases": [
+            "phenakit"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "gem_105",
+          "canonical": "Musgravite",
+          "aliases": [
+            "musgravit"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "gem_106",
+          "canonical": "Grandidierite",
+          "aliases": [
+            "grandidierit"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "gem_107",
+          "canonical": "Jeremejevite",
+          "aliases": [
+            "jeremejevit"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "gem_108",
+          "canonical": "Serendibite",
+          "aliases": [
+            "serendibit"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "gem_109",
+          "canonical": "Taaffeite",
+          "aliases": [
+            "taaffeit"
+          ],
+          "rarity": 2.92
         }
       ]
     },
@@ -7373,6 +8067,2763 @@
             "Jamaican ibis"
           ],
           "rarity": 2.95
+        }
+      ]
+    },
+    {
+      "id": "vietnam_birds",
+      "prompt": "Kể tên một Loài chim ở Việt Nam",
+      "category": "Khoa học & Tự nhiên",
+      "hint": "Chỉ tính các loài chim phân bố tự nhiên hoặc sinh sống tại Việt Nam (thuộc danh sách loài chim tại Việt Nam trên Wikipedia tiếng Việt).",
+      "answers": [
+        {
+          "id": "bird_0",
+          "canonical": "Sẻ nhà",
+          "aliases": [
+            "chim sẻ",
+            "sẻ"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "bird_1",
+          "canonical": "Bồ câu",
+          "aliases": [
+            "gầm ghì đá",
+            "chim bồ câu",
+            "bồ câu đá",
+            "bồ câu nhà",
+            "bồ câu việt nam"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "bird_2",
+          "canonical": "Cò trắng",
+          "aliases": [
+            "cò",
+            "cò ta"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "bird_3",
+          "canonical": "Chào mào",
+          "aliases": [
+            "chào mào ria đỏ"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "bird_4",
+          "canonical": "Công",
+          "aliases": [
+            "công lục",
+            "công java",
+            "công lục đông dương",
+            "chim công"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "bird_5",
+          "canonical": "Vịt trời",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "bird_6",
+          "canonical": "Nhạn bụng trắng",
+          "aliases": [
+            "chim én",
+            "én",
+            "én nhà"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "bird_7",
+          "canonical": "Yến hàng",
+          "aliases": [
+            "chim yến",
+            "yến sào"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "bird_8",
+          "canonical": "Chích chòe than",
+          "aliases": [
+            "chích chòe"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "bird_9",
+          "canonical": "Sáo nâu",
+          "aliases": [
+            "sáo",
+            "chim sáo"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "bird_10",
+          "canonical": "Cu gáy",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "bird_11",
+          "canonical": "Họa mi",
+          "aliases": [
+            "chim họa mi"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "bird_12",
+          "canonical": "Vành khuyên Nhật Bản",
+          "aliases": [
+            "vành khuyên",
+            "chim vành khuyên"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "bird_13",
+          "canonical": "Sếu đầu đỏ",
+          "aliases": [
+            "sếu",
+            "sếu cổ trụi",
+            "sếu sarus"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "bird_14",
+          "canonical": "Hồng hoàng",
+          "aliases": [
+            "phượng hoàng đất"
+          ],
+          "rarity": 1.25
+        },
+        {
+          "id": "bird_15",
+          "canonical": "Vẹt ngực đỏ",
+          "aliases": [
+            "vẹt",
+            "két"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "bird_16",
+          "canonical": "Bồng chanh",
+          "aliases": [
+            "bói cá",
+            "chim bói cá",
+            "bói cá sông"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "bird_17",
+          "canonical": "Sơn ca",
+          "aliases": [
+            "sơn ca phương đông"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "bird_18",
+          "canonical": "Quạ khoang",
+          "aliases": [
+            "quạ",
+            "con quạ"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bird_19",
+          "canonical": "Đại bàng bụng trắng",
+          "aliases": [
+            "đại bàng"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "bird_20",
+          "canonical": "Gà rừng",
+          "aliases": [
+            "gà rừng lông đỏ",
+            "gà rừng việt nam"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "bird_21",
+          "canonical": "Vàng anh gáy đen",
+          "aliases": [
+            "vàng anh",
+            "hoàng anh",
+            "hoàng oanh"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "bird_22",
+          "canonical": "Chích chòe lửa",
+          "aliases": [
+            "chích chòe đuôi trắng"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "bird_23",
+          "canonical": "Cà cưỡng",
+          "aliases": [
+            "sáo sậu"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "bird_24",
+          "canonical": "Yểng",
+          "aliases": [
+            "nhồng",
+            "sáo đá"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bird_25",
+          "canonical": "Chim sâu lưng đỏ",
+          "aliases": [
+            "chim sâu"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "bird_26",
+          "canonical": "Bìm bịp lớn",
+          "aliases": [
+            "bìm bịp"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "bird_27",
+          "canonical": "Tu hú châu Á",
+          "aliases": [
+            "tu hú",
+            "tu hú trung quốc"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "bird_28",
+          "canonical": "Cuốc ngực trắng",
+          "aliases": [
+            "cuốc",
+            "quốc"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "bird_29",
+          "canonical": "Cú lợn lưng xám",
+          "aliases": [
+            "cú lợn",
+            "chim lợn"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "bird_30",
+          "canonical": "Cú mèo khoang cổ",
+          "aliases": [
+            "cú mèo",
+            "chim cú"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bird_31",
+          "canonical": "Gõ kiến xanh hông đỏ",
+          "aliases": [
+            "gõ kiến",
+            "chim gõ kiến"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "bird_32",
+          "canonical": "Trĩ đỏ",
+          "aliases": [
+            "chim trĩ",
+            "trĩ đỏ khoang cổ"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "bird_33",
+          "canonical": "Trĩ sao",
+          "aliases": [
+            "trĩ sao việt nam"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "bird_34",
+          "canonical": "Gà lôi trắng",
+          "aliases": [
+            "gà lôi"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "bird_35",
+          "canonical": "Ngỗng trời",
+          "aliases": [
+            "ngỗng xám"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "bird_36",
+          "canonical": "Vịt cổ xanh",
+          "aliases": [],
+          "rarity": 1.44
+        },
+        {
+          "id": "bird_37",
+          "canonical": "Uyên ương",
+          "aliases": [
+            "vịt uyên ương"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bird_38",
+          "canonical": "Cò bợ",
+          "aliases": [
+            "cò ma",
+            "cò cói"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "bird_39",
+          "canonical": "Vạc",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "bird_40",
+          "canonical": "Diệc xám",
+          "aliases": [
+            "diệc"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "bird_41",
+          "canonical": "Bồ nông chân xám",
+          "aliases": [
+            "bồ nông"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "bird_42",
+          "canonical": "Chèo bẻo đen",
+          "aliases": [
+            "chèo bẻo"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "bird_43",
+          "canonical": "Giang sen",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "bird_44",
+          "canonical": "Già đẫy Java",
+          "aliases": [
+            "già đẫy"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "bird_45",
+          "canonical": "Hạc cổ trắng",
+          "aliases": [
+            "hạc"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "bird_46",
+          "canonical": "Cò lửa lùn",
+          "aliases": [
+            "cò lửa"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "bird_47",
+          "canonical": "Cò nhạn",
+          "aliases": [
+            "cò ốc"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "bird_48",
+          "canonical": "Cò ruồi",
+          "aliases": [],
+          "rarity": 1.56
+        },
+        {
+          "id": "bird_49",
+          "canonical": "Diều lửa",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "bird_50",
+          "canonical": "Diều hoa Miến Điện",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "bird_51",
+          "canonical": "Cắt lớn",
+          "aliases": [
+            "chim cắt"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bird_52",
+          "canonical": "Ó cá",
+          "aliases": [
+            "ưng biển",
+            "chim ó cá"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "bird_53",
+          "canonical": "Kền kền đầu đỏ",
+          "aliases": [
+            "kền kền"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "bird_54",
+          "canonical": "Gà lôi lam mào trắng",
+          "aliases": [
+            "gà lôi việt nam"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "bird_55",
+          "canonical": "Gà lôi hông tía",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "bird_56",
+          "canonical": "Đa đa",
+          "aliases": [
+            "chim đa đa"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bird_57",
+          "canonical": "Chim cút Nhật Bản",
+          "aliases": [
+            "chim cút",
+            "cút nhật bản"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "bird_58",
+          "canonical": "Bói cá nhỏ",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "bird_59",
+          "canonical": "Sả đầu nâu",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "bird_60",
+          "canonical": "Hút mật đỏ",
+          "aliases": [
+            "chim hút mật"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "bird_61",
+          "canonical": "Chìa vôi trắng",
+          "aliases": [
+            "chìa vôi"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bird_62",
+          "canonical": "Đầu rìu",
+          "aliases": [
+            "chim đầu rìu"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "bird_63",
+          "canonical": "Cốc đế",
+          "aliases": [
+            "còng cọc"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "bird_64",
+          "canonical": "Điên điển phương Đông",
+          "aliases": [
+            "chim cổ rắn",
+            "điên điển"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "bird_65",
+          "canonical": "Sáo sậu đầu trắng",
+          "aliases": [
+            "sáo ngực đỏ"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "bird_66",
+          "canonical": "Sáo đá mỏ đỏ",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "bird_67",
+          "canonical": "Vẹt đầu hồng",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "bird_68",
+          "canonical": "Cu sen",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "bird_69",
+          "canonical": "Cu ngói",
+          "aliases": [],
+          "rarity": 1.76
+        },
+        {
+          "id": "bird_70",
+          "canonical": "Chim khách",
+          "aliases": [],
+          "rarity": 1.78
+        },
+        {
+          "id": "bird_71",
+          "canonical": "Giẻ cùi",
+          "aliases": [
+            "giẻ cùi mỏ đỏ"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "bird_72",
+          "canonical": "Cú vọ mặt trắng",
+          "aliases": [
+            "cú vọ"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "bird_73",
+          "canonical": "Le nâu",
+          "aliases": [
+            "le le"
+          ],
+          "rarity": 1.85
+        },
+        {
+          "id": "bird_74",
+          "canonical": "Ngan cánh trắng",
+          "aliases": [],
+          "rarity": 1.86
+        },
+        {
+          "id": "bird_75",
+          "canonical": "Cò thìa mặt đen",
+          "aliases": [
+            "cò mỏ thìa"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "bird_76",
+          "canonical": "Cò quăm cánh xanh",
+          "aliases": [
+            "cò quăm vai trắng"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "bird_77",
+          "canonical": "Cò quăm lớn",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "bird_78",
+          "canonical": "Cò quăm đầu đen",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "bird_79",
+          "canonical": "Gà lôi lam đuôi trắng",
+          "aliases": [
+            "gà lôi hà tĩnh"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "bird_80",
+          "canonical": "Gà tiền mặt đỏ",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "bird_81",
+          "canonical": "Gà lôi tía",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "bird_82",
+          "canonical": "Niệc cổ hung",
+          "aliases": [],
+          "rarity": 1.95
+        },
+        {
+          "id": "bird_83",
+          "canonical": "Niệc nâu",
+          "aliases": [],
+          "rarity": 1.96
+        },
+        {
+          "id": "bird_84",
+          "canonical": "Cao cát phương đông",
+          "aliases": [
+            "cao cát bụng trắng"
+          ],
+          "rarity": 1.96
+        },
+        {
+          "id": "bird_85",
+          "canonical": "Yến sào đen",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "bird_86",
+          "canonical": "Gõ kiến xanh đầu đỏ",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "bird_87",
+          "canonical": "Đuôi cụt đầu đỏ",
+          "aliases": [
+            "đuôi cụt lam"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "bird_88",
+          "canonical": "Mỏ rộng xanh",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "bird_89",
+          "canonical": "Nuốc đầu đỏ",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "bird_90",
+          "canonical": "Hút mật đuôi chẻ",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "bird_91",
+          "canonical": "Vành khuyên sườn hung",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "bird_92",
+          "canonical": "Sẻ đồng ngực vàng",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "bird_93",
+          "canonical": "Sẻ đồng mặt đen",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "bird_94",
+          "canonical": "Nhạn đít đỏ",
+          "aliases": [
+            "nhạn phao câu đỏ"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "bird_95",
+          "canonical": "Hải âu mặt trắng",
+          "aliases": [
+            "hải âu"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "bird_96",
+          "canonical": "Cốc biển bụng trắng",
+          "aliases": [
+            "cốc biển"
+          ],
+          "rarity": 2.15
+        },
+        {
+          "id": "bird_97",
+          "canonical": "Chim điên bụng trắng",
+          "aliases": [
+            "chim điên"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "bird_98",
+          "canonical": "Cò lùn hung",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "bird_99",
+          "canonical": "Bồ câu Nicoba",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "bird_100",
+          "canonical": "Diệc lửa",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "bird_101",
+          "canonical": "Ô tác Bengal",
+          "aliases": [
+            "ô tác nam á"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "bird_102",
+          "canonical": "Sếu cổ đen",
+          "aliases": [],
+          "rarity": 2.3
+        },
+        {
+          "id": "bird_103",
+          "canonical": "Đại bàng đen",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "bird_104",
+          "canonical": "Đại bàng núi",
+          "aliases": [
+            "diều núi"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "bird_105",
+          "canonical": "Diều Ấn Độ",
+          "aliases": [],
+          "rarity": 2.36
+        },
+        {
+          "id": "bird_106",
+          "canonical": "Cắt bụng hung",
+          "aliases": [],
+          "rarity": 2.38
+        },
+        {
+          "id": "bird_107",
+          "canonical": "Cốc đế nhỏ",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "bird_108",
+          "canonical": "Cò trắng Trung Quốc",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "bird_109",
+          "canonical": "Cò bợ Mã Lai",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "bird_110",
+          "canonical": "Diệc Sumatra",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "bird_111",
+          "canonical": "Khướu đầu đen má xám",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "bird_112",
+          "canonical": "Khướu đầu trắng",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "bird_113",
+          "canonical": "Chích chòe nước nhỏ",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "bird_114",
+          "canonical": "Chích chòe nước trán trắng",
+          "aliases": [],
+          "rarity": 2.54
+        },
+        {
+          "id": "bird_115",
+          "canonical": "Bồ câu vằn",
+          "aliases": [],
+          "rarity": 2.56
+        },
+        {
+          "id": "bird_116",
+          "canonical": "Vẹt đầu xám",
+          "aliases": [],
+          "rarity": 2.58
+        },
+        {
+          "id": "bird_117",
+          "canonical": "Cu xanh chân vàng",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "bird_118",
+          "canonical": "Bạc má mào",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "bird_119",
+          "canonical": "Bách thanh vằn",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "bird_120",
+          "canonical": "Phướn đất",
+          "aliases": [
+            "phướn đất mỏ đỏ san hô"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "bird_121",
+          "canonical": "Mi núi Bà",
+          "aliases": [
+            "mi langbiang"
+          ],
+          "rarity": 2.76
+        },
+        {
+          "id": "bird_122",
+          "canonical": "Chích bụi Đà Lạt",
+          "aliases": [
+            "locustella idonea"
+          ],
+          "rarity": 2.86
+        },
+        {
+          "id": "bird_123",
+          "canonical": "Cò lạo xám",
+          "aliases": [],
+          "rarity": 2.94
+        }
+      ]
+    },
+    {
+      "id": "human_anatomy",
+      "prompt": "Kể tên một Cơ quan, Xương hoặc Bộ phận Cơ thể người",
+      "category": "Khoa học & Tự nhiên",
+      "hint": "Nội tạng, xương, khớp, cơ, tuyến, dây thần kinh, mạch máu và các bộ phận bên ngoài cơ thể người đều được chấp nhận.",
+      "answers": [
+        {
+          "id": "anat_0",
+          "canonical": "Tim",
+          "aliases": [
+            "trái tim"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anat_1",
+          "canonical": "Phổi",
+          "aliases": [
+            "lá phổi"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "anat_2",
+          "canonical": "Gan",
+          "aliases": [],
+          "rarity": 1.0
+        },
+        {
+          "id": "anat_3",
+          "canonical": "Thận",
+          "aliases": [
+            "quả thận"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "anat_4",
+          "canonical": "Dạ dày",
+          "aliases": [
+            "bao tử"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "anat_5",
+          "canonical": "Não",
+          "aliases": [
+            "bộ não",
+            "não bộ"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "anat_6",
+          "canonical": "Mắt",
+          "aliases": [
+            "đôi mắt"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "anat_7",
+          "canonical": "Tai",
+          "aliases": [
+            "đôi tai"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "anat_8",
+          "canonical": "Mũi",
+          "aliases": [],
+          "rarity": 1.1
+        },
+        {
+          "id": "anat_9",
+          "canonical": "Miệng",
+          "aliases": [],
+          "rarity": 1.12
+        },
+        {
+          "id": "anat_10",
+          "canonical": "Da",
+          "aliases": [
+            "làn da"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "anat_11",
+          "canonical": "Đầu",
+          "aliases": [],
+          "rarity": 1.2
+        },
+        {
+          "id": "anat_12",
+          "canonical": "Tay",
+          "aliases": [
+            "cánh tay",
+            "bàn tay"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anat_13",
+          "canonical": "Chân",
+          "aliases": [
+            "bàn chân"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "anat_14",
+          "canonical": "Răng",
+          "aliases": [],
+          "rarity": 1.22
+        },
+        {
+          "id": "anat_15",
+          "canonical": "Lưỡi",
+          "aliases": [],
+          "rarity": 1.22
+        },
+        {
+          "id": "anat_16",
+          "canonical": "Cổ",
+          "aliases": [],
+          "rarity": 1.24
+        },
+        {
+          "id": "anat_17",
+          "canonical": "Ngực",
+          "aliases": [],
+          "rarity": 1.24
+        },
+        {
+          "id": "anat_18",
+          "canonical": "Bụng",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "anat_19",
+          "canonical": "Lưng",
+          "aliases": [],
+          "rarity": 1.25
+        },
+        {
+          "id": "anat_20",
+          "canonical": "Vai",
+          "aliases": [],
+          "rarity": 1.26
+        },
+        {
+          "id": "anat_21",
+          "canonical": "Xương sườn",
+          "aliases": [],
+          "rarity": 1.28
+        },
+        {
+          "id": "anat_22",
+          "canonical": "Cột sống",
+          "aliases": [
+            "xương sống"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "anat_23",
+          "canonical": "Xương sọ",
+          "aliases": [
+            "hộp sọ",
+            "sọ"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "anat_24",
+          "canonical": "Ruột non",
+          "aliases": [],
+          "rarity": 1.3
+        },
+        {
+          "id": "anat_25",
+          "canonical": "Ruột già",
+          "aliases": [
+            "đại tràng"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "anat_26",
+          "canonical": "Ruột thừa",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "anat_27",
+          "canonical": "Thực quản",
+          "aliases": [],
+          "rarity": 1.34
+        },
+        {
+          "id": "anat_28",
+          "canonical": "Khí quản",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "anat_29",
+          "canonical": "Thanh quản",
+          "aliases": [],
+          "rarity": 1.36
+        },
+        {
+          "id": "anat_30",
+          "canonical": "Cổ họng",
+          "aliases": [
+            "họng",
+            "hầu"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "anat_31",
+          "canonical": "Tụy",
+          "aliases": [
+            "tuyến tụy"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "anat_32",
+          "canonical": "Lách",
+          "aliases": [
+            "lá lách"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "anat_33",
+          "canonical": "Bàng quang",
+          "aliases": [
+            "bóng đái"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "anat_34",
+          "canonical": "Tủy sống",
+          "aliases": [],
+          "rarity": 1.4
+        },
+        {
+          "id": "anat_35",
+          "canonical": "Tủy xương",
+          "aliases": [],
+          "rarity": 1.42
+        },
+        {
+          "id": "anat_36",
+          "canonical": "Màng nhĩ",
+          "aliases": [],
+          "rarity": 1.42
+        },
+        {
+          "id": "anat_37",
+          "canonical": "Đồng tử",
+          "aliases": [
+            "con ngươi"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "anat_38",
+          "canonical": "Giác mạc",
+          "aliases": [],
+          "rarity": 1.45
+        },
+        {
+          "id": "anat_39",
+          "canonical": "Động mạch",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "anat_40",
+          "canonical": "Tĩnh mạch",
+          "aliases": [],
+          "rarity": 1.46
+        },
+        {
+          "id": "anat_41",
+          "canonical": "Móng tay",
+          "aliases": [
+            "móng chân"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "anat_42",
+          "canonical": "Tóc",
+          "aliases": [],
+          "rarity": 1.48
+        },
+        {
+          "id": "anat_43",
+          "canonical": "Túi mật",
+          "aliases": [],
+          "rarity": 1.5
+        },
+        {
+          "id": "anat_44",
+          "canonical": "Tá tràng",
+          "aliases": [],
+          "rarity": 1.52
+        },
+        {
+          "id": "anat_45",
+          "canonical": "Hậu môn",
+          "aliases": [],
+          "rarity": 1.52
+        },
+        {
+          "id": "anat_46",
+          "canonical": "Trực tràng",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "anat_47",
+          "canonical": "Phế quản",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "anat_48",
+          "canonical": "Cơ hoành",
+          "aliases": [],
+          "rarity": 1.56
+        },
+        {
+          "id": "anat_49",
+          "canonical": "Tuyến giáp",
+          "aliases": [],
+          "rarity": 1.56
+        },
+        {
+          "id": "anat_50",
+          "canonical": "Tuyến mồ hôi",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "anat_51",
+          "canonical": "Tuyến nước bọt",
+          "aliases": [],
+          "rarity": 1.58
+        },
+        {
+          "id": "anat_52",
+          "canonical": "Tuyến lệ",
+          "aliases": [],
+          "rarity": 1.6
+        },
+        {
+          "id": "anat_53",
+          "canonical": "Amidan",
+          "aliases": [
+            "hạch amidan"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "anat_54",
+          "canonical": "Võng mạc",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "anat_55",
+          "canonical": "Thủy tinh thể",
+          "aliases": [],
+          "rarity": 1.62
+        },
+        {
+          "id": "anat_56",
+          "canonical": "Mống mắt",
+          "aliases": [],
+          "rarity": 1.64
+        },
+        {
+          "id": "anat_57",
+          "canonical": "Lông mày",
+          "aliases": [
+            "chân mày"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "anat_58",
+          "canonical": "Lông mi",
+          "aliases": [],
+          "rarity": 1.65
+        },
+        {
+          "id": "anat_59",
+          "canonical": "Xương đùi",
+          "aliases": [],
+          "rarity": 1.66
+        },
+        {
+          "id": "anat_60",
+          "canonical": "Xương chậu",
+          "aliases": [],
+          "rarity": 1.68
+        },
+        {
+          "id": "anat_61",
+          "canonical": "Xương đòn",
+          "aliases": [
+            "xương quai xanh"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "anat_62",
+          "canonical": "Xương bả vai",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "anat_63",
+          "canonical": "Xương ức",
+          "aliases": [],
+          "rarity": 1.7
+        },
+        {
+          "id": "anat_64",
+          "canonical": "Xương bánh chè",
+          "aliases": [],
+          "rarity": 1.72
+        },
+        {
+          "id": "anat_65",
+          "canonical": "Xương hàm",
+          "aliases": [
+            "xương hàm dưới",
+            "xương hàm trên"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "anat_66",
+          "canonical": "Xương cụt",
+          "aliases": [],
+          "rarity": 1.74
+        },
+        {
+          "id": "anat_67",
+          "canonical": "Xương gót",
+          "aliases": [],
+          "rarity": 1.75
+        },
+        {
+          "id": "anat_68",
+          "canonical": "Cơ bắp tay",
+          "aliases": [
+            "bắp tay",
+            "cơ nhị đầu",
+            "biceps"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "anat_69",
+          "canonical": "Cơ bụng",
+          "aliases": [],
+          "rarity": 1.78
+        },
+        {
+          "id": "anat_70",
+          "canonical": "Đầu gối",
+          "aliases": [
+            "khớp gối"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "anat_71",
+          "canonical": "Khuỷu tay",
+          "aliases": [
+            "cùi chỏ"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "anat_72",
+          "canonical": "Đĩa đệm",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "anat_73",
+          "canonical": "Cổ tay",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "anat_74",
+          "canonical": "Mắt cá chân",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "anat_75",
+          "canonical": "Tuyến yên",
+          "aliases": [],
+          "rarity": 1.86
+        },
+        {
+          "id": "anat_76",
+          "canonical": "Tuyến thượng thận",
+          "aliases": [],
+          "rarity": 1.88
+        },
+        {
+          "id": "anat_77",
+          "canonical": "Dây chằng chéo",
+          "aliases": [
+            "acl",
+            "dây chằng chéo trước"
+          ],
+          "rarity": 1.9
+        },
+        {
+          "id": "anat_78",
+          "canonical": "Tuyến tùng",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "anat_79",
+          "canonical": "Tuyến ức",
+          "aliases": [],
+          "rarity": 1.94
+        },
+        {
+          "id": "anat_80",
+          "canonical": "Tuyến tiền liệt",
+          "aliases": [],
+          "rarity": 1.96
+        },
+        {
+          "id": "anat_81",
+          "canonical": "Hồi hải mã",
+          "aliases": [
+            "hippocampus"
+          ],
+          "rarity": 1.98
+        },
+        {
+          "id": "anat_82",
+          "canonical": "Hạch hạnh nhân",
+          "aliases": [
+            "amygdala"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "anat_83",
+          "canonical": "Tiểu não",
+          "aliases": [],
+          "rarity": 2.02
+        },
+        {
+          "id": "anat_84",
+          "canonical": "Thân não",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "anat_85",
+          "canonical": "Vỏ não",
+          "aliases": [],
+          "rarity": 2.05
+        },
+        {
+          "id": "anat_86",
+          "canonical": "Dây thần kinh thị giác",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "anat_87",
+          "canonical": "Dây thần kinh tọa",
+          "aliases": [],
+          "rarity": 2.08
+        },
+        {
+          "id": "anat_88",
+          "canonical": "Dây thanh quản",
+          "aliases": [
+            "dây thanh âm"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anat_89",
+          "canonical": "Nắp thanh quản",
+          "aliases": [
+            "thanh thiệt"
+          ],
+          "rarity": 2.1
+        },
+        {
+          "id": "anat_90",
+          "canonical": "Ốc tai",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "anat_91",
+          "canonical": "Tiền đình",
+          "aliases": [
+            "hệ tiền đình"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "anat_92",
+          "canonical": "Mao mạch",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "anat_93",
+          "canonical": "Động mạch chủ",
+          "aliases": [],
+          "rarity": 2.14
+        },
+        {
+          "id": "anat_94",
+          "canonical": "Tĩnh mạch chủ",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "anat_95",
+          "canonical": "Màng ngoài tim",
+          "aliases": [],
+          "rarity": 2.16
+        },
+        {
+          "id": "anat_96",
+          "canonical": "Màng phổi",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "anat_97",
+          "canonical": "Màng não",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "anat_98",
+          "canonical": "Xương cánh tay",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "anat_99",
+          "canonical": "Xương quay",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "anat_100",
+          "canonical": "Xương trụ",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "anat_101",
+          "canonical": "Xương chày",
+          "aliases": [],
+          "rarity": 2.24
+        },
+        {
+          "id": "anat_102",
+          "canonical": "Xương mác",
+          "aliases": [],
+          "rarity": 2.26
+        },
+        {
+          "id": "anat_103",
+          "canonical": "Gân Achilles",
+          "aliases": [
+            "gân gót",
+            "gân a sin"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "anat_104",
+          "canonical": "Lưỡi gà",
+          "aliases": [
+            "uvula"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "anat_105",
+          "canonical": "Xương bàn đạp",
+          "aliases": [],
+          "rarity": 2.32
+        },
+        {
+          "id": "anat_106",
+          "canonical": "Xương búa",
+          "aliases": [],
+          "rarity": 2.34
+        },
+        {
+          "id": "anat_107",
+          "canonical": "Xương đe",
+          "aliases": [],
+          "rarity": 2.36
+        },
+        {
+          "id": "anat_108",
+          "canonical": "Xương móng",
+          "aliases": [
+            "hyoid"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "anat_109",
+          "canonical": "Xương gò má",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "anat_110",
+          "canonical": "Xương lá mía",
+          "aliases": [],
+          "rarity": 2.42
+        },
+        {
+          "id": "anat_111",
+          "canonical": "Xương bướm",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "anat_112",
+          "canonical": "Xương sàng",
+          "aliases": [],
+          "rarity": 2.46
+        },
+        {
+          "id": "anat_113",
+          "canonical": "Xương thái dương",
+          "aliases": [],
+          "rarity": 2.48
+        },
+        {
+          "id": "anat_114",
+          "canonical": "Xương chẩm",
+          "aliases": [],
+          "rarity": 2.5
+        },
+        {
+          "id": "anat_115",
+          "canonical": "Sụn chêm",
+          "aliases": [],
+          "rarity": 2.52
+        },
+        {
+          "id": "anat_116",
+          "canonical": "Nhau thai",
+          "aliases": [],
+          "rarity": 2.54
+        },
+        {
+          "id": "anat_117",
+          "canonical": "Ống dẫn trứng",
+          "aliases": [
+            "vòi trứng"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "anat_118",
+          "canonical": "Hồi tràng",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "anat_119",
+          "canonical": "Hỗng tràng",
+          "aliases": [],
+          "rarity": 2.62
+        },
+        {
+          "id": "anat_120",
+          "canonical": "Manh tràng",
+          "aliases": [],
+          "rarity": 2.64
+        },
+        {
+          "id": "anat_121",
+          "canonical": "Vòi nhĩ",
+          "aliases": [
+            "ống eustachian",
+            "eustachian tube"
+          ],
+          "rarity": 2.74
+        },
+        {
+          "id": "anat_122",
+          "canonical": "Thể chai",
+          "aliases": [
+            "corpus callosum"
+          ],
+          "rarity": 2.84
+        },
+        {
+          "id": "anat_123",
+          "canonical": "Cơ ức đòn chũm",
+          "aliases": [
+            "sternocleidomastoid"
+          ],
+          "rarity": 2.94
+        }
+      ]
+    },
+    {
+      "id": "scientific_units",
+      "prompt": "Kể tên một Đơn vị đo lường Khoa học",
+      "category": "Khoa học & Tự nhiên",
+      "hint": "Đơn vị đo lường vật lý, hóa học, thiên văn, bức xạ và kỹ thuật đều được chấp nhận (không tính đơn vị tiền tệ).",
+      "answers": [
+        {
+          "id": "unit_0",
+          "canonical": "Mét",
+          "aliases": [
+            "m",
+            "meter",
+            "metre"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "unit_1",
+          "canonical": "Kilôgam",
+          "aliases": [
+            "kg",
+            "kilogram",
+            "ký",
+            "ki lô gam"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "unit_2",
+          "canonical": "Giây",
+          "aliases": [
+            "s",
+            "sec",
+            "second"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "unit_3",
+          "canonical": "Lít",
+          "aliases": [
+            "l",
+            "liter",
+            "litre"
+          ],
+          "rarity": 1.0
+        },
+        {
+          "id": "unit_4",
+          "canonical": "Kilômét",
+          "aliases": [
+            "km",
+            "kilometer",
+            "cây số",
+            "ki lô mét"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "unit_5",
+          "canonical": "Xentimét",
+          "aliases": [
+            "cm",
+            "centimeter",
+            "xen ti mét"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "unit_6",
+          "canonical": "Gam",
+          "aliases": [
+            "g",
+            "gram",
+            "gr"
+          ],
+          "rarity": 1.03
+        },
+        {
+          "id": "unit_7",
+          "canonical": "Độ C",
+          "aliases": [
+            "celsius",
+            "độ bách phân",
+            "độ xê",
+            "°c"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "unit_8",
+          "canonical": "Vôn",
+          "aliases": [
+            "v",
+            "volt"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "unit_9",
+          "canonical": "Oát",
+          "aliases": [
+            "w",
+            "watt"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "unit_10",
+          "canonical": "Phút",
+          "aliases": [
+            "min",
+            "minute"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "unit_11",
+          "canonical": "Giờ",
+          "aliases": [
+            "hr",
+            "hour"
+          ],
+          "rarity": 1.02
+        },
+        {
+          "id": "unit_12",
+          "canonical": "Milimét",
+          "aliases": [
+            "mm",
+            "millimeter",
+            "mi li mét"
+          ],
+          "rarity": 1.04
+        },
+        {
+          "id": "unit_13",
+          "canonical": "Tấn",
+          "aliases": [
+            "ton",
+            "tonne"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "unit_14",
+          "canonical": "Mililít",
+          "aliases": [
+            "ml",
+            "milliliter",
+            "mi li lít"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "unit_15",
+          "canonical": "Mét khối",
+          "aliases": [
+            "m3",
+            "m³"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "unit_16",
+          "canonical": "Mét vuông",
+          "aliases": [
+            "m2",
+            "m²"
+          ],
+          "rarity": 1.06
+        },
+        {
+          "id": "unit_17",
+          "canonical": "Hécta",
+          "aliases": [
+            "ha",
+            "hectare",
+            "héc ta"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "unit_18",
+          "canonical": "Ampe",
+          "aliases": [
+            "amp",
+            "ampere",
+            "am pe"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "unit_19",
+          "canonical": "Ôm",
+          "aliases": [
+            "ohm",
+            "ω"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "unit_20",
+          "canonical": "Niutơn",
+          "aliases": [
+            "newton",
+            "niu tơn"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "unit_21",
+          "canonical": "Jun",
+          "aliases": [
+            "joule"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "unit_22",
+          "canonical": "Héc",
+          "aliases": [
+            "hz",
+            "hertz"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "unit_23",
+          "canonical": "Kilôoát",
+          "aliases": [
+            "kw",
+            "kilowatt",
+            "ki lô oát"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "unit_24",
+          "canonical": "Kilôoát giờ",
+          "aliases": [
+            "kwh",
+            "số điện"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "unit_25",
+          "canonical": "Độ F",
+          "aliases": [
+            "fahrenheit",
+            "°f"
+          ],
+          "rarity": 1.1
+        },
+        {
+          "id": "unit_26",
+          "canonical": "Kelvin",
+          "aliases": [
+            "độ k",
+            "độ kelvin"
+          ],
+          "rarity": 1.14
+        },
+        {
+          "id": "unit_27",
+          "canonical": "Mol",
+          "aliases": [
+            "mole",
+            "môn"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "unit_28",
+          "canonical": "Pascal",
+          "aliases": [
+            "pa"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "unit_29",
+          "canonical": "Miligam",
+          "aliases": [
+            "mg",
+            "milligram",
+            "mi li gam"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "unit_30",
+          "canonical": "Nanômét",
+          "aliases": [
+            "nm",
+            "nanometer",
+            "na nô mét"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "unit_31",
+          "canonical": "Micrômét",
+          "aliases": [
+            "µm",
+            "micrometer",
+            "micron",
+            "mi crô mét"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "unit_32",
+          "canonical": "Năm ánh sáng",
+          "aliases": [
+            "light year",
+            "light-year"
+          ],
+          "rarity": 1.19
+        },
+        {
+          "id": "unit_33",
+          "canonical": "Hải lý",
+          "aliases": [
+            "nautical mile",
+            "nmi"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "unit_34",
+          "canonical": "Dặm",
+          "aliases": [
+            "mile",
+            "mi"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "unit_35",
+          "canonical": "Inch",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "unit_36",
+          "canonical": "Foot",
+          "aliases": [
+            "ft",
+            "feet"
+          ],
+          "rarity": 1.22
+        },
+        {
+          "id": "unit_37",
+          "canonical": "Pound",
+          "aliases": [
+            "lb",
+            "lbs",
+            "pao"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "unit_38",
+          "canonical": "Calo",
+          "aliases": [
+            "cal",
+            "calorie",
+            "kcal",
+            "kilocalo"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "unit_39",
+          "canonical": "Decibel",
+          "aliases": [
+            "db"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "unit_40",
+          "canonical": "Mã lực",
+          "aliases": [
+            "hp",
+            "horsepower",
+            "sức ngựa"
+          ],
+          "rarity": 1.18
+        },
+        {
+          "id": "unit_41",
+          "canonical": "Ounce",
+          "aliases": [
+            "oz",
+            "ao xơ"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "unit_42",
+          "canonical": "Yard",
+          "aliases": [
+            "yd"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "unit_43",
+          "canonical": "Độ góc",
+          "aliases": [
+            "degree",
+            "độ"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "unit_44",
+          "canonical": "Radian",
+          "aliases": [
+            "rad"
+          ],
+          "rarity": 1.36
+        },
+        {
+          "id": "unit_45",
+          "canonical": "Atmosphere",
+          "aliases": [
+            "atm",
+            "át mốt phe"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "unit_46",
+          "canonical": "Bar",
+          "aliases": [],
+          "rarity": 1.34
+        },
+        {
+          "id": "unit_47",
+          "canonical": "PSI",
+          "aliases": [],
+          "rarity": 1.35
+        },
+        {
+          "id": "unit_48",
+          "canonical": "Carat",
+          "aliases": [
+            "ct",
+            "ca ra"
+          ],
+          "rarity": 1.28
+        },
+        {
+          "id": "unit_49",
+          "canonical": "Diop",
+          "aliases": [
+            "đi ốp",
+            "diopter"
+          ],
+          "rarity": 1.24
+        },
+        {
+          "id": "unit_50",
+          "canonical": "Culông",
+          "aliases": [
+            "coulomb",
+            "cu lông"
+          ],
+          "rarity": 1.3
+        },
+        {
+          "id": "unit_51",
+          "canonical": "Fara",
+          "aliases": [
+            "farad",
+            "fa ra"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "unit_52",
+          "canonical": "Tesla",
+          "aliases": [],
+          "rarity": 1.32
+        },
+        {
+          "id": "unit_53",
+          "canonical": "Vêbe",
+          "aliases": [
+            "wb",
+            "weber"
+          ],
+          "rarity": 1.54
+        },
+        {
+          "id": "unit_54",
+          "canonical": "Henry",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "unit_55",
+          "canonical": "Lumen",
+          "aliases": [
+            "lm"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "unit_56",
+          "canonical": "Lux",
+          "aliases": [
+            "lx"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "unit_57",
+          "canonical": "Candela",
+          "aliases": [
+            "cd"
+          ],
+          "rarity": 1.5
+        },
+        {
+          "id": "unit_58",
+          "canonical": "Becquerel",
+          "aliases": [
+            "bq"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "unit_59",
+          "canonical": "Sievert",
+          "aliases": [
+            "sv"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "unit_60",
+          "canonical": "Gray",
+          "aliases": [
+            "gy"
+          ],
+          "rarity": 1.64
+        },
+        {
+          "id": "unit_61",
+          "canonical": "Electron-volt",
+          "aliases": [
+            "ev",
+            "electronvolt"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "unit_62",
+          "canonical": "Đơn vị thiên văn",
+          "aliases": [
+            "au",
+            "astronomical unit"
+          ],
+          "rarity": 1.46
+        },
+        {
+          "id": "unit_63",
+          "canonical": "Parsec",
+          "aliases": [
+            "pc"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "unit_64",
+          "canonical": "Hải lý trên giờ",
+          "aliases": [
+            "knot",
+            "kn",
+            "hải lý/giờ"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "unit_65",
+          "canonical": "Số Mach",
+          "aliases": [
+            "mach"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "unit_66",
+          "canonical": "Mét trên giây",
+          "aliases": [
+            "m/s"
+          ],
+          "rarity": 1.16
+        },
+        {
+          "id": "unit_67",
+          "canonical": "Kilômét trên giờ",
+          "aliases": [
+            "km/h",
+            "kmh"
+          ],
+          "rarity": 1.08
+        },
+        {
+          "id": "unit_68",
+          "canonical": "Vòng trên phút",
+          "aliases": [
+            "rpm"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "unit_69",
+          "canonical": "Torr",
+          "aliases": [
+            "mmhg",
+            "milimét thủy ngân"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "unit_70",
+          "canonical": "Angstrom",
+          "aliases": [
+            "å"
+          ],
+          "rarity": 1.52
+        },
+        {
+          "id": "unit_71",
+          "canonical": "Bit",
+          "aliases": [],
+          "rarity": 1.18
+        },
+        {
+          "id": "unit_72",
+          "canonical": "Byte",
+          "aliases": [],
+          "rarity": 1.15
+        },
+        {
+          "id": "unit_73",
+          "canonical": "Steradian",
+          "aliases": [
+            "sr"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "unit_74",
+          "canonical": "Dalton",
+          "aliases": [
+            "amu",
+            "đơn vị khối lượng nguyên tử"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "unit_75",
+          "canonical": "Curie",
+          "aliases": [
+            "ci"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "unit_76",
+          "canonical": "Röntgen",
+          "aliases": [
+            "roentgen",
+            "rơnghen"
+          ],
+          "rarity": 1.68
+        },
+        {
+          "id": "unit_77",
+          "canonical": "BTU",
+          "aliases": [
+            "british thermal unit"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "unit_78",
+          "canonical": "Acre",
+          "aliases": [
+            "mẫu anh"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "unit_79",
+          "canonical": "Gallon",
+          "aliases": [
+            "ga lông"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "unit_80",
+          "canonical": "Pint",
+          "aliases": [
+            "pt"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "unit_81",
+          "canonical": "Barrel",
+          "aliases": [
+            "bbl",
+            "thùng dầu"
+          ],
+          "rarity": 1.4
+        },
+        {
+          "id": "unit_82",
+          "canonical": "Femtomét",
+          "aliases": [
+            "fermi",
+            "fm"
+          ],
+          "rarity": 1.7
+        },
+        {
+          "id": "unit_83",
+          "canonical": "Siemens",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "unit_84",
+          "canonical": "Gauss",
+          "aliases": [],
+          "rarity": 1.78
+        },
+        {
+          "id": "unit_85",
+          "canonical": "Maxwell",
+          "aliases": [],
+          "rarity": 2.04
+        },
+        {
+          "id": "unit_86",
+          "canonical": "Oersted",
+          "aliases": [],
+          "rarity": 2.06
+        },
+        {
+          "id": "unit_87",
+          "canonical": "Dyne",
+          "aliases": [
+            "dyn",
+            "đin"
+          ],
+          "rarity": 1.86
+        },
+        {
+          "id": "unit_88",
+          "canonical": "Erg",
+          "aliases": [],
+          "rarity": 1.9
+        },
+        {
+          "id": "unit_89",
+          "canonical": "Poise",
+          "aliases": [],
+          "rarity": 1.96
+        },
+        {
+          "id": "unit_90",
+          "canonical": "Stokes",
+          "aliases": [],
+          "rarity": 1.98
+        },
+        {
+          "id": "unit_91",
+          "canonical": "Debye",
+          "aliases": [],
+          "rarity": 2.0
+        },
+        {
+          "id": "unit_92",
+          "canonical": "Faraday",
+          "aliases": [],
+          "rarity": 1.82
+        },
+        {
+          "id": "unit_93",
+          "canonical": "Katal",
+          "aliases": [
+            "kat"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "unit_94",
+          "canonical": "Nit",
+          "aliases": [],
+          "rarity": 1.44
+        },
+        {
+          "id": "unit_95",
+          "canonical": "Slug",
+          "aliases": [],
+          "rarity": 2.1
+        },
+        {
+          "id": "unit_96",
+          "canonical": "Fathom",
+          "aliases": [
+            "sải biển"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "unit_97",
+          "canonical": "Svedberg",
+          "aliases": [],
+          "rarity": 2.28
+        },
+        {
+          "id": "unit_98",
+          "canonical": "Jansky",
+          "aliases": [
+            "jy"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "unit_99",
+          "canonical": "Độ dài Planck",
+          "aliases": [
+            "planck length"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "unit_100",
+          "canonical": "Thời gian Planck",
+          "aliases": [
+            "planck time"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "unit_101",
+          "canonical": "Khối lượng Planck",
+          "aliases": [
+            "planck mass"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "unit_102",
+          "canonical": "Nhiệt độ Planck",
+          "aliases": [
+            "planck temperature"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "unit_103",
+          "canonical": "Độ Rankine",
+          "aliases": [
+            "rankine"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "unit_104",
+          "canonical": "Độ Réaumur",
+          "aliases": [
+            "réaumur"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "unit_105",
+          "canonical": "Barn",
+          "aliases": [],
+          "rarity": 2.22
+        },
+        {
+          "id": "unit_106",
+          "canonical": "Furlong",
+          "aliases": [],
+          "rarity": 2.12
+        },
+        {
+          "id": "unit_107",
+          "canonical": "Stone",
+          "aliases": [],
+          "rarity": 1.84
+        },
+        {
+          "id": "unit_108",
+          "canonical": "Grain",
+          "aliases": [],
+          "rarity": 1.92
+        },
+        {
+          "id": "unit_109",
+          "canonical": "Rem",
+          "aliases": [
+            "roentgen equivalent man"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "unit_110",
+          "canonical": "Lambert",
+          "aliases": [],
+          "rarity": 2.36
+        },
+        {
+          "id": "unit_111",
+          "canonical": "Sone",
+          "aliases": [],
+          "rarity": 2.4
+        },
+        {
+          "id": "unit_112",
+          "canonical": "Phon",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "unit_113",
+          "canonical": "Gal",
+          "aliases": [
+            "galileo"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "unit_114",
+          "canonical": "Shake",
+          "aliases": [],
+          "rarity": 2.54
+        },
+        {
+          "id": "unit_115",
+          "canonical": "Shed",
+          "aliases": [],
+          "rarity": 2.6
+        },
+        {
+          "id": "unit_116",
+          "canonical": "Darcy",
+          "aliases": [],
+          "rarity": 2.66
+        },
+        {
+          "id": "unit_117",
+          "canonical": "Rydberg",
+          "aliases": [],
+          "rarity": 2.76
+        },
+        {
+          "id": "unit_118",
+          "canonical": "Smoot",
+          "aliases": [],
+          "rarity": 2.86
+        },
+        {
+          "id": "unit_119",
+          "canonical": "Banana Equivalent Dose",
+          "aliases": [
+            "liều tương đương chuối",
+            "bed"
+          ],
+          "rarity": 2.94
         }
       ]
     }

@@ -16,11 +16,12 @@
           "canonical": "Piano",
           "aliases": [
             "grand piano",
+            "upright piano",
             "keyboard",
-            "dan piano",
-            "duong cam"
+            "đàn piano",
+            "dương cầm"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "inst_1",
@@ -28,20 +29,22 @@
           "aliases": [
             "acoustic guitar",
             "electric guitar",
-            "dan ghi ta",
-            "ghi ta"
+            "đàn ghi ta",
+            "ghi ta",
+            "lục huyền cầm"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "inst_2",
           "canonical": "Violin",
           "aliases": [
             "fiddle",
-            "vi o long",
-            "vi cam"
+            "vi ô lông",
+            "vĩ cầm",
+            "đàn violin"
           ],
-          "rarity": 1
+          "rarity": 1.05
         },
         {
           "id": "inst_3",
@@ -50,16 +53,18 @@
             "drums",
             "drum",
             "drum kit",
-            "drum set"
+            "drum set",
+            "dàn trống"
           ],
-          "rarity": 1
+          "rarity": 1.0
         },
         {
           "id": "inst_4",
           "canonical": "Sáo",
           "aliases": [
             "flute",
-            "sao truc"
+            "sáo trúc",
+            "sáo ngang"
           ],
           "rarity": 1.05
         },
@@ -69,45 +74,54 @@
           "aliases": [
             "trumpet"
           ],
-          "rarity": 1.05
+          "rarity": 1.12
         },
         {
           "id": "inst_6",
           "canonical": "Saxophone",
           "aliases": [
             "sax",
-            "ken sax"
+            "kèn sax",
+            "kèn saxophone"
           ],
-          "rarity": 1.1
+          "rarity": 1.12
         },
         {
           "id": "inst_7",
           "canonical": "Clarinet",
-          "aliases": [],
-          "rarity": 1.15
+          "aliases": [
+            "kèn clarinet"
+          ],
+          "rarity": 1.4
         },
         {
           "id": "inst_8",
           "canonical": "Cello",
           "aliases": [
-            "violoncello"
+            "violoncello",
+            "đàn cello",
+            "xen lô"
           ],
-          "rarity": 1.15
+          "rarity": 1.25
         },
         {
           "id": "inst_9",
           "canonical": "Trombone",
-          "aliases": [],
-          "rarity": 1.2
+          "aliases": [
+            "kèn trombone",
+            "kèn trượt"
+          ],
+          "rarity": 1.46
         },
         {
           "id": "inst_10",
           "canonical": "Đàn Hạc",
           "aliases": [
             "harp",
-            "dan harp"
+            "hạc cầm",
+            "đàn harp"
           ],
-          "rarity": 1.2
+          "rarity": 1.22
         },
         {
           "id": "inst_11",
@@ -115,117 +129,138 @@
           "aliases": [
             "bass guitar",
             "bass",
-            "electric bass"
+            "electric bass",
+            "đàn bass"
           ],
-          "rarity": 1.15
+          "rarity": 1.18
         },
         {
           "id": "inst_12",
           "canonical": "Contrabass",
           "aliases": [
             "double bass",
-            "upright bass"
+            "upright bass",
+            "đại hồ cầm"
           ],
-          "rarity": 1.45
+          "rarity": 1.48
         },
         {
           "id": "inst_13",
           "canonical": "Ukulele",
           "aliases": [
-            "uke"
+            "uke",
+            "đàn ukulele"
           ],
-          "rarity": 1.2
+          "rarity": 1.16
         },
         {
           "id": "inst_14",
           "canonical": "Banjo",
-          "aliases": [],
-          "rarity": 1.25
+          "aliases": [
+            "đàn banjo"
+          ],
+          "rarity": 1.46
         },
         {
           "id": "inst_15",
           "canonical": "Đàn Phong cầm",
           "aliases": [
             "accordion",
-            "ac cooc de ong"
+            "ác coóc đê ông",
+            "phong cầm",
+            "kèn xếp"
           ],
-          "rarity": 1.3
+          "rarity": 1.25
         },
         {
           "id": "inst_16",
           "canonical": "Harmonica",
           "aliases": [
             "mouth organ",
-            "ken mieng"
+            "kèn miệng",
+            "kèn harmonica"
           ],
-          "rarity": 1.25
+          "rarity": 1.18
         },
         {
           "id": "inst_17",
           "canonical": "Tuba",
           "aliases": [
-            "ken tuba"
+            "kèn tuba"
           ],
-          "rarity": 1.3
+          "rarity": 1.47
         },
         {
           "id": "inst_18",
           "canonical": "Kèn Cor",
           "aliases": [
             "french horn",
-            "horn"
+            "horn",
+            "kèn pháp",
+            "kèn co"
           ],
-          "rarity": 1.35
+          "rarity": 1.48
         },
         {
           "id": "inst_19",
           "canonical": "Oboe",
           "aliases": [
-            "ken oboe"
+            "kèn oboe",
+            "ô boa"
           ],
-          "rarity": 1.45
+          "rarity": 1.64
         },
         {
           "id": "inst_20",
           "canonical": "Bassoon",
-          "aliases": [],
-          "rarity": 1.55
+          "aliases": [
+            "kèn bassoon",
+            "pha gốt"
+          ],
+          "rarity": 1.7
         },
         {
           "id": "inst_21",
           "canonical": "Viola",
-          "aliases": [],
-          "rarity": 1.4
+          "aliases": [
+            "đàn viola"
+          ],
+          "rarity": 1.47
         },
         {
           "id": "inst_22",
           "canonical": "Mộc cầm",
           "aliases": [
-            "xylophone"
+            "xylophone",
+            "đàn mộc cầm"
           ],
-          "rarity": 1.35
+          "rarity": 1.3
         },
         {
           "id": "inst_23",
           "canonical": "Marimba",
-          "aliases": [],
-          "rarity": 1.6
+          "aliases": [
+            "đàn marimba"
+          ],
+          "rarity": 1.68
         },
         {
           "id": "inst_24",
           "canonical": "Trống lắc tay",
           "aliases": [
-            "tambourine"
+            "tambourine",
+            "trống lục lạc"
           ],
-          "rarity": 1.3
+          "rarity": 1.22
         },
         {
           "id": "inst_25",
           "canonical": "Kẻng tam giác",
           "aliases": [
-            "triangle"
+            "triangle",
+            "tam giác chuông"
           ],
-          "rarity": 1.35
+          "rarity": 1.3
         },
         {
           "id": "inst_26",
@@ -234,34 +269,43 @@
             "bagpipes",
             "bagpipe"
           ],
-          "rarity": 1.45
+          "rarity": 1.38
         },
         {
           "id": "inst_27",
           "canonical": "Mandolin",
-          "aliases": [],
-          "rarity": 1.55
+          "aliases": [
+            "đàn mandolin"
+          ],
+          "rarity": 1.52
         },
         {
           "id": "inst_28",
           "canonical": "Harpsichord",
-          "aliases": [],
-          "rarity": 1.65
+          "aliases": [
+            "cembalo",
+            "clavecin",
+            "đàn clavecin"
+          ],
+          "rarity": 1.68
         },
         {
           "id": "inst_29",
           "canonical": "Đại phong cầm",
           "aliases": [
             "organ",
-            "pipe organ"
+            "pipe organ",
+            "đàn đại phong cầm"
           ],
-          "rarity": 1.4
+          "rarity": 1.36
         },
         {
           "id": "inst_30",
           "canonical": "Synthesizer",
           "aliases": [
-            "synth"
+            "synth",
+            "đàn synthesizer",
+            "máy tổng hợp âm"
           ],
           "rarity": 1.4
         },
@@ -272,16 +316,17 @@
             "bongos",
             "bongo"
           ],
-          "rarity": 1.5
+          "rarity": 1.45
         },
         {
           "id": "inst_32",
           "canonical": "Trống định âm",
           "aliases": [
             "timpani",
-            "kettle drum"
+            "kettle drum",
+            "kettledrum"
           ],
-          "rarity": 1.75
+          "rarity": 1.7
         },
         {
           "id": "inst_33",
@@ -289,48 +334,58 @@
           "aliases": [
             "sitar"
           ],
-          "rarity": 1.75
+          "rarity": 1.54
         },
         {
           "id": "inst_34",
           "canonical": "Didgeridoo",
-          "aliases": [],
-          "rarity": 1.8
+          "aliases": [
+            "kèn didgeridoo"
+          ],
+          "rarity": 1.9
         },
         {
           "id": "inst_35",
           "canonical": "Theremin",
-          "aliases": [],
-          "rarity": 2.05
+          "aliases": [
+            "đàn theremin"
+          ],
+          "rarity": 1.9
         },
         {
           "id": "inst_36",
           "canonical": "Ocarina",
-          "aliases": [],
-          "rarity": 1.8
+          "aliases": [
+            "sáo ocarina"
+          ],
+          "rarity": 1.56
         },
         {
           "id": "inst_37",
           "canonical": "Kalimba",
           "aliases": [
             "thumb piano",
-            "dan kalimba"
+            "đàn kalimba",
+            "piano ngón tay"
           ],
-          "rarity": 1.95
+          "rarity": 1.4
         },
         {
           "id": "inst_38",
           "canonical": "Hurdy-Gurdy",
           "aliases": [
-            "hurdy gurdy"
+            "hurdy gurdy",
+            "đàn quay tay"
           ],
-          "rarity": 2.45
+          "rarity": 2.26
         },
         {
           "id": "inst_39",
           "canonical": "Balalaika",
-          "aliases": [],
-          "rarity": 2.4
+          "aliases": [
+            "đàn balalaika"
+          ],
+          "rarity": 1.96
         },
         {
           "id": "inst_40",
@@ -338,28 +393,1064 @@
           "aliases": [
             "koto"
           ],
-          "rarity": 2.35
+          "rarity": 1.86
         },
         {
           "id": "inst_41",
           "canonical": "Đàn Nhị",
           "aliases": [
             "erhu",
-            "dan co"
+            "đàn cò",
+            "nhị hồ"
           ],
-          "rarity": 2.5
+          "rarity": 1.28
         },
         {
           "id": "inst_42",
           "canonical": "Glockenspiel",
-          "aliases": [],
-          "rarity": 2
+          "aliases": [
+            "chuông phiến",
+            "thanh kim cầm"
+          ],
+          "rarity": 1.98
         },
         {
           "id": "inst_43",
           "canonical": "Sousaphone",
+          "aliases": [
+            "kèn sousaphone"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "inst_44",
+          "canonical": "Đàn Bầu",
+          "aliases": [
+            "độc huyền cầm",
+            "đàn độc huyền"
+          ],
+          "rarity": 1.12
+        },
+        {
+          "id": "inst_45",
+          "canonical": "Đàn Tranh",
+          "aliases": [
+            "đàn thập lục",
+            "thập lục"
+          ],
+          "rarity": 1.15
+        },
+        {
+          "id": "inst_46",
+          "canonical": "Cồng chiêng",
+          "aliases": [
+            "chiêng",
+            "cồng",
+            "gong"
+          ],
+          "rarity": 1.2
+        },
+        {
+          "id": "inst_47",
+          "canonical": "Đàn Nguyệt",
+          "aliases": [
+            "đàn kìm",
+            "nguyệt cầm"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "inst_48",
+          "canonical": "Trống đồng",
+          "aliases": [
+            "trống đồng đông sơn"
+          ],
+          "rarity": 1.26
+        },
+        {
+          "id": "inst_49",
+          "canonical": "Đàn T'rưng",
+          "aliases": [
+            "t'rưng",
+            "đàn trưng"
+          ],
+          "rarity": 1.32
+        },
+        {
+          "id": "inst_50",
+          "canonical": "Đàn Tỳ bà",
+          "aliases": [
+            "tỳ bà",
+            "pipa",
+            "đàn pipa"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "inst_51",
+          "canonical": "Đàn Đá",
+          "aliases": [
+            "thạch cầm"
+          ],
+          "rarity": 1.34
+        },
+        {
+          "id": "inst_52",
+          "canonical": "Trống Cajon",
+          "aliases": [
+            "cajon",
+            "trống hộp"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_53",
+          "canonical": "Melodica",
+          "aliases": [
+            "kèn phím",
+            "pianica",
+            "đàn thổi"
+          ],
+          "rarity": 1.35
+        },
+        {
+          "id": "inst_54",
+          "canonical": "Chũm chọe",
+          "aliases": [
+            "não bạt",
+            "cymbal",
+            "cymbals",
+            "chập cheng",
+            "xập xõa"
+          ],
+          "rarity": 1.38
+        },
+        {
+          "id": "inst_55",
+          "canonical": "Trống cơm",
           "aliases": [],
+          "rarity": 1.38
+        },
+        {
+          "id": "inst_56",
+          "canonical": "Khèn Mông",
+          "aliases": [
+            "khèn",
+            "khèn h'mông",
+            "khèn bè",
+            "khaen"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "inst_57",
+          "canonical": "Maracas",
+          "aliases": [
+            "lục lạc maracas",
+            "xúc xắc maracas"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "inst_58",
+          "canonical": "Sáo dọc",
+          "aliases": [
+            "recorder",
+            "sáo recorder"
+          ],
+          "rarity": 1.42
+        },
+        {
+          "id": "inst_59",
+          "canonical": "Mõ",
+          "aliases": [
+            "mõ gỗ",
+            "mõ sừng trâu",
+            "mộc ngư"
+          ],
+          "rarity": 1.43
+        },
+        {
+          "id": "inst_60",
+          "canonical": "Sáo Tiêu",
+          "aliases": [
+            "tiêu",
+            "động tiêu",
+            "xiao"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "inst_61",
+          "canonical": "Kèn Vuvuzela",
+          "aliases": [
+            "vuvuzela"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "inst_62",
+          "canonical": "Cổ tranh",
+          "aliases": [
+            "guzheng",
+            "đàn cổ tranh"
+          ],
+          "rarity": 1.44
+        },
+        {
+          "id": "inst_63",
+          "canonical": "Sáo Mèo",
+          "aliases": [
+            "sáo mông",
+            "sáo h'mông",
+            "sáo mèo kép",
+            "sáo mông kép"
+          ],
+          "rarity": 1.45
+        },
+        {
+          "id": "inst_64",
+          "canonical": "Trống Snare",
+          "aliases": [
+            "snare drum",
+            "trống lẫy"
+          ],
+          "rarity": 1.48
+        },
+        {
+          "id": "inst_65",
+          "canonical": "Kazoo",
+          "aliases": [
+            "kèn kazoo"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "inst_66",
+          "canonical": "Sáo Pan",
+          "aliases": [
+            "pan flute",
+            "panpipes",
+            "sáo trúc pan"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "inst_67",
+          "canonical": "Đàn Tính",
+          "aliases": [
+            "tính tẩu",
+            "đàn tính tẩu"
+          ],
+          "rarity": 1.49
+        },
+        {
+          "id": "inst_68",
+          "canonical": "Đàn Đáy",
+          "aliases": [],
+          "rarity": 1.54
+        },
+        {
+          "id": "inst_69",
+          "canonical": "Đàn Lyre",
+          "aliases": [
+            "lyre",
+            "đàn lia",
+            "lia cầm"
+          ],
+          "rarity": 1.55
+        },
+        {
+          "id": "inst_70",
+          "canonical": "Song loan",
+          "aliases": [
+            "song lang"
+          ],
+          "rarity": 1.56
+        },
+        {
+          "id": "inst_71",
+          "canonical": "Đàn K'lông pút",
+          "aliases": [
+            "k'lông pút",
+            "klông pút",
+            "đàn klông pút"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "inst_72",
+          "canonical": "Đàn Tam",
+          "aliases": [
+            "tam huyền",
+            "tam huyền cầm"
+          ],
+          "rarity": 1.58
+        },
+        {
+          "id": "inst_73",
+          "canonical": "Đàn Tam thập lục",
+          "aliases": [
+            "tam thập lục",
+            "đàn ba sáu",
+            "yangqin"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "inst_74",
+          "canonical": "Trống Taiko",
+          "aliases": [
+            "taiko"
+          ],
+          "rarity": 1.6
+        },
+        {
+          "id": "inst_75",
+          "canonical": "Đàn Môi",
+          "aliases": [
+            "kèn môi",
+            "jaw harp",
+            "jew's harp",
+            "jews harp"
+          ],
+          "rarity": 1.62
+        },
+        {
+          "id": "inst_76",
+          "canonical": "Cowbell",
+          "aliases": [
+            "chuông bò"
+          ],
+          "rarity": 1.65
+        },
+        {
+          "id": "inst_77",
+          "canonical": "Đàn Lute",
+          "aliases": [
+            "lute",
+            "đàn luýt"
+          ],
+          "rarity": 1.66
+        },
+        {
+          "id": "inst_78",
+          "canonical": "Kèn Bầu",
+          "aliases": [
+            "kèn bóp",
+            "kèn loa",
+            "suona",
+            "tỏa nột"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "inst_79",
+          "canonical": "Trống Handpan",
+          "aliases": [
+            "handpan",
+            "hang drum"
+          ],
+          "rarity": 1.72
+        },
+        {
+          "id": "inst_80",
+          "canonical": "Trống Djembe",
+          "aliases": [
+            "djembe"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "inst_81",
+          "canonical": "Trống Conga",
+          "aliases": [
+            "conga"
+          ],
+          "rarity": 1.74
+        },
+        {
+          "id": "inst_82",
+          "canonical": "Keytar",
+          "aliases": [
+            "đàn keytar"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_83",
+          "canonical": "Sinh tiền",
+          "aliases": [
+            "sênh tiền"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_84",
+          "canonical": "Phách",
+          "aliases": [
+            "phách tre",
+            "phách gỗ"
+          ],
+          "rarity": 1.75
+        },
+        {
+          "id": "inst_85",
+          "canonical": "Máy đánh trống",
+          "aliases": [
+            "drum machine",
+            "trống máy"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "inst_86",
+          "canonical": "Cổ cầm",
+          "aliases": [
+            "guqin",
+            "đàn cổ cầm",
+            "thất huyền cầm"
+          ],
+          "rarity": 1.76
+        },
+        {
+          "id": "inst_87",
+          "canonical": "Piccolo",
+          "aliases": [
+            "sáo piccolo"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "inst_88",
+          "canonical": "Trống Tabla",
+          "aliases": [
+            "tabla"
+          ],
+          "rarity": 1.78
+        },
+        {
+          "id": "inst_89",
+          "canonical": "Otamatone",
+          "aliases": [],
+          "rarity": 1.78
+        },
+        {
+          "id": "inst_90",
+          "canonical": "Kèn Lá",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_91",
+          "canonical": "Đàn Sến",
+          "aliases": [],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_92",
+          "canonical": "Trống Chầu",
+          "aliases": [
+            "trống đế"
+          ],
+          "rarity": 1.8
+        },
+        {
+          "id": "inst_93",
+          "canonical": "Tù và vỏ ốc",
+          "aliases": [
+            "conch shell",
+            "conch horn",
+            "kèn vỏ ốc"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "inst_94",
+          "canonical": "Castanets",
+          "aliases": [
+            "phách tây ban nha"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "inst_95",
+          "canonical": "Chuông ống",
+          "aliases": [
+            "tubular bells",
+            "orchestral chimes",
+            "chimes"
+          ],
+          "rarity": 1.82
+        },
+        {
+          "id": "inst_96",
+          "canonical": "Kèn Bugle",
+          "aliases": [
+            "bugle",
+            "kèn hiệu"
+          ],
+          "rarity": 1.83
+        },
+        {
+          "id": "inst_97",
+          "canonical": "Sáo Bầu",
+          "aliases": [
+            "hulusi",
+            "hồ lô ti",
+            "sáo hồ lô"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "inst_98",
+          "canonical": "Trống thép",
+          "aliases": [
+            "steelpan",
+            "steel drum",
+            "trống chảo thép"
+          ],
+          "rarity": 1.84
+        },
+        {
+          "id": "inst_99",
+          "canonical": "Đàn Shamisen",
+          "aliases": [
+            "shamisen"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "inst_100",
+          "canonical": "Tin whistle",
+          "aliases": [
+            "penny whistle",
+            "sáo ireland",
+            "sáo thiếc"
+          ],
+          "rarity": 1.88
+        },
+        {
+          "id": "inst_101",
+          "canonical": "Kèn Alphorn",
+          "aliases": [
+            "alphorn",
+            "kèn núi an pơ"
+          ],
+          "rarity": 1.92
+        },
+        {
+          "id": "inst_102",
+          "canonical": "Zither",
+          "aliases": [
+            "đàn zither"
+          ],
+          "rarity": 1.94
+        },
+        {
+          "id": "inst_103",
+          "canonical": "Concertina",
+          "aliases": [
+            "đàn concertina"
+          ],
+          "rarity": 1.95
+        },
+        {
+          "id": "inst_104",
+          "canonical": "Dulcimer",
+          "aliases": [
+            "hammered dulcimer",
+            "appalachian dulcimer",
+            "đàn dulcimer"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "inst_105",
+          "canonical": "Đàn Gayageum",
+          "aliases": [
+            "gayageum"
+          ],
+          "rarity": 2.0
+        },
+        {
+          "id": "inst_106",
+          "canonical": "Vibraphone",
+          "aliases": [
+            "đàn rung",
+            "đàn vibraphone"
+          ],
+          "rarity": 2.02
+        },
+        {
+          "id": "inst_107",
+          "canonical": "Đàn Gáo",
+          "aliases": [
+            "đàn hồ"
+          ],
+          "rarity": 2.04
+        },
+        {
+          "id": "inst_108",
+          "canonical": "Đàn Mã đầu cầm",
+          "aliases": [
+            "mã đầu cầm",
+            "morin khuur",
+            "đàn morin khuur"
+          ],
+          "rarity": 2.05
+        },
+        {
+          "id": "inst_109",
+          "canonical": "Bandoneon",
+          "aliases": [
+            "đàn bandoneon"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "inst_110",
+          "canonical": "Angklung",
+          "aliases": [
+            "nhạc cụ angklung"
+          ],
+          "rarity": 2.06
+        },
+        {
+          "id": "inst_111",
+          "canonical": "Celesta",
+          "aliases": [
+            "đàn celesta"
+          ],
+          "rarity": 2.08
+        },
+        {
+          "id": "inst_112",
+          "canonical": "Trống Darbuka",
+          "aliases": [
+            "darbuka",
+            "doumbek"
+          ],
           "rarity": 2.1
+        },
+        {
+          "id": "inst_113",
+          "canonical": "Cornet",
+          "aliases": [
+            "kèn cornet"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "inst_114",
+          "canonical": "Euphonium",
+          "aliases": [
+            "kèn euphonium"
+          ],
+          "rarity": 2.12
+        },
+        {
+          "id": "inst_115",
+          "canonical": "Đàn Đoản",
+          "aliases": [
+            "đàn tứ",
+            "đàn tứ tròn",
+            "đàn nhật",
+            "đoản cầm"
+          ],
+          "rarity": 2.14
+        },
+        {
+          "id": "inst_116",
+          "canonical": "Đàn Oud",
+          "aliases": [
+            "oud"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "inst_117",
+          "canonical": "Cor anglais",
+          "aliases": [
+            "english horn",
+            "kèn cor anglais",
+            "kèn anh"
+          ],
+          "rarity": 2.16
+        },
+        {
+          "id": "inst_118",
+          "canonical": "Đàn Goong",
+          "aliases": [
+            "goong"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "inst_119",
+          "canonical": "Đàn Biwa",
+          "aliases": [
+            "biwa"
+          ],
+          "rarity": 2.18
+        },
+        {
+          "id": "inst_120",
+          "canonical": "Stylophone",
+          "aliases": [],
+          "rarity": 2.18
+        },
+        {
+          "id": "inst_121",
+          "canonical": "Claves",
+          "aliases": [
+            "thanh phách claves"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "inst_122",
+          "canonical": "Cabasa",
+          "aliases": [],
+          "rarity": 2.2
+        },
+        {
+          "id": "inst_123",
+          "canonical": "Guiro",
+          "aliases": [
+            "nạo gỗ guiro"
+          ],
+          "rarity": 2.2
+        },
+        {
+          "id": "inst_124",
+          "canonical": "Trống Timbales",
+          "aliases": [
+            "timbales"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "inst_125",
+          "canonical": "Clavichord",
+          "aliases": [
+            "đàn clavichord"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "inst_126",
+          "canonical": "Harmonium",
+          "aliases": [
+            "kèn harmonium",
+            "đàn harmonium"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "inst_127",
+          "canonical": "Đàn K'ni",
+          "aliases": [
+            "k'ni",
+            "k'ny",
+            "đàn k'ny"
+          ],
+          "rarity": 2.22
+        },
+        {
+          "id": "inst_128",
+          "canonical": "Contrabassoon",
+          "aliases": [
+            "double bassoon",
+            "kèn contrabassoon"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "inst_129",
+          "canonical": "Flugelhorn",
+          "aliases": [
+            "kèn flugelhorn"
+          ],
+          "rarity": 2.24
+        },
+        {
+          "id": "inst_130",
+          "canonical": "Shakuhachi",
+          "aliases": [
+            "sáo shakuhachi"
+          ],
+          "rarity": 2.25
+        },
+        {
+          "id": "inst_131",
+          "canonical": "Đàn Berimbau",
+          "aliases": [
+            "berimbau"
+          ],
+          "rarity": 2.28
+        },
+        {
+          "id": "inst_132",
+          "canonical": "Autoharp",
+          "aliases": [
+            "đàn autoharp"
+          ],
+          "rarity": 2.3
+        },
+        {
+          "id": "inst_133",
+          "canonical": "Đinh năm",
+          "aliases": [
+            "đing năm",
+            "kèn đinh năm",
+            "kèn đing năm"
+          ],
+          "rarity": 2.32
+        },
+        {
+          "id": "inst_134",
+          "canonical": "Trống Paranưng",
+          "aliases": [
+            "paranưng"
+          ],
+          "rarity": 2.34
+        },
+        {
+          "id": "inst_135",
+          "canonical": "Đàn Kora",
+          "aliases": [
+            "kora"
+          ],
+          "rarity": 2.35
+        },
+        {
+          "id": "inst_136",
+          "canonical": "Đàn Bouzouki",
+          "aliases": [
+            "bouzouki"
+          ],
+          "rarity": 2.36
+        },
+        {
+          "id": "inst_137",
+          "canonical": "Đàn Santoor",
+          "aliases": [
+            "santoor"
+          ],
+          "rarity": 2.38
+        },
+        {
+          "id": "inst_138",
+          "canonical": "Kèn Shofar",
+          "aliases": [
+            "shofar"
+          ],
+          "rarity": 2.4
+        },
+        {
+          "id": "inst_139",
+          "canonical": "Carillon",
+          "aliases": [
+            "dàn chuông carillon"
+          ],
+          "rarity": 2.42
+        },
+        {
+          "id": "inst_140",
+          "canonical": "Mellotron",
+          "aliases": [],
+          "rarity": 2.44
+        },
+        {
+          "id": "inst_141",
+          "canonical": "Kèn Saranai",
+          "aliases": [
+            "saranai"
+          ],
+          "rarity": 2.45
+        },
+        {
+          "id": "inst_142",
+          "canonical": "Kèn Duduk",
+          "aliases": [
+            "duduk"
+          ],
+          "rarity": 2.46
+        },
+        {
+          "id": "inst_143",
+          "canonical": "Trống Bodhrán",
+          "aliases": [
+            "bodhrán"
+          ],
+          "rarity": 2.48
+        },
+        {
+          "id": "inst_144",
+          "canonical": "Đàn Charango",
+          "aliases": [
+            "charango"
+          ],
+          "rarity": 2.5
+        },
+        {
+          "id": "inst_145",
+          "canonical": "Đàn Rabab",
+          "aliases": [
+            "rabab",
+            "rubab",
+            "rebab"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "inst_146",
+          "canonical": "Waterphone",
+          "aliases": [
+            "đàn nước"
+          ],
+          "rarity": 2.52
+        },
+        {
+          "id": "inst_147",
+          "canonical": "Đàn Brố",
+          "aliases": [
+            "đàn brok",
+            "đàn bro",
+            "brố",
+            "brok"
+          ],
+          "rarity": 2.54
+        },
+        {
+          "id": "inst_148",
+          "canonical": "Bansuri",
+          "aliases": [
+            "sáo bansuri"
+          ],
+          "rarity": 2.56
+        },
+        {
+          "id": "inst_149",
+          "canonical": "Đàn Sarangi",
+          "aliases": [
+            "sarangi"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "inst_150",
+          "canonical": "Đàn Bağlama",
+          "aliases": [
+            "bağlama",
+            "baglama",
+            "saz"
+          ],
+          "rarity": 2.58
+        },
+        {
+          "id": "inst_151",
+          "canonical": "Viola da gamba",
+          "aliases": [
+            "viol",
+            "đàn viol"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "inst_152",
+          "canonical": "Đàn Qanun",
+          "aliases": [
+            "qanun",
+            "kanun"
+          ],
+          "rarity": 2.6
+        },
+        {
+          "id": "inst_153",
+          "canonical": "Đàn Haegeum",
+          "aliases": [
+            "haegeum"
+          ],
+          "rarity": 2.62
+        },
+        {
+          "id": "inst_154",
+          "canonical": "Đàn Balafon",
+          "aliases": [
+            "balafon"
+          ],
+          "rarity": 2.64
+        },
+        {
+          "id": "inst_155",
+          "canonical": "Trống nói",
+          "aliases": [
+            "talking drum"
+          ],
+          "rarity": 2.65
+        },
+        {
+          "id": "inst_156",
+          "canonical": "Đàn Ranat",
+          "aliases": [
+            "ranat",
+            "ranat ek"
+          ],
+          "rarity": 2.66
+        },
+        {
+          "id": "inst_157",
+          "canonical": "Đàn Tanpura",
+          "aliases": [
+            "tanpura",
+            "tambura"
+          ],
+          "rarity": 2.67
+        },
+        {
+          "id": "inst_158",
+          "canonical": "Hydraulis",
+          "aliases": [
+            "water organ",
+            "đàn phong cầm nước"
+          ],
+          "rarity": 2.68
+        },
+        {
+          "id": "inst_159",
+          "canonical": "Đàn Thủy tinh",
+          "aliases": [
+            "glass harmonica",
+            "glass armonica",
+            "armonica"
+          ],
+          "rarity": 2.75
+        },
+        {
+          "id": "inst_160",
+          "canonical": "Đàn Theorbo",
+          "aliases": [
+            "theorbo"
+          ],
+          "rarity": 2.8
+        },
+        {
+          "id": "inst_161",
+          "canonical": "Ondes Martenot",
+          "aliases": [
+            "sóng martenot"
+          ],
+          "rarity": 2.88
+        },
+        {
+          "id": "inst_162",
+          "canonical": "Kèn Carnyx",
+          "aliases": [
+            "carnyx"
+          ],
+          "rarity": 2.94
         }
       ]
     },
