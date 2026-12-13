@@ -150,7 +150,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   defaultRoomMaxPlayers: 4,
 
   // Health & Tower Floors
-  startingHealth: 2,
+  startingHealth: 3,
   defaultMaxHealth: 3,
   minMaxHealth: 2,
   maxMaxHealthLimit: 5,
@@ -163,13 +163,13 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   minTurnTimerSeconds: 3,
   wrongSubmissionPenaltySeconds: 1.0,
   earlyTypePenaltyEnabled: true,
-  earlyTypeBaseTimerSeconds: 10,
+  earlyTypeBaseTimerSeconds: 12,
   potPassDelayMs: 1200,
   burnAnimationMs: 1650,
   floorTransitionMs: 1700,
 
   // Floor target and countdown
-  extraAnswers: 3,
+  extraAnswers: 4,
   secondsPerAnswer: 7,
   maxAnswerShare: 0.6,
   minSecondsAfterCut: 5,
